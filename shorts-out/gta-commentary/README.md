@@ -116,4 +116,4 @@ Sources: PC Gamer; Beebom; GamesFuze; PlayNews. Images: PC Gamer, Beebom, GamesF
 **Facts:** PC Gamer (randomised during robbery), Beebom (interrogate cashiers/owners/fences), GamesFuze (search for written combination or threaten an employee), PlayNews (online lists unlikely to be right). Worded as "guides say".
 **Background:** lv_0_20261120213403.mp4 (Drive 1YPkX_eK92nqjKluQ9ipCfMTXjDSK4pSe) 7.06 s, 30.1 s, lap 3. 22.5 s, 89 words, 8 cards, 3 callouts. Top-3 (match): n/a (commentary track).
 **Known weak spots:** Minecraft background on a GTA topic; 89 words (target 95-115); beats 1-2 longer than 2.5 s; words.json spread inside line times (no Whisper in this container).
-**Status:** WAITING UPLOAD (quota 29 Nov 08:55 IST: YouTube quotaExceeded; the 14:00 run uploads it first with `slot.py gta --catchup`; no YouTube ID yet)
+**Status:** SCHEDULED 29 Nov 2026 14:35 IST (https://youtu.be/GdaKBmarRVA; slot_mode catchup; publishAt being set, verify read-back)
