@@ -1,0 +1,715 @@
+{
+ "setting": {
+  "name": "meadow",
+  "o": {
+   "sunset": true,
+   "fenceOn": false
+  }
+ },
+ "track": "TALL-TALE",
+ "music": "suspense",
+ "characters": {
+  "headman": {
+   "role": "Kelabit village headman, Borneo 1960",
+   "look": {
+    "body": "#9A4B2E",
+    "pattern": "vest",
+    "patCol": "#3A2A1C",
+    "hat": "beanie",
+    "hatCol": "#2F5E4A",
+    "neck": "scarf",
+    "neckCol": "#E0B43A",
+    "extra": [
+     "mustache"
+    ]
+   }
+  },
+  "officer": {
+   "role": "colonial malaria health officer",
+   "look": {
+    "body": "#E8E4D8",
+    "pattern": "coat",
+    "patCol": "#B9B5A8",
+    "hat": "bowler",
+    "hatCol": "#6B5B4A",
+    "neck": "tie",
+    "neckCol": "#3C6FB6",
+    "extra": [
+     "glasses"
+    ]
+   }
+  },
+  "pilot": {
+   "role": "RAF transport pilot",
+   "look": {
+    "body": "#4A5A78",
+    "pattern": "overalls",
+    "patCol": "#33405A",
+    "hat": "helmet",
+    "hatCol": "#6A7A5A",
+    "neck": "scarf",
+    "neckCol": "#E8E4D8",
+    "extra": [
+     "goggles",
+     "mustache"
+    ]
+   }
+  }
+ },
+ "shots": [
+  {
+   "line": 0,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": true,
+     "fenceOn": false
+    }
+   },
+   "light": "dusk",
+   "cam": "medium",
+   "cast": [
+    {
+     "who": "pilot",
+     "pos": [
+      -0.3,
+      -3.0
+     ],
+     "mood": "shock",
+     "action": "shock",
+     "talk": true
+    }
+   ],
+   "move": "push",
+   "focus": "pilot",
+   "props": [
+    {
+     "kind": "model",
+     "model": "cat",
+     "side": "right",
+     "anim": "hop",
+     "h": 0.5
+    },
+    {
+     "kind": "model",
+     "model": "plane",
+     "pos": [
+      0.9,
+      -6.5
+     ],
+     "ry": -40
+    }
+   ],
+   "cues": [
+    {
+     "word": "Live",
+     "type": "hit"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": false,
+     "fenceOn": false
+    }
+   },
+   "light": "day",
+   "cam": "medium",
+   "cast": [
+    {
+     "who": "headman",
+     "pos": [
+      -0.3,
+      -3.0
+     ],
+     "mood": "worried",
+     "action": "worry",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "sack",
+     "label": "RICE",
+     "side": "front",
+     "h": 0.5
+    }
+   ],
+   "cues": [
+    {
+     "word": "rats",
+     "type": "hit"
+    }
+   ],
+   "move": "orbit-left"
+  },
+  {
+   "line": 2,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": false,
+     "fenceOn": false
+    }
+   },
+   "light": "day",
+   "cam": "medium",
+   "cast": [
+    {
+     "who": "officer",
+     "pos": [
+      -0.3,
+      -3.0
+     ],
+     "mood": "neutral",
+     "action": "point",
+     "talk": true
+    }
+   ],
+   "move": "dolly-in",
+   "props": [
+    {
+     "kind": "model",
+     "model": "bottle",
+     "label": "DDT",
+     "side": "right"
+    }
+   ],
+   "cues": [
+    {
+     "word": "worked",
+     "type": "ding"
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": false,
+     "fenceOn": false
+    }
+   },
+   "light": "dusk",
+   "cam": "two-shot",
+   "cast": [
+    {
+     "who": "officer",
+     "pos": [
+      -0.4,
+      -3.0
+     ],
+     "mood": "sad",
+     "action": "stand",
+     "talk": true
+    },
+    {
+     "who": "headman",
+     "pos": [
+      0.4,
+      -3.0
+     ],
+     "mood": "shock",
+     "action": "shock"
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "cat",
+     "pose": "dead",
+     "mood": "x",
+     "side": "front",
+     "h": 0.45
+    }
+   ],
+   "cues": [
+    {
+     "word": "geckos",
+     "type": "hit"
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": false,
+     "fenceOn": false
+    }
+   },
+   "light": "night",
+   "cam": "medium",
+   "cast": [
+    {
+     "who": "headman",
+     "pos": [
+      -0.3,
+      -3.0
+     ],
+     "mood": "sad",
+     "action": "slump",
+     "talk": true
+    }
+   ],
+   "move": "push",
+   "props": [
+    {
+     "kind": "sign",
+     "pos": [
+      0.9,
+      -4.4
+     ],
+     "lines": [
+      "NO CATS"
+     ]
+    }
+   ],
+   "cues": [
+    {
+     "word": "Gone",
+     "type": "thud"
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": false,
+     "fenceOn": false
+    }
+   },
+   "light": "alarm",
+   "cam": "medium",
+   "cast": [
+    {
+     "who": "headman",
+     "pos": [
+      -0.3,
+      -3.0
+     ],
+     "mood": "worried",
+     "action": "cower",
+     "talk": true
+    }
+   ],
+   "move": "orbit-left",
+   "props": [
+    {
+     "kind": "model",
+     "model": "sack",
+     "label": "RICE",
+     "side": "right",
+     "h": 0.6
+    }
+   ],
+   "cues": [
+    {
+     "word": "plague",
+     "type": "boom"
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "theme": {
+    "name": "office",
+    "o": {}
+   },
+   "light": "warm",
+   "cam": "two-shot",
+   "cast": [
+    {
+     "who": "officer",
+     "pos": [
+      -0.4,
+      -4.2
+     ],
+     "mood": "angry",
+     "action": "accuse",
+     "talk": true
+    },
+    {
+     "who": "pilot",
+     "pos": [
+      0.4,
+      -4.2
+     ],
+     "mood": "shock",
+     "action": "shock"
+    }
+   ],
+   "props": [
+    {
+     "kind": "phone",
+     "pos": [
+      0.0,
+      -3.2
+     ],
+     "ry": 10,
+     "lines": [
+      "AIR FORCE",
+      "Send cats!"
+     ]
+    }
+   ],
+   "cues": [
+    {
+     "word": "cats",
+     "type": "hit"
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "theme": {
+    "name": "office",
+    "o": {}
+   },
+   "light": "warm",
+   "cam": "medium",
+   "cast": [
+    {
+     "who": "officer",
+     "pos": [
+      -0.3,
+      -4.2
+     ],
+     "mood": "smug",
+     "action": "smug-stand",
+     "talk": true
+    }
+   ],
+   "move": "push",
+   "props": [
+    {
+     "kind": "model",
+     "model": "plane",
+     "pos": [
+      0.3,
+      -5.6
+     ],
+     "ry": -60,
+     "h": 1.2
+    }
+   ],
+   "cues": [
+    {
+     "word": "Drop",
+     "type": "slam"
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#8A8F6A",
+     "motif": "#7B8059",
+     "floor": "#5A5448",
+     "ceiling": "#CFCBB8",
+     "signText": "HANGAR 3 \u00b7 RAF"
+    }
+   },
+   "light": "warm",
+   "cam": "medium",
+   "cast": [
+    {
+     "who": "pilot",
+     "pos": [
+      -0.3,
+      -5.2
+     ],
+     "mood": "happy",
+     "action": "point",
+     "talk": true
+    }
+   ],
+   "move": "orbit-right",
+   "props": [
+    {
+     "kind": "model",
+     "model": "crate",
+     "label": "CATS",
+     "side": "right",
+     "h": 0.6
+    }
+   ],
+   "cues": [
+    {
+     "word": "parachute",
+     "type": "ding"
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": true,
+     "fenceOn": false
+    }
+   },
+   "light": "dusk",
+   "cam": "medium",
+   "cast": [
+    {
+     "who": "pilot",
+     "pos": [
+      -0.3,
+      -3.0
+     ],
+     "mood": "proud",
+     "action": "triumph",
+     "talk": true
+    }
+   ],
+   "move": "track-right",
+   "props": [
+    {
+     "kind": "model",
+     "model": "plane",
+     "pos": [
+      0.8,
+      -6.5
+     ],
+     "ry": -40,
+     "motion": {
+      "slide": [
+       3.0,
+       0
+      ]
+     }
+    }
+   ],
+   "cues": [
+    {
+     "word": "away",
+     "type": "boom"
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": false,
+     "fenceOn": false
+    }
+   },
+   "light": "day",
+   "cam": "medium",
+   "cast": [
+    {
+     "who": "headman",
+     "pos": [
+      -0.3,
+      -3.0
+     ],
+     "mood": "happy",
+     "action": "clap",
+     "talk": true
+    }
+   ],
+   "move": "crane-up",
+   "props": [
+    {
+     "kind": "model",
+     "model": "parachute",
+     "side": "right",
+     "anim": "sway",
+     "h": 0.9
+    }
+   ],
+   "cues": [
+    {
+     "word": "pop",
+     "type": "hit"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#8A6F5A",
+     "motif": "#7B8059",
+     "floor": "#5A5448",
+     "ceiling": "#CFCBB8",
+     "signText": "RAF NEWS"
+    }
+   },
+   "light": "warm",
+   "cam": "two-shot",
+   "cast": [
+    {
+     "who": "officer",
+     "pos": [
+      -0.4,
+      -5.2
+     ],
+     "mood": "smug",
+     "action": "smug-stand",
+     "talk": true
+    },
+    {
+     "who": "headman",
+     "pos": [
+      0.4,
+      -5.2
+     ],
+     "mood": "neutral",
+     "action": "stand"
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "newspaper",
+     "label": "23 CATS",
+     "pos": [
+      0.0,
+      -4.0
+     ],
+     "h": 0.8
+    }
+   ],
+   "cues": [
+    {
+     "word": "legend",
+     "type": "scratch"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": false,
+     "fenceOn": false
+    }
+   },
+   "light": "day",
+   "cam": "medium",
+   "cast": [
+    {
+     "who": "headman",
+     "pos": [
+      -0.3,
+      -3.0
+     ],
+     "mood": "happy",
+     "action": "triumph",
+     "talk": true
+    }
+   ],
+   "move": "push",
+   "props": [
+    {
+     "kind": "model",
+     "model": "cat",
+     "side": "right",
+     "anim": "hop",
+     "h": 0.5
+    }
+   ],
+   "cues": [
+    {
+     "word": "backed",
+     "type": "whoosh"
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "theme": {
+    "name": "office",
+    "o": {}
+   },
+   "light": "warm",
+   "cam": "medium",
+   "cast": [
+    {
+     "who": "officer",
+     "pos": [
+      -0.3,
+      -4.2
+     ],
+     "mood": "neutral",
+     "action": "point",
+     "talk": true
+    }
+   ],
+   "move": "orbit-left",
+   "props": [
+    {
+     "kind": "model",
+     "model": "crate",
+     "label": "?",
+     "side": "right",
+     "h": 0.9,
+     "anim": "wobble"
+    }
+   ],
+   "cues": [
+    {
+     "word": "fall",
+     "type": "thud"
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": true,
+     "fenceOn": false
+    }
+   },
+   "light": "dusk",
+   "cam": "medium",
+   "cast": [
+    {
+     "who": "pilot",
+     "pos": [
+      -0.3,
+      -3.0
+     ],
+     "mood": "worried",
+     "action": "worry",
+     "talk": true
+    }
+   ],
+   "move": "crane-down",
+   "props": [
+    {
+     "kind": "model",
+     "model": "parachute",
+     "side": "right",
+     "anim": "sway",
+     "h": 0.9
+    }
+   ],
+   "cues": [
+    {
+     "word": "drop",
+     "type": "riser"
+    }
+   ]
+  }
+ ]
+}

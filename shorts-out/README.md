@@ -405,3 +405,17 @@ Sources: University of Houston Engines of Our Ingenuity (ep. 3367); VanCleave's 
 **Hook:** Pinch your nose shut. Now try to hum. You can't! (loop: "Did you just try it?")
 **Experiment:** interactive "try it now" hook (viewer does it in the first 2 s) on a new topic kind (everyday physics); 24 s, ~95 words; slot per slot.py (exploit midday).
 **Status:** PUBLIC 29 Nov 2026 14:44 IST (https://youtu.be/UVe3xQ8y0ro; switched by hand slightly after the 14:35 slot; slot_mode catchup; read-back public)
+
+## 34 · `34-cat-drop.mp4` · tall-tale (TALL-TALE turn; animals/history kind; 3D mini-movie with new cat + parachute models; hook shape: in-medias-res odd detail "cats. Live cats. Out of the airplane!"; characters: Kelabit headman, malaria officer, RAF pilot)
+**Title:** The Air Force Parachuted Cats Into Borneo
+**Description:**
+```
+In 1960 a village in Borneo sprayed DDT against malaria mosquitoes. The poison moved up the food chain, the cats died, and the rats took over. So the RAF reportedly packed cats into crates with tiny parachutes and dropped them over the jungle. Newspapers of the time counted 23 cats; later retellings claim far more, so treat big numbers as legend. Dialogue is dramatized.
+Sources: Discover Wildlife; NLB BiblioAsia; Forces News.
+#shorts #history #truestory #animals #didyouknow #facts #borneo
+```
+**Tags:** operation cat drop, cats parachuted borneo, RAF cats 1960, DDT cats rats, weird history, true story, history shorts, did you know
+**Hook:** cats. Live cats. Out of the airplane! (loop: last line "...a crew ordered to drop" -> line 1)
+**Top-3 (match):** tall-tale only (TALL-TALE turn). 49 s, 171 words, 15 shots.
+**Experiment:** animals-nature kind; second 3D-model tall-tale after molasses; new cat + parachute models in core/models.js; slot per slot.py (exploit morning 10:00 IST).
+**Status:** BUILT 29 Nov 2026, uploading

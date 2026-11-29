@@ -1,0 +1,83 @@
+{
+ "title": "The Air Force Parachuted Cats Into Borneo",
+ "tempo": 1.03,
+ "exaggeration": 0.75,
+ "speed": 1.0,
+ "lead": 0.15,
+ "outro": 0.15,
+ "gap": 0.3,
+ "music": "suspense",
+ "sources": [
+  "Discover Wildlife: Why the RAF parachuted cats into Borneo's mountains (the bizarre true story)",
+  "NLB BiblioAsia 2024: cats, rats and parachutes in Malaya (23 cats per contemporary newspapers)",
+  "Forces News: Op Cat Drop, how the RAF's feline supply drop saved a Malaysian village from rats",
+  "Dramatized dialogue; facts: 1960, Sarawak/Borneo, DDT against malaria mosquitoes, geckos then cats poisoned, rat surge and typhus fears, RAF airdrop of cats; numbers vary by source, 23 per newspapers of the time"
+ ],
+ "lines": [
+  {
+   "text": "cats. Live cats. Out of the airplane!",
+   "emo": 0.92
+  },
+  {
+   "text": "Borneo, nineteen sixty. The village headman begs, \"The rats are eating everything!\"",
+   "emo": 0.9
+  },
+  {
+   "text": "\"We sprayed DDT to kill the malaria mosquitoes,\" the officer says. \"It worked.\"",
+   "emo": 0.85
+  },
+  {
+   "text": "\"But geckos ate the poisoned insects, and your cats ate the geckos.\"",
+   "emo": 0.85
+  },
+  {
+   "text": "\"So where are my cats?\" \"Gone. Every one.\"",
+   "emo": 0.9,
+   "pause": 0.5
+  },
+  {
+   "text": "Rats in the rice. Rats in the roofs. Now people fear typhus and plague!",
+   "emo": 0.9
+  },
+  {
+   "text": "The officer calls the air force. \"Send cats!\" The pilot stares. \"Into the mountains?\"",
+   "emo": 0.9
+  },
+  {
+   "text": "\"There is no road. Drop them.\"",
+   "emo": 0.9,
+   "pause": 0.6
+  },
+  {
+   "text": "So the crew packs cats into crates, each with a tiny parachute.",
+   "emo": 0.85
+  },
+  {
+   "text": "The hatch opens over the jungle. \"Cats away!\"",
+   "emo": 0.95
+  },
+  {
+   "text": "Parachutes pop open, one after another.",
+   "emo": 0.9,
+   "pause": 0.3
+  },
+  {
+   "text": "Newspapers of the time counted twenty three cats. Later tales say far more, so that part is legend.",
+   "emo": 0.8
+  },
+  {
+   "text": "Reports say the cats got to work, and the rats backed off.",
+   "emo": 0.85
+  },
+  {
+   "text": "It is like pulling one block from a tower: the whole stack starts to fall.",
+   "emo": 0.85,
+   "pause": 0.4
+  },
+  {
+   "text": "One spray started a chain reaction that ended with a crew ordered to drop",
+   "emo": 0.9,
+   "pause": 0.3
+  }
+ ]
+}
