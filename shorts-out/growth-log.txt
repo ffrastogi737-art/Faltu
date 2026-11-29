@@ -84,3 +84,10 @@ actions: channel descriptions + keywords set on both; GTA 01 tags added, categor
 2026-11-21 run: solo 20-hanoi-rat-tails built (tall-tale, history kind, explore midday slot 22 Nov 12:00). Solo median 552, gta median 878 (comic-pop OK). Channel stats/IG refresh left for the 16:55 CARE run.
 2026-11-22 run: YouTube quotaExceeded at 09:35 IST (perf refresh skipped, last numbers used). gta-commentary 18 built (house hidden in 2021 San Andreas remaster), WAITING UPLOAD; IG queued 10:45 IST. Next run after 13:30 IST: upload 18 first (slot.py gta). Solo hanoi (12:00 IST, PENDING) switch also needs quota: check step P.
 2026-11-22 (factory run, 16:58 IST): step P fixed a late Hanoi switch (made public 5 h late: the 06:30Z pending line was missed); 3 overdue IG reels posted; gta18 uploaded (quota had reset); gta19 egg-tower (comic-pop, 23.6 s) scheduled 17:50 IST. Medians: gta 878, solo 552 views. Today gta 2/3, solo 1/2.
+2026-11-29 comment-replies sweep: YouTube solo 11 comments, Kratos 8 (3 are our own vote comments), Instagram 50 reels 0 comments. 5 replies, 0 left.
+2026-11-29 YouTube solo ioqEzfmFoMs @Cassidy19877 "I don't think I WANT to remember" -> "Ha, fair! Some early memories are better left locked 😅 What's the earliest one you do remember?"
+2026-11-29 YouTube solo tNWKypt36Es @사자löwe "No" -> "Haha, so you're immune to yawns? Try watching it again and tell us if you hold out 😄"
+2026-11-29 YouTube kratos JhzFfPNFfUs @Davidjt-r6v "It's annoying 😑" -> Hinglish reply about the 10 s gas stop + question back
+2026-11-29 YouTube kratos GdaKBmarRVA @theboxking22-yy3hx "just c4" -> "C4 hamesha kaam karta hai 💥 ..." + question
+2026-11-29 YouTube kratos GdaKBmarRVA @robbyjeter3183 (fixed safe codes for story missions) -> thanks + "Did you notice the same in GTA V?"
+2026-11-29 skipped: @m4c1990 hostile "AI spam bot" (already has 1 reply, not answered again); all others already have our reply.
