@@ -1,0 +1,112 @@
+{
+ "title": "GTA 6 Paul Walker Tribute Car",
+ "lead": 0.15,
+ "outro": 1.0,
+ "gap": 0.25,
+ "music": "hype",
+ "sources": [
+  "BGR: GTA 6 hidden Fast and Furious easter egg (Paul Walker car, Vespucci Island garage)",
+  "Jalopnik: where to find the Paul Walker Fast and Furious tribute car in GTA 6",
+  "Insider Gaming: Paul Walker GTA 6 easter egg",
+  "Games.gg guide: Paul Walker car location. Outlets differ on the model (Eclipse vs Supra); all stated as reported."
+ ],
+ "lines": [
+  {
+   "text": "A free car in GTA 6 hides a movie legend's secret, and you can grab it early?",
+   "vis": {
+    "k": "Q",
+    "icon": "car",
+    "head": "A FREE SECRET CAR?"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "BGR and Jalopnik report a Paul Walker tribute car.",
+   "vis": {
+    "k": "I",
+    "icon": "star",
+    "head": "PAUL WALKER TRIBUTE",
+    "sub": "AS REPORTED",
+    "fx": "boom"
+   }
+  },
+  {
+   "text": "It sits in a villa garage on Vespucci Island.",
+   "vis": {
+    "k": "I",
+    "icon": "eye",
+    "head": "VILLA GARAGE",
+    "sub": "VESPUCCI ISLAND",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "It is a nod to Brian O'Connor from The Fast and the Furious.",
+   "vis": {
+    "k": "I",
+    "icon": "camera",
+    "head": "BRIAN'S CAR",
+    "sub": "FAST AND FURIOUS NOD"
+   }
+  },
+  {
+   "text": "Outlets argue over the model, some say Eclipse, some say Supra.",
+   "vis": {
+    "k": "I",
+    "icon": "car",
+    "head": "ECLIPSE OR SUPRA?",
+    "sub": "OUTLETS DISAGREE",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Reports say it is faster than the default ride.",
+   "vis": {
+    "k": "I",
+    "icon": "car",
+    "head": "FASTER THAN STOCK",
+    "sub": "PER REPORTS",
+    "fx": "boom"
+   }
+  },
+  {
+   "text": "And open the trunk, and guides say a snake jumps out.",
+   "vis": {
+    "k": "I",
+    "icon": "eye",
+    "head": "TRUNK SURPRISE",
+    "sub": "GUIDES SAY: A SNAKE",
+    "fx": "hit"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Yep, a Toy Story joke, hidden inside a tribute.",
+   "vis": {
+    "k": "I",
+    "icon": "star",
+    "head": "TOY STORY JOKE",
+    "sub": "REPORTED",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Take it with a grain of salt: Rockstar has not explained it.",
+   "vis": {
+    "k": "I",
+    "icon": "eye",
+    "head": "NOT CONFIRMED",
+    "sub": "ROCKSTAR SILENT"
+   }
+  },
+  {
+   "text": "Have you ever found a secret like that? Tell us below, because I would drive away in",
+   "vis": {
+    "k": "Q",
+    "icon": "car",
+    "head": "YOUR SECRET FIND?"
+   },
+   "emo": 0.85
+  }
+ ]
+}

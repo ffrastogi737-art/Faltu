@@ -366,3 +366,17 @@ Sources: PC Gamer; GamesRadar; Dexerto; GamingBolt; Upcomer.
 **Top-3 (match):** top-5-countdown 5 | pixel-quest 3.8 | versus-split 3.8 (EXPLORE RUN forced pixel-quest)
 **Experiment:** first use of pixel-quest; kind gaming-versus (new kind); 24 s, 93 words; A/B comment ending; slot explore midday 12:00 IST.
 **Status:** SCHEDULED 29 Nov 2026 12:00 IST (https://youtu.be/JhzFfPNFfUs)
+
+## 33 · `33-gta6-paul-walker-car.mp4` · comic-pop (STANDARD; gaming-secret kind; hook: question + second person)
+**Title:** GTA 6 Has a Secret Paul Walker Tribute Car? (Reported) #shorts
+**Description:**
+```
+Reports say GTA 6 hides a Paul Walker tribute car, a nod to Brian O'Connor from The Fast and the Furious, in a villa garage on Vespucci Island. BGR and Jalopnik cover it. Outlets disagree on the exact model (Eclipse or Supra), and guides say the trunk hides a Toy Story joke. Rockstar has not explained it.
+Sources: BGR; Jalopnik; Insider Gaming; Games.gg. Everything here is as reported by those outlets.
+#shorts #gta6 #grandtheftauto6 #rockstargames #gaming #gtavi #gta6secrets
+```
+**Tags:** gta 6 paul walker car, gta 6 easter egg, gta 6 secret car, fast and furious gta 6, gta 6 vespucci island, rockstar games, gta vi, gta 6 secrets
+**Hook:** A free car in GTA 6 hides a movie legend's secret, and you can grab it early? (loop: last words "I would drive away in" -> line 1)
+**Top-3 (match):** comic-pop 5 | top-5-countdown 4 | versus-split 3.8
+**Experiment:** new topic kind secret car/tribute, 29 s, 117 words, comic-pop, reported wording throughout; slot per slot.py (exploit evening).
+**Status:** BUILT 29 Nov 2026, uploading
