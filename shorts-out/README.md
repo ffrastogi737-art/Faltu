@@ -418,4 +418,4 @@ Sources: Discover Wildlife; NLB BiblioAsia; Forces News.
 **Hook:** cats. Live cats. Out of the airplane! (loop: last line "...a crew ordered to drop" -> line 1)
 **Top-3 (match):** tall-tale only (TALL-TALE turn). 49 s, 171 words, 15 shots.
 **Experiment:** animals-nature kind; second 3D-model tall-tale after molasses; new cat + parachute models in core/models.js; slot per slot.py (exploit morning 10:00 IST).
-**Status:** BUILT 29 Nov 2026, uploading
+**Status:** QUEUED: goes public 30 Nov 2026 10:00 IST (https://youtu.be/ep65IEqHdRQ)
