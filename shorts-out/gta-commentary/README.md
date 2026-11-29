@@ -131,4 +131,4 @@ Sources: Dread Central; esports.gg; PowerPyx; GTABase. Images: Dread Central, Ga
 **Facts:** Dread Central (cryptid horror mystery), esports.gg and PowerPyx (Kirk, flyer in Hamlet, night only), GTABase (Search for the Skunk Ape, tree effigies). Worded as "guides say".
 **Background:** lv_0_20261120213259.mp4 (Drive 1l5l_is6c0-_F0JNCKP0dEC2q5zFNqWTG) 4.76 s, 27.5 s, lap 3. 24.5 s, 102 words, 9 cards, 3 callouts. Top-3 (match): n/a (commentary track).
 **Known weak spots:** Minecraft background on a GTA topic; two cards run 3.3-3.6 s; the effigy image is a tree effigy, not the creature (labelled).
-**Status:** BUILT 29 Nov 2026, uploading
+**Status:** SCHEDULED 29 Nov 2026 17:00 IST (https://youtu.be/RAIT0e3A5Pg), private + publishAt 11:30Z, read back
