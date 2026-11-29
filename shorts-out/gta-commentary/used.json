@@ -1,46 +1,17 @@
 {
  "_prev": {
-  "1l5l_is6c0-_F0JNCKP0dEC2q5zFNqWTG": 10.73,
-  "1ehCa4ZfcQHWnELFfYaaDONTzJk3kbnl8": 1.47,
-  "1LZuvDiZhjLl8VEN-6Ii_CY0G97-Sc8Dg": 4.66,
-  "1wTjqXgFAWLSc8rgjCagIMyeItO9bBiux": 0.76,
-  "1YPkX_eK92nqjKluQ9ipCfMTXjDSK4pSe": 5.29
+  "1l5l_is6c0-_F0JNCKP0dEC2q5zFNqWTG": 7.9,
+  "1ehCa4ZfcQHWnELFfYaaDONTzJk3kbnl8": 8.57,
+  "1LZuvDiZhjLl8VEN-6Ii_CY0G97-Sc8Dg": 2.64,
+  "1wTjqXgFAWLSc8rgjCagIMyeItO9bBiux": 6.13,
+  "1YPkX_eK92nqjKluQ9ipCfMTXjDSK4pSe": 0.58,
+  "17AN9f09zIr512Qo0D7WGxB0Z7kZNTOWu": 0.25
  },
- "_cycle": 1,
- "1ehCa4ZfcQHWnELFfYaaDONTzJk3kbnl8": [
-  [
-   8.57,
-   38.67
-  ]
- ],
- "1l5l_is6c0-_F0JNCKP0dEC2q5zFNqWTG": [
-  [
-   7.9,
-   39.14
-  ]
- ],
- "1LZuvDiZhjLl8VEN-6Ii_CY0G97-Sc8Dg": [
-  [
-   2.64,
-   31.64
-  ]
- ],
- "1wTjqXgFAWLSc8rgjCagIMyeItO9bBiux": [
-  [
-   6.13,
-   36.78
-  ]
- ],
+ "_cycle": 2,
  "1YPkX_eK92nqjKluQ9ipCfMTXjDSK4pSe": [
   [
-   0.58,
-   30.68
-  ]
- ],
- "17AN9f09zIr512Qo0D7WGxB0Z7kZNTOWu": [
-  [
-   0.25,
-   29.25
+   7.06,
+   37.16
   ]
  ]
 }
