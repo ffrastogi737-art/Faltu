@@ -379,4 +379,4 @@ Sources: BGR; Jalopnik; Insider Gaming; Games.gg. Everything here is as reported
 **Hook:** A free car in GTA 6 hides a movie legend's secret, and you can grab it early? (loop: last words "I would drive away in" -> line 1)
 **Top-3 (match):** comic-pop 5 | top-5-countdown 4 | versus-split 3.8
 **Experiment:** new topic kind secret car/tribute, 29 s, 117 words, comic-pop, reported wording throughout; slot per slot.py (exploit evening).
-**Status:** BUILT 29 Nov 2026, uploading
+**Status:** SCHEDULED 29 Nov 2026 19:00 IST (https://youtu.be/vXMzJfP9hGE), private + publishAt 13:30Z, read back
