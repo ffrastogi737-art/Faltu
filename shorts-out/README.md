@@ -404,4 +404,4 @@ Sources: University of Houston Engines of Our Ingenuity (ep. 3367); VanCleave's 
 **Tags:** can't hum with nose closed, why can't you hum, hum nose pinch, vocal folds, body facts, science experiment at home, did you know, science shorts
 **Hook:** Pinch your nose shut. Now try to hum. You can't! (loop: "Did you just try it?")
 **Experiment:** interactive "try it now" hook (viewer does it in the first 2 s) on a new topic kind (everyday physics); 24 s, ~95 words; slot per slot.py (exploit midday).
-**Status:** QUEUED: goes public 29 Nov 2026 14:35 IST (https://youtu.be/UVe3xQ8y0ro; slot_mode catchup; uploaded via Composio)
+**Status:** PUBLIC 29 Nov 2026 14:44 IST (https://youtu.be/UVe3xQ8y0ro; switched by hand slightly after the 14:35 slot; slot_mode catchup; read-back public)
