@@ -1,0 +1,41 @@
+{
+ "title": "GTA 6 Safe Codes Are Random",
+ "lang": "en",
+ "music": "hype",
+ "lead": 0.15,
+ "gap": 0.12,
+ "outro": 0.7,
+ "sources": [
+  "PC Gamer, How to get safe codes in GTA 6: robbery safe codes are randomised, so you find the code during the robbery",
+  "Beebom, How to Get Safe Codes in GTA 6: codes come from interrogating cashiers, store owners or fences",
+  "GamesFuze, GTA 6 How to Unlock Safes When Robbing Stores: search the building for a written combination or threaten an employee",
+  "PlayNews, GTA 6 Safe Codes: where to find them and what to do without them (codes are random, online lists unlikely to be correct)",
+  "Guides differ on the exact routes; said as guides say."
+ ],
+ "lines": [
+  {"text": "GTA 6 safe codes? Don't bother searching online, they're random."},
+  {"text": "PC Gamer says robbery safe codes are randomised, so a list you find online is unlikely to work."},
+  {"text": "So how do you open one? Guides point to two routes."},
+  {"text": "One: search the building for a written combination."},
+  {"text": "Two: threaten an employee until they give up the code."},
+  {"text": "Guides disagree on the details, though."},
+  {"text": "Either way, there is no master list to copy, and no cheat sheet will save you."},
+  {"text": "So tell us below, have you ever wasted time googling"}
+ ],
+ "popups": [
+  {"at": 0, "kind": "hook", "img": "assets/pc.jpg", "badge": "GUIDES SAY", "banner": "SAFE CODES?", "sub": "GTA 6 ROBBERIES", "stamp": "RANDOM", "mark": {"circle": [0.5, 0.55, 0.14]}},
+  {"at": "PC", "kind": "proof", "img": "assets/pc.jpg", "tag": "PC GAMER", "text": "CODES ARE RANDOMISED", "crop": [0.1, 0.0, 0.9, 1.0], "hl": [[0.4, 0.45, 0.2, 0.2]]},
+  {"at": "how", "kind": "image", "img": "assets/gf.jpg", "label": "TWO ROUTES (PER GUIDES)", "crop": [0.2, 0.0, 1.0, 1.0]},
+  {"at": "search", "kind": "image", "img": "assets/pc.jpg", "label": "ROUTE 1: SEARCH THE ROOM", "crop": [0.0, 0.0, 0.8, 1.0]},
+  {"at": "threaten", "kind": "image", "img": "assets/bb.jpg", "label": "ROUTE 2: SCARE AN EMPLOYEE", "crop": [0.1, 0.0, 0.9, 1.0]},
+  {"at": "disagree", "kind": "image", "img": "assets/gf.jpg", "label": "GUIDES DIFFER ON DETAILS", "crop": [0.0, 0.0, 0.8, 1.0]},
+  {"at": "master", "kind": "proof", "img": "assets/bb.jpg", "tag": "BEEBOM", "text": "NO MASTER LIST", "crop": [0.0, 0.0, 1.0, 1.0], "hl": [[0.1, 0.65, 0.8, 0.2]]},
+  {"at": "tell", "kind": "poll", "question": "SEARCH OR THREATEN?", "sub": "TELL US BELOW"}
+ ],
+ "callouts": [
+  {"beat": 1, "type": "spotlight", "x": 0.5, "y": 0.45, "r": 0.2, "start": 0.3, "dur": 1.4},
+  {"beat": 3, "type": "ring", "x": 0.45, "y": 0.5, "r": 0.15, "start": 0.3, "dur": 1.2},
+  {"beat": 4, "type": "arrow", "x": 0.25, "y": 0.3, "x2": 0.5, "y2": 0.45, "start": 0.3, "dur": 1.2}
+ ],
+ "bg": {"file_id": "1YPkX_eK92nqjKluQ9ipCfMTXjDSK4pSe", "name": "lv_0_20261120213403.mp4", "start": 7.06, "len": 30.1}
+}

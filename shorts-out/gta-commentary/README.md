@@ -102,3 +102,18 @@ Sources: PC Gamer; Dexerto; IBTimes UK; GamingBolt. Images: PC Gamer, Dexerto, G
 **Facts:** PC Gamer, Dexerto, IBTimes UK, GamingBolt (five-state profile, Shattered state reported irreversible; Rob Nelson: nobody forced to play Professional). Stamp UNCONFIRMED; wording "reportedly". Kind gaming-guide.
 **Background:** lv_0_20261120213523.mp4 (Drive 17AN9f09zIr512Qo0D7WGxB0Z7kZNTOWu) 0.25 s, 29.0 s, lap 2. 24.1 s, 96 words, 10 cards, 3 callouts. Top-3 (match): n/a (commentary track).
 **Known weak spots:** Minecraft background on a GTA topic; same 3 official stills reused (art is illustrative, labelled); IBTimes image 403.
+
+## 32 · `32-gta6-safe-codes.mp4` · gta-commentary (COMMENTARY turn; gaming-guide kind)
+**Title:** GTA 6 Safe Codes Are Random 🔒 (Per Guides) #shorts
+**Description:**
+```
+Searching for GTA 6 safe codes online? PC Gamer says robbery safe codes are randomised, so lists are unlikely to work. Guides point to two routes: search the building for a written combination, or threaten an employee until they give it up. Guides differ on the details.
+Sources: PC Gamer; Beebom; GamesFuze; PlayNews. Images: PC Gamer, Beebom, GamesFuze (credited on cards).
+#shorts #gta6 #grandtheftauto6 #rockstargames #gaming #gta6guide #gtavi
+```
+**Tags:** gta 6 safe codes, gta 6 robbery, gta 6 safe combination, gta 6 guide, gta 6 tips, rockstar games, gta vi, gta 6 heist
+**Hook:** GTA 6 safe codes? Don't bother searching online, they're random. (loop: last words "have you ever wasted time googling" -> line 1)
+**Facts:** PC Gamer (randomised during robbery), Beebom (interrogate cashiers/owners/fences), GamesFuze (search for written combination or threaten an employee), PlayNews (online lists unlikely to be right). Worded as "guides say".
+**Background:** lv_0_20261120213403.mp4 (Drive 1YPkX_eK92nqjKluQ9ipCfMTXjDSK4pSe) 7.06 s, 30.1 s, lap 3. 22.5 s, 89 words, 8 cards, 3 callouts. Top-3 (match): n/a (commentary track).
+**Known weak spots:** Minecraft background on a GTA topic; 89 words (target 95-115); beats 1-2 longer than 2.5 s; words.json spread inside line times (no Whisper in this container).
+**Status:** WAITING UPLOAD (quota 29 Nov 08:55 IST: YouTube quotaExceeded; the 14:00 run uploads it first with `slot.py gta --catchup`; no YouTube ID yet)
