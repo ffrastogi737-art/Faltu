@@ -117,3 +117,18 @@ Sources: PC Gamer; Beebom; GamesFuze; PlayNews. Images: PC Gamer, Beebom, GamesF
 **Background:** lv_0_20261120213403.mp4 (Drive 1YPkX_eK92nqjKluQ9ipCfMTXjDSK4pSe) 7.06 s, 30.1 s, lap 3. 22.5 s, 89 words, 8 cards, 3 callouts. Top-3 (match): n/a (commentary track).
 **Known weak spots:** Minecraft background on a GTA topic; 89 words (target 95-115); beats 1-2 longer than 2.5 s; words.json spread inside line times (no Whisper in this container).
 **Status:** PUBLIC 29 Nov 2026 14:35 IST (https://youtu.be/GdaKBmarRVA; publishAt 09:05Z, read-back public)
+
+## 33 · `33-gta6-skunk-ape.mp4` · gta-commentary (COMMENTARY turn; gaming-secret kind)
+**Title:** GTA 6 Bigfoot Mystery in the Swamp? (Per Guides) #shorts
+**Description:**
+```
+Is there a Bigfoot hiding in the GTA 6 swamp? Dread Central calls it a full cryptid horror mystery. Guides say it is a skunk ape (one names it Mister Mangrove): a flyer in Hamlet reportedly starts it, you call a guy named Kirk, search tree effigies, and only at night. Reports say the reward is a unique tranquilizer rifle. Guides differ on the details.
+Sources: Dread Central; esports.gg; PowerPyx; GTABase. Images: Dread Central, Gamerblurb, PowerPyx, GTABase, GamesFuze (credited on cards).
+#shorts #gta6 #grandtheftauto6 #rockstargames #gaming #gtavi #bigfoot
+```
+**Tags:** gta 6 bigfoot, gta 6 skunk ape, gta 6 mister mangrove, gta 6 easter egg, gta 6 secrets, gta 6 swamp mystery, rockstar games, gta vi
+**Hook:** A Bigfoot hiding in the GTA 6 swamp? Guides say yes, sort of! (loop: last words "would you run straight from" -> line 1)
+**Facts:** Dread Central (cryptid horror mystery), esports.gg and PowerPyx (Kirk, flyer in Hamlet, night only), GTABase (Search for the Skunk Ape, tree effigies). Worded as "guides say".
+**Background:** lv_0_20261120213259.mp4 (Drive 1l5l_is6c0-_F0JNCKP0dEC2q5zFNqWTG) 4.76 s, 27.5 s, lap 3. 24.5 s, 102 words, 9 cards, 3 callouts. Top-3 (match): n/a (commentary track).
+**Known weak spots:** Minecraft background on a GTA topic; two cards run 3.3-3.6 s; the effigy image is a tree effigy, not the creature (labelled).
+**Status:** BUILT 29 Nov 2026, uploading

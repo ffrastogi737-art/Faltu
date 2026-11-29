@@ -1,0 +1,206 @@
+{
+ "title": "GTA 6 Skunk Ape Mystery",
+ "lang": "en",
+ "music": "hype",
+ "lead": 0.15,
+ "gap": 0.12,
+ "outro": 0.7,
+ "sources": [
+  "Dread Central: GTA VI has a full-blown Bigfoot horror mystery hidden in its swamps",
+  "esports.gg guide: Bigfoot in GTA 6",
+  "PowerPyx: Help Kirk find Mr. Mangrove",
+  "GTABase: Search for the Skunk Ape. Guides differ on rewards; all stated as reported."
+ ],
+ "lines": [
+  {
+   "text": "A Bigfoot hiding in the GTA 6 swamp? Guides say yes, sort of!"
+  },
+  {
+   "text": "Dread Central calls it a full cryptid horror mystery."
+  },
+  {
+   "text": "It is a skunk ape, and one guide names it Mister Mangrove."
+  },
+  {
+   "text": "A flyer in Hamlet reportedly starts it. Then you call a guy named Kirk."
+  },
+  {
+   "text": "First, guides say, you search for creepy tree effigies."
+  },
+  {
+   "text": "It only starts at night, so sleep until dark."
+  },
+  {
+   "text": "Reports say the reward is a unique tranquilizer rifle."
+  },
+  {
+   "text": "Guides differ on the details, so treat this as early reports."
+  },
+  {
+   "text": "So tell us below, would you chase a swamp monster, or would you run straight from"
+  }
+ ],
+ "popups": [
+  {
+   "at": 0,
+   "kind": "hook",
+   "img": "assets/a1.jpg",
+   "badge": "GUIDES SAY",
+   "banner": "BIGFOOT IN GTA 6?",
+   "sub": "HIDDEN SWAMP MYSTERY",
+   "stamp": "UNCONFIRMED",
+   "mark": {
+    "circle": [
+     0.35,
+     0.5,
+     0.2
+    ]
+   }
+  },
+  {
+   "at": "Dread",
+   "kind": "image",
+   "img": "assets/a6.jpg",
+   "label": "CRYPTID MYSTERY",
+   "crop": [
+    0.15,
+    0.0,
+    0.85,
+    1.0
+   ]
+  },
+  {
+   "at": "skunk",
+   "kind": "image",
+   "img": "assets/a3.jpg",
+   "label": "GTA 6 KEY ART (NOT THE CREATURE)",
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "at": "flyer",
+   "kind": "proof",
+   "img": "assets/a4.jpg",
+   "tag": "AS REPORTED",
+   "text": "CALL KIRK",
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "hl": [
+    [
+     0.3,
+     0.3,
+     0.4,
+     0.35
+    ]
+   ]
+  },
+  {
+   "at": "First,",
+   "kind": "image",
+   "img": "assets/a6.jpg",
+   "label": "TREE EFFIGIES",
+   "crop": [
+    0.2,
+    0.1,
+    0.8,
+    0.9
+   ]
+  },
+  {
+   "at": "night,",
+   "kind": "image",
+   "img": "assets/a5.jpg",
+   "label": "SWAMP ROADS (ILLUSTRATIVE)",
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "at": "reward",
+   "kind": "proof",
+   "img": "assets/a4.jpg",
+   "tag": "REPORTED",
+   "text": "UNIQUE RIFLE",
+   "crop": [
+    0.25,
+    0.05,
+    0.85,
+    0.95
+   ],
+   "hl": [
+    [
+     0.35,
+     0.3,
+     0.3,
+     0.4
+    ]
+   ]
+  },
+  {
+   "at": "differ",
+   "kind": "image",
+   "img": "assets/a1.jpg",
+   "label": "EARLY REPORTS",
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "at": "tell",
+   "kind": "poll",
+   "question": "CHASE IT OR RUN?",
+   "sub": "TELL US BELOW"
+  }
+ ],
+ "callouts": [
+  {
+   "beat": 1,
+   "type": "ring",
+   "x": 0.5,
+   "y": 0.4,
+   "r": 0.18,
+   "start": 0.4,
+   "dur": 1.6
+  },
+  {
+   "beat": 4,
+   "type": "spotlight",
+   "x": 0.5,
+   "y": 0.45,
+   "r": 0.2,
+   "start": 0.3,
+   "dur": 1.6
+  },
+  {
+   "beat": 6,
+   "type": "arrow",
+   "x": 0.15,
+   "y": 0.22,
+   "x2": 0.5,
+   "y2": 0.36,
+   "start": 0.3,
+   "dur": 1.4
+  }
+ ],
+ "bg": {
+  "file_id": "1l5l_is6c0-_F0JNCKP0dEC2q5zFNqWTG",
+  "name": "lv_0_20261120213259.mp4",
+  "start": 4.76,
+  "len": 27.5,
+  "cx": 0.5
+ }
+}
