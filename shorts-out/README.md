@@ -392,3 +392,16 @@ Sources: Psychology Today; PLoS ONE 2011 (Univ. of Pisa); PMC yawn contagion and
 **Hook:** You are about to yawn, and nobody fully knows why! (loop: "Are you yawning right now?")
 **Experiment:** second-person curiosity hook + honest "unsettled science" ending on the proven "Why you..." body kind; 30 s, 117 words; slot per slot.py (exploit morning).
 **Status:** QUEUED: goes public 30 Nov 2026 10:00 IST (https://youtu.be/tNWKypt36Es)
+
+## 33 · `33-hum-nose.mp4` · inside-out (STANDARD turn; physics-everyday kind; Top-3 match: night-file 2.3 | pixel-quest 2.3 | inside-out 2 (proven n=5 med 1123); new head-cutaway component in shots.js)
+**Title:** Why You Can't Hum With Your Nose Plugged
+**Description:**
+```
+Pinch your nose and try to hum: you can't. A hum is your vocal folds buzzing in the throat, and it needs air to keep flowing out through your nose or mouth. Block both exits and the air has nowhere to go, so the buzz stops. Open your mouth and it works again.
+Sources: University of Houston Engines of Our Ingenuity (ep. 3367); VanCleave's Science Fun; Grunge.
+#shorts #science #bodyscience #didyouknow #tryit #facts #humming
+```
+**Tags:** can't hum with nose closed, why can't you hum, hum nose pinch, vocal folds, body facts, science experiment at home, did you know, science shorts
+**Hook:** Pinch your nose shut. Now try to hum. You can't! (loop: "Did you just try it?")
+**Experiment:** interactive "try it now" hook (viewer does it in the first 2 s) on a new topic kind (everyday physics); 24 s, ~95 words; slot per slot.py (exploit midday).
+**Status:** WAITING UPLOAD (building)

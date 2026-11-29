@@ -1,0 +1,23 @@
+{
+  "title": "Why You Can't Hum With Your Nose Plugged",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.28,
+  "music": "bed",
+  "sources": [
+    "University of Houston, Engines of Our Ingenuity ep. 3367: humming needs air flowing out through the nose or mouth",
+    "VanCleave's Science Fun (humming): you can hum if your mouth or nose is open, not if both are closed",
+    "Grunge, 'Why It's Impossible To Hum When Holding Your Nose': sound needs airflow past the vocal folds"
+  ],
+  "lines": [
+    { "text": "Pinch your nose shut. Now try to hum. You can't!", "caps": "PINCH YOUR *NOSE | NOW *HUM | YOU *CAN'T" },
+    { "text": "A hum isn't made in your mouth. It's made down in your throat.", "caps": "NOT IN YOUR *MOUTH | IN YOUR *THROAT" },
+    { "text": "Air from your lungs rushes past two little flaps, your vocal folds, and they buzz hundreds of times a second.", "caps": "TWO LITTLE *FLAPS | VOCAL *FOLDS | THEY *BUZZ" },
+    { "text": "But a hum needs that air to keep moving, and it normally leaves through your nose.", "caps": "AIR MUST *MOVE | OUT YOUR *NOSE" },
+    { "text": "Pinch the nose and the air has nowhere to go. Pressure builds, the flow stops, and the buzz dies.", "caps": "NOWHERE TO *GO | PRESSURE *BUILDS | THE BUZZ *DIES" },
+    { "text": "Open your mouth instead, and it works again. Any open exit will do.", "caps": "OPEN YOUR *MOUTH | IT *WORKS | ANY *EXIT" },
+    { "text": "So a hum is just air looking for a way out. Did you just try it?", "caps": "AIR LOOKING FOR AN *EXIT | DID YOU *TRY IT?" }
+  ]
+}
