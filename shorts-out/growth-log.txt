@@ -1,3 +1,7 @@
+== 2026-11-29 21:15 IST analytics ==
+Uploads 29 Nov: solo 2/2 (hum-nose public 1,128 views, cat-drop sched. 30 Nov 10:00 IST), Kratos 3/3 (safe-codes 968, skunk-ape, paul-walker, all public); nothing WAITING, no queue line or IG entry due. perf.csv refreshed (19 rows).
+Subs: solo hype 11 (17,856 views, 35 videos), Kratos Playz 7 (20,825 views, 39). Monetization needs 500/1,000 subs: far. Subs are flat for 5 days despite ~1k views per video: topic reach is fine, conversion is the gap.
+
 == 2026-11-28 21:15 IST analytics ==
 Uploads 28 Nov: solo 2/2 (yawn, molasses-3d), Kratos 3/3 (sticker, gas-stops, criminal-profile sched. 30 Nov 09:00 IST); nothing WAITING. Subs: solo hype 11 (17,154 views, 34 videos), Kratos Playz 7 (19,538 views, 35). IG @solohype_1: 1 follower, 56 media. Monetization needs 500/1000 subs: far.
 Fixes: IG pig-war, sticker, yawn were overdue (not posted since 27 Nov): posted 21:20 IST; gas-stops still PENDING (max 3/run). molasses-3d queue line was PENDING but live public: set DONE. OLD molasses video -FBeVvqaTF8 (HELD, owner: keep PRIVATE) was found PUBLIC (78 views): switched back to private, read back private. Cause unknown (a stale timer or early switch): check timers before switching. Verdicts: myth-or-fact@gta LOSE (n=2). No post-mortems due.
