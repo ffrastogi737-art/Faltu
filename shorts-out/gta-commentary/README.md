@@ -132,3 +132,11 @@ Sources: Dread Central; esports.gg; PowerPyx; GTABase. Images: Dread Central, Ga
 **Background:** lv_0_20261120213259.mp4 (Drive 1l5l_is6c0-_F0JNCKP0dEC2q5zFNqWTG) 4.76 s, 27.5 s, lap 3. 24.5 s, 102 words, 9 cards, 3 callouts. Top-3 (match): n/a (commentary track).
 **Known weak spots:** Minecraft background on a GTA topic; two cards run 3.3-3.6 s; the effigy image is a tree effigy, not the creature (labelled).
 **Status:** PUBLIC 29 Nov 2026 17:00 IST (https://youtu.be/RAIT0e3A5Pg), read-back public; IG https://www.instagram.com/reel/DgU-nT3Bxi7/
+
+## 36 · `36-gta6-tmnt-sewer.mp4` · gta-commentary (gaming-secret kind)
+**Title:** GTA 6 Has A Ninja Turtles Secret In A Sewer? (Reported) #shorts
+**Sources:** Complex; VICE; Retrododo; VGTimes (TMNT sewer easter egg near Lake Tallaloko, reported by players; spot differs by guide; not confirmed by Rockstar). Images credited on cards (Complex, Retrododo, VICE, GamersExtra).
+**Hook:** Ninja Turtles in a GTA 6 sewer? Players say yes! (loop: last words "do you think Rockstar hid" -> line 1)
+**Background:** lv_0_20261120213612.mp4 (Drive 1LZuvDiZhjLl8VEN-6Ii_CY0G97-Sc8Dg) 8.0 s, 27.9 s, lap 3. 23.5 s, 94 words, 11 cards, 3 callouts. Top-3 (match): n/a (commentary track).
+**Known weak spots:** the VICE image shows a character, not the turtles; 2 cards run 3.1-3.3 s.
+**Status:** SCHEDULED 30 Nov 2026 16:00 IST (https://youtu.be/eZwfhqF_REo), read-back private+publishAt 10:30Z
