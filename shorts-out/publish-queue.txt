@@ -25,5 +25,5 @@
 2026-11-28T14:40:00Z  tNWKypt36Es  Why You Yawn When Others Yawn  DONE (owner 28 Nov: put live now; read-back public 14:40Z)
 2026-11-29T05:30:00Z  i7pF325jkAM  The Wave That Drowned A City Street In Molasses  DONE (live public read-back 28 Nov 21:15 IST, earlier than slot)
 2026-11-29T09:05:00Z  UVe3xQ8y0ro  Why You Can't Hum With Your Nose Plugged  DONE (switched 09:14Z via windsor)
-2026-11-30T04:30:00Z  ep65IEqHdRQ  The Air Force Parachuted Cats Into Borneo  PENDING
+2026-11-30T04:30:00Z  ep65IEqHdRQ  The Air Force Parachuted Cats Into Borneo  SWITCHED (windsor update accepted 04:30Z; read-back blocked by quotaExceeded, verify live at the next run before writing PUBLIC)
 2026-11-30T05:30:00Z  QNUsBgaEHGc  Why You Can't See Your Own Nose  PENDING
