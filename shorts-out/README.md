@@ -419,3 +419,16 @@ Sources: Discover Wildlife; NLB BiblioAsia; Forces News.
 **Top-3 (match):** tall-tale only (TALL-TALE turn). 49 s, 171 words, 15 shots.
 **Experiment:** animals-nature kind; second 3D-model tall-tale after molasses; new cat + parachute models in core/models.js; slot per slot.py (exploit morning 10:00 IST).
 **Status:** QUEUED: goes public 30 Nov 2026 10:00 IST (https://youtu.be/ep65IEqHdRQ)
+
+## 35 · `35-nose.mp4` · marker-board (NEW STYLE, STANDARD turn; body-science kind; Top-3 match: quiz-countdown 4.3 | deep-dive 4 | marker-board 3.8 (chosen: calm explainer fits a whiteboard; inside-out in cooldown))
+**Title:** Why You Can't See Your Own Nose
+**Description:**
+```
+Your nose is always in your view, yet you never see it. Your brain gets the same unchanging signal every second, so neurons stop reacting (neural adaptation) and it edits the nose out. Close one eye and it pops back.
+Sources: Live Science; IFLScience; ScienceABC.
+#shorts #science #bodyscience #brain #didyouknow #facts #optical
+```
+**Tags:** why can't you see your nose, nose blindness, neural adaptation, brain facts, body facts, optical illusion, did you know, science shorts
+**Hook:** Your nose is right in front of your eyes, all day long. So why can't you see it? (loop: "Did you just check?")
+**Experiment:** interactive "check it now" hook + a new template (marker-board) on the proven "Why you can't..." body-science pattern; 25 s, 98 words; slot per slot.py.
+**Status:** WAITING UPLOAD

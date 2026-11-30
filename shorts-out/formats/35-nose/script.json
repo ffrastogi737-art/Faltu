@@ -1,0 +1,105 @@
+{
+ "title": "Why You Can't See Your Own Nose",
+ "lead": 0.15,
+ "outro": 1.0,
+ "gap": 0.28,
+ "music": "hype",
+ "speed": 1.05,
+ "sources": [
+  "Live Science, 'Why don't you usually see your nose?': the brain filters out the constant nose signal",
+  "IFLScience, 'Why don't we see our own noses all the time': neural adaptation",
+  "ScienceABC, 'Why don't you always see your nose?': neural adaptation and selective attention; closing one eye or focusing on it brings it back"
+ ],
+ "lines": [
+  {
+   "text": "Your nose is right in front of your eyes, all day long. So why can't you see it?",
+   "vis": {
+    "k": "Q",
+    "icon": "eye",
+    "head": "CAN'T SEE IT?"
+   },
+   "emo": 0.85
+  },
+  {
+   "text": "It sits in the corner of both eyes, in every single glance.",
+   "vis": {
+    "k": "I",
+    "icon": "nose",
+    "head": "IN BOTH EYES",
+    "sub": "EVERY GLANCE"
+   }
+  },
+  {
+   "text": "And it never changes. The same shape, in the same spot, every second.",
+   "vis": {
+    "k": "I",
+    "icon": "clock",
+    "head": "NEVER CHANGES",
+    "sub": "SAME SPOT"
+   }
+  },
+  {
+   "text": "So your neurons give up. When a signal never changes, they stop reacting.",
+   "vis": {
+    "k": "C",
+    "items": [
+     [
+      "nerve",
+      "SIGNAL NEVER CHANGES"
+     ],
+     [
+      "brain",
+      "STOP REACTING"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "It's called neural adaptation.",
+   "vis": {
+    "k": "I",
+    "icon": "brain",
+    "head": "NEURAL ADAPTATION",
+    "sub": "NEURONS TUNE OUT",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Your brain files your nose under useless news, and quietly edits it out of the picture.",
+   "vis": {
+    "k": "I",
+    "icon": "brain",
+    "head": "EDITED OUT",
+    "sub": "USELESS NEWS"
+   }
+  },
+  {
+   "text": "But close one eye, and there it is.",
+   "vis": {
+    "k": "I",
+    "icon": "eye",
+    "head": "CLOSE ONE EYE",
+    "sub": "THERE IT IS",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Your nose was never gone. You just stopped noticing it.",
+   "vis": {
+    "k": "I",
+    "icon": "nose",
+    "head": "NEVER GONE",
+    "sub": "JUST IGNORED"
+   }
+  },
+  {
+   "text": "Did you just check?",
+   "vis": {
+    "k": "Q",
+    "icon": "eye",
+    "head": "DID YOU CHECK?"
+   },
+   "emo": 0.85
+  }
+ ]
+}

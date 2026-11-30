@@ -65,3 +65,4 @@ Testing midday bin 11:00 IST, n=1 -> target >= 1.2x channel fair median (604) | 
 2026-11-29 | The Air Force Parachuted Cats Into Borneo | goes public 30 Nov 10:00 IST | tall-tale 3D, animals/history kind, new cat+parachute models; prediction: >= channel median 458 (tall-tale n=4 med 838) | |
 2026-11-29 | GTA 6 Has a Secret Paul Walker Tribute Car? | 29 Nov 19:00 IST | secret-car kind, comic-pop, question hook; prediction >= 650 (channel median) | |
 2026-11-29 | GTA 6 Bigfoot Mystery in the Swamp? | 29 Nov 17:00 IST | commentary, cryptid secret; prediction >= 650 | |
+2026-11-30 | NEW STYLE marker-board (solo) | Why You Can't See Your Own Nose | whiteboard look for calm explainers, prediction: >= channel median 557

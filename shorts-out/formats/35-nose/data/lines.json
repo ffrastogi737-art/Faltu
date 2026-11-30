@@ -1,0 +1,59 @@
+{
+ "duration": 25.199,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Your nose is right in front of your eyes, all day long. So why can't you see it?",
+   "start": 0.15,
+   "end": 3.23
+  },
+  {
+   "i": 1,
+   "text": "It sits in the corner of both eyes, in every single glance.",
+   "start": 3.51,
+   "end": 6.136
+  },
+  {
+   "i": 2,
+   "text": "And it never changes. The same shape, in the same spot, every second.",
+   "start": 6.416,
+   "end": 9.979
+  },
+  {
+   "i": 3,
+   "text": "So your neurons give up. When a signal never changes, they stop reacting.",
+   "start": 10.259,
+   "end": 13.528
+  },
+  {
+   "i": 4,
+   "text": "It's called neural adaptation.",
+   "start": 13.808,
+   "end": 15.175
+  },
+  {
+   "i": 5,
+   "text": "Your brain files your nose under useless news, and quietly edits it out of the picture.",
+   "start": 15.455,
+   "end": 19.216
+  },
+  {
+   "i": 6,
+   "text": "But close one eye, and there it is.",
+   "start": 19.496,
+   "end": 20.943
+  },
+  {
+   "i": 7,
+   "text": "Your nose was never gone. You just stopped noticing it.",
+   "start": 21.223,
+   "end": 23.139
+  },
+  {
+   "i": 8,
+   "text": "Did you just check?",
+   "start": 23.419,
+   "end": 24.199
+  }
+ ]
+}
