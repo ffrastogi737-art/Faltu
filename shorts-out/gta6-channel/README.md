@@ -393,4 +393,4 @@ Sources: Player.One; Shacknews; gtabase; gtaboss. Everything here is as reported
 **Tags:** gta 6 car tracker, gta 6 stealing cars, gta 6 police, gta 6 tips, gta 6 wanted level, wainK app, rockstar games, gta vi
 **Hook:** Steal the wrong car in GTA 6, and the car itself calls the cops. (loop: "...or just risk it?" -> "Steal the wrong car")
 **Experiment:** player-centred guide hook ("what happens TO YOU"), new kind angle (vehicle trackers), 24 s, 93 words; slot per slot.py (explore midday).
-**Status:** WAITING UPLOAD (quota: Composio exhausted after the solo upload, Windsor rate-limited; one Windsor attempt unconfirmed, CHECK Studio for a private car-tracker video before re-uploading)
+**Status:** SCHEDULED 30 Nov 2026 14:35 IST (https://youtu.be/X3hkocc9lhc), read-back private+publishAt 09:05Z (catch-up recovery upload)
