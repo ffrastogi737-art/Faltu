@@ -1,0 +1,210 @@
+{
+ "title": "GTA 6 Ninja Turtles Sewer",
+ "lang": "en",
+ "music": "hype",
+ "lead": 0.15,
+ "gap": 0.12,
+ "outro": 0.7,
+ "lines": [
+  {
+   "text": "Ninja Turtles in a GTA 6 sewer? Players say yes!"
+  },
+  {
+   "text": "Complex and VICE both report four baby turtles in a storm drain."
+  },
+  {
+   "text": "A rat that players call Splinter sits next to empty pizza boxes."
+  },
+  {
+   "text": "Green glowing ooze fills the water, and it shows best at night."
+  },
+  {
+   "text": "Reports place it near Lake Tallaloko, but guides disagree on the exact spot."
+  },
+  {
+   "text": "You can scan the ooze with the WAiNK app, it's called Intriguing Substance."
+  },
+  {
+   "text": "The game never says the name, so Rockstar has not confirmed any crossover."
+  },
+  {
+   "text": "So tell us below, do you think Rockstar hid"
+  }
+ ],
+ "sources": [
+  "Complex: GTA VI players discover a TMNT easter egg",
+  "VICE: How to find the GTA 6 TMNT easter egg",
+  "Retrododo",
+  "VGTimes",
+  "Duuro Plays"
+ ],
+ "popups": [
+  {
+   "at": 0,
+   "kind": "hook",
+   "img": "assets/a3.jpg",
+   "badge": "PLAYERS SAY",
+   "banner": "NINJA TURTLES IN GTA 6?",
+   "sub": "HIDDEN IN A SEWER",
+   "stamp": "UNCONFIRMED",
+   "mark": {
+    "circle": [
+     0.5,
+     0.55,
+     0.25
+    ]
+   }
+  },
+  {
+   "at": "Complex",
+   "kind": "image",
+   "img": "assets/a1.jpg",
+   "label": "REPORTED: COMPLEX + VICE"
+  },
+  {
+   "at": "baby",
+   "kind": "image",
+   "img": "assets/a3.jpg",
+   "label": "FOUR BABY TURTLES",
+   "crop": [
+    0.0,
+    0.2,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "at": "rat",
+   "kind": "proof",
+   "img": "assets/a6.jpg",
+   "tag": "PLAYERS SAY",
+   "text": "SPLINTER?",
+   "crop": [
+    0.0,
+    0.15,
+    0.6,
+    0.85
+   ],
+   "hl": [
+    [
+     0.2,
+     0.3,
+     0.4,
+     0.4
+    ]
+   ]
+  },
+  {
+   "at": "next",
+   "kind": "image",
+   "img": "assets/a3.jpg",
+   "label": "EMPTY PIZZA BOXES",
+   "crop": [
+    0.5,
+    0.0,
+    1.0,
+    0.45
+   ]
+  },
+  {
+   "at": "Green",
+   "kind": "image",
+   "img": "assets/a2.jpg",
+   "label": "GLOWING GREEN OOZE"
+  },
+  {
+   "at": "best",
+   "kind": "image",
+   "img": "assets/a2.jpg",
+   "label": "SHOWS BEST AT NIGHT",
+   "crop": [
+    0.0,
+    0.0,
+    0.6,
+    0.7
+   ]
+  },
+  {
+   "at": "Lake",
+   "kind": "image",
+   "img": "assets/a2.jpg",
+   "label": "EXACT SPOT: GUIDES DISAGREE",
+   "crop": [
+    0.45,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "at": "scan",
+   "kind": "proof",
+   "img": "assets/a2.jpg",
+   "tag": "WAINK SCAN",
+   "text": "INTRIGUING SUBSTANCE",
+   "crop": [
+    0.4,
+    0.0,
+    1.0,
+    0.8
+   ],
+   "hl": [
+    [
+     0.3,
+     0.0,
+     0.7,
+     0.35
+    ]
+   ]
+  },
+  {
+   "at": "never",
+   "kind": "image",
+   "img": "assets/a1.jpg",
+   "label": "NO OFFICIAL CROSSOVER"
+  },
+  {
+   "at": "tell",
+   "kind": "poll",
+   "question": "REAL EASTER EGG?",
+   "sub": "TELL US BELOW"
+  }
+ ],
+ "callouts": [
+  {
+   "beat": 2,
+   "type": "ring",
+   "x": 0.5,
+   "y": 0.45,
+   "r": 0.2,
+   "start": 0.2,
+   "dur": 1.0
+  },
+  {
+   "beat": 5,
+   "type": "spotlight",
+   "x": 0.5,
+   "y": 0.4,
+   "r": 0.22,
+   "start": 0.3,
+   "dur": 1.6
+  },
+  {
+   "beat": 8,
+   "type": "arrow",
+   "x": 0.2,
+   "y": 0.25,
+   "x2": 0.55,
+   "y2": 0.38,
+   "start": 0.3,
+   "dur": 1.4
+  }
+ ],
+ "bg": {
+  "file_id": "1LZuvDiZhjLl8VEN-6Ii_CY0G97-Sc8Dg",
+  "name": "lv_0_20261120213612.mp4",
+  "start": 8.0,
+  "len": 27.9,
+  "cx": 0.5
+ }
+}
