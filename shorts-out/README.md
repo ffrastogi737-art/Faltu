@@ -431,4 +431,4 @@ Sources: Live Science; IFLScience; ScienceABC.
 **Tags:** why can't you see your nose, nose blindness, neural adaptation, brain facts, body facts, optical illusion, did you know, science shorts
 **Hook:** Your nose is right in front of your eyes, all day long. So why can't you see it? (loop: "Did you just check?")
 **Experiment:** interactive "check it now" hook + a new template (marker-board) on the proven "Why you can't..." body-science pattern; 25 s, 98 words; slot per slot.py.
-**Status:** QUEUED: goes public 30 Nov 2026 11:00 IST (https://youtu.be/QNUsBgaEHGc)
+**Status:** PUBLIC 30 Nov 2026 13:36 IST (https://youtu.be/QNUsBgaEHGc; switched late, quota reset; read-back public)
