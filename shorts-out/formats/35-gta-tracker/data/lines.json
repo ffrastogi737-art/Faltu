@@ -1,0 +1,53 @@
+{
+ "duration": 23.542,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Steal the wrong car in GTA 6, and the car itself calls the cops.",
+   "start": 0.15,
+   "end": 2.953
+  },
+  {
+   "i": 1,
+   "text": "Per guides, some cars hide trackers, in two colors.",
+   "start": 3.153,
+   "end": 5.471
+  },
+  {
+   "i": 2,
+   "text": "Yellow just locks the car until you register it.",
+   "start": 5.671,
+   "end": 7.432
+  },
+  {
+   "i": 3,
+   "text": "Red is the scary one. Reports say drive too slow for about five seconds, and it pings the police.",
+   "start": 7.632,
+   "end": 11.842
+  },
+  {
+   "i": 4,
+   "text": "So a quiet getaway turns into a chase.",
+   "start": 12.042,
+   "end": 13.972
+  },
+  {
+   "i": 5,
+   "text": "The fix? An in-game phone app, WAiNK, scans a car first and shows any tracker.",
+   "start": 14.172,
+   "end": 18.389
+  },
+  {
+   "i": 6,
+   "text": "Check before you steal, and your own ride can't snitch.",
+   "start": 18.589,
+   "end": 20.691
+  },
+  {
+   "i": 7,
+   "text": "Would you scan it first, or just risk it?",
+   "start": 20.891,
+   "end": 22.542
+  }
+ ]
+}

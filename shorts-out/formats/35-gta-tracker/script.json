@@ -1,0 +1,91 @@
+{
+ "title": "GTA 6 Stolen Cars Can Snitch On You? (Per Guides)",
+ "lead": 0.15,
+ "outro": 1.0,
+ "gap": 0.2,
+ "music": "hype",
+ "speed": 1.05,
+ "sources": [
+  "Player.One: GTA 6 luxury cars can alert police if you drive too slowly (advanced tracker)",
+  "Shacknews: How to disable vehicle trackers in GTA 6",
+  "gtabase / gtaboss: GTA 6 car stealing guides: yellow standard and red advanced trackers, WAiNK app scan"
+ ],
+ "lines": [
+  {
+   "text": "Steal the wrong car in GTA 6, and the car itself calls the cops.",
+   "vis": {
+    "k": "Q",
+    "icon": "car",
+    "head": "CAR CALLS COPS?!"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Per guides, some cars hide trackers, in two colors.",
+   "vis": {
+    "k": "I",
+    "icon": "car",
+    "head": "HIDDEN TRACKERS",
+    "sub": "PER GUIDES"
+   }
+  },
+  {
+   "text": "Yellow just locks the car until you register it.",
+   "vis": {
+    "k": "N",
+    "rank": 3,
+    "of": 3,
+    "head": "YELLOW TRACKER",
+    "sub": "LOCKS UPGRADES"
+   }
+  },
+  {
+   "text": "Red is the scary one. Reports say drive too slow for about five seconds, and it pings the police.",
+   "vis": {
+    "k": "N",
+    "rank": 2,
+    "of": 3,
+    "head": "RED TRACKER",
+    "sub": "TOO SLOW = PINGED",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "So a quiet getaway turns into a chase.",
+   "vis": {
+    "k": "I",
+    "icon": "siren",
+    "head": "CHASE ON!",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "The fix? An in-game phone app, WAiNK, scans a car first and shows any tracker.",
+   "vis": {
+    "k": "N",
+    "rank": 1,
+    "of": 3,
+    "head": "SCAN FIRST",
+    "sub": "WAINK APP"
+   }
+  },
+  {
+   "text": "Check before you steal, and your own ride can't snitch.",
+   "vis": {
+    "k": "I",
+    "icon": "phone",
+    "head": "CHECK, THEN STEAL",
+    "sub": "NO SNITCH"
+   }
+  },
+  {
+   "text": "Would you scan it first, or just risk it?",
+   "vis": {
+    "k": "Q",
+    "icon": "phone",
+    "head": "SCAN OR RISK?"
+   },
+   "emo": 0.85
+  }
+ ]
+}

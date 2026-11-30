@@ -155,6 +155,22 @@ Object.assign(ICON, {
     rr(-150, 120, 300, 90, 20); ctx.fillStyle = GREEN; ctx.fill(); ink(9); ctx.font = '900 54px Inter'; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('GUM', 0, 168); },
 });
 
+
+Object.assign(ICON, {
+  car(t) { const b = Math.sin(t * 6) * 3; ctx.save(); ctx.translate(0, b);
+    blob([[-230, 70], [-230, -10], [-150, -20], [-90, -110], [90, -110], [160, -20], [230, -5], [230, 70]], RED);
+    blob([[-70, -20], [-40, -88], [-5, -88], [-5, -20]], '#BFEFFF'); blob([[15, -20], [15, -88], [70, -88], [120, -20]], '#BFEFFF');
+    disc(-135, 80, 52, INK, 0); disc(-135, 80, 24, '#DDDDDD', 0); disc(135, 80, 52, INK, 0); disc(135, 80, 24, '#DDDDDD', 0);
+    const on = Math.sin(t * 7) > 0; disc(0, -135, 22, on ? RED : '#FFB3B3', 6); if (on) { ctx.globalAlpha = 0.35; disc(0, -135, 60, RED, 0); ctx.globalAlpha = 1; } ctx.restore(); },
+  siren(t) { const on = Math.sin(t * 8) > 0; rr(-120, 80, 240, 60, 14); ctx.fillStyle = '#333'; ctx.fill(); ink(8);
+    ctx.beginPath(); ctx.moveTo(-100, 80); ctx.bezierCurveTo(-100, -110, 100, -110, 100, 80); ctx.closePath(); ctx.fillStyle = on ? RED : CYAN; ctx.fill(); ink(9);
+    for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.moveTo(k * 90, -150); ctx.lineTo(k * 130, -210); ctx.lineWidth = 12; ctx.strokeStyle = on ? RED : CYAN; ctx.lineCap = 'round'; ctx.stroke(); } },
+  phone(t) { rr(-100, -190, 200, 380, 34); ctx.fillStyle = '#222'; ctx.fill(); ink(9); rr(-84, -150, 168, 290, 14); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    ctx.font = '900 44px Inter'; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('WAiNK', 0, -105);
+    disc(0, -10, 50 + Math.sin(t * 5) * 4, 'rgba(0,0,0,0)', 8); disc(0, -10, 20, GREEN, 0); rr(-60, 50, 120, 40, 10); ctx.fillStyle = GOLD; ctx.fill(); ink(6); ctx.font = '900 30px Inter'; ctx.fillStyle = INK; ctx.fillText('TRACKER!', 0, 70);
+    const y = -150 + ((t * 120) % 290); ctx.globalAlpha = 0.5; rr(-84, y, 168, 14, 7); ctx.fillStyle = GREEN; ctx.fill(); ctx.globalAlpha = 1; },
+});
+
 // ───────────── vertical shots from the script ─────────────
 export function buildShots(script) {
   const S = [], CUES = [], cue = (t, type, o = {}) => CUES.push({ t: +Math.max(0, t).toFixed(3), type, ...o });

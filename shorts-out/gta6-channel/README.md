@@ -380,3 +380,17 @@ Sources: BGR; Jalopnik; Insider Gaming; Games.gg. Everything here is as reported
 **Top-3 (match):** comic-pop 5 | top-5-countdown 4 | versus-split 3.8
 **Experiment:** new topic kind secret car/tribute, 29 s, 117 words, comic-pop, reported wording throughout; slot per slot.py (exploit evening).
 **Status:** PUBLIC 29 Nov 2026 19:00 IST (https://youtu.be/vXMzJfP9hGE), read-back public; IG https://www.instagram.com/reel/DgU-mrez08I/
+
+## 35 · `35-gta6-car-tracker.mp4` · top-5-countdown (STANDARD; gaming-guide kind; icons car/siren/phone added to the style; Top-3 (match): top-5-countdown 5 | versus-split 3.8 | breaking-desk 2.8)
+**Title:** GTA 6 Stolen Cars Can Snitch On You? (Per Guides) #shorts
+**Description:**
+```
+Per guides, some GTA 6 cars hide trackers: a yellow standard tracker locks the car until you register it, and a red advanced tracker can reportedly alert police if you drive too slowly for about five seconds. Guides say an in-game phone app, WAiNK, scans a car first.
+Would you scan it first, or just risk it? Comment below 👇
+Sources: Player.One; Shacknews; gtabase; gtaboss. Everything here is as reported by those outlets, not officially confirmed by Rockstar.
+#shorts #gta6 #grandtheftauto6 #rockstargames #gaming #gtavi #gta6tips
+```
+**Tags:** gta 6 car tracker, gta 6 stealing cars, gta 6 police, gta 6 tips, gta 6 wanted level, wainK app, rockstar games, gta vi
+**Hook:** Steal the wrong car in GTA 6, and the car itself calls the cops. (loop: "...or just risk it?" -> "Steal the wrong car")
+**Experiment:** player-centred guide hook ("what happens TO YOU"), new kind angle (vehicle trackers), 24 s, 93 words; slot per slot.py (explore midday).
+**Status:** WAITING UPLOAD
