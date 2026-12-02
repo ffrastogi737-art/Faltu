@@ -44,7 +44,7 @@ Tags: Sara Blakely, Spanx, entrepreneur stories, small business, founder story, 
 Top-3 (match): comic-pop 4.3 | swiss-grid 3.8 | night-file 3.3 (paper-atlas 3.3 chosen by story fit: calm true-story timeline in cut paper, varies from video 1)
 Comment hook: "Which founder next?"
 
-## 03 · `03-same-paycheck.mp4` · stack-split · UPLOADING
+## 03 · `03-same-paycheck.mp4` · stack-split · SCHEDULED 2026-12-03 09:00 IST (https://www.youtube.com/watch?v=c_yuTN2dbjg)
 **Title:** Same Paycheck, Two Money Habits
 **Description:**
 ```
