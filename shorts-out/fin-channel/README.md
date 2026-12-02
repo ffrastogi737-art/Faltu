@@ -64,3 +64,20 @@ For education only. Not financial advice.
 Tags: money habits, personal finance, save money, credit card, emergency fund, budgeting
 Top-3 (match): comic-pop 6.3 | quiz-countdown 4.3 | stack-split 4.3 (comic-pop is the engine family; stack-split V kind built for this versus script, cooldown blocked isotype and paper-atlas)
 Comment hook: "Which habit will you start today?"
+
+## 04 · `04-money-affirmation.mp4` · lux-finance · SCHEDULED 2026-12-03 10:00 IST (https://www.youtube.com/watch?v=pIhVZURr_kQ)
+**Title:** Money Affirmation: Say This Like You Already Have It
+**Format:** manifest LOOP, 21.3 s, hook shape = identity, theme money, affirmation #1 (affirmations.md), hero = spinning gold coin on the night set. NEW STYLE lux-finance (first use).
+**Description:**
+```
+Say it out loud, 7 times. A calm money affirmation for mindset and focus.
+
+Affirmations for mindset and focus. Not financial advice. Results are not guaranteed.
+
+Type "I receive" in the comments if you said it.
+Subscribe to Rich Habits Daily for one money habit every day.
+
+#shorts #affirmations #moneymindset #dailyaffirmation #richhabits
+```
+Tags: money affirmation, affirmations, money mindset, wealth mindset, daily affirmation, repeat after me, rich habits
+Comment hook: "Type 'I receive' if you said it"

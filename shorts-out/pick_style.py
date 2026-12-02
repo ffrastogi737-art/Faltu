@@ -25,7 +25,7 @@ PORTED = {'lux-finance', 'terminal', 'stack-split', 'myth-or-fact', 'comic-panel
 FIN_BANNED = {'comic-pop', 'comic-panels', 'myth-or-fact', 'tall-tale', 'neon-versus', 'pixel-quest', 'stick-story', 'rubber-hose-reel', 'inside-out',
               'stack-split', 'isotype', 'quiz-countdown', 'top-5-countdown', 'marker-board', 'paper-atlas', 'deep-dive', 'night-file', 'storybook',
               'zine-collage', 'visual-novel', 'shadow-puppets', 'woodcut-tale', 'neon-line', 'vhs-camcorder', 'chat-story', 'gta-commentary', 'versus-split'}
-FIN_KINDS = ['fin-habit', 'fin-compound', 'fin-founder', 'fin-compare', 'fin-sidehustle', 'fin-myth', 'fin-brand', 'fin-quiz', 'fin-scam', 'fin-trap', 'fin-goal']
+FIN_KINDS = ['fin-habit', 'fin-compound', 'fin-founder', 'fin-compare', 'fin-sidehustle', 'fin-myth', 'fin-brand', 'fin-quiz', 'fin-scam', 'fin-trap', 'fin-goal', 'fin-manifest']
 KINDS = FIN_KINDS + ['body-science', 'history', 'weird-jobs', 'mystery', 'survival', 'funny-story', 'space-scale', 'money-stats', 'animals-nature', 'places',
          'psychology-myth', 'tech-invention', 'skit-karma', 'gaming-news', 'gaming-versus', 'gaming-list', 'gaming-guide', 'gaming-reaction']
 # Template catalog: what each template is good at, in the same words the script analysis produces ('3d' = slow render, many minutes).

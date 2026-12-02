@@ -72,3 +72,4 @@ Testing midday bin 11:00 IST, n=1 -> target >= 1.2x channel fair median (604) | 
 2026-12-02 | fin-01 slot 21:00 IST exploit night bin | first fin upload
 2026-12-03 12:00 IST fin-02 Blakely explore midday | Testing midday bin 12:00 IST, n=0 -> target >= 1.2x channel fair median (752)
 2026-12-03 09:00 IST fin-03 same paycheck exploit morning | morning bin n=7 | no new hypothesis
+Money Affirmation: Say This Like You Already Have It | 2026-12-03 10:00 IST | NEW STYLE lux-finance + manifest format (identity hook, REPEAT 7 TIMES counter) | | 
