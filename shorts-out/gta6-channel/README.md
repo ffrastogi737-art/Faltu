@@ -394,3 +394,17 @@ Sources: Player.One; Shacknews; gtabase; gtaboss. Everything here is as reported
 **Hook:** Steal the wrong car in GTA 6, and the car itself calls the cops. (loop: "...or just risk it?" -> "Steal the wrong car")
 **Experiment:** player-centred guide hook ("what happens TO YOU"), new kind angle (vehicle trackers), 24 s, 93 words; slot per slot.py (explore midday).
 **Status:** SCHEDULED 30 Nov 2026 14:35 IST (https://youtu.be/X3hkocc9lhc), read-back private+publishAt 09:05Z (catch-up recovery upload)
+
+## 37 · `37-gta6-day-one-sales.mp4` · comic-pop auto-vertical (STANDARD; gaming-news kind; icons money/trophy/game added; Top-3 (match): not run, scripted for the auto engine)
+**Title:** GTA 6 Made $3.79B On Day One (Take-Two) 💰 #shorts
+**Description:**
+```
+Take-Two says Grand Theft Auto VI made $3.79 billion in day-one retail sales and sold 32.5 million units before launch, which it calls an entertainment record. That is nearly five times GTA 5's first day (about $800 million in 2013). Careful: this is retail sales, not Take-Two's own revenue, and outside estimates of digital sales are lower and disagree.
+Will GTA 6 ever beat its own first day? Comment yes or no 👇
+Sources: Take-Two press release 20 Nov 2026 (SEC 8-K); Fox5 / 80.lv (third-party estimates); Take-Two 2013 / Guinness (GTA V).
+#shorts #gta6 #grandtheftauto6 #rockstargames #gaming #gtavi #taketwo
+```
+**Tags:** gta 6 sales, gta 6 day one, gta 6 record, take-two, gta 6 revenue, gta 5 vs gta 6, rockstar games, gta vi
+**Hook:** How much money did GTA 6 make on its very first day?
+**Experiment:** gaming-news / versus kind (not guide or secret), number title, 31 s, 108 words; slot per slot.py (exploit night 20:00 IST).
+**Status:** BUILT, uploading
