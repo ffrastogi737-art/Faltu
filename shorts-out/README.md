@@ -432,3 +432,16 @@ Sources: Live Science; IFLScience; ScienceABC.
 **Hook:** Your nose is right in front of your eyes, all day long. So why can't you see it? (loop: "Did you just check?")
 **Experiment:** interactive "check it now" hook + a new template (marker-board) on the proven "Why you can't..." body-science pattern; 25 s, 98 words; slot per slot.py.
 **Status:** PUBLIC 30 Nov 2026 13:36 IST (https://youtu.be/QNUsBgaEHGc; switched late, quota reset; read-back public)
+
+## 36 · `36-knuckles.mp4` · tall-tale (TALL-TALE turn; odd-science kind; 3D mini-movie: kitchen / clinic / night lab / street, letters, newspaper, bucket models; hook shape: quoted scolding in medias res; Top-3 (match): tall-tale 3 (only tall-tale on track))
+**Title:** A Doctor Cracked One Hand For 50 Years
+**Description:**
+```
+Doctor Donald Unger cracked only his left knuckles for over 50 years, at least 36,500 cracks, and left his right hand alone as a control. He found no arthritis in either hand and later won an Ig Nobel Prize. A real-time MRI study (2015) showed the pop is a gas cavity forming in the joint fluid, and a study of 215 people found no link to hand arthritis.
+Sources: Unger, Arthritis & Rheumatism 1998 / Ig Nobel 2009 (Improbable Research); Kawchuk et al., PLOS ONE 2015; DeWeber et al., JABFM 2011. Dramatized scenes.
+#shorts #science #bodyscience #didyouknow #facts #health #knuckles
+```
+**Tags:** knuckle cracking, does cracking knuckles cause arthritis, ig nobel prize, donald unger, body facts, science myths, medical myths, did you know
+**Hook:** "Stop cracking your knuckles, Donald, or you'll get arthritis!" (loop: "...what Donald's mom always said:" -> the quote)
+**Experiment:** tall-tale turn, myth-with-a-person story on a body topic (winner pattern "body science"); 45 s, 157 words; slot per slot.py (exploit night 21:00 IST). Render took 38 min on 4 CPU while sharing with voice jobs.
+**Status:** BUILT, uploading

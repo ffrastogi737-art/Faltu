@@ -1,0 +1,643 @@
+{
+ "setting": {
+  "name": "room",
+  "o": {
+   "wall": "#E8C9A0",
+   "motif": "#D9B47F",
+   "floor": "#8A5A3C",
+   "ceiling": "#F2E6D0",
+   "signText": "HOME"
+  }
+ },
+ "track": "TALL-TALE",
+ "music": "suspense",
+ "characters": {
+  "mom": {
+   "role": "Donald's mother, 1950s housewife",
+   "look": {
+    "body": "#C9534F",
+    "pattern": "check",
+    "patCol": "#F2E6D0",
+    "hat": "hood",
+    "hatCol": "#7A4A3A",
+    "neck": "scarf",
+    "neckCol": "#F2C14E",
+    "extra": [
+     "glasses"
+    ]
+   }
+  },
+  "donald": {
+   "role": "Donald Unger, doctor",
+   "look": {
+    "body": "#F2F2F0",
+    "pattern": "coat",
+    "patCol": "#CFD8DC",
+    "hat": "beanie",
+    "hatCol": "#3C6FB6",
+    "neck": "tie",
+    "neckCol": "#8A2E2E",
+    "extra": [
+     "glasses",
+     "mustache"
+    ]
+   }
+  }
+ },
+ "shots": [
+  {
+   "line": 0,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#E8C9A0",
+     "motif": "#D9B47F",
+     "floor": "#8A5A3C",
+     "ceiling": "#F2E6D0",
+     "signText": "HOME"
+    }
+   },
+   "light": "warm",
+   "cam": "medium",
+   "move": "push",
+   "cast": [
+    {
+     "who": "mom",
+     "pos": [
+      -0.3,
+      -5.2
+     ],
+     "mood": "angry",
+     "action": "accuse",
+     "talk": true
+    }
+   ],
+   "focus": "mom",
+   "props": [
+    {
+     "kind": "clock",
+     "pos": [
+      1.6,
+      -8.8
+     ],
+     "hour": 4,
+     "min": 10,
+     "hang": 2.4
+    }
+   ],
+   "cues": [
+    {
+     "word": "arthritis",
+     "type": "hit"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#E8C9A0",
+     "motif": "#D9B47F",
+     "floor": "#8A5A3C",
+     "ceiling": "#F2E6D0",
+     "signText": "HOME"
+    }
+   },
+   "light": "warm",
+   "cam": "two-shot",
+   "move": "orbit-left",
+   "cast": [
+    {
+     "who": "mom",
+     "pos": [
+      -0.4,
+      -5.2
+     ],
+     "mood": "angry",
+     "action": "point",
+     "talk": true
+    },
+    {
+     "who": "donald",
+     "pos": [
+      0.4,
+      -5.2
+     ],
+     "mood": "worried",
+     "action": "cower"
+    }
+   ],
+   "props": []
+  },
+  {
+   "line": 2,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#BFD8D2",
+     "motif": "#A9C7C0",
+     "floor": "#6E7F7C",
+     "ceiling": "#EEF4F2",
+     "signText": "CLINIC"
+    }
+   },
+   "light": "day",
+   "cam": "medium",
+   "move": "dolly-in",
+   "cast": [
+    {
+     "who": "donald",
+     "pos": [
+      -0.2,
+      -5.2
+     ],
+     "mood": "proud",
+     "action": "stand",
+     "talk": true
+    }
+   ],
+   "focus": "donald",
+   "props": [
+    {
+     "kind": "model",
+     "model": "letter",
+     "label": "MD",
+     "h": 0.4,
+     "anim": "bob",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#BFD8D2",
+     "motif": "#A9C7C0",
+     "floor": "#6E7F7C",
+     "ceiling": "#EEF4F2",
+     "signText": "CLINIC"
+    }
+   },
+   "light": "day",
+   "cam": "medium",
+   "move": "push",
+   "cast": [
+    {
+     "who": "donald",
+     "pos": [
+      -0.2,
+      -5.2
+     ],
+     "mood": "smirk",
+     "action": "point",
+     "talk": true
+    }
+   ],
+   "focus": "donald",
+   "props": [
+    {
+     "kind": "model",
+     "model": "bottle",
+     "label": "LEFT",
+     "side": "right",
+     "h": 0.5
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "theme": {
+    "name": "office",
+    "o": {}
+   },
+   "light": "day",
+   "cam": "medium",
+   "move": "track-right",
+   "cast": [
+    {
+     "who": "donald",
+     "pos": [
+      -0.1,
+      -3.2
+     ],
+     "mood": "happy",
+     "action": "walk",
+     "talk": true
+    }
+   ],
+   "focus": "donald",
+   "props": [
+    {
+     "kind": "calendar",
+     "month": "MAY",
+     "cross": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "pos": [
+      1.5,
+      -8.7
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "theme": {
+    "name": "office",
+    "o": {}
+   },
+   "light": "dusk",
+   "cam": "medium",
+   "move": "crane-up",
+   "cast": [
+    {
+     "who": "donald",
+     "pos": [
+      -0.2,
+      -3.2
+     ],
+     "mood": "tired",
+     "action": "stand",
+     "talk": true
+    }
+   ],
+   "focus": "donald",
+   "props": [
+    {
+     "kind": "clock",
+     "pos": [
+      -1.6,
+      -8.7
+     ],
+     "hour": 9,
+     "min": 0,
+     "spin": true,
+     "hang": 2.5
+    },
+    {
+     "kind": "model",
+     "model": "coins",
+     "side": "front",
+     "h": 0.4
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#BFD8D2",
+     "motif": "#A9C7C0",
+     "floor": "#6E7F7C",
+     "ceiling": "#EEF4F2",
+     "signText": "CLINIC"
+    }
+   },
+   "light": "day",
+   "cam": "medium",
+   "move": "orbit-right",
+   "cast": [
+    {
+     "who": "donald",
+     "pos": [
+      0,
+      -5.0
+     ],
+     "mood": "smug",
+     "action": "smug-stand",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "letter",
+     "label": "LEFT",
+     "h": 0.4,
+     "anim": "bob",
+     "side": "left"
+    },
+    {
+     "kind": "model",
+     "model": "letter",
+     "label": "RIGHT",
+     "h": 0.4,
+     "anim": "bob",
+     "side": "right"
+    }
+   ],
+   "focus": "donald"
+  },
+  {
+   "line": 7,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#BFD8D2",
+     "motif": "#A9C7C0",
+     "floor": "#6E7F7C",
+     "ceiling": "#EEF4F2",
+     "signText": "CLINIC"
+    }
+   },
+   "light": "spot",
+   "cam": "medium",
+   "move": "dolly-in",
+   "cast": [
+    {
+     "who": "mom",
+     "pos": [
+      -0.2,
+      -5.2
+     ],
+     "mood": "wide",
+     "action": "recoil",
+     "talk": true
+    }
+   ],
+   "focus": "mom",
+   "props": [
+    {
+     "kind": "model",
+     "model": "lantern",
+     "side": "right",
+     "h": 0.5
+    }
+   ],
+   "cues": [
+    {
+     "word": "wrecked",
+     "type": "scratch"
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#BFD8D2",
+     "motif": "#A9C7C0",
+     "floor": "#6E7F7C",
+     "ceiling": "#EEF4F2",
+     "signText": "CLINIC"
+    }
+   },
+   "light": "spot",
+   "cam": "medium",
+   "move": "dolly-in",
+   "cast": [
+    {
+     "who": "donald",
+     "pos": [
+      -0.2,
+      -5.2
+     ],
+     "mood": "happy",
+     "action": "triumph",
+     "talk": true
+    }
+   ],
+   "focus": "donald",
+   "props": [
+    {
+     "kind": "model",
+     "model": "bottle",
+     "label": "OK",
+     "side": "right",
+     "h": 0.5
+    }
+   ],
+   "cues": [
+    {
+     "word": "Neither",
+     "type": "boom",
+     "gain": 0.7
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "theme": {
+    "name": "office",
+    "o": {}
+   },
+   "light": "warm",
+   "cam": "medium",
+   "move": "push",
+   "cast": [
+    {
+     "who": "donald",
+     "pos": [
+      -0.2,
+      -4.4
+     ],
+     "mood": "proud",
+     "action": "stand",
+     "talk": true
+    }
+   ],
+   "focus": "donald",
+   "props": [
+    {
+     "kind": "model",
+     "model": "newspaper",
+     "label": "IG NOBEL",
+     "side": "right",
+     "h": 0.6,
+     "anim": "bob"
+    }
+   ],
+   "cues": [
+    {
+     "word": "Prize",
+     "type": "ding"
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#BFD8D2",
+     "motif": "#A9C7C0",
+     "floor": "#6E7F7C",
+     "ceiling": "#EEF4F2",
+     "signText": "CLINIC"
+    }
+   },
+   "light": "night",
+   "cam": "medium",
+   "move": "pull",
+   "cast": [
+    {
+     "who": "donald",
+     "pos": [
+      -0.2,
+      -5.0
+     ],
+     "mood": "neutral",
+     "action": "stand",
+     "talk": true
+    }
+   ],
+   "focus": "donald",
+   "props": [
+    {
+     "kind": "model",
+     "model": "lantern",
+     "side": "right",
+     "h": 0.5
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#BFD8D2",
+     "motif": "#A9C7C0",
+     "floor": "#6E7F7C",
+     "ceiling": "#EEF4F2",
+     "signText": "CLINIC"
+    }
+   },
+   "light": "night",
+   "cam": "medium",
+   "move": "dolly-in",
+   "cast": [
+    {
+     "who": "donald",
+     "pos": [
+      -0.2,
+      -5.0
+     ],
+     "mood": "shock",
+     "action": "shock",
+     "talk": true
+    }
+   ],
+   "focus": "donald",
+   "props": [
+    {
+     "kind": "model",
+     "model": "bucket",
+     "side": "right",
+     "h": 0.5,
+     "fill": "#8EDCF5"
+    }
+   ],
+   "cues": [
+    {
+     "word": "suddenly",
+     "type": "hit"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "theme": {
+    "name": "street",
+    "o": {}
+   },
+   "light": "day",
+   "cam": "two-shot",
+   "move": "orbit-left",
+   "cast": [
+    {
+     "who": "donald",
+     "pos": [
+      -0.45,
+      -3.2
+     ],
+     "mood": "smug",
+     "action": "smug-stand"
+    },
+    {
+     "who": "mom",
+     "pos": [
+      0.45,
+      -3.2
+     ],
+     "mood": "worried",
+     "action": "stand",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "papers",
+     "lines": [
+      "215",
+      "NO LINK"
+     ],
+     "pos": [
+      0.0,
+      -2.4
+     ]
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#E8C9A0",
+     "motif": "#D9B47F",
+     "floor": "#8A5A3C",
+     "ceiling": "#F2E6D0",
+     "signText": "HOME"
+    }
+   },
+   "light": "warm",
+   "cam": "medium",
+   "move": "push",
+   "cast": [
+    {
+     "who": "mom",
+     "pos": [
+      -0.3,
+      -5.2
+     ],
+     "mood": "angry",
+     "action": "accuse",
+     "talk": true
+    }
+   ],
+   "focus": "mom",
+   "props": [
+    {
+     "kind": "clock",
+     "pos": [
+      1.6,
+      -8.8
+     ],
+     "hour": 4,
+     "min": 10,
+     "hang": 2.4
+    }
+   ]
+  }
+ ]
+}
