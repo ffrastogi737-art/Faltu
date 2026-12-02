@@ -81,3 +81,20 @@ Subscribe to Rich Habits Daily for one money habit every day.
 ```
 Tags: money affirmation, affirmations, money mindset, wealth mindset, daily affirmation, repeat after me, rich habits
 Comment hook: "Type 'I receive' if you said it"
+
+## 05 · `05-newyear-2027-affirmation.mp4` · lux-finance · SCHEDULED 2026-12-04 12:00 IST (https://www.youtube.com/watch?v=7pFoZWD8JrI)
+**Title:** 2027 Goals Affirmation: Say This Before You Plan
+**Format:** manifest LOOP, 26.7 s, hook shape = moment ("Before you plan 2027, say this."), theme New Year 2027, affirmation #36, hero = glowing 2027 sign on the skyline set.
+**Description:**
+```
+Before you plan 2027, say this out loud, 7 times. A calm New Year affirmation for mindset and focus.
+
+Affirmations for mindset and focus. Not financial advice. Results are not guaranteed.
+
+Type "READY" in the comments if you said it.
+Subscribe to Rich Habits Daily for one money habit every day.
+
+#shorts #2027goals #newyear #affirmations #richhabits
+```
+Tags: 2027 goals, new year affirmation, affirmations, money mindset, new year goals, repeat after me, rich habits
+Comment hook: "Type READY if you said it"
