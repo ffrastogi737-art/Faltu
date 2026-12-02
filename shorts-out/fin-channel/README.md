@@ -43,3 +43,24 @@ For education only. Not financial advice.
 Tags: Sara Blakely, Spanx, entrepreneur stories, small business, founder story, money stories
 Top-3 (match): comic-pop 4.3 | swiss-grid 3.8 | night-file 3.3 (paper-atlas 3.3 chosen by story fit: calm true-story timeline in cut paper, varies from video 1)
 Comment hook: "Which founder next?"
+
+## 03 · `03-same-paycheck.mp4` · stack-split · UPLOADING
+**Title:** Same Paycheck, Two Money Habits
+**Description:**
+```
+Same paycheck, two money habits: spend first and save what's left, or save first and spend what's left. Pay the minimum on a credit card, or pay it in full. No cushion for surprises, or an emergency fund first.
+
+Facts: the Federal Reserve's 2025 household survey (published May 2026) found 63% of US adults could cover a $400 emergency with cash or its equivalent, so more than one in three could not. Average credit card interest is above 20% a year (Federal Reserve G.19 data). These are habits, not guarantees of any result.
+
+Sources: Federal Reserve Board, Economic Well-Being of U.S. Households in 2025; Federal Reserve G.19 Consumer Credit / FRED TERMCBCCINTNS; NerdWallet, average credit card interest rate.
+
+Which habit will you start today? Comment one below.
+Subscribe to Rich Habits Daily for one money habit every day.
+
+For education only. Not financial advice.
+
+#shorts #moneyhabits #personalfinance #savemoney #creditcard
+```
+Tags: money habits, personal finance, save money, credit card, emergency fund, budgeting
+Top-3 (match): comic-pop 6.3 | quiz-countdown 4.3 | stack-split 4.3 (comic-pop is the engine family; stack-split V kind built for this versus script, cooldown blocked isotype and paper-atlas)
+Comment hook: "Which habit will you start today?"
