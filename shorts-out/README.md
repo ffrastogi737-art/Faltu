@@ -445,3 +445,16 @@ Sources: Unger, Arthritis & Rheumatism 1998 / Ig Nobel 2009 (Improbable Research
 **Hook:** "Stop cracking your knuckles, Donald, or you'll get arthritis!" (loop: "...what Donald's mom always said:" -> the quote)
 **Experiment:** tall-tale turn, myth-with-a-person story on a body topic (winner pattern "body science"); 45 s, 157 words; slot per slot.py (exploit night 21:00 IST). Render took 38 min on 4 CPU while sharing with voice jobs.
 **Status:** SCHEDULED 2 Dec 2026 21:00 IST (https://youtu.be/CnU0uAZolhc), Windsor upload private+publishAt 15:30Z
+
+## 37 · `37-hiccups.mp4` · comic-pop auto-vertical (STANDARD turn; body-science kind; hook shape: record number "68 years"; Top-3 (match): not run, standard turn scripted for the auto engine (comic-pop proven for body facts))
+**Title:** A Man Hiccupped For 68 Years
+**Description:**
+```
+Charles Osborne hiccupped for 68 years, the Guinness record for the longest attack of hiccups, starting in 1922. A hiccup is your diaphragm jerking after a nerve misfire, then your vocal cords snap shut, which makes the "hic". Most hiccups fade within minutes; doctors only worry past two days.
+Sources: Guinness World Records; Smithsonian Magazine; Cleveland Clinic; Mayo Clinic.
+#shorts #science #bodyscience #didyouknow #facts #health #hiccups
+```
+**Tags:** hiccups, why do we hiccup, longest hiccups, charles osborne, body facts, diaphragm, did you know, science shorts
+**Hook:** One man hiccupped for sixty eight years straight.
+**Experiment:** record-number hook on a body topic with a person story; 27 s, 101 words; slot per slot.py (exploit night 20:00 IST).
+**Status:** BUILT, uploading
