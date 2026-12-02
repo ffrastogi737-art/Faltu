@@ -1,5 +1,7 @@
-# Owner's reference video for manifestation scripts (3 Dec 2026, 72 s, talking-head, subtitles read by Jarvis)
-Use as the STYLE of the lines and of the script structure, every time. Never copy wording; write new lines with the same moves.
+# Owner's reference video(s) for manifestation scripts (3 Dec 2026, 72 s, talking-head, subtitles read by Jarvis)
+**How to use (owner, 3 Dec 2026): this is a SUGGESTION and a STRUCTURE to learn from, not a fixed law.** "Night / before you sleep" is only ONE option, never the default: change the setting, theme, time frame, hook and wording every video. Keep what makes it work (below), vary everything else. The owner will send MORE reference videos: every new one gets analysed the same way and its moves are added under "Moves library" at the bottom (do not overwrite older ones).
+**The first 2 seconds are the most important: open with a stop-scrolling line, spoken AND written big on screen** (see "Hook library").
+Never copy wording; write new lines with the same moves.
 Owner's 7 own lines (also reference): My mind is worth millions / I don't work for money, money works for me / I am always at the right place at the right time /
 My name is spoken of amongst the most successful people / Money flows to me like water, money is as abundant as air / Everywhere I look there is more opportunity /
 No matter what I do, no matter where I go, money always shows up and supports me.
@@ -26,3 +28,17 @@ Because poor people don't just have poor bank accounts, they have poor identitie
 - Instead: "Give me 60 seconds to change how you talk about money tonight." / "Try this before you sleep." Lines stay first person ("I ...").
 - Description: "Affirmations for mindset and focus. Not financial advice. Results are not guaranteed."
 - Two lengths: LOOP (15-25 s, 3-4 lines, "Repeat 7 times") and NIGHT (45-60 s, the full structure above). Vary theme, wording, backdrop and voice speed every time.
+
+## Hook library (opening line, spoken + on screen, first 2 s; invent new ones in the same shapes, never reuse one twice in a row)
+- Time-boxed promise: "Give me 60 seconds to change how you talk about money."
+- Stop-the-thought: "Stop saying this about money. Say this instead."
+- Pattern interrupt: "If you are seeing this, read it out loud."
+- Direct call-out: "This is for the person who is tired of starting over."
+- Curiosity gap: "The one sentence rich people never say about money."
+- Identity: "Say this like you already have it."
+- Challenge / count: "Say this 7 times. Do not skip the last one."
+- Moment: "Before you spend a single dollar today, say this."
+Rules: the hook never promises an outcome ("you will be rich") and never claims science; it asks the viewer to DO something small. Same text spoken and on screen (top, bold, stays up for the whole video or the first 3 s, owner's choice per video).
+
+## Moves library (one block per reference video; append new ones)
+- Ref 1 (woman, 72 s): time-boxed hook + name the old thought + 'repeat this instead' + ease / block-removal / becoming / reality shift / future self / daily alignment / expectation lines + identity contrast closer with a loop line.
