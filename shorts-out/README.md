@@ -457,4 +457,4 @@ Sources: Guinness World Records; Smithsonian Magazine; Cleveland Clinic; Mayo Cl
 **Tags:** hiccups, why do we hiccup, longest hiccups, charles osborne, body facts, diaphragm, did you know, science shorts
 **Hook:** One man hiccupped for sixty eight years straight.
 **Experiment:** record-number hook on a body topic with a person story; 27 s, 101 words; slot per slot.py (exploit night 20:00 IST).
-**Status:** BUILT, uploading
+**Status:** SCHEDULED 2 Dec 2026 20:00 IST (https://youtu.be/dR0n8xhBgsI), Windsor upload private+publishAt 14:30Z
