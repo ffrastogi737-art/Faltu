@@ -23,7 +23,7 @@ Tags: money habits, save money, compound interest, personal finance, budgeting, 
 Top-3 (match): comic-pop 6.3 | quiz-countdown 5.3 | top-5-countdown 5.3 (EXPLORE RUN: isotype built as a pictogram-grid kind `G` on the stack-split auto-vertical engine)
 Comment hook: "What would you do with $18,250?" (pinned comment).
 
-## 02 · `02-blakely-spanx.mp4` · paper-atlas · UPLOADING
+## 02 · `02-blakely-spanx.mp4` · paper-atlas · SCHEDULED 2026-12-03 12:00 IST (https://www.youtube.com/watch?v=YLKdwwDrfkY)
 **Title:** She Started With $5,000 and Built a $1.2 Billion Company
 **Description:**
 ```
