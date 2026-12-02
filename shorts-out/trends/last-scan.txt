@@ -1,1 +1,1 @@
-2026-11-25 (WebSearch only: scrapecreators connection missing in this session; owner may reconnect it)
+2026-12-02 FIN scan (Rich Habits Daily). WebSearch standard x3 + Composio ScrapeCreators SEARCH_YOUTUBE x4 (shorts, popular, this month, US) + SEARCH_REDDIT x2 (top, week). 9 calls, about $0.006.

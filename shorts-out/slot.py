@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Publish time for both channels (owner 21 Nov 2026): slot.py is the single source of truth; the fixed-hour lists are retired.
-   python3 shorts-out/slot.py [solo|gta]   -> '<UTC> <HH>:00 IST  mode=explore|exploit  bin=<name>  (why)' + a HYPOTHESIS line for explore
-   python3 shorts-out/slot.py [solo|gta] --catchup  -> RECOVERY only (a genuinely overdue video, or a WAITING UPLOAD retry): while today is
+   python3 shorts-out/slot.py [solo|fin]   -> '<UTC> <HH>:00 IST  mode=explore|exploit  bin=<name>  (why)' + a HYPOTHESIS line for explore
+   python3 shorts-out/slot.py [solo|fin] --catchup  -> RECOVERY only (a genuinely overdue video, or a WAITING UPLOAD retry): while today is
         short of DAILY it returns mode=catchup, the earliest open IST slot today. Normal uploads never pass --catchup (owner 22 Nov 2026).
    python3 shorts-out/slot.py --test       -> self-check (asserts)
 Slot: hours 09-21 IST on the hour, >= 60 min ahead, within 3 days, >= 30 min from every taken time. Taken = solo: publish-queue.txt;
-gta and solo: every scheduled or public time in perf.csv (so the Kratos bookings count).
+fin (the old Kratos Playz channel, renamed Rich Habits Daily 2 Dec 2026; legacy rows keep channel=gta, both count as the same YouTube channel) and solo: every scheduled or public time in perf.csv (so the old bookings count).
 Time bins (IST): morning 09-10, midday 11-13, afternoon 14-16, evening 17-19, night 20-21. Hour 13 is never picked automatically.
 Clean rows (the only rows used for timing): a real video id, a public time, public by now, views not measured before their public day,
 not a same-day 0-view snapshot, slot_mode not quota-forced. Rows with no public time (legacy) are never used for timing.
@@ -22,7 +22,7 @@ BINS = {'morning': (9, 10), 'midday': (11, 12, 13), 'afternoon': (14, 15, 16), '
 ORDER = list(BINS)
 AUTO_AVOID = {13}                                                # 13:00-13:59: quota-reset publishes land there; never picked automatically
 EXPLORE_EVERY, PROVEN_N, PROMOTE = 3, 3, 1.5
-DAILY = {'solo': 2, 'gta': 3}                                    # daily upload target per channel (FACTORY CHECK), IST calendar day
+DAILY = {'solo': 2, 'fin': 3, 'gta': 0}                                    # daily upload target per channel (FACTORY CHECK), IST calendar day
 CATCHUP = 'catchup'                                              # slot_mode of a same-day catch-up upload
 CATCHUP_LEAD = dt.timedelta(minutes=20)                          # a catch-up slot is at least this far ahead
 CATCHUP_END = dt.time(23, 30)                                    # IST: no catch-up at or after this time (rollover to tomorrow)
@@ -34,9 +34,12 @@ def ist_to_utc(s): return dt.datetime.strptime(s, '%Y-%m-%d %H:%M') - IST_OFF
 def _int(s):
     s = (s or '').strip(); return int(s) if s.isdigit() else None
 
+YT_SAME = {'gta': 'fin', 'fin': 'fin'}                           # legacy gta rows and new fin rows are the same YouTube channel
+
 def load_rows(ch):
-    """perf.csv rows of one channel, in upload order."""
-    return [r for r in csv.DictReader((D / 'perf.csv').open()) if r['channel'] == ch]
+    """perf.csv rows of one channel, in upload order (gta and fin rows are one channel)."""
+    key = YT_SAME.get(ch, ch)
+    return [r for r in csv.DictReader((D / 'perf.csv').open()) if YT_SAME.get(r['channel'], r['channel']) == key]
 
 def day_count(ch, raw, day):
     """Videos of this channel public or scheduled on an IST date (catch-up rows included): the quota count."""
@@ -193,8 +196,8 @@ def _test():
     assert d['mode'] == 'exploit' and d['bin'] == 'night', d                           # evening incumbent is not proven: the best proven bin takes over
     d = decide(now, [row(f'x{i}', '2026-11-19 14:00', 300, v72=300, vid=f'x{i}', mode='exploit') for i in range(3)] + [row('w', '2026-11-19 09:00', 300, vid='w', mode='exploit'), row('e9', '2026-11-19 10:00', 5, vid='e9', mode='explore')], 'solo', gate=False)
     assert d['mode'] == 'exploit' and d['bin'] == 'afternoon' and d['ref_kind'] == 'fair', d
-    # 5. taken: a future gta booking blocks its 30 min; solo queue lines block too
-    tk = taken_utc('gta', [{'public_ist': '2026-11-22 09:00', 'video_id': 'g', 'views': '0', 'checked': '', 'file': 'g', 'channel': 'gta', 'slot_mode': '', 'views_72h': ''}])
+    # 5. taken: a future gta/fin booking blocks its 30 min; solo queue lines block too
+    tk = taken_utc('fin', [{'public_ist': '2026-11-22 09:00', 'video_id': 'g', 'views': '0', 'checked': '', 'file': 'g', 'channel': 'gta', 'slot_mode': '', 'views_72h': ''}])
     assert dt.datetime(2026, 11, 22, 3, 30) in tk, tk
     cands = free_slots(dt.datetime(2026, 11, 21, 4, 0), tk, [9])
     assert all(abs((u - dt.datetime(2026, 11, 22, 3, 30)).total_seconds()) >= 1800 for u, _ in cands), cands
@@ -205,26 +208,26 @@ def _test():
     assert clean([cu], dt.datetime(2026, 11, 22)) == []
     assert explore_due([cu, cu]) and not explore_due([row('a', '2026-11-19 10:00', 1, mode='explore'), row('b', '2026-11-19 10:00', 1, vid='y'), row('c', '2026-11-19 10:00', 1, vid='z', mode=CATCHUP)])
     gtr = lambda file, pub, mode='', vid='g1': {'channel': 'gta', 'file': file, 'video_id': vid, 'public_ist': pub, 'views': '', 'views_72h': '', 'slot_mode': mode, 'checked': ''}
-    assert dt.datetime(2026, 11, 21, 13, 0) in taken_utc('gta', [gtr('c', '2026-11-21 18:30', CATCHUP, 'g2')])
+    assert dt.datetime(2026, 11, 21, 13, 0) in taken_utc('fin', [gtr('c', '2026-11-21 18:30', CATCHUP, 'g2')])
     # 8. today's quota full: the gate does nothing, normal explore/exploit for the upcoming days
     today_full = [row('t1', '2026-11-21 09:49', 0, vid='t1'), row('t2', '2026-11-21 09:50', 0, vid='t2')]
     now21 = dt.datetime(2026, 11, 21, 10, 0)                                    # 15:30 IST
     d = decide(now21, today_full, 'solo'); assert d['mode'] in ('explore', 'exploit') and d['today'] == 2, d
     gtoday = [gtr(f'g{i}', '2026-11-21 09:00', '', f'gx{i}') for i in range(3)]
-    d = decide(now21, gtoday, 'gta'); assert d['mode'] in ('explore', 'exploit') and d['today'] == 3, d
+    d = decide(now21, gtoday, 'fin'); assert d['mode'] in ('explore', 'exploit') and d['today'] == 3, d
     # 9. today short: catch-up at the earliest open slot (>= now + 20 min, rounded to 5 min), then 30 min clear of taken times
-    d = decide(now21, [gtr('g0', '2026-11-21 09:00', '', 'gx0')], 'gta')
+    d = decide(now21, [gtr('g0', '2026-11-21 09:00', '', 'gx0')], 'fin')
     assert d['mode'] == CATCHUP and d['utc'] == dt.datetime(2026, 11, 21, 10, 20), d       # 15:50 IST
-    d = decide(now21, [gtr('g0', '2026-11-21 09:00', '', 'gx0'), gtr('blk', '2026-11-21 15:50', '', 'gx9')], 'gta')
+    d = decide(now21, [gtr('g0', '2026-11-21 09:00', '', 'gx0'), gtr('blk', '2026-11-21 15:50', '', 'gx9')], 'fin')
     assert d['mode'] == CATCHUP and d['utc'] == dt.datetime(2026, 11, 21, 10, 50), d       # 30 min buffer from 15:50 IST
     # 9b. normal upload (CLI default, gate=False): a short day does NOT turn it into a catch-up; it gets the explore/exploit best-time slot
-    d = decide(now21, [gtr('g0', '2026-11-21 09:00', '', 'gx0')], 'gta', gate=False)
+    d = decide(now21, [gtr('g0', '2026-11-21 09:00', '', 'gx0')], 'fin', gate=False)
     assert d['mode'] in ('explore', 'exploit') and d['utc'] >= now21 + dt.timedelta(minutes=60) and 9 <= d['hour'] <= 21, d
     # 10. after 23:30 IST: no catch-up, normal tomorrow scheduling, and the rollover is recorded
     late = dt.datetime(2026, 11, 21, 18, 15)                                    # 23:45 IST
-    d = decide(late, [gtr('g0', '2026-11-21 09:00', '', 'gx0')], 'gta')
+    d = decide(late, [gtr('g0', '2026-11-21 09:00', '', 'gx0')], 'fin')
     assert d['mode'] in ('explore', 'exploit') and d['utc'] > late and d['catchup'].startswith('none'), d
-    d = decide(dt.datetime(2026, 11, 21, 17, 0), [gtr('g0', '2026-11-21 09:00', '', 'gx0')], 'gta')   # 22:30 IST: still open
+    d = decide(dt.datetime(2026, 11, 21, 17, 0), [gtr('g0', '2026-11-21 09:00', '', 'gx0')], 'fin')   # 22:30 IST: still open
     assert d['mode'] == CATCHUP and d['utc'] + IST_OFF < dt.datetime.combine(d['utc'].date(), CATCHUP_END), d
     # 11. daily output first: the best hour (morning) is gone today and today is short -> a slot TODAY, not tomorrow's 10:00
     best_am = [row(f'b{i}', '2026-11-18 10:00', 900, v72=900, vid=f'b{i}', mode='exploit') for i in range(4)] + [row('e1', '2026-11-18 20:00', 5, vid='e1', mode='explore')]
@@ -239,6 +242,8 @@ if __name__ == '__main__':
         _test(); sys.exit()
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     ch = args[0] if args else 'solo'
+    if ch == 'gta': sys.exit('gta is retired: use fin (Rich Habits Daily)')
+    if ch not in DAILY: sys.exit('channel must be solo or fin')
     raw = load_rows(ch)
     res = decide(dt.datetime.now(dt.timezone.utc).replace(tzinfo=None), raw, ch, gate='--catchup' in sys.argv)
     if res is None: sys.exit('no free slot in 3 days: check publish-queue.txt and perf.csv')

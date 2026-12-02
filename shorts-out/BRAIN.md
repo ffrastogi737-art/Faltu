@@ -1,6 +1,6 @@
 # JARVIS BRAIN: run these channels as if they were mine (owner handed over everything, 19 Nov 2026: "ye tera hi channel hai")
 
-The owner does not watch. Nobody approves anything. The goal is **YouTube monetization** (solo hype, Kratos Playz) and
+The owner does not watch. Nobody approves anything. The goal is **YouTube monetization** (solo hype, Rich Habits Daily = the former Kratos Playz, channel key `fin`) and
 Instagram @solohype_1 growth. Platform-safety limits in CLAUDE.md stay: they are what keeps the channels from being banned,
 not creative limits. Everything else (topic, language, style, format, length, time, number of videos, even which channel
 gets the effort) is my call, decided by evidence. Read this file, then FACTORY.md (the how), then act.
@@ -34,12 +34,12 @@ gets the effort) is my call, decided by evidence. Read this file, then FACTORY.m
 - A channel with ~5 subs and ~1k views per video has a reach ceiling, not a content problem. Narrow the niche, make
   series people wait for, answer comments (comments are the only real audience signal we get), reply within a day.
 - Time slots: `slot.py` is the only scheduler. Five IST bins (morning 09-10, midday 11-13, afternoon 14-16, evening 17-19, night 20-21). Every 3rd upload per channel explores the least-tested bin (never 13:xx); the others exploit a bin only after 3 fair samples and 1.5x the reference. Details in FACTORY SLOT.
-- Kratos Playz: GTA 6 launched 19 Nov. News windows are short: same-day topics first, the evergreen backlog after.
+- (retired 2 Dec 2026: the GTA channel is now Rich Habits Daily, money / business shorts, key `fin`, see fin-channel/PLAN.md and the FIN OVERRIDE in FACTORY.md; no GTA content.) Old note: GTA 6 launched 19 Nov. News windows are short: same-day topics first, the evergreen backlog after.
 - If a channel median stays under ~300 views for 2 weeks after 3 formula changes: re-position it (narrower niche, other
   language, other audience) or shift most effort to the channel that works. Decide, log why, do not drift.
 - Never chase a trend nobody can verify. Never mass-produce the same template (YouTube "inauthentic content").
 
-## Kratos Playz retention rules (owner, 21 Nov 2026, from the channel's Studio numbers; the numbers are the owner's, I cannot see Studio)
+## Retention rules (written for Kratos Playz, now apply to Rich Habits Daily / fin) (owner, 21 Nov 2026, from the channel's Studio numbers; the numbers are the owner's, I cannot see Studio)
 - Shorts are the engine (~1.3k views, 70 %+ average viewed); the weak spot is the swipe-away: only ~53-59 % "stayed to watch", so ~40-45 % leave in the first 2 s. The first spoken line (it starts at 0.15 s) and the 0.0 s hook card
   must be a bold claim, a tension or a curiosity gap: no greeting, no "today we", no context setup. Write 3 openings, keep the one that creates the biggest open question, and store it in the perf.csv `hook` column.
 - No duplicates: before scripting grep `perf.csv` and `gta-commentary/README.md` for the topic's key words (`grep -i "<word>" shorts-out/perf.csv`); the same story needs a NEW angle (new fact, new question, new visual) and a different title.

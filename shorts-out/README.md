@@ -1,5 +1,7 @@
 # Shorts catalog
 
+> Channels (2 Dec 2026): this file = solo hype. Rich Habits Daily (key `fin`, the former Kratos Playz GTA channel, now money / business shorts) keeps its catalog in fin-channel/README.md; old GTA entries stay in gta6-channel/README.md.
+
 Every finished video, with a ready-to-paste title and description. Download a file from this folder, upload it, then change its status here if you like.
 
 ## 01 · `01-emu-war.mp4` · paper-atlas · UPLOADED (https://www.youtube.com/watch?v=DhXqCUFCe7g)

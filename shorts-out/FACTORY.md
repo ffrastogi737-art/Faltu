@@ -1,5 +1,8 @@
 # Shorts factory: step by step
 
+> **FIN OVERRIDE (owner, 2 Dec 2026): read this before anything below.** The old Kratos Playz YouTube channel (account `youtube_volt-equal`, Windsor 119632, channel id UCO8lnJFO1TLtHPkn9cCNPng) is now **Rich Habits Daily**, a MONEY / BUSINESS / PERSONAL-FINANCE shorts channel for an ENGLISH audience (USD, English voice and captions). Its channel key in perf.csv, slot.py and pick_style.py is **`fin`** (legacy rows keep `gta`; slot.py treats gta + fin as the same YouTube channel so old bookings still block slots). Wherever this file says Kratos / Kratos Playz / gta / GTA, read **fin / Rich Habits Daily**; **NO GTA or gaming videos, no gta-commentary, no react clips, no Instagram entries for fin** (Instagram @solohype_1 is solo only). Daily targets: **solo 2, fin 3**; morning run = 1 solo + 1 fin, afternoon run = 1 solo + 2 fin. Channel plan, series and formats: `shorts-out/fin-channel/PLAN.md`; README of finished videos: `shorts-out/fin-channel/README.md`.
+> **FIN HARD RULES:** no promise of returns, no "get rich quick", no advice to buy a specific stock / coin / fund, no fake income or lifestyle claims, no affiliate or course sales. Every number checked against 2 reliable sources (listed in script.json "sources" and the description); compound-interest style maths is computed in code and shown as an illustration ("if", "assuming X % a year, not a promise"). Every description ends with "For education only. Not financial advice." and also carries "Subscribe to Rich Habits Daily for one money habit every day." Titles honest. YouTube category for fin: 27 (Education) or 22. Fin topic kinds: `fin-*` in pick_style.py KINDS.
+
 > Thinking loop and weekly review: shorts-out/BRAIN.md (read it before this file). Style/topic choice: DECIDE section below.
 
 > HOW THE RUNS START (fixed 20 Nov 2026): the old "Shorts factory" routine started sessions WITHOUT the repo (git 403, nothing ran).
@@ -9,16 +12,16 @@
 > daily quota (resets 13:30 IST); a timed retry via send_later at 13:35 IST handles a missed public switch.
 
 ## DAILY PLAN (owner, 22 Nov 2026; replaces saver mode, "ONE video per run", the 08:55 / 16:55 factory and the 11:25 / 19:25 publisher)
-Daily targets (IST day): **solo hype 2, Kratos Playz 3** = 5 uploads, split around the YouTube quota reset (13:30 IST) so each Pacific day holds
-about 5 uploads (afternoon 3 + next morning 2). Every publish time comes from `slot.py` (see SLOT): never a fixed hour, never hand-picked. A NORMAL new upload calls `slot.py solo|gta` (no flag): the explore/exploit best-time picker, spread over the day.
+Daily targets (IST day): **solo hype 2, fin (Rich Habits Daily) 3** = 5 uploads, split around the YouTube quota reset (13:30 IST) so each Pacific day holds
+about 5 uploads (afternoon 3 + next morning 2). Every publish time comes from `slot.py` (see SLOT): never a fixed hour, never hand-picked. A NORMAL new upload calls `slot.py solo|fin` (no flag): the explore/exploit best-time picker, spread over the day.
 `slot.py <ch> --catchup` is for recovery only: a genuinely overdue video (guard) or a WAITING UPLOAD retry.
 Five ticks, each wakes the Jarvis chat, which calls create_session (one run per tick, skip a tick if the same kind of run started in the last
 3 h; guard ticks: last 45 min):
 | IST | run (session title) | does |
 |---|---|---|
-| 08:30 | MORNING FACTORY ("Shorts factory run") | 00 verdicts + post-mortems (no perf refresh), P, then 2 videos one after the other: 1 solo + 1 Kratos, uploaded PRIVATE |
+| 08:30 | MORNING FACTORY ("Shorts factory run") | 00 verdicts + post-mortems (no perf refresh), P, then 2 videos one after the other: 1 solo + 1 fin, uploaded PRIVATE |
 | 09:30 | PUBLISH GUARD ("Shorts publish guard") | PRE-PUBLISH GUARD below |
-| 14:00 | AFTERNOON FACTORY ("Shorts factory run") | first every WAITING UPLOAD (oldest first, `slot.py <ch> --catchup`), P, then 3 videos: 1 solo + 2 Kratos, uploaded PRIVATE |
+| 14:00 | AFTERNOON FACTORY ("Shorts factory run") | first every WAITING UPLOAD (oldest first, `slot.py <ch> --catchup`), P, then 3 videos: 1 solo + 2 fin, uploaded PRIVATE |
 | 15:30 | PUBLISH GUARD ("Shorts publish guard") | PRE-PUBLISH GUARD below |
 | 21:00 | ANALYTICS ("Shorts analytics run") | one retry of every WAITING UPLOAD (`--catchup`), then the perf refresh + CHANNEL CARE, only when all daily uploads are scheduled |
 A factory run builds ONE video at a time: research, hook, script, template match, build, deliver, upload, write its perf.csv row (and its
@@ -28,7 +31,7 @@ Tokens: one sub-agent at a time, Haiku for upload and queue edits, 2D styles onl
 
 ## RUN ORDER (owner, 19 Nov 2026: check first, then research, then comments, then new videos)
 Every factory run does these in this order. Stop a step if the tokens or the time are tight; never skip CHECK.
-1. CHECK (Haiku, light): today's live count per channel (IST day): Kratos Playz target 3, solo hype target 2, plus the
+1. CHECK (Haiku, light): today's live count per channel (IST day): Rich Habits Daily (fin) target 3, solo hype target 2, plus the
    weekly long video. Check what is due (step P), what is private with no publishAt (fix it or report it), duplicates,
    and the Instagram reels that are due. Fix what the records say is wrong. Keep tool output small.
 2. RESEARCH + HOOK + SCRIPT (Sonnet, heavy): only after CHECK. Fresh WebSearch for the strongest topic, then the hook and the script (DECIDE 1-2),
@@ -36,7 +39,7 @@ Every factory run does these in this order. Stop a step if the tokens or the tim
 3. COMMENTS (Haiku): read new comments on the last 4 days of videos on both channels; reply to at most 3 per channel.
 4. BUILD + UPLOAD (Sonnet for build and QA, Haiku for upload, Instagram posts and logs).
 - Target shortfall (SAME-DAY QUOTA GUARANTEE, 21 Nov 2026): `slot.py <ch> --catchup` checks today's count (videos public or scheduled
-  for today's IST date, catch-up rows included) against DAILY (solo 2, gta 3). Only with `slot.py <ch> --catchup` (recovery: a genuinely overdue video or a WAITING UPLOAD retry; NEVER for a normal new
+  for today's IST date, catch-up rows included) against DAILY (solo 2, fin 3). Only with `slot.py <ch> --catchup` (recovery: a genuinely overdue video or a WAITING UPLOAD retry; NEVER for a normal new
   upload, owner 22 Nov 2026) and while today is short it returns `mode=catchup`: the earliest
   open IST slot today (>= now + 20 min, rounded to 5 min, 30 min clear of every taken time, before 23:30 IST). Tomorrow's explore/exploit
   bins are used only when today is full, or after 23:30 IST (then the note `catchup: none ...` is printed; the shortfall stays visible).
@@ -130,7 +133,7 @@ Commit lines end with the session attribution the system gives you.
 - Read the live state yourself. Windsor get_data (connector youtube, fields video, video_title, privacy_status, published_at, video_view_count, video_comment_count, date_from 2026-11-01), account 119622 = solo hype, 119632 = Kratos Playz. Save the rows as JSON to `shorts-out/live/<YYYY-MM-DD-HHMM>Z.json`.
 - Run `python3 shorts-out/live_check.py shorts-out/live/<file>.json`. It prints MISMATCH / FIX / NOTE lines and writes `shorts-out/live-check.txt`.
 - MISMATCH = a record says DONE or public but the video is not public, or an overdue slot is still private. Fix the RECORD to the live state (never the other way), then act:
-  overdue private solo video -> `slot.py solo --catchup` (recovery) and a timer; overdue Kratos video -> `slot.py gta --catchup`, then publishAt.
+  overdue private solo video -> `slot.py solo --catchup` (recovery) and a timer; overdue Kratos video -> `slot.py fin --catchup`, then publishAt.
 - FIX = live public but the queue says PENDING: mark DONE. NOTE = a live video with no record: report only, never delete.
 - Going public: Windsor execute_action youtube update_video_details {"privacy_status":"public"} (account per channel), then read it back live. Uploads: Windsor upload_video with publish_at (private, scheduled). Comments: Windsor fields comment_text / comment_author / comment_video_id / comment_id, reply with reply_to_comment (max 3 per channel per run, genuine viewer comments only).
 - Instagram is not on Windsor yet: check IG state with Composio (INSTAGRAM_GET_IG_MEDIA), account instagram_osiery-fun only.
@@ -147,10 +150,10 @@ Commit lines end with the session attribution the system gives you.
    so they spend no quota on reads before the uploads): a Haiku subagent runs `shorts-out/perf_refresh.py` in COMPOSIO_REMOTE_WORKBENCH (both YouTube channels)
    and saves the printed lines to a file, then `python3 shorts-out/perf_merge.py < that-file` (updates views, likes and the
    checked date; prints any video id that has no perf row: add that row by hand). Quota blocked: skip, use last numbers, say so.
-2. Verdicts, automatic: `python3 shorts-out/pick_style.py solo --verdicts` and `... gta --verdicts` append WIN/LOSE lines to
+2. Verdicts, automatic: `python3 shorts-out/pick_style.py solo --verdicts` and `... fin --verdicts` append WIN/LOSE lines to
    `style-verdicts.txt` (style@channel, 2+ counted videos, median vs channel median: >= 1.5x WIN, < 0.3x LOSE). Owner's
    manual lines are kept and read in file order; a LOSE blocks that style for that channel in DECIDE.
-3. Post-mortems: `python3 shorts-out/pick_style.py solo postmortem` and `... gta postmortem` list counted videos (24 h+ old) under 0.5x the channel
+3. Post-mortems: `python3 shorts-out/pick_style.py solo postmortem` and `... fin postmortem` list counted videos (24 h+ old) under 0.5x the channel
    median that have no line yet. Write ONE line each in discovery-log.txt (format printed by the tool; cause = weak-hook | pacing | topic-saturation |
    voiceover | style-look | slot | other, with evidence and the fix), at most 5 per run, newest first. Past mistakes must not repeat.
 4. Commit `perf.csv`, `style-verdicts.txt` and `discovery-log.txt` with the run.
@@ -190,16 +193,16 @@ and leave it alone. slot.py stays the only source of any new time.
 3. ALREADY LIVE: privacyStatus public (or the IG post exists) -> line/entry `DONE`, README `PUBLIC <date> <time> IST`. Nothing is posted or switched again.
 4. DUE (slot <= now + 10 min) and still private, id + title match our record: do step P exactly (solo: the owner-approved timed switch, read back; IG: post).
 5. OVERDUE (slot already passed by more than 10 min) and still private, or a private upload of ours with no valid future slot:
-   do NOT flip it to public on the spot. Blank that row's `public_ist` in perf.csv (so it does not count as today's upload), run `python3 shorts-out/slot.py <solo|gta> --catchup`,
+   do NOT flip it to public on the spot. Blank that row's `public_ist` in perf.csv (so it does not count as today's upload), run `python3 shorts-out/slot.py <solo|fin> --catchup`,
    and give it the printed time (catch-up mode gives the earliest open IST slot, at least 20 min ahead, so always more than 15 min):
    solo = rewrite the PENDING line's time (keep the line) + one send_later at that time; Kratos = PUT publishAt (Kratos method in UPLOAD, read back);
    then write the new `public_ist` and `slot_mode` as slot.py printed them, and move its PENDING ig-queue entry's `at` to slot + 15 min.
 6. Then step P for anything else due, commit, push, one Hindi line (start with ⚠️ DIKKAT only for a failure, an unverified draft or a conflict).
 
 ## 0. WHICH VIDEOS (factory runs; saver mode and "one video per run" are retired, 22 Nov 2026)
-- The run's list is fixed by DAILY PLAN: MORNING = 1 solo + 1 Kratos; AFTERNOON = 1 solo + 2 Kratos.
+- The run's list is fixed by DAILY PLAN: MORNING = 1 solo + 1 fin; AFTERNOON = 1 solo + 2 fin.
 - Before each video, count today's uploads (public or scheduled for today's IST date) with slot.py's own counter:
-  `python3 -c "import sys,datetime as dt;sys.path.insert(0,'shorts-out');import slot;n=dt.datetime.now(dt.timezone.utc).replace(tzinfo=None);[print(c,slot.today_count(c,slot.load_rows(c),n),'/',slot.DAILY[c]) for c in ('solo','gta')]"`
+  `python3 -c "import sys,datetime as dt;sys.path.insert(0,'shorts-out');import slot;n=dt.datetime.now(dt.timezone.utc).replace(tzinfo=None);[print(c,slot.today_count(c,slot.load_rows(c),n),'/',slot.DAILY[c]) for c in ('solo','fin')]"`
   A channel already at its daily target (a re-run, or an earlier run did its part): skip that video. Both at target: no building, only P and the report.
 - After delivering append to shorts-out/factory-log.txt: `<kind>  <file name> (<YYYY-MM-DD>)`.
 
@@ -218,7 +221,7 @@ and leave it alone. slot.py stays the only source of any new time.
 ## DECIDE: story first, template second (owner 20 Nov 2026; replaces "pick the style first")
 Order of every video: RESEARCH the strongest topic -> HOOK (the first 3 seconds) -> SCRIPT -> TEMPLATE MATCH -> BUILD -> QA -> UPLOAD.
 The script chooses the template; a template never forces the script.
-1. Topic. `python3 shorts-out/pick_style.py solo|gta kinds` lists saturated and unused topic kinds (3 of the last 5 = saturated: change
+1. Topic. `python3 shorts-out/pick_style.py solo|fin kinds` lists saturated and unused topic kinds (3 of the last 5 = saturated: change
    kind). solo = open discovery channel: any true topic or a clearly labelled skit (body/science, viral facts, history, comedy skits, stories, myths).
    gta = GTA 6 news, leaks (only as "reported"), details and comparisons. Take the best unused item from `shorts-out/trends/shortlist.md`
    (see TREND SCAN below); if the scan is due, run it first. Fresh WebSearch, 2 reliable sources for every fact (a shortlist item is a lead, never a source).
@@ -232,7 +235,7 @@ The script chooses the template; a template never forces the script.
    format); a script that truly needs a blocked or untested format names it with "demand".
    gta STANDARD runs only (owner 21 Nov 2026; solo is untouched): a style used in the last 3 STANDARD runs cannot win (the tool prints COOLDOWN), and the
    match prints the Top-3 line you copy into the README entry (step 6).
-4. gta STANDARD EXPLORE (mandatory, owner 21 Nov 2026): when `pick_style.py gta match` prints `EXPLORE RUN`, the run MUST build the template it names
+4. gta STANDARD EXPLORE (mandatory, owner 21 Nov 2026): when `pick_style.py fin match` prints `EXPLORE RUN`, the run MUST build the template it names
    (the highest-scoring UNPORTED library id that fits the script's angle), even if a local style ranks higher. The next gta STANDARD run is one, then every
    3rd one. If the tool says no library id fits, invent and build a NEW custom visual template on the comic-pop base (port_style.sh), and log it as NEW STYLE.
    Solo never explores this way (its own rules above).
@@ -359,7 +362,7 @@ SAMENESS RISK) the hook shape, structure, characters and colours must still diff
   videoFile {name, mimetype "video/mp4", s3key}}, account=...)`. Check snippet.channelId. Upload exactly once: on an
   error list the channel's uploads before retrying.
 - SLOT (owner 21 Nov 2026: slot.py is the single source of truth; the fixed-hour lists were removed). `python3 shorts-out/slot.py solo`
-  (Kratos: `slot.py gta`) prints the time, `mode=explore|exploit` and the bin (a normal upload never passes `--catchup`). Rules, all inside slot.py: hours 09-21 IST on the hour, 60 min
+  (fin: `slot.py fin`) prints the time, `mode=explore|exploit` and the bin (a normal upload never passes `--catchup`). Rules, all inside slot.py: hours 09-21 IST on the hour, 60 min
   ahead, within 3 days, 30 min clear of every taken time (solo: publish-queue.txt; both channels: every scheduled time in perf.csv).
   Time bins (IST): morning 09-10, midday 11-13, afternoon 14-16, evening 17-19, night 20-21.
   - slot_mode = catchup (21 Nov 2026): a same-day catch-up upload. It counts toward today's quota and blocks its time (taken_utc, 30 min), but it is
