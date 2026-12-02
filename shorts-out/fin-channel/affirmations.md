@@ -3,6 +3,12 @@
 **Rules:** mindset wording only. No promise of money or income, no "this will make you rich", no claim that watching or repeating X times works, no specific financial advice. Description always says: *Affirmations for mindset and focus. Not financial advice. Results are not guaranteed.* Voice: Chatterbox, exaggeration 0.3, tempo 0.9 (calm, slow, warm). Music: only `music: "lux"` from tools/mix.py (generated in code).
 Use each affirmation by pasting its lines into script.json after `Repeat after me.`; the second pass repeats the same lines. Numbers below are the ids to log.
 
+## Line-writing rules (read `REFERENCE-manifest-script.md` first: the owner's 7 lines, the Hook library and the Moves library; it is a structure to learn from, not a fixed law, and the owner adds more references over time)
+- **Every video opens with a hook in the first 2 s, SPOKEN and WRITTEN big on screen (same words)**: pick a shape from the Hook library (time-boxed, stop-the-thought, pattern interrupt, call-out, curiosity, identity, challenge, moment), never the same shape twice in a row, never an outcome promise ("you will be rich") and never a science claim; it asks the viewer to DO something small. lux-finance: line 0 of script.json + a `quote` scene (size 104, 3 lines max, one `hot` line).
+- Affirmation lines: first person present tense ("I am / I have / money flows to me"), identity statements, abundance images (water, air, light, doors opening), contrast lines ("I don't work for money, money works for me"), 8-16 words, one idea per line, easy to say in one breath, calm, no negatives ("I am not poor"). Never second-person promises. Same moves as the reference (ease, removing a block, becoming, reality shift, future self, daily alignment, expectation), never its wording; the owner's 7 own lines may each be used once as they are.
+- Vary setting (morning, before spending, before a meeting, a new month, a new year, payday: NOT always bedtime), theme, length, hook shape, hero object, set and wording every video. Lengths: LOOP 15-25 s (3-4 lines, REPEAT 7 TIMES) or longer (45-60 s with the full reference structure) when the day's plan has room.
+- Description always: "Affirmations for mindset and focus. Not financial advice. Results are not guaranteed."
+
 ## money
 1. I attract money easily. / Money flows to me daily. / I am becoming wealthy.
 2. I treat money with respect. / I use it with purpose. / I grow it with patience.
@@ -66,4 +72,4 @@ Use each affirmation by pasting its lines into script.json after `Repeat after m
 48. I celebrate small wins on my way. / Every step down is progress.
 49. I picture a lighter month. / I work toward it / with patience.
 
-**Used so far:** #1 (video 04, money), #36 (video 05, New Year 2027).
+**Used so far:** #1 (video 04, money; hook shape identity), #36 (video 05, New Year 2027; hook shape moment).
