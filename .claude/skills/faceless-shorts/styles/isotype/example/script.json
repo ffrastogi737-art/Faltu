@@ -1,116 +1,86 @@
 {
- "title": "Why Your Ears Pop On A Plane",
+ "title": "Save $5 a Day for 10 Years: The Real Number",
  "lead": 0.3,
  "outro": 1.0,
  "gap": 0.3,
  "music": "hype",
  "sources": [
-  "Mayo Clinic: Airplane ear (ear barotrauma): cabin pressure changes on climb/descent, eustachian tube, swallowing, yawning, chewing gum",
-  "Merck / MSD Manual: Barotrauma of the ear (eustachian tube equalizes middle-ear pressure)",
-  "Altru Health / Frommer's: airplane ear, open the tube by yawning, swallowing, chewing gum"
+  "SEC Investor.gov: Compound Interest Calculator (compound interest formula, regular monthly contributions)",
+  "Investopedia: Compound Interest, formula and examples (future value of a series of deposits)",
+  "Maths computed in code: $5 x 365 / 12 = $152.08 a month for 120 months: $18,250 at 0 %, about $22,400 at 4 %, about $26,300 at 7 % a year compounded monthly. Illustration, not a promise."
  ],
  "lines": [
   {
-   "text": "Why do your ears pop on a plane?",
+   "text": "Save five dollars a day. What do you have after ten years?",
    "vis": {
     "k": "Q",
-    "icon": "plane",
-    "head": "EARS POP?!"
+    "icon": "coin",
+    "head": "$5 A DAY?"
    },
    "emo": 0.85
   },
   {
-   "text": "Behind each eardrum, there's a tiny pocket of air,",
+   "text": "Five dollars a day is one thousand, eight hundred twenty five dollars a year.",
    "vis": {
     "k": "I",
-    "icon": "ear",
-    "head": "AIR POCKET",
-    "sub": "BEHIND THE EARDRUM"
+    "icon": "calendar",
+    "head": "$1,825 A YEAR",
+    "sub": "$5 x 365 DAYS"
    }
   },
   {
-   "text": "connected to your throat by a thin tube.",
+   "text": "After ten years, that is eighteen thousand, two hundred fifty dollars, just from saving.",
    "vis": {
-    "k": "I",
-    "icon": "tube",
-    "head": "TINY TUBE",
-    "sub": "EAR TO THROAT"
-   }
-  },
-  {
-   "text": "When the plane climbs, the air in the cabin gets thinner,",
-   "vis": {
-    "k": "I",
-    "icon": "plane",
-    "head": "CLIMBING",
-    "sub": "THINNER AIR"
-   }
-  },
-  {
-   "text": "so the air trapped in your ear pushes your eardrum outward!",
-   "vis": {
-    "k": "I",
-    "icon": "ear",
-    "head": "PUSHED OUT!",
+    "k": "G",
+    "head": "10 YEARS OF $5 A DAY",
+    "sub": "$1,825 A YEAR, JUST SAVING",
+    "n": 10,
+    "per": 1825,
     "fx": "hit"
    }
   },
   {
-   "text": "That's the full, muffled feeling.",
+   "text": "Now say it grows at seven percent a year.",
    "vis": {
     "k": "I",
-    "icon": "ear",
-    "head": "MUFFLED..."
+    "icon": "growth",
+    "head": "IF 7% A YEAR",
+    "sub": "AN ILLUSTRATION"
    }
   },
   {
-   "text": "Then you swallow or yawn, and the tube opens for a split second,",
-   "vis": {
-    "k": "C",
-    "items": [
-     [
-      "person",
-      "SWALLOW"
-     ],
-     [
-      "tube",
-      "TUBE OPENS"
-     ]
-    ]
-   }
-  },
-  {
-   "text": "the pressure evens out, and... pop!",
+   "text": "The same habit could become about twenty six thousand dollars. Boom!",
    "vis": {
     "k": "S",
-    "big": "POP!",
-    "label": "PRESSURE EVENED OUT",
-    "fx": "boom"
+    "big": "$26,300",
+    "label": "IF 7% A YEAR. NOT A PROMISE",
+    "at": "dollars"
    },
    "emo": 0.9
   },
   {
-   "text": "That's why chewing gum helps on a flight:",
+   "text": "Returns are never guaranteed, and markets can fall, so treat this as maths, not a promise.",
    "vis": {
     "k": "I",
-    "icon": "gum",
-    "head": "CHEW GUM"
+    "icon": "growth",
+    "head": "NOT A PROMISE",
+    "sub": "MARKETS CAN FALL"
    }
   },
   {
-   "text": "every swallow opens the tube again.",
+   "text": "The real habit is starting early and staying consistent.",
    "vis": {
     "k": "I",
-    "icon": "tube",
-    "head": "OPEN AGAIN!"
+    "icon": "calendar",
+    "head": "START EARLY"
    }
   },
   {
-   "text": "Try it right now: swallow, and listen!",
+   "text": "What would you do with eighteen thousand dollars? Comment below, and subscribe for one money habit every day.",
    "vis": {
     "k": "Q",
-    "icon": "ear",
-    "head": "TRY IT NOW"
+    "icon": "cash",
+    "head": "COMMENT BELOW"
    },
    "emo": 0.85
   }

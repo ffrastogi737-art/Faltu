@@ -1,0 +1,53 @@
+{
+ "duration": 28.742,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Save five dollars a day. What do you have after ten years?",
+   "start": 0.3,
+   "end": 3.011
+  },
+  {
+   "i": 1,
+   "text": "Five dollars a day is one thousand, eight hundred twenty five dollars a year.",
+   "start": 3.311,
+   "end": 6.532
+  },
+  {
+   "i": 2,
+   "text": "After ten years, that is eighteen thousand, two hundred fifty dollars, just from saving.",
+   "start": 6.832,
+   "end": 10.905
+  },
+  {
+   "i": 3,
+   "text": "Now say it grows at seven percent a year.",
+   "start": 11.205,
+   "end": 12.842
+  },
+  {
+   "i": 4,
+   "text": "The same habit could become about twenty six thousand dollars. Boom!",
+   "start": 13.142,
+   "end": 16.4
+  },
+  {
+   "i": 5,
+   "text": "Returns are never guaranteed, and markets can fall, so treat this as maths, not a promise.",
+   "start": 16.7,
+   "end": 20.229
+  },
+  {
+   "i": 6,
+   "text": "The real habit is starting early and staying consistent.",
+   "start": 20.529,
+   "end": 22.636
+  },
+  {
+   "i": 7,
+   "text": "What would you do with eighteen thousand dollars? Comment below, and subscribe for one money habit every day.",
+   "start": 22.936,
+   "end": 27.742
+  }
+ ]
+}

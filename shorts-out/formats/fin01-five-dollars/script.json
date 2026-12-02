@@ -1,0 +1,88 @@
+{
+ "title": "Save $5 a Day for 10 Years: The Real Number",
+ "lead": 0.3,
+ "outro": 1.0,
+ "gap": 0.3,
+ "music": "hype",
+ "sources": [
+  "SEC Investor.gov: Compound Interest Calculator (compound interest formula, regular monthly contributions)",
+  "Investopedia: Compound Interest, formula and examples (future value of a series of deposits)",
+  "Maths computed in code: $5 x 365 / 12 = $152.08 a month for 120 months: $18,250 at 0 %, about $22,400 at 4 %, about $26,300 at 7 % a year compounded monthly. Illustration, not a promise."
+ ],
+ "lines": [
+  {
+   "text": "Save five dollars a day. What do you have after ten years?",
+   "vis": {
+    "k": "Q",
+    "icon": "coin",
+    "head": "$5 A DAY?"
+   },
+   "emo": 0.85
+  },
+  {
+   "text": "Five dollars a day is one thousand, eight hundred twenty five dollars a year.",
+   "vis": {
+    "k": "I",
+    "icon": "calendar",
+    "head": "$1,825 A YEAR",
+    "sub": "$5 x 365 DAYS"
+   }
+  },
+  {
+   "text": "After ten years, that is eighteen thousand, two hundred fifty dollars, just from saving.",
+   "vis": {
+    "k": "G",
+    "head": "10 YEARS OF $5 A DAY",
+    "sub": "$1,825 A YEAR, JUST SAVING",
+    "n": 10,
+    "per": 1825,
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Now say it grows at seven percent a year.",
+   "vis": {
+    "k": "I",
+    "icon": "growth",
+    "head": "IF 7% A YEAR",
+    "sub": "AN ILLUSTRATION"
+   }
+  },
+  {
+   "text": "The same habit could become about twenty six thousand dollars. Boom!",
+   "vis": {
+    "k": "S",
+    "big": "$26,300",
+    "label": "IF 7% A YEAR. NOT A PROMISE",
+    "at": "dollars"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Returns are never guaranteed, and markets can fall, so treat this as maths, not a promise.",
+   "vis": {
+    "k": "I",
+    "icon": "growth",
+    "head": "NOT A PROMISE",
+    "sub": "MARKETS CAN FALL"
+   }
+  },
+  {
+   "text": "The real habit is starting early and staying consistent.",
+   "vis": {
+    "k": "I",
+    "icon": "calendar",
+    "head": "START EARLY"
+   }
+  },
+  {
+   "text": "What would you do with eighteen thousand dollars? Comment below, and subscribe for one money habit every day.",
+   "vis": {
+    "k": "Q",
+    "icon": "cash",
+    "head": "COMMENT BELOW"
+   },
+   "emo": 0.85
+  }
+ ]
+}

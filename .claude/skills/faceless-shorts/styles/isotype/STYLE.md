@@ -1,3 +1,2 @@
-# isotype: (what it makes in one line), 9:16
-
-Scaffolded from comic-pop by port_style.sh. Fill in: look rules, shot kinds, kit, QA pitfalls (same sections as comic-pop/STYLE.md).
+# isotype: pictogram money / data shorts, 9:16 (built 2 Dec 2026 for Rich Habits Daily, `fin`)
+Engine = stack-split auto-vertical (comic-pop look, kinds I icon+headline, Q question, S big reveal with `at:'<word>'`, C chain) plus kind **G**: an isotype pictogram grid (`n` coins, one coin = `per` dollars, one coin pops in per beat, the running total counts up under the grid). Icons added in code: coin, cash, calendar, growth. Example = `example/` ("Save $5 a Day for 10 Years", 28.7 s). Maths always computed in make_script.py (asserts) and labelled "illustration, not a promise". To reuse: new_video.sh isotype <name>, rewrite make_script.py.
