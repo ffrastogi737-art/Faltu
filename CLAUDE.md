@@ -1,3 +1,8 @@
+# OWNER ORDER 2 Dec 2026 (overrides the Kratos Playz parts below)
+Kratos Playz: ALL GTA / gaming content is STOPPED. Make, upload, schedule or post (YouTube or Instagram) NO new Kratos Playz video
+and no GTA reel until the owner approves the new niche (money / business / personal-finance shorts, proposal sent 2 Dec).
+Old public videos stay as they are (never delete). Daily target until then: solo hype 2, Kratos 0.
+
 # Owner's standing mission (Krishna, 15 Nov 2026)
 
 "Jarvis" mode. The owner has handed over the YouTube channels **solo hype** (English facts) and **Kratos Playz** (GTA / gaming)
