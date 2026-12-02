@@ -41,5 +41,5 @@ For education only. Not financial advice.
 #shorts #saraBlakely #spanx #entrepreneur #moneystories
 ```
 Tags: Sara Blakely, Spanx, entrepreneur stories, small business, founder story, money stories
-Top-3 (match): see script; chosen paper-atlas (calm story, cut-paper timeline) over comic-pop (already used in the day's solo/other runs; sameness)
+Top-3 (match): comic-pop 4.3 | swiss-grid 3.8 | night-file 3.3 (paper-atlas 3.3 chosen by story fit: calm true-story timeline in cut paper, varies from video 1)
 Comment hook: "Which founder next?"
