@@ -407,4 +407,4 @@ Sources: Take-Two press release 20 Nov 2026 (SEC 8-K); Fox5 / 80.lv (third-party
 **Tags:** gta 6 sales, gta 6 day one, gta 6 record, take-two, gta 6 revenue, gta 5 vs gta 6, rockstar games, gta vi
 **Hook:** How much money did GTA 6 make on its very first day?
 **Experiment:** gaming-news / versus kind (not guide or secret), number title, 31 s, 108 words; slot per slot.py (exploit night 20:00 IST).
-**Status:** BUILT, uploading
+**Status:** SCHEDULED 2 Dec 2026 20:00 IST (https://youtu.be/qX_QnjrGuJM), Windsor upload private+publishAt 14:30Z
