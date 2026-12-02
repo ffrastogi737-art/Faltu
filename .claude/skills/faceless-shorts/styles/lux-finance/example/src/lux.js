@@ -188,7 +188,7 @@ export function makeStage(E, W, H) {
     const row = new THREE.Group(); row.userData = { speed: 0.06 / (L + 1), span: 16 };
     for (let i = 0; i < 26; i++) {
       const w = 0.5 + rnd(i * 3 + L) * 0.9, h = 1.5 + rnd(i * 7 + L * 11) * (4.5 - L), x = -8 + (i / 26) * 16;
-      const mat = new THREE.MeshStandardMaterial({ color: '#0C1224', emissive: '#FFFFFF', emissiveMap: winTex, emissiveIntensity: 0.32 - L * 0.07, roughness: 0.6, metalness: 0.4 }); mat.emissiveMap = winTex.clone(); mat.emissiveMap.repeat.set(w * 0.8, h * 0.5); mat.emissiveMap.wrapS = mat.emissiveMap.wrapT = THREE.RepeatWrapping; mat.emissiveMap.offset.set(rnd(i), rnd(i + 3)); mat.emissiveMap.needsUpdate = true;
+      const mat = new THREE.MeshStandardMaterial({ color: '#080C18', emissive: '#FFFFFF', emissiveMap: winTex, emissiveIntensity: 0.15 - L * 0.03, roughness: 0.6, metalness: 0.4 }); mat.emissiveMap = winTex.clone(); mat.emissiveMap.repeat.set(w * 0.8, h * 0.5); mat.emissiveMap.wrapS = mat.emissiveMap.wrapT = THREE.RepeatWrapping; mat.emissiveMap.offset.set(rnd(i), rnd(i + 3)); mat.emissiveMap.needsUpdate = true;
       const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.8), mat); b.position.set(x, -3.2 + h / 2 + L * 0.2, z); row.add(b);
     }
     sky.add(row);

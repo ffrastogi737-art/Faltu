@@ -36,11 +36,13 @@ export function when(spec, sc, dflt = 0) {
   const m = String(spec).match(/^(\d+):(.+)$/); return m ? Wd(m[2], +m[1]) : Wd(spec, sc.line);
 }
 
+/** soft dark scrim behind text so busy sets (skyline) never hurt legibility */
+export function scrim(y, h = 560, a = 0.5) { const g = ctx.createLinearGradient(0, y - h / 2, 0, y + h / 2); g.addColorStop(0, 'rgba(3,4,10,0)'); g.addColorStop(0.5, `rgba(3,4,10,${a})`); g.addColorStop(1, 'rgba(3,4,10,0)'); ctx.save(); ctx.fillStyle = g; ctx.fillRect(0, y - h / 2, 1080, h); ctx.restore(); }
 // ---------- scene UI kinds: fn(u, sc, t) with t = film time ----------
 const KINDS = {
   /** big serif statement, lines appear one after another; u.lines [..], u.at, u.size, u.y, u.color */
   quote(u, sc, t) {
-    const lines = u.lines, size = u.size || 112, y0 = (u.y ?? 700) - (lines.length - 1) * size * 0.58, t0 = when(u.at, sc, 0.05);
+    scrim(u.y ?? 700, 520, 0.42); const lines = u.lines, size = u.size || 112, y0 = (u.y ?? 700) - (lines.length - 1) * size * 0.58, t0 = when(u.at, sc, 0.05);
     lines.forEach((ln, i) => {
       const a = seg(t, t0 + i * (u.stag ?? 0.32), t0 + i * (u.stag ?? 0.32) + 0.55), e = eo(a); if (a <= 0) return;
       const hot = (u.hot || []).includes(i), y = y0 + i * size * 1.16 + (1 - e) * 26;
@@ -124,7 +126,7 @@ const KINDS = {
   },
   /** manifestation: the line's words appear one by one (u.lines = line indices to show; default the scene's line), calm serif italic with a golden glow */
   affirm(u, sc, t) {
-    const li = sc.line, ws = lineWords(li); if (!ws.length) return;
+    const li = sc.line, ws = lineWords(li); if (!ws.length) return; scrim(u.y ?? 800, 620, 0.5);
     const out = 1 - eo(seg(t, sc.t1 - 0.35, sc.t1 - 0.02)), words = ws.map((w) => w.w), n = words.join(' ').length;
     const size = u.size || (n > 34 ? 104 : n > 22 ? 118 : 132);
     ctx.save(); ctx.font = `italic 700 ${size}px ${SERIF}`; const sp = ctx.measureText(' ').width, wd = words.map((w) => ctx.measureText(w).width);
