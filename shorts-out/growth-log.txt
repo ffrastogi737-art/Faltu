@@ -1,3 +1,7 @@
+== 2026-12-02 21:15 IST analytics ==
+Uploads 2 Dec: solo 2/2 (hiccups 14:30Z, knuckles 15:30Z, both live public read-back via Windsor, queue lines DONE), fin (Rich Habits Daily) 4 uploaded (compound-5-dollars public 21:00 IST, blakely 3 Dec 12:00, same-paycheck 3 Dec 09:00, manifest 3 Dec 10:00 IST); nothing WAITING UPLOAD. perf.csv refreshed (28 rows), verdicts no change, 0 post-mortems due. Comments: 5 on both channels, none worth a reply (disagreement/one-word); no replies sent. IG not touched in this run (no fin IG).
+Subs: solo hype 12 (20,684 views, 39 videos), Rich Habits Daily 7 (25,792 views, 43 videos, old GTA catalogue). Monetization needs 500/1,000 subs: far. Solo subs flat for days despite ~1k views on winners; conversion is the gap. New fin videos too fresh to judge.
+
 == 2026-11-30 21:15 IST analytics ==
 Uploads 30 Nov: solo 2/2 (cat-drop live public read-back via Windsor, nose public 888 views), Kratos 3/3 (criminal-profile 09:00, car-tracker 14:35, tmnt-sewer sched. 16:00 IST); nothing WAITING, no queue line due. perf.csv refreshed (74 rows, 2 post-mortems, verdicts no change). IG: tmnt-sewer entry still PENDING in queue (not re-checked, no spare time).
 Subs: solo hype 12 (19,437 views, 37 videos), Kratos Playz 7 (22,725 views, 42). Monetization needs 500/1,000 subs: far. Subs +1 in a day on solo; views per video ~1k on solo winners (hum-nose 1,166, nose 888), Kratos median ~700. Conversion is still the gap.

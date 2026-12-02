@@ -24,7 +24,7 @@ Top-3 (match): comic-pop 6.3 | quiz-countdown 5.3 | top-5-countdown 5.3 (EXPLORE
 Comment hook: "What would you do with $18,250?" (pinned comment).
 
 ## 02 · `02-blakely-spanx.mp4` · paper-atlas · SCHEDULED 2026-12-03 12:00 IST (https://www.youtube.com/watch?v=YLKdwwDrfkY)
-**Title:** She Started With $5,000 and Built a $1.2 Billion Company
+**Title:** How Sara Blakely Built Spanx From $5,000 (SEO rewrite 2 Dec; was "She Started With $5,000 and Built a $1.2 Billion Company")
 **Description:**
 ```
 Sara Blakely was selling fax machines with $5,000 in savings when she had one idea: solve her own problem. She spent about two years building it, launched Spanx in 2000, was named Forbes' youngest self-made female billionaire in 2012, and in 2021 Blackstone bought a majority stake at a $1.2 billion valuation.
@@ -45,7 +45,7 @@ Top-3 (match): comic-pop 4.3 | swiss-grid 3.8 | night-file 3.3 (paper-atlas 3.3 
 Comment hook: "Which founder next?"
 
 ## 03 · `03-same-paycheck.mp4` · stack-split · SCHEDULED 2026-12-03 09:00 IST (https://www.youtube.com/watch?v=c_yuTN2dbjg)
-**Title:** Same Paycheck, Two Money Habits
+**Title:** Money Habits: Same Paycheck, Two Paths (SEO rewrite 2 Dec; was "Same Paycheck, Two Money Habits")
 **Description:**
 ```
 Same paycheck, two money habits: spend first and save what's left, or save first and spend what's left. Pay the minimum on a credit card, or pay it in full. No cushion for surprises, or an emergency fund first.
@@ -66,7 +66,7 @@ Top-3 (match): comic-pop 6.3 | quiz-countdown 4.3 | stack-split 4.3 (comic-pop i
 Comment hook: "Which habit will you start today?"
 
 ## 04 · `04-money-affirmation.mp4` · lux-finance · SCHEDULED 2026-12-03 10:00 IST (https://www.youtube.com/watch?v=pIhVZURr_kQ)
-**Title:** Money Affirmation: Say This Like You Already Have It
+**Title:** Money Affirmations: Say This Like You Already Have It
 **Format:** manifest LOOP, 21.3 s, hook shape = identity, theme money, affirmation #1 (affirmations.md), hero = spinning gold coin on the night set. NEW STYLE lux-finance (first use).
 **Description:**
 ```

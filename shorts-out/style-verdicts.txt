@@ -26,3 +26,4 @@ myth-or-fact@gta LOSE 2026-11-28 auto: n=2 median 168 vs channel median 653
 chalk-talk@solo OK 2026-11-30 auto: n=4 median 722 vs channel median 557
 tall-tale@solo OK 2026-11-30 auto: n=6 median 401 vs channel median 557
 gta-commentary@gta OK 2026-11-30 auto: n=9 median 968 vs channel median 654
+chalk-talk@solo WIN 2026-12-02 auto: n=4 median 722 vs channel median 469
