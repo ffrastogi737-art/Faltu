@@ -1,0 +1,162 @@
+{
+ "mode": "manifest",
+ "noCaptions": true,
+ "loop": true,
+ "counter": {
+  "n": 7,
+  "line": 1,
+  "label": "REPEAT 7 TIMES"
+ },
+ "hook": {
+  "text": "Type \u201cI receive\u201d if you said it",
+  "from": 4.2,
+  "y": 1370
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "set": "night",
+   "cam": "gpush",
+   "hero": {
+    "kind": "coin",
+    "slot": "top",
+    "scale": 0.72
+   },
+   "ui": [
+    {
+     "kind": "quote",
+     "lines": [
+      "Repeat",
+      "after me."
+     ],
+     "size": 108,
+     "y": 1080,
+     "hot": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "set": "night",
+   "cam": "gpush",
+   "hero": {
+    "kind": "coin",
+    "slot": "top",
+    "scale": 0.72
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1090
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "set": "night",
+   "cam": "gpush",
+   "hero": {
+    "kind": "coin",
+    "slot": "top",
+    "scale": 0.72
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1090
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "set": "night",
+   "cam": "gpush",
+   "hero": {
+    "kind": "coin",
+    "slot": "top",
+    "scale": 0.72
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1090
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "set": "night",
+   "cam": "gpush",
+   "hero": {
+    "kind": "coin",
+    "slot": "top",
+    "scale": 0.72
+   },
+   "ui": [
+    {
+     "kind": "quote",
+     "lines": [
+      "Once more,",
+      "slowly."
+     ],
+     "size": 100,
+     "y": 1080,
+     "hot": [
+      1
+     ],
+     "italic": true
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "set": "night",
+   "cam": "gpush",
+   "hero": {
+    "kind": "coin",
+    "slot": "top",
+    "scale": 0.72
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1090
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "set": "night",
+   "cam": "gpush",
+   "hero": {
+    "kind": "coin",
+    "slot": "top",
+    "scale": 0.72
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1090
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "set": "night",
+   "cam": "gpush",
+   "hero": {
+    "kind": "coin",
+    "slot": "top",
+    "scale": 0.72
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1090
+    }
+   ]
+  }
+ ]
+}

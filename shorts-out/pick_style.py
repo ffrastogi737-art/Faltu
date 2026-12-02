@@ -17,9 +17,14 @@ import re, sys, pathlib, csv, json, collections, statistics as st, datetime as d
 D = pathlib.Path(__file__).parent
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 BANNED = {'chalk-talk'}   # owner 26 Nov 2026: the blackboard theme is deleted and never used again (history rows stay)
-LOCAL = {'terminal', 'stack-split', 'comic-pop', 'deep-dive', 'inside-out', 'neon-versus', 'night-file', 'paper-atlas', 'stick-story', 'tall-tale',
+LOCAL = {'lux-finance', 'terminal', 'stack-split', 'comic-pop', 'deep-dive', 'inside-out', 'neon-versus', 'night-file', 'paper-atlas', 'stick-story', 'tall-tale',
          'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype'}
-PORTED = {'terminal', 'stack-split', 'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype'}  # library ids rebuilt as local styles (20 Nov 2026); more via port_style.sh
+PORTED = {'lux-finance', 'terminal', 'stack-split', 'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype'}  # library ids rebuilt as local styles (20 Nov 2026); more via port_style.sh
+# owner 3 Dec 2026: Rich Habits Daily (`fin`) must look PREMIUM and professional, never a cartoon / kid look ("comic pop is for kids who watch GTA videos").
+# Everything on the comic-pop engine, every cartoon-people / flat-cartoon / pixel / neon-gaming style and every kid-ish library id is banned for fin only (solo unchanged).
+FIN_BANNED = {'comic-pop', 'comic-panels', 'myth-or-fact', 'tall-tale', 'neon-versus', 'pixel-quest', 'stick-story', 'rubber-hose-reel', 'inside-out',
+              'stack-split', 'isotype', 'quiz-countdown', 'top-5-countdown', 'marker-board', 'paper-atlas', 'deep-dive', 'night-file', 'storybook',
+              'zine-collage', 'visual-novel', 'shadow-puppets', 'woodcut-tale', 'neon-line', 'vhs-camcorder', 'chat-story', 'gta-commentary', 'versus-split'}
 FIN_KINDS = ['fin-habit', 'fin-compound', 'fin-founder', 'fin-compare', 'fin-sidehustle', 'fin-myth', 'fin-brand', 'fin-quiz', 'fin-scam', 'fin-trap', 'fin-goal']
 KINDS = FIN_KINDS + ['body-science', 'history', 'weird-jobs', 'mystery', 'survival', 'funny-story', 'space-scale', 'money-stats', 'animals-nature', 'places',
          'psychology-myth', 'tech-invention', 'skit-karma', 'gaming-news', 'gaming-versus', 'gaming-list', 'gaming-guide', 'gaming-reaction']
@@ -87,7 +92,8 @@ shadow-puppets: mystery story history dark
 visual-novel: story dialogue skit
 rubber-hose-reel: skit funny story fast
 woodcut-tale: history story dark calm
-neon-line: gaming dark list'''.splitlines():
+neon-line: gaming dark list
+lux-finance: stat money list calm quiz story manifest 3d'''.splitlines():
     _k, _v = _line.split(':', 1); TAGS[_k.strip()] = set(_v.split())
 
 def library_ids():
@@ -236,6 +242,7 @@ def rank(f, channel, hist, ok, E, demand=None):
     out = []
     for s in sorted(catalog()):
         if s in BANNED: continue                                                  # owner ban (26 Nov 2026)
+        if channel == 'fin' and s in FIN_BANNED: continue                         # owner ban (3 Dec 2026): fin never picks a cartoon / kid look
         if current(s, channel, hist) == 'LOSE' and s != demand: continue          # the only hard block
         tags = TAGS.get(s, set()); hit = sorted(t for t in tags if f.get(t))
         sc = sum(f[t] for t in hit); why = list(hit)
@@ -331,12 +338,12 @@ def cmd_match(channel, path):
     top = res[0]
     if len(res) > 1 and top['score'] - res[1]['score'] < 1: print(f"CLOSE CALL: {top['style']} vs {res[1]['style']}: decide on the hook and mood, not on the score.")
     if top['repeat']: print('SAMENESS RISK: the best match repeats a recent style. Allowed because it fits best: change the hook shape, the structure, the characters and the colours.')
-    if top['unported']: print(f"PORT NEEDED: build it now, do not settle: bash .claude/skills/faceless-shorts/scripts/port_style.sh {top['style']} {'comic-pop' if not top['slow'] else '<3D base: see STYLE-LIBRARY.md, render_html.mjs>'}  (then edit shots.js, estimate.py + capture.mjs check, add to LOCAL and PORTED here).")
+    if top['unported']: print(f"PORT NEEDED: build it now, do not settle: bash .claude/skills/faceless-shorts/scripts/port_style.sh {top['style']} {'lux-finance' if channel == 'fin' else 'comic-pop' if not top['slow'] else '<3D base: see STYLE-LIBRARY.md, render_html.mjs>'}  (then edit shots.js, estimate.py + capture.mjs check, add to LOCAL and PORTED here).")
     if channel in ('gta', 'fin'):
         if recent: print(f"COOLDOWN ({channel}, last {COOLDOWN} STANDARD runs cannot win): {', '.join(sorted(recent))}")
         if explore_due(std):
             ex = [r for r in res if r['unported'] and r['score'] > 0]
-            print('EXPLORE RUN (mandatory, fin STANDARD): ' + (f"build {ex[0]['style']} now (highest-scoring unported template that fits): bash .claude/skills/faceless-shorts/scripts/port_style.sh {ex[0]['style']} comic-pop, then add it to LOCAL and PORTED here." if ex else 'no library id fits: invent and build a NEW custom template on the comic-pop base (port_style.sh), log it as NEW STYLE.'))
+            print('EXPLORE RUN (mandatory, fin STANDARD): ' + (f"build {ex[0]['style']} now (highest-scoring unported template that fits): bash .claude/skills/faceless-shorts/scripts/port_style.sh {ex[0]['style']} {'lux-finance' if channel == 'fin' else 'comic-pop'}, then add it to LOCAL and PORTED here." if ex else 'no library id fits: invent and build a NEW custom template on the comic-pop base (fin: the lux-finance base, never comic-pop) (port_style.sh), log it as NEW STYLE.'))
         print('TOP3 for the README line: ' + ' | '.join(f"{r['style']} {r['score']}" for r in res[:3]))
     if skipped: print('perf rows not counted:', '; '.join(skipped[:6]))
     print('blocked (LOSE):', ', '.join(sorted(s for s in catalog() if current(s, channel, hist) == 'LOSE')) or '-')
@@ -388,8 +395,10 @@ def _test():
     assert all(s in TAGS for s in catalog()), [s for s in catalog() if s not in TAGS]
     assert {'gaming-guide', 'gaming-reaction'} <= set(KINDS)
     ok6 = [{'style': 'comic-pop', 'views': 900}] * 6 + [{'style': 'deep-dive', 'views': 100}] * 6          # median 500: comic-pop 900 is proven
-    sg = {x['style']: x['score'] for x in rank({'gaming': 2}, 'fin', [], ok6, [], None)}; ss = {x['style']: x['score'] for x in rank({'gaming': 2}, 'solo', [], ok6, [], None)}
+    sg = {x['style']: x['score'] for x in rank({'gaming': 2}, 'gta', [], ok6, [], None)}; ss = {x['style']: x['score'] for x in rank({'gaming': 2}, 'solo', [], ok6, [], None)}
     assert sg['comic-pop'] == ss['comic-pop'] - 1 and sg['deep-dive'] == ss['deep-dive'], 'fin: 5+ videos -> +1 (decay); solo keeps +2'
+    fr = {x['style'] for x in rank({'stat': 2}, 'fin', [], [], [], None)}
+    assert not (fr & FIN_BANNED) and 'lux-finance' in fr and 'comic-pop' in {x['style'] for x in rank({'stat': 2}, 'solo', [], [], [], None)}, 'fin bans cartoon looks, solo keeps them'
     assert explore_due(['a'] * 15) and not explore_due(['a'] * 16) and not explore_due(['a'] * 17) and explore_due(['a'] * 18)
     assert apply_cooldown([{'style': 'comic-pop'}, {'style': 'a'}, {'style': 'b'}], ['comic-pop'])[1] == {'comic-pop'}
     assert apply_cooldown([{'style': 'comic-pop'}, {'style': 'a'}], ['comic-pop'])[1] == set(), 'fewer than 2 alternatives: no cooldown'

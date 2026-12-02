@@ -30,6 +30,7 @@ callout-kit, lower-thirds, headline-backdrop, stack-split, sticker-pop, glitch-p
 shadow-puppets, visual-novel, rubber-hose-reel, woodcut-tale, neon-line.
 
 ## Status
+- Built (3 Dec 2026): `lux-finance` = the premium finance look for `fin` (own 3D engine on three.js + the shared Bokeh / bloom / grain post stack, local style, in LOCAL and PORTED). `fin` bans every cartoon / comic-pop-engine style (`FIN_BANNED` in pick_style.py).
 - BANNED (owner 26 Nov 2026): `chalk-talk` (blackboard look). Deleted from styles/, excluded in pick_style.py (BANNED). Never use it again.
 - Tried: none yet. Log each one in experiments.txt as "NEW STYLE (library): <id>".
 - First library video needs `tools/render_html.mjs` (our own, commit it to the skill): seek-per-frame capture at
