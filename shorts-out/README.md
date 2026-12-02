@@ -444,4 +444,4 @@ Sources: Unger, Arthritis & Rheumatism 1998 / Ig Nobel 2009 (Improbable Research
 **Tags:** knuckle cracking, does cracking knuckles cause arthritis, ig nobel prize, donald unger, body facts, science myths, medical myths, did you know
 **Hook:** "Stop cracking your knuckles, Donald, or you'll get arthritis!" (loop: "...what Donald's mom always said:" -> the quote)
 **Experiment:** tall-tale turn, myth-with-a-person story on a body topic (winner pattern "body science"); 45 s, 157 words; slot per slot.py (exploit night 21:00 IST). Render took 38 min on 4 CPU while sharing with voice jobs.
-**Status:** BUILT, uploading
+**Status:** SCHEDULED 2 Dec 2026 21:00 IST (https://youtu.be/CnU0uAZolhc), Windsor upload private+publishAt 15:30Z
