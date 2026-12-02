@@ -1,0 +1,53 @@
+{
+ "title": "New Year 2027 Goals Affirmation: Repeat After Me",
+ "kind": "manifest",
+ "theme": "new-year-goals",
+ "voice": "chatterbox",
+ "tempo": 0.9,
+ "exaggeration": 0.3,
+ "lead": 0.5,
+ "gap": 0.55,
+ "outro": 0.9,
+ "music": "lux",
+ "sources": [
+  "Mindset content: self-affirmation wording only. No factual or financial claims are made in this video."
+ ],
+ "lines": [
+  {
+   "text": "Before you plan 2027, say this.",
+   "pause": 0
+  },
+  {
+   "text": "Repeat after me.",
+   "pause": 0.35
+  },
+  {
+   "text": "In twenty twenty-seven, I follow through.",
+   "pause": 0.5
+  },
+  {
+   "text": "I plan my money with calm.",
+   "pause": 0.35
+  },
+  {
+   "text": "Small steps become my habit.",
+   "pause": 0.35
+  },
+  {
+   "text": "Again, with a slow breath.",
+   "pause": 0.9
+  },
+  {
+   "text": "In twenty twenty-seven, I follow through.",
+   "pause": 0.5
+  },
+  {
+   "text": "I plan my money with calm.",
+   "pause": 0.35
+  },
+  {
+   "text": "Small steps become my habit.",
+   "pause": 0.35
+  }
+ ]
+}

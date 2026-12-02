@@ -1,23 +1,53 @@
 {
-  "title": "Affirmation for Money Mindset: Repeat After Me",
-  "kind": "manifest",
-  "theme": "money",
-  "voice": "chatterbox",
-  "tempo": 0.9,
-  "exaggeration": 0.3,
-  "lead": 0.5,
-  "gap": 0.55,
-  "outro": 0.9,
-  "music": "lux",
-  "sources": ["Mindset content: self-affirmation wording only. No factual or financial claims are made in this video."],
-  "lines": [
-    { "text": "Repeat after me." },
-    { "text": "I attract money easily.", "pause": 0.5 },
-    { "text": "Money flows to me daily.", "pause": 0.35 },
-    { "text": "I am becoming wealthy.", "pause": 0.35 },
-    { "text": "Once more, slowly.", "pause": 0.9 },
-    { "text": "I attract money easily.", "pause": 0.5 },
-    { "text": "Money flows to me daily.", "pause": 0.35 },
-    { "text": "I am becoming wealthy.", "pause": 0.35 }
-  ]
+ "title": "Affirmation for Money Mindset: Repeat After Me",
+ "kind": "manifest",
+ "theme": "money",
+ "voice": "chatterbox",
+ "tempo": 0.9,
+ "exaggeration": 0.3,
+ "lead": 0.5,
+ "gap": 0.55,
+ "outro": 0.9,
+ "music": "lux",
+ "sources": [
+  "Mindset content: self-affirmation wording only. No factual or financial claims are made in this video."
+ ],
+ "lines": [
+  {
+   "text": "Say this like you already have it.",
+   "pause": 0
+  },
+  {
+   "text": "Repeat after me.",
+   "pause": 0.35
+  },
+  {
+   "text": "I attract money easily.",
+   "pause": 0.5
+  },
+  {
+   "text": "Money flows to me daily.",
+   "pause": 0.35
+  },
+  {
+   "text": "I am becoming wealthy.",
+   "pause": 0.35
+  },
+  {
+   "text": "Once more, slowly.",
+   "pause": 0.9
+  },
+  {
+   "text": "I attract money easily.",
+   "pause": 0.5
+  },
+  {
+   "text": "Money flows to me daily.",
+   "pause": 0.35
+  },
+  {
+   "text": "I am becoming wealthy.",
+   "pause": 0.35
+  }
+ ]
 }

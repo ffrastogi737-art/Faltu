@@ -1,0 +1,198 @@
+{
+ "mode": "manifest",
+ "noCaptions": true,
+ "loop": true,
+ "counter": {
+  "n": 7,
+  "line": 2,
+  "label": "REPEAT 7 TIMES"
+ },
+ "hook": {
+  "text": "Type “READY” if you said it",
+  "from": 4.2,
+  "y": 1410
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "set": "skyline",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "sign",
+    "text": "2027",
+    "slot": "top",
+    "scale": 0.78
+   },
+   "ui": [
+    {
+     "kind": "quote",
+     "lines": [
+      "Before you",
+      "plan 2027,",
+      "say this."
+     ],
+     "size": 104,
+     "y": 1000,
+     "hot": [
+      2
+     ],
+     "stag": 0.25,
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "set": "skyline",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "sign",
+    "text": "2027",
+    "slot": "top",
+    "scale": 0.78
+   },
+   "ui": [
+    {
+     "kind": "quote",
+     "lines": [
+      "Repeat",
+      "after me."
+     ],
+     "size": 108,
+     "y": 1000,
+     "hot": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "set": "skyline",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "sign",
+    "text": "2027",
+    "slot": "top",
+    "scale": 0.78
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1030
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "set": "skyline",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "sign",
+    "text": "2027",
+    "slot": "top",
+    "scale": 0.78
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1030
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "set": "skyline",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "sign",
+    "text": "2027",
+    "slot": "top",
+    "scale": 0.78
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1030
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "set": "skyline",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "sign",
+    "text": "2027",
+    "slot": "top",
+    "scale": 0.78
+   },
+   "ui": [
+    {
+     "kind": "quote",
+     "lines": [
+      "Again, with",
+      "a slow breath."
+     ],
+     "size": 100,
+     "y": 1000,
+     "hot": [
+      1
+     ],
+     "italic": true
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "set": "skyline",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "sign",
+    "text": "2027",
+    "slot": "top",
+    "scale": 0.78
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1030
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "set": "skyline",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "sign",
+    "text": "2027",
+    "slot": "top",
+    "scale": 0.78
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1030
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "set": "skyline",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "sign",
+    "text": "2027",
+    "slot": "top",
+    "scale": 0.78
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1030
+    }
+   ]
+  }
+ ]
+}

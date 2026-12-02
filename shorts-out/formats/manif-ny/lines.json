@@ -1,0 +1,59 @@
+{
+ "duration": 26.688,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Before you plan 2027, say this.",
+   "start": 0.5,
+   "end": 3.374
+  },
+  {
+   "i": 1,
+   "text": "Repeat after me.",
+   "start": 4.274,
+   "end": 5.05
+  },
+  {
+   "i": 2,
+   "text": "In twenty twenty-seven, I follow through.",
+   "start": 6.1,
+   "end": 8.6
+  },
+  {
+   "i": 3,
+   "text": "I plan my money with calm.",
+   "start": 9.5,
+   "end": 11.175
+  },
+  {
+   "i": 4,
+   "text": "Small steps become my habit.",
+   "start": 12.075,
+   "end": 13.886
+  },
+  {
+   "i": 5,
+   "text": "Again, with a slow breath.",
+   "start": 15.336,
+   "end": 17.187
+  },
+  {
+   "i": 6,
+   "text": "In twenty twenty-seven, I follow through.",
+   "start": 18.237,
+   "end": 20.588
+  },
+  {
+   "i": 7,
+   "text": "I plan my money with calm.",
+   "start": 21.488,
+   "end": 23.057
+  },
+  {
+   "i": 8,
+   "text": "Small steps become my habit.",
+   "start": 23.957,
+   "end": 25.788
+  }
+ ]
+}
