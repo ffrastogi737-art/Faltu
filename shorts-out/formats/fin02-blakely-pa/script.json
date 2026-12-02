@@ -1,0 +1,45 @@
+{
+ "title": "She Started With $5,000 and Built a $1.2 Billion Company",
+ "lead": 0.3,
+ "outro": 1.1,
+ "gap": 0.3,
+ "music": "bed",
+ "sources": [
+  "Fortune (27 Feb 2024): Spanx founder Sara Blakely's $1 billion idea started with $5,000 in savings; she sold fax machines at the time",
+  "Wikipedia: Spanx (founded 2000 in Atlanta by Sara Blakely; Blackstone bought a majority stake in 2021 at a $1.2 billion valuation) and Sara Blakely (Forbes 2012: youngest self-made female billionaire)"
+ ],
+ "lines": [
+  {
+   "text": "She sold fax machines for a living, and had five thousand dollars in savings.",
+   "caps": "She sold *fax machines, | with *$5,000 saved."
+  },
+  {
+   "text": "Her name is Sara Blakely, and she had one strange idea.",
+   "caps": "Sara *Blakely | had one strange *idea."
+  },
+  {
+   "text": "She cut the feet off her pantyhose, to solve her own problem.",
+   "caps": "She *cut the feet off | her *pantyhose."
+  },
+  {
+   "text": "She spent two years building it, then launched Spanx in the year two thousand.",
+   "caps": "*Two years | building it, then *Spanx | in *2000."
+  },
+  {
+   "text": "Twelve years later, Forbes named her the youngest self-made female billionaire.",
+   "caps": "*Twelve years later, | *Forbes named her | a *billionaire."
+  },
+  {
+   "text": "In twenty twenty one, Blackstone bought a majority stake at a one point two billion dollar valuation.",
+   "caps": "In *2021, | Blackstone bought a *majority stake | at *$1.2 billion."
+  },
+  {
+   "text": "The lesson is not get rich quick. It took years, and it started with one real problem.",
+   "caps": "Not *get rich quick. | It took *years, | one real *problem."
+  },
+  {
+   "text": "Which founder should we cover next? Comment below, and subscribe for more real money stories.",
+   "caps": "Which *founder next? | *Comment below, | and *subscribe."
+  }
+ ]
+}
