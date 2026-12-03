@@ -473,7 +473,7 @@ For education only. Not medical advice.
 **Tags:** hypnic jerk, why do i jerk awake when falling asleep, sleep start, falling asleep twitch, sleep facts, body facts, did you know, science shorts
 **Hook:** "I am falling!" Sam yells, flat on his own bed. (loop: "...just yell what Sam did:" -> the quote)
 **Experiment:** tall-tale turn on a sleep/body topic (new kind angle: sleep); 47 s, 159 words; slot explore afternoon 16:00 IST.
-**Status:** QUEUED: goes public 3 Dec 2026 14:35 IST (https://youtu.be/9CWlIvQo05s), catch-up slot
+**Status:** PUBLIC 3 Dec 2026 14:35 IST (https://youtu.be/9CWlIvQo05s)
 
 ## 39 · `39-honey-never-spoils.mp4` · myth-or-fact (STANDARD turn; food-science kind; hook shape: "check your jar" imperative + myth; Top-3 (match): storybook 1.8 (unported) | lux-finance (fin only) | myth-or-fact 1 (ready, chosen))
 **Title:** Why Honey Never Goes Bad
