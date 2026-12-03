@@ -110,5 +110,5 @@ Comment hook: "Which subscription will you cancel first?"
 **Title:** How Costco Really Makes Money (Membership Fees)
 **Format:** premium lux-finance edu: count-ups $5.3B membership fees vs $10.4B operating income (FY2025, ended Aug 31 2025), compare card, "about half" (ratio computed from the two reported figures). Sources: Costco Q4/FY2025 results press release; Costco FY2025 annual report (10-K); Zacks.
 Top-3 (match): lux-finance (only allowed premium style for fin)
-**Status:** WAITING SLOT (see perf.csv)
+**Status:** SCHEDULED 2026-12-04 21:00 IST (https://www.youtube.com/watch?v=a1y58k7j80U), playlist Business Ideas
 Comment hook: "Which brand should we break down next?"
