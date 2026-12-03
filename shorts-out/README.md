@@ -488,4 +488,4 @@ For education only. Not medical advice.
 **Tags:** why honey never goes bad, does honey expire, honey shelf life, honey facts, food science, myth or fact, did you know, science shorts
 **Hook:** Check your honey jar: that expiry date is basically a myth!
 **Experiment:** explore afternoon 16:00 IST; 23 s, 90 words; the "3,000-year-old tomb honey" claim was dropped on purpose (sources disagree).
-**Status:** QUEUED: goes public 3 Dec 2026 16:00 IST (https://youtu.be/y4jFm0oaaTM)
+**Status:** PUBLIC 3 Dec 2026 16:00 IST (https://youtu.be/y4jFm0oaaTM)
