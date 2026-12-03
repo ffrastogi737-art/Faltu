@@ -1,0 +1,44 @@
+{
+ "title": "How Costco Really Makes Money",
+ "kind": "edu",
+ "theme": "business",
+ "voice": "chatterbox",
+ "tempo": 1.0,
+ "exaggeration": 0.55,
+ "lead": 0.2,
+ "gap": 0.3,
+ "outro": 0.9,
+ "music": "luxbeat",
+ "sources": [
+  "Costco Wholesale: Q4 and fiscal year 2025 operating results press release (membership fees $5.32B, operating income $10.38B, fiscal year ended Aug 31, 2025)",
+  "Costco Wholesale FY2025 annual report / Form 10-K (consolidated statement of income: membership fees $5,323M)",
+  "Zacks: Costco membership fees surge in 2025 (membership fees up 10.4% to $5.32B)",
+  "Ratio ~51% = membership fees / operating income, computed from the two reported figures"
+ ],
+ "lines": [
+  {
+   "text": "Costco's real product is not the food. It is the membership card.",
+   "emo": 0.7
+  },
+  {
+   "text": "Last fiscal year, Costco collected about five point three billion dollars in membership fees."
+  },
+  {
+   "text": "Its total operating income was about ten point four billion.",
+   "pause": 0.2
+  },
+  {
+   "text": "That means membership fees equal roughly half of its operating profit.",
+   "pause": 0.3
+  },
+  {
+   "text": "So the store can keep its markups low, because the fee does much of the heavy lifting."
+  },
+  {
+   "text": "The shelves bring you in. The card pays the bills."
+  },
+  {
+   "text": "Which brand should we break down next? Comment it below."
+  }
+ ]
+}
