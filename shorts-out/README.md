@@ -474,3 +474,18 @@ For education only. Not medical advice.
 **Hook:** "I am falling!" Sam yells, flat on his own bed. (loop: "...just yell what Sam did:" -> the quote)
 **Experiment:** tall-tale turn on a sleep/body topic (new kind angle: sleep); 47 s, 159 words; slot explore afternoon 16:00 IST.
 **Status:** QUEUED: goes public 3 Dec 2026 14:35 IST (https://youtu.be/9CWlIvQo05s), catch-up slot
+
+## 39 · `39-honey-never-spoils.mp4` · myth-or-fact (STANDARD turn; food-science kind; hook shape: "check your jar" imperative + myth; Top-3 (match): storybook 1.8 (unported) | lux-finance (fin only) | myth-or-fact 1 (ready, chosen))
+**Title:** Why Honey Never Goes Bad
+**Description:**
+```
+Think honey goes bad? Honey is one of the few foods that can stay good for years if you keep it sealed, and the reason is weird.
+Honey has very little water, so microbes dry out. It is also acidic, and bees add an enzyme that slowly makes a little hydrogen peroxide inside it. The catch: if water gets in, honey can ferment.
+Sources: Smithsonian Magazine (The Science Behind Honey's Eternal Shelf Life); Discover Magazine (Honey's eternal shelf life explained); National Honey Board (storage).
+For education only. Not medical advice.
+#shorts #honey #foodscience #didyouknow #facts #science
+```
+**Tags:** why honey never goes bad, does honey expire, honey shelf life, honey facts, food science, myth or fact, did you know, science shorts
+**Hook:** Check your honey jar: that expiry date is basically a myth!
+**Experiment:** explore afternoon 16:00 IST; 23 s, 90 words; the "3,000-year-old tomb honey" claim was dropped on purpose (sources disagree).
+**Status:** QUEUED: goes public 3 Dec 2026 16:00 IST (https://youtu.be/y4jFm0oaaTM)
