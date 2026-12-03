@@ -1,0 +1,690 @@
+{
+ "setting": {
+  "name": "room",
+  "o": {
+   "wall": "#2B3A67",
+   "motif": "#34457A",
+   "floor": "#4A3B35",
+   "ceiling": "#1C2545",
+   "signText": "BEDROOM"
+  }
+ },
+ "track": "TALL-TALE",
+ "music": "suspense",
+ "characters": {
+  "sam": {
+   "role": "Sam, tired office worker in pajamas",
+   "look": {
+    "body": "#5B8DEF",
+    "pattern": "stripes",
+    "patCol": "#F2F2F0",
+    "hat": "beanie",
+    "hatCol": "#E5484D",
+    "neck": "scarf",
+    "neckCol": "#F2C14E",
+    "extra": [
+     "mustache"
+    ]
+   }
+  },
+  "wife": {
+   "role": "Sam's wife in a bathrobe",
+   "look": {
+    "body": "#B58BD6",
+    "pattern": "check",
+    "patCol": "#F2E6D0",
+    "hat": "hood",
+    "hatCol": "#7A4A3A",
+    "neck": "scarf",
+    "neckCol": "#F2F2F0",
+    "extra": [
+     "glasses"
+    ]
+   }
+  },
+  "doc": {
+   "role": "sleep scientist",
+   "look": {
+    "body": "#F2F2F0",
+    "pattern": "coat",
+    "patCol": "#CFD8DC",
+    "hat": "bowler",
+    "hatCol": "#2F6F5E",
+    "neck": "tie",
+    "neckCol": "#2F6F5E",
+    "extra": [
+     "glasses"
+    ]
+   }
+  }
+ },
+ "shots": [
+  {
+   "line": 0,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#2B3A67",
+     "motif": "#34457A",
+     "floor": "#4A3B35",
+     "ceiling": "#1C2545",
+     "signText": "BEDROOM"
+    }
+   },
+   "light": "night",
+   "cam": "medium",
+   "move": "dolly-in",
+   "cast": [
+    {
+     "who": "sam",
+     "pos": [
+      -0.2,
+      -5.2
+     ],
+     "mood": "wide",
+     "action": "recoil",
+     "talk": true,
+     "fx": [
+      "sweat-fly"
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "clock",
+     "pos": [
+      1.6,
+      -8.8
+     ],
+     "hour": 11,
+     "min": 58,
+     "hang": 2.4
+    },
+    {
+     "kind": "model",
+     "model": "lantern",
+     "side": "right",
+     "h": 0.5
+    }
+   ],
+   "focus": "sam",
+   "cues": [
+    {
+     "word": "falling",
+     "type": "hit"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#2B3A67",
+     "motif": "#34457A",
+     "floor": "#4A3B35",
+     "ceiling": "#1C2545",
+     "signText": "BEDROOM"
+    }
+   },
+   "light": "night",
+   "cam": "two-shot",
+   "move": "orbit-left",
+   "cast": [
+    {
+     "who": "wife",
+     "pos": [
+      -0.4,
+      -5.2
+     ],
+     "mood": "tired",
+     "action": "facepalm",
+     "talk": true
+    },
+    {
+     "who": "sam",
+     "pos": [
+      0.4,
+      -5.2
+     ],
+     "mood": "worried",
+     "action": "cower"
+    }
+   ],
+   "props": []
+  },
+  {
+   "line": 2,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#2B3A67",
+     "motif": "#34457A",
+     "floor": "#4A3B35",
+     "ceiling": "#1C2545",
+     "signText": "BEDROOM"
+    }
+   },
+   "light": "night",
+   "cam": "medium",
+   "move": "push",
+   "cast": [
+    {
+     "who": "sam",
+     "pos": [
+      -0.2,
+      -5.2
+     ],
+     "mood": "tired",
+     "action": "stand",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "clock",
+     "pos": [
+      1.6,
+      -8.8
+     ],
+     "hour": 12,
+     "min": 5,
+     "hang": 2.4
+    },
+    {
+     "kind": "model",
+     "model": "lantern",
+     "side": "left",
+     "h": 0.5
+    }
+   ],
+   "focus": "sam",
+   "cues": [
+    {
+     "word": "jolts",
+     "type": "hit"
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#BFD8D2",
+     "motif": "#A9C7C0",
+     "floor": "#6E7F7C",
+     "ceiling": "#EEF4F2",
+     "signText": "SLEEP LAB"
+    }
+   },
+   "light": "day",
+   "cam": "medium",
+   "move": "dolly-in",
+   "cast": [
+    {
+     "who": "sam",
+     "pos": [
+      -0.2,
+      -5.2
+     ],
+     "mood": "worried",
+     "action": "worry",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "letter",
+     "label": "SLEEP",
+     "h": 0.4,
+     "anim": "bob",
+     "side": "right"
+    }
+   ],
+   "focus": "sam"
+  },
+  {
+   "line": 4,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#BFD8D2",
+     "motif": "#A9C7C0",
+     "floor": "#6E7F7C",
+     "ceiling": "#EEF4F2",
+     "signText": "SLEEP LAB"
+    }
+   },
+   "light": "day",
+   "cam": "medium",
+   "move": "push",
+   "cast": [
+    {
+     "who": "doc",
+     "pos": [
+      -0.2,
+      -5.2
+     ],
+     "mood": "happy",
+     "action": "stand",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "sign",
+     "pos": [
+      1.8,
+      -8.7
+     ],
+     "y": 1.6,
+     "lines": [
+      "60-70%",
+      "OF PEOPLE"
+     ]
+    }
+   ],
+   "focus": "doc"
+  },
+  {
+   "line": 5,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#BFD8D2",
+     "motif": "#A9C7C0",
+     "floor": "#6E7F7C",
+     "ceiling": "#EEF4F2",
+     "signText": "SLEEP LAB"
+    }
+   },
+   "light": "day",
+   "cam": "two-shot",
+   "move": "orbit-right",
+   "cast": [
+    {
+     "who": "sam",
+     "pos": [
+      -0.4,
+      -5.2
+     ],
+     "mood": "wide",
+     "action": "shock",
+     "talk": true
+    },
+    {
+     "who": "doc",
+     "pos": [
+      0.4,
+      -5.2
+     ],
+     "mood": "smug",
+     "action": "smug-stand"
+    }
+   ],
+   "props": [],
+   "cues": [
+    {
+     "word": "nobody",
+     "type": "scratch"
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#BFD8D2",
+     "motif": "#A9C7C0",
+     "floor": "#6E7F7C",
+     "ceiling": "#EEF4F2",
+     "signText": "SLEEP LAB"
+    }
+   },
+   "light": "spot",
+   "cam": "medium",
+   "move": "track-left",
+   "cast": [
+    {
+     "who": "doc",
+     "pos": [
+      -0.2,
+      -5.2
+     ],
+     "mood": "neutral",
+     "action": "point",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "lantern",
+     "side": "right",
+     "h": 0.5,
+     "anim": "sway"
+    }
+   ],
+   "focus": "doc"
+  },
+  {
+   "line": 7,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#2B3A67",
+     "motif": "#34457A",
+     "floor": "#4A3B35",
+     "ceiling": "#1C2545",
+     "signText": "BEDROOM"
+    }
+   },
+   "light": "night",
+   "cam": "medium",
+   "move": "dolly-in",
+   "cast": [
+    {
+     "who": "sam",
+     "pos": [
+      -0.2,
+      -5.2
+     ],
+     "mood": "wide",
+     "action": "recoil",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "lantern",
+     "side": "right",
+     "h": 0.5,
+     "anim": "sway"
+    }
+   ],
+   "focus": "sam",
+   "cues": [
+    {
+     "word": "falling",
+     "type": "thud",
+     "gain": 0.7
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#BFD8D2",
+     "motif": "#A9C7C0",
+     "floor": "#6E7F7C",
+     "ceiling": "#EEF4F2",
+     "signText": "SLEEP LAB"
+    }
+   },
+   "light": "day",
+   "cam": "medium",
+   "move": "dolly-out",
+   "cast": [
+    {
+     "who": "doc",
+     "pos": [
+      -0.2,
+      -5.2
+     ],
+     "mood": "sly",
+     "action": "stand",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "bottle",
+     "label": "TRUE?",
+     "side": "right",
+     "h": 0.5
+    },
+    {
+     "kind": "model",
+     "model": "bottle",
+     "label": "?",
+     "side": "left",
+     "h": 0.5
+    }
+   ],
+   "focus": "doc"
+  },
+  {
+   "line": 9,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#E8C9A0",
+     "motif": "#D9B47F",
+     "floor": "#8A5A3C",
+     "ceiling": "#F2E6D0",
+     "signText": "KITCHEN"
+    }
+   },
+   "light": "warm",
+   "cam": "two-shot",
+   "move": "orbit-left",
+   "cast": [
+    {
+     "who": "sam",
+     "pos": [
+      -0.4,
+      -5.2
+     ],
+     "mood": "worried",
+     "action": "stand",
+     "talk": true
+    },
+    {
+     "who": "doc",
+     "pos": [
+      0.4,
+      -5.2
+     ],
+     "mood": "neutral",
+     "action": "point",
+     "talk": true
+    }
+   ],
+   "props": []
+  },
+  {
+   "line": 10,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#E8C9A0",
+     "motif": "#D9B47F",
+     "floor": "#8A5A3C",
+     "ceiling": "#F2E6D0",
+     "signText": "KITCHEN"
+    }
+   },
+   "light": "warm",
+   "cam": "medium",
+   "move": "push",
+   "cast": [
+    {
+     "who": "sam",
+     "pos": [
+      -0.2,
+      -5.2
+     ],
+     "mood": "dizzy",
+     "action": "stand",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "bottle",
+     "label": "COFFEE",
+     "side": "right",
+     "h": 0.5,
+     "anim": "wobble"
+    },
+    {
+     "kind": "clock",
+     "pos": [
+      -1.6,
+      -8.7
+     ],
+     "hour": 9,
+     "min": 0,
+     "spin": true,
+     "hang": 2.5
+    }
+   ],
+   "focus": "sam",
+   "cues": [
+    {
+     "word": "coffee",
+     "type": "ding"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#BFD8D2",
+     "motif": "#A9C7C0",
+     "floor": "#6E7F7C",
+     "ceiling": "#EEF4F2",
+     "signText": "SLEEP LAB"
+    }
+   },
+   "light": "day",
+   "cam": "medium",
+   "move": "dolly-in",
+   "cast": [
+    {
+     "who": "doc",
+     "pos": [
+      -0.2,
+      -5.2
+     ],
+     "mood": "happy",
+     "action": "triumph",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "letter",
+     "label": "OK",
+     "h": 0.4,
+     "anim": "bob",
+     "side": "right"
+    }
+   ],
+   "focus": "doc",
+   "cues": [
+    {
+     "word": "harmless",
+     "type": "ding"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#2B3A67",
+     "motif": "#34457A",
+     "floor": "#4A3B35",
+     "ceiling": "#1C2545",
+     "signText": "BEDROOM"
+    }
+   },
+   "light": "dusk",
+   "cam": "medium",
+   "move": "crane-up",
+   "cast": [
+    {
+     "who": "sam",
+     "pos": [
+      -0.2,
+      -5.2
+     ],
+     "mood": "tired",
+     "action": "slump",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "lantern",
+     "side": "right",
+     "h": 0.5
+    },
+    {
+     "kind": "clock",
+     "pos": [
+      1.6,
+      -8.8
+     ],
+     "hour": 10,
+     "min": 30,
+     "hang": 2.4
+    }
+   ],
+   "focus": "sam"
+  },
+  {
+   "line": 13,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#2B3A67",
+     "motif": "#34457A",
+     "floor": "#4A3B35",
+     "ceiling": "#1C2545",
+     "signText": "BEDROOM"
+    }
+   },
+   "light": "night",
+   "cam": "two-shot",
+   "move": "orbit-right",
+   "cast": [
+    {
+     "who": "wife",
+     "pos": [
+      -0.4,
+      -5.2
+     ],
+     "mood": "sly",
+     "action": "point",
+     "talk": true
+    },
+    {
+     "who": "sam",
+     "pos": [
+      0.4,
+      -5.2
+     ],
+     "mood": "happy",
+     "action": "stand",
+     "talk": true
+    }
+   ],
+   "props": []
+  }
+ ]
+}

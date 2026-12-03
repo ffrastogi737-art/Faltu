@@ -460,3 +460,17 @@ Sources: Guinness World Records; Smithsonian Magazine; Cleveland Clinic; Mayo Cl
 **Hook:** One man hiccupped for sixty eight years straight.
 **Experiment:** record-number hook on a body topic with a person story; 27 s, 101 words; slot per slot.py (exploit night 20:00 IST).
 **Status:** SCHEDULED 2 Dec 2026 20:00 IST (https://youtu.be/dR0n8xhBgsI), Windsor upload private+publishAt 14:30Z
+
+## 38 · `38-hypnic-jerk.mp4` · tall-tale (TALL-TALE turn; body-science kind; 3D mini-movie: bedroom night / sleep lab / kitchen, letter, lantern, bottle models; hook shape: shouted quote in medias res; Top-3 (match): tall-tale 0 (only tall-tale on track))
+**Title:** Why You Jerk Awake As You Fall Asleep
+**Description:**
+```
+Ever jolt awake right as you fall asleep? That is a hypnic jerk, and roughly 6 to 7 in 10 people get them. Scientists still do not know for sure why: one idea is a brainstem misfire as muscles relax, another is a "falling" reflex that has never been proven. Stress, caffeine and too little sleep seem to make it more common, and for most people it is harmless. Sam and the scientist are dramatized characters.
+Sources: Sleep Foundation (Hypnic jerks); McGill Office for Science and Society (Hypnic jerks); NBC News / LiveScience on sleep twitches.
+For education only. Not medical advice.
+#shorts #sleep #bodyscience #didyouknow #facts #health
+```
+**Tags:** hypnic jerk, why do i jerk awake when falling asleep, sleep start, falling asleep twitch, sleep facts, body facts, did you know, science shorts
+**Hook:** "I am falling!" Sam yells, flat on his own bed. (loop: "...just yell what Sam did:" -> the quote)
+**Experiment:** tall-tale turn on a sleep/body topic (new kind angle: sleep); 47 s, 159 words; slot explore afternoon 16:00 IST.
+**Status:** UPLOADING

@@ -1,0 +1,78 @@
+{
+ "title": "Why You Jerk Awake As You Fall Asleep",
+ "lead": 0.15,
+ "outro": 0.15,
+ "gap": 0.3,
+ "music": "suspense",
+ "sources": [
+  "Sleep Foundation: Hypnic jerks (common, cause not known for sure, theories incl. brainstem misfire; stress, caffeine, sleep loss linked)",
+  "McGill Office for Science and Society: Hypnic jerks (sleep starts; about 60-70% of people; harmless, stress and caffeine may raise them)",
+  "NBC News / LiveScience: Why do we twitch when we're falling asleep (70% figure from Dr. William Kohler, falling-reflex theory unproven)",
+  "Dramatized: Sam and the scientist are fictional characters illustrating the cited facts; no outcome claims."
+ ],
+ "lines": [
+  {
+   "text": "\"I am falling!\" Sam yells, flat on his own bed.",
+   "emo": 0.95,
+   "pause": 0.5
+  },
+  {
+   "text": "\"Honey, you are lying on the mattress. Again.\" His wife sighs."
+  },
+  {
+   "text": "Every night, right as Sam drifts off, his whole body jolts like he missed a stair.",
+   "pause": 0.5
+  },
+  {
+   "text": "So he asks a sleep scientist: \"Am I broken?\"",
+   "emo": 0.85,
+   "pause": 0.4
+  },
+  {
+   "text": "\"No. Six or seven in ten people do this.\"",
+   "emo": 0.8,
+   "pause": 0.7
+  },
+  {
+   "text": "\"Then why does it happen?\" \"Honestly, nobody knows for sure.\"",
+   "pause": 0.6
+  },
+  {
+   "text": "One idea says your brainstem misfires as your muscles go limp.",
+   "pause": 0.5
+  },
+  {
+   "text": "An older idea says your brain thinks you are falling, and jerks to catch you.",
+   "pause": 0.5
+  },
+  {
+   "text": "It sounds great, but nobody has ever proven it.",
+   "pause": 0.5
+  },
+  {
+   "text": "\"What makes it worse?\" \"Stress, caffeine and too little sleep, studies suggest.\"",
+   "emo": 0.85
+  },
+  {
+   "text": "Sam looks down at his seventh coffee of the day.",
+   "pause": 0.6
+  },
+  {
+   "text": "\"The good news? For most people, it is harmless.\"",
+   "emo": 0.85,
+   "pause": 0.4
+  },
+  {
+   "text": "So Sam sets the cup down, and finally turns off the lamp.",
+   "pause": 0.7
+  },
+  {
+   "text": "So tonight, when you jolt awake at the edge of sleep, just yell what Sam did:",
+   "emo": 0.8,
+   "pause": 0.6
+  }
+ ],
+ "tempo": 1.03,
+ "exaggeration": 0.75,
+ "speed": 1.0
+}
