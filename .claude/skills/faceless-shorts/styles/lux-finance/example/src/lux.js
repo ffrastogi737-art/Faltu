@@ -196,7 +196,7 @@ export function makeStage(E, W, H) {
   });
   const heroHost = new THREE.Group(); scene.add(heroHost);
   const worldHost = new THREE.Group(), castHost = new THREE.Group(); scene.add(worldHost, castHost);
-  let world = null, worldKey = '', castKey = '', castObjs = [];
+  let world = null, worldKey = '', castKey = '', castObjs = [], propObjs = [];
   const LIGHTS = { dusk: { key: '#FFB070', I: 300, hemi: 0.22, hc: '#8A7AA8', fog: '#1B1424', fd: 0.018, exp: 1.0 }, night: { key: '#9DB4FF', I: 190, hemi: 0.2, hc: '#3A4A9A', fog: '#05070F', fd: 0.02, exp: 1.0 }, day: { key: '#FFF0D6', I: 300, hemi: 0.7, hc: '#9AA8C8', fog: '#222638', fd: 0.012, exp: 1.0 }, gold: { key: '#FFD9A0', I: 300, hemi: 0.25, hc: '#9A8458', fog: '#1A130A', fd: 0.016, exp: 1.0 }, office: { key: '#FFE2B0', I: 240, hemi: 0.25, hc: '#7A83B0', fog: '#0A0D18', fd: 0.012, exp: 1.0 } };
   let hero = null, cur = null, key_ = '', born = 0;
 
@@ -209,9 +209,9 @@ export function makeStage(E, W, H) {
       if (wk !== worldKey) { worldKey = wk; worldHost.clear(); world = null; if (sp.world) { world = buildSet(sp.world.type, sp.world.era); if (sp.world.cars === false) world.cars.forEach((c) => (c.visible = false)); worldHost.add(world.group); } sky.visible = false; }
       const ck = JSON.stringify([sp.cast, sp.props]);
       if (ck !== castKey) {
-        castKey = ck; castHost.clear(); castObjs = [];
+        castKey = ck; castHost.clear(); castObjs = []; propObjs = [];
         (sp.cast || []).forEach((c) => { const p = makePerson(c.look || {}); p.userData.spec = c; ['hold', 'lhold'].forEach((hk) => { if (c[hk]) { const pr = makeProp({ kind: c[hk] }); const hand = hk === 'hold' ? p.userData.hand : p.userData.lhand; if (c[hk] === 'lease') { pr.rotation.set(0.5, 0, 0); pr.position.set(0, -0.02, 0.12); pr.scale.setScalar(1.15); } else if (c[hk] === 'keys') { pr.position.set(0, -0.01, 0.04); } else if (c[hk] === 'briefcase') { pr.position.set(0, -0.2, 0); } hand.add(pr); } }); castHost.add(p); castObjs.push(p); });
-        (sp.props || []).forEach((pp) => { const o = makeProp(pp); o.position.set(...(pp.pos || [0, 0, 0])); if (pp.ry) o.rotation.y = pp.ry * Math.PI / 180; if (pp.s) o.scale.setScalar(pp.s); castHost.add(o); });
+        (sp.props || []).forEach((pp) => { const o = makeProp(pp); o.position.set(...(pp.pos || [0, 0, 0])); if (pp.ry) o.rotation.y = pp.ry * Math.PI / 180; if (pp.s) o.scale.setScalar(pp.s); castHost.add(o); propObjs.push({ o, spec: pp }); });
       }
       const k = JSON.stringify([sp.set, sp.hero]); if (k === key_) { return; } key_ = k; born = bornAt;
       const set = SETS[sp.set || 'vault'] || SETS.vault; back.material.map = gradTex(set.stops, set.glow); back.material.needsUpdate = true;
@@ -232,7 +232,17 @@ export function makeStage(E, W, H) {
       if (sp.world) {
         const L = LIGHTS[sp.light] || LIGHTS.dusk; world.update(t);
         key.color.set(L.key); key.intensity = L.I; key.angle = 0.9; key.position.set(-4.5, 8, 7); key.target.position.set(0, 0.8, -1.5); hemi.intensity = L.hemi; hemi.color.set(L.hc); scene.fog = new THREE.FogExp2(L.fog, L.fd); wlook = { exposure: L.exp };
-        castObjs.forEach((p) => { const c = p.userData.spec, a = c.at || [0, 0], b = c.to || a, e = eio(k), moving = !!c.to, x = a[0] + (b[0] - a[0]) * e, z = a[1] + (b[1] - a[1]) * e; p.position.set(x, c.y || 0, z); const face = c.face != null ? c.face * Math.PI / 180 : (moving ? Math.atan2(b[0] - a[0], b[1] - a[1]) : 0); p.rotation.y = face + (c.turn ? c.turn * eio(k) * Math.PI / 180 : 0); if (c.s) p.scale.setScalar(c.s); p.userData.pose(c.pose || (moving && k > 0 && k < 1 ? 'walk' : 'stand'), t + (c.phase || 0), k); });
+        const rmp = (a, b, k0) => clamp((k - a) / (b - a));
+        propObjs.forEach(({ o, spec }) => {
+          const e = eio(k), u = o.userData;
+          if (spec.move) { const a = spec.pos || [0, 0, 0], b = spec.move; o.position.set(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e + Math.sin(e * Math.PI) * (spec.arc || 0), a[2] + (b[2] - a[2]) * e); }
+          if (u.hinge) {
+            const open = spec.door === 'open' ? eio(rmp(0.1, 0.4)) : spec.door === 'close' ? 1 - eio(rmp(0.2, 0.5)) : spec.door === 'ajar' ? 1 : 0; u.hinge.rotation.y = -1.25 * open; u.inside.visible = open > 0.05;
+            const lv = spec.light === 'on' ? eio(rmp(0.08, 0.35)) : spec.light === 'off' ? 1 - eio(rmp(0.25, 0.6)) : spec.light === false ? 0 : 1;
+            u.winMat.color.set('#2A2A30').lerp(new THREE.Color('#FFD18A'), lv); if (u.signMat) u.signMat.color.set('#555555').lerp(new THREE.Color('#FFFFFF'), lv); if (u.pl) u.pl.intensity = 7 * lv; u.inside.material.color.set('#2A2A30').lerp(new THREE.Color('#FFC57A'), lv);
+          }
+        });
+        castObjs.forEach((p) => { const c = p.userData.spec, a = c.at || [0, 0], b = c.to || a, e = eio(k), moving = !!c.to, x = a[0] + (b[0] - a[0]) * e, z = a[1] + (b[1] - a[1]) * e; p.visible = !(c.hideAtEnd && k > 0.96) && !(c.showAt != null && k < c.showAt); p.position.set(x, c.y || 0, z); const face = c.face != null ? c.face * Math.PI / 180 : (moving ? Math.atan2(b[0] - a[0], b[1] - a[1]) : 0); p.rotation.y = face + (c.turn ? c.turn * eio(k) * Math.PI / 180 : 0); if (c.s) p.scale.setScalar(c.s); p.userData.pose(c.pose || (moving && k > 0 && k < 1 ? 'walk' : 'stand'), t + (c.phase || 0), k); });
       } else scene.fog = null;
       // camera: slow moves only
       const mv = sp.cam || 'push', z0 = 10.4;

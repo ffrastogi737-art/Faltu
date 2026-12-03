@@ -36,28 +36,30 @@ export function when(spec, sc, dflt = 0) {
   const m = String(spec).match(/^(\d+):(.+)$/); return m ? Wd(m[2], +m[1]) : Wd(spec, sc.line);
 }
 
+/** story layout: a clean dark glass panel above the 3D window (numbers and quotes live here, never over a person or a prop) */
+export function drawPanel(t, sc) { const a = eo(seg(t, sc.t0, sc.t0 + 0.4)); ctx.save(); ctx.globalAlpha *= a; rr(70, 275, 940, 270, 44); ctx.fillStyle = 'rgba(6,8,16,0.94)'; ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 40; ctx.fill(); ctx.shadowBlur = 0; const s = ctx.createLinearGradient(70, 275, 1010, 545); s.addColorStop(0, 'rgba(243,217,139,0.8)'); s.addColorStop(0.5, 'rgba(212,175,55,0.2)'); s.addColorStop(1, 'rgba(243,217,139,0.6)'); ctx.strokeStyle = s; ctx.lineWidth = 2.5; ctx.stroke(); ctx.restore(); }
 /** soft dark scrim behind text so busy sets (skyline) never hurt legibility */
 export function scrim(y, h = 560, a = 0.5) { const g = ctx.createLinearGradient(0, y - h / 2, 0, y + h / 2); g.addColorStop(0, 'rgba(3,4,10,0)'); g.addColorStop(0.5, `rgba(3,4,10,${a})`); g.addColorStop(1, 'rgba(3,4,10,0)'); ctx.save(); ctx.fillStyle = g; ctx.fillRect(0, y - h / 2, 1080, h); ctx.restore(); }
 // ---------- scene UI kinds: fn(u, sc, t) with t = film time ----------
 const KINDS = {
   /** big serif statement, lines appear one after another; u.lines [..], u.at, u.size, u.y, u.color */
   quote(u, sc, t) {
-    scrim(u.y ?? 700, 520, 0.42); const lines = u.lines, size = u.size || 112, y0 = (u.y ?? 700) - (lines.length - 1) * size * 0.58, t0 = when(u.at, sc, 0.05);
+    const W_ = sc.window; if (!W_) scrim(u.y ?? 700, 520, 0.42); const lines = u.lines, size = W_ ? (u.size || 78) : (u.size || 112), y0 = (W_ ? 410 : (u.y ?? 700)) - (lines.length - 1) * size * 0.58, t0 = when(u.at, sc, 0.05);
     lines.forEach((ln, i) => {
       const a = seg(t, t0 + i * (u.stag ?? 0.32), t0 + i * (u.stag ?? 0.32) + 0.55), e = eo(a); if (a <= 0) return;
       const hot = (u.hot || []).includes(i), y = y0 + i * size * 1.16 + (1 - e) * 26;
       ctx.save(); ctx.globalAlpha *= e; text(ln, 540, y, { size, weight: 800, family: SERIF, fill: hot ? goldFill(0, y - size / 2, 0, y + size / 2) : IV, shadow: hot ? GLOW : SOFT, maxW: 940, italic: !!u.italic }); ctx.restore();
     });
-    if (u.rule !== false) rule(540, y0 + lines.length * size * 1.16 - size * 0.25, 360 * eo(seg(t, t0 + 0.4, t0 + 1.1)), 1);
+    if (u.rule !== false && !W_) rule(540, y0 + lines.length * size * 1.16 - size * 0.25, 360 * eo(seg(t, t0 + 0.4, t0 + 1.1)), 1);
   },
   /** count-up number: u.label, u.from, u.to, u.prefix/suffix/dec, u.at, u.dur, u.note, u.color, u.y */
   count(u, sc, t) {
-    const y = u.y ?? 1010, t0 = when(u.at, sc, 0.2), dur = u.dur ?? 1.6, k = eoq(seg(t, t0, t0 + dur)), v = lerp(u.from ?? 0, u.to, k), a = eo(seg(t, sc.t0 + 0.05, sc.t0 + 0.55));
-    scrim(y, 460, 0.55); ctx.save(); ctx.globalAlpha *= a;
-    if (u.label) { text(u.label.toUpperCase(), 540, y - 168, { size: 34, weight: 800, ls: 7, fill: G2 }); rule(540, y - 126, 520); }
+    const W2 = sc.window, y = W2 ? 440 : (u.y ?? 1010), t0 = when(u.at, sc, 0.2), dur = u.dur ?? 1.6, k = eoq(seg(t, t0, t0 + dur)), v = lerp(u.from ?? 0, u.to, k), a = eo(seg(t, sc.t0 + 0.05, sc.t0 + 0.55));
+    if (!W2) scrim(y, 460, 0.55); ctx.save(); ctx.globalAlpha *= a;
+    if (u.label) { text(u.label.toUpperCase(), 540, W2 ? y - 100 : y - 168, { size: W2 ? 30 : 34, weight: 800, ls: 7, fill: G2 }); if (!W2) rule(540, y - 126, 520); }
     const [c0, c1, c2] = tone(u.color), g = ctx.createLinearGradient(0, y - 110, 0, y + 110); g.addColorStop(0, c0); g.addColorStop(0.5, c1); g.addColorStop(1, c2);
-    text(fmt(v, u), 540, y + (1 - a) * 20, { size: u.size || 214, weight: 800, family: SERIF, fill: g, shadow: GLOW, maxW: 940 });
-    if (u.note) text(u.note, 540, y + 150, { size: 40, weight: 600, fill: MUTE, ls: 1, maxW: 900 });
+    text(fmt(v, u), 540, y + (1 - a) * 20, { size: W2 ? (u.size && u.size < 150 ? u.size : 130) : (u.size || 214), weight: 800, family: SERIF, fill: g, shadow: GLOW, maxW: 860 });
+    if (u.note) text(u.note, 540, y + (W2 ? 92 : 150), { size: 40, weight: 600, fill: MUTE, ls: 1, maxW: 900 });
     if (u.note2) text(u.note2, 540, y + 208, { size: 34, weight: 500, fill: 'rgba(246,240,223,0.45)', ls: 1, maxW: 900 });
     ctx.restore();
   },

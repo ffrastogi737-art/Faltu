@@ -1,5 +1,6 @@
 {
  "mode": "edu",
+ "layout": "window",
  "loop": true,
  "scenes": [
   {
@@ -12,39 +13,55 @@
    },
    "camPath": {
     "from": [
-     6.5,
-     2.3,
-     11.8
+     2.6,
+     1.75,
+     12.8
     ],
     "to": [
-     1.4,
+     0.4,
      1.65,
-     10.2
+     10.8
     ],
     "look": [
      0,
-     1.5,
+     1.05,
      -2
     ],
     "lookTo": [
      0,
-     1.6,
-     -1.2
-    ]
+     1.05,
+     -2
+    ],
+    "fov": 30
    },
+   "props": [
+    {
+     "kind": "shop",
+     "text": "VARIETY STORE",
+     "w": 3.4,
+     "h": 3.8,
+     "pos": [
+      0,
+      0,
+      -3.2
+     ],
+     "door": "ajar"
+    }
+   ],
    "cast": [
     {
      "look": {
       "suit": "#1B2542",
-      "shirt": "#EDE6D3"
+      "shirt": "#EDE6D3",
+      "hair": "#2A1D14"
      },
      "at": [
-      -3.2,
-      0.4
+      -2.0,
+      0.9
      ],
      "to": [
-      0.4,
-      0.4
+      0.1,
+      0.9
      ],
      "hold": "briefcase"
     }
@@ -57,12 +74,11 @@
       "then lost it over",
       "one missing line."
      ],
-     "size": 74,
-     "y": 560,
+     "size": 66,
      "hot": [
       2
      ],
-     "stag": 0.5
+     "stag": 0.45
     }
    ]
   },
@@ -77,25 +93,26 @@
    },
    "camPath": {
     "from": [
-     2.6,
-     1.7,
-     11.8
+     -1.8,
+     1.8,
+     12.2
     ],
     "to": [
-     -0.8,
-     1.9,
-     10.2
+     1.0,
+     1.7,
+     10.4
     ],
     "look": [
-     0.6,
-     1.5,
+     0,
+     1.05,
      -2
     ],
     "lookTo": [
      0,
-     1.6,
+     1.05,
      -2
-    ]
+    ],
+    "fov": 30
    },
    "props": [
     {
@@ -104,43 +121,61 @@
      "w": 3.4,
      "h": 3.8,
      "pos": [
-      0.2,
+      0,
       0,
       -3.2
-     ]
+     ],
+     "door": "open",
+     "light": "on"
     }
    ],
    "cast": [
     {
      "look": {
       "suit": "#1B2542",
-      "shirt": "#EDE6D3"
+      "shirt": "#EDE6D3",
+      "hair": "#2A1D14"
      },
      "at": [
-      1.5,
-      0.3
+      -1.4,
+      0.9
+     ],
+     "to": [
+      0.85,
+      -0.9
+     ],
+     "hold": "keys"
+    },
+    {
+     "look": {
+      "suit": "#2F4A44",
+      "shirt": "#CFC7B4",
+      "female": true,
+      "hair": "#3A2A1C",
+      "accent": false
+     },
+     "at": [
+      -1.9,
+      1.0
      ],
      "to": [
       1.1,
-      0.5
+      -1.3
      ],
-     "face": -25,
-     "pose": "point"
+     "hideAtEnd": true,
+     "phase": 1.1
     }
    ],
    "ui": [
     {
      "kind": "count",
-     "label": "Newport, Arkansas \u00b7 1945",
-     "to": 1945,
+     "label": "Newport, Arkansas",
      "from": 1935,
+     "to": 1945,
      "dur": 1.4,
      "at": "1945,",
-     "size": 150,
-     "y": 1130,
-     "color": "gold",
-     "note2": "",
-     "group": false
+     "group": false,
+     "color": "gold"
     }
    ]
   },
@@ -153,35 +188,42 @@
    },
    "camPath": {
     "from": [
-     1.9,
+     2.0,
      1.65,
-     5.2
+     5.6
     ],
     "to": [
-     1.2,
+     1.0,
      1.6,
-     4.3
+     4.4
     ],
     "look": [
      0,
-     1.2,
+     1.15,
      -3
     ],
     "lookTo": [
      -0.1,
-     1.2,
+     1.15,
      -3
-    ]
+    ],
+    "fov": 30
    },
    "props": [
     {
      "kind": "coins",
      "n": 3,
      "pos": [
-      0.4,
+      -0.35,
       0.84,
-      -2.5
+      -2.8
      ],
+     "move": [
+      0.55,
+      0.84,
+      -2.1
+     ],
+     "arc": 0.2,
      "s": 0.8
     }
    ],
@@ -189,14 +231,15 @@
     {
      "look": {
       "suit": "#1B2542",
-      "shirt": "#EDE6D3"
+      "shirt": "#EDE6D3",
+      "hair": "#2A1D14"
      },
      "at": [
       1.0,
       -1.9
      ],
      "face": 180,
-     "pose": "talk"
+     "pose": "reach"
     },
     {
      "look": {
@@ -221,8 +264,6 @@
      "prefix": "$",
      "dur": 1.6,
      "at": "twenty",
-     "size": 150,
-     "y": 1130,
      "note": "mostly a family loan"
     }
    ]
@@ -238,25 +279,26 @@
    },
    "camPath": {
     "from": [
-     -4.5,
-     1.6,
-     11.8
+     -2.2,
+     1.7,
+     12.6
     ],
     "to": [
-     3.2,
      1.6,
-     10.2
+     1.7,
+     10.4
     ],
     "look": [
-     -1.5,
-     1.5,
+     0,
+     1.05,
      -2
     ],
     "lookTo": [
-     1.5,
-     1.6,
+     0,
+     1.05,
      -2
-    ]
+    ],
+    "fov": 30
    },
    "props": [
     {
@@ -265,47 +307,115 @@
      "w": 3.4,
      "h": 3.8,
      "pos": [
-      0.2,
       0,
-      -3.4
+      0,
+      -3.2
+     ],
+     "door": "open"
+    },
+    {
+     "kind": "crate",
+     "pos": [
+      -1.6,
+      0,
+      0.2
      ]
+    },
+    {
+     "kind": "crate",
+     "pos": [
+      -1.2,
+      0,
+      0.25
+     ],
+     "s": 0.9
     }
    ],
    "cast": [
     {
      "look": {
       "suit": "#1B2542",
-      "shirt": "#EDE6D3"
+      "shirt": "#EDE6D3",
+      "hair": "#2A1D14"
      },
      "at": [
-      -1.4,
-      0.6
+      -0.7,
+      0.4
      ],
-     "to": [
-      0.8,
-      0.6
-     ],
-     "hold": "briefcase"
+     "face": -20,
+     "pose": "work"
     },
     {
      "look": {
-      "suit": "#4A2F3A",
-      "shirt": "#EDE6D3",
-      "female": true,
-      "hair": "#3A2A1C"
+      "suit": "#3A3345",
+      "shirt": "#CFC7B4",
+      "female": false,
+      "hair": "#1A130E",
+      "accent": false
      },
      "at": [
-      2.4,
+      -2.2,
       0.9
      ],
      "to": [
-      1.4,
-      0.9
+      1.1,
+      -1.3
      ],
-     "face": -90
+     "hideAtEnd": true
+    },
+    {
+     "look": {
+      "suit": "#40362E",
+      "shirt": "#CFC7B4",
+      "female": true,
+      "hair": "#0E0E10",
+      "accent": false
+     },
+     "at": [
+      2.4,
+      1.1
+     ],
+     "to": [
+      1.1,
+      -1.3
+     ],
+     "hideAtEnd": true,
+     "phase": 2.0
+    },
+    {
+     "look": {
+      "suit": "#23262F",
+      "shirt": "#CFC7B4",
+      "female": false,
+      "hair": "#1A130E",
+      "accent": false
+     },
+     "at": [
+      -3.0,
+      1.2
+     ],
+     "to": [
+      1.1,
+      -1.3
+     ],
+     "hideAtEnd": true,
+     "phase": 0.6
     }
    ],
-   "ui": []
+   "ui": [
+    {
+     "kind": "quote",
+     "lines": [
+      "The store",
+      "thrived."
+     ],
+     "size": 84,
+     "hot": [
+      1
+     ],
+     "stag": 0.5
+    }
+   ]
   },
   {
    "line": 4,
@@ -316,25 +426,26 @@
    },
    "camPath": {
     "from": [
-     0.4,
-     2.35,
+     0.9,
+     1.95,
      -0.2
     ],
     "to": [
-     0.2,
-     1.95,
-     -1.0
+     -0.3,
+     1.65,
+     -0.8
     ],
     "look": [
      0,
-     0.8,
-     -2.3
+     0.85,
+     -2.1
     ],
     "lookTo": [
      0,
-     0.82,
-     -2.2
-    ]
+     0.85,
+     -2.1
+    ],
+    "fov": 30
    },
    "props": [
     {
@@ -345,20 +456,21 @@
       -2.15
      ],
      "ry": 6,
-     "s": 3.2
+     "s": 2.4
     }
    ],
    "cast": [
     {
      "look": {
       "suit": "#1B2542",
-      "shirt": "#EDE6D3"
+      "shirt": "#EDE6D3",
+      "hair": "#2A1D14"
      },
      "at": [
-      0.9,
-      -3.2
+      1.1,
+      -3.4
      ],
-     "face": 20,
+     "face": -12,
      "pose": "think"
     }
    ],
@@ -369,8 +481,7 @@
       "NO RENEWAL",
       "CLAUSE"
      ],
-     "size": 96,
-     "y": 560,
+     "size": 84,
      "hot": [
       1
      ],
@@ -390,25 +501,26 @@
    },
    "camPath": {
     "from": [
-     0.6,
-     1.5,
-     11.8
+     1.6,
+     1.7,
+     10.4
     ],
     "to": [
+     -0.4,
      1.8,
-     1.9,
-     10.2
+     12.6
     ],
     "look": [
      0,
-     1.5,
-     -1
+     1.05,
+     -2
     ],
     "lookTo": [
      0,
-     1.6,
+     1.05,
      -2
-    ]
+    ],
+    "fov": 30
    },
    "props": [
     {
@@ -417,24 +529,29 @@
      "w": 3.4,
      "h": 3.8,
      "pos": [
-      0.2,
       0,
-      -3.4
+      0,
+      -3.2
      ],
-     "lit": false
+     "door": "close",
+     "light": "off"
     }
    ],
    "cast": [
     {
      "look": {
       "suit": "#1B2542",
-      "shirt": "#EDE6D3"
+      "shirt": "#EDE6D3",
+      "hair": "#2A1D14"
      },
      "at": [
-      -0.5,
-      0.2
+      -0.2,
+      0.6
      ],
-     "face": 15,
+     "to": [
+      -2.2,
+      0.9
+     ],
      "pose": "sad",
      "hold": "keys"
     },
@@ -442,17 +559,31 @@
      "look": {
       "suit": "#33302C",
       "shirt": "#D8D0BC",
-      "hair": "#8E8E92"
+      "hair": "#8E8E92",
+      "hat": "#33302C"
      },
      "at": [
-      1.1,
-      0.2
+      1.2,
+      0.6
      ],
-     "face": -40,
+     "face": -45,
      "pose": "point"
     }
    ],
-   "ui": []
+   "ui": [
+    {
+     "kind": "quote",
+     "lines": [
+      "The lease ended.",
+      "The store was gone."
+     ],
+     "size": 66,
+     "hot": [
+      1
+     ],
+     "stag": 0.5
+    }
+   ]
   },
   {
    "line": 6,
@@ -465,25 +596,26 @@
    },
    "camPath": {
     "from": [
-     -1.2,
-     1.4,
-     11.8
+     -2.0,
+     1.7,
+     12.4
     ],
     "to": [
-     1.4,
-     2.0,
+     1.2,
+     1.8,
      10.2
     ],
     "look": [
      0,
-     1.5,
-     -3
+     1.05,
+     -2
     ],
     "lookTo": [
      0,
-     1.6,
-     -3
-    ]
+     1.05,
+     -2
+    ],
+    "fov": 30
    },
    "props": [
     {
@@ -494,40 +626,61 @@
      "pos": [
       0,
       0,
-      -3.4
+      -3.2
      ],
-     "awning": "#1F4D3A"
+     "awning": "#1F4D3A",
+     "door": "open",
+     "light": "on"
     }
    ],
    "cast": [
     {
      "look": {
       "suit": "#1B2542",
-      "shirt": "#EDE6D3"
+      "shirt": "#EDE6D3",
+      "hair": "#2A1D14"
      },
      "at": [
       -1.5,
-      0.8
+      0.9
      ],
      "to": [
-      0.9,
-      0.8
+      1.05,
+      -1.0
      ],
-     "hold": "briefcase"
+     "hold": "briefcase",
+     "hideAtEnd": true
+    },
+    {
+     "look": {
+      "suit": "#2F4A44",
+      "shirt": "#CFC7B4",
+      "female": true,
+      "hair": "#3A2A1C",
+      "accent": false
+     },
+     "at": [
+      2.4,
+      1.0
+     ],
+     "to": [
+      1.2,
+      -1.3
+     ],
+     "hideAtEnd": true,
+     "phase": 0.8
     }
    ],
    "ui": [
     {
      "kind": "count",
      "label": "Bentonville",
-     "to": 1950,
      "from": 1940,
+     "to": 1950,
      "dur": 1.4,
      "at": "in",
-     "size": 150,
-     "y": 1130,
-     "color": "gold",
-     "group": false
+     "group": false,
+     "color": "gold"
     }
    ]
   },
@@ -542,79 +695,122 @@
    },
    "camPath": {
     "from": [
-     3.5,
-     1.6,
-     11.8
+     3.0,
+     1.9,
+     14
     ],
     "to": [
-     -1.6,
-     2.2,
-     10.2
+     -1.4,
+     2.1,
+     11.5
     ],
     "look": [
      0,
-     1.5,
-     -3
+     1.05,
+     -2
     ],
     "lookTo": [
      0,
-     1.6,
-     -3
-    ]
+     1.05,
+     -2
+    ],
+    "fov": 30
    },
    "props": [
     {
      "kind": "shop",
      "text": "WAL-MART DISCOUNT CITY",
      "w": 5.2,
-     "h": 3.8,
+     "h": 4.2,
      "pos": [
       0,
       0,
-      -3.8
+      -3.2
      ],
-     "awning": "#26324F"
+     "awning": "#26324F",
+     "door": "open"
     }
    ],
    "cast": [
     {
      "look": {
       "suit": "#1B2542",
-      "shirt": "#EDE6D3"
+      "shirt": "#EDE6D3",
+      "hair": "#2A1D14"
      },
      "at": [
-      -0.8,
+      -1.0,
       0.9
      ],
      "pose": "cheer"
     },
     {
      "look": {
-      "suit": "#4A2F3A",
-      "shirt": "#EDE6D3",
+      "suit": "#3A3345",
+      "shirt": "#CFC7B4",
       "female": true,
-      "hair": "#3A2A1C"
+      "hair": "#1A130E",
+      "accent": false
      },
      "at": [
-      0.9,
-      0.9
+      -2.6,
+      1.2
      ],
-     "pose": "cheer",
-     "phase": 1.3
+     "to": [
+      1.4,
+      -1.4
+     ],
+     "hideAtEnd": true
+    },
+    {
+     "look": {
+      "suit": "#40362E",
+      "shirt": "#CFC7B4",
+      "female": false,
+      "hair": "#0E0E10",
+      "accent": false
+     },
+     "at": [
+      2.6,
+      1.3
+     ],
+     "to": [
+      1.4,
+      -1.4
+     ],
+     "hideAtEnd": true,
+     "phase": 1.4
+    },
+    {
+     "look": {
+      "suit": "#23262F",
+      "shirt": "#CFC7B4",
+      "female": true,
+      "hair": "#1A130E",
+      "accent": false
+     },
+     "at": [
+      -3.4,
+      1.1
+     ],
+     "to": [
+      1.4,
+      -1.4
+     ],
+     "hideAtEnd": true,
+     "phase": 0.7
     }
    ],
    "ui": [
     {
      "kind": "count",
      "label": "Rogers, Arkansas",
-     "to": 1962,
      "from": 1950,
+     "to": 1962,
      "dur": 1.6,
      "at": "in",
-     "size": 150,
-     "y": 1130,
-     "color": "gold",
-     "group": false
+     "group": false,
+     "color": "gold"
     }
    ]
   },
@@ -629,25 +825,25 @@
    "camPath": {
     "from": [
      0,
-     1.4,
-     10.2
+     1.6,
+     11
     ],
     "to": [
      0,
-     6.5,
-     14.2
+     5.5,
+     15
     ],
     "look": [
      0,
-     3,
-     -8
+     2.2,
+     -6
     ],
     "lookTo": [
      0,
-     7.5,
-     -10
+     6.5,
+     -9
     ],
-    "fov": 38
+    "fov": 36
    },
    "cast": [],
    "ui": [
@@ -657,8 +853,7 @@
       "From one store",
       "to a giant."
      ],
-     "size": 84,
-     "y": 600,
+     "size": 78,
      "hot": [
       1
      ],
@@ -676,25 +871,26 @@
    },
    "camPath": {
     "from": [
-     0.6,
-     2.1,
-     1.2
+     1.3,
+     2.0,
+     1.0
     ],
     "to": [
-     0.2,
+     -0.5,
      1.9,
-     0.4
+     0.5
     ],
     "look": [
      0,
-     0.8,
+     0.9,
      -2.3
     ],
     "lookTo": [
      0,
      0.9,
      -2.3
-    ]
+    ],
+    "fov": 30
    },
    "props": [
     {
@@ -705,13 +901,13 @@
       -2.15
      ],
      "ry": 6,
-     "s": 3.2
+     "s": 2.4
     },
     {
      "kind": "coins",
      "n": 3,
      "pos": [
-      -0.7,
+      -0.8,
       0.84,
       -2.3
      ],
@@ -726,8 +922,7 @@
       "Always read",
       "the lease."
      ],
-     "size": 100,
-     "y": 580,
+     "size": 88,
      "hot": [
       1
      ],

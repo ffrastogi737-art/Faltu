@@ -3,12 +3,13 @@ import { W, H, setCtx, ctx, clamp, seg } from './core/lib.js';
 import { T, loadTiming, L as Lstart } from './core/timing.js';
 import { makeEngine, RES, AA } from './core/engine.js';
 import { makeStage } from './lux.js';
-import { drawScene, drawChrome, drawCounter, drawHook, buildCaptions, drawCaption, captionList, when } from './ui.js';
+import { drawPanel, drawScene, drawChrome, drawCounter, drawHook, buildCaptions, drawCaption, captionList, when } from './ui.js';
 
 const cv = document.getElementById('cv'), GL = document.getElementById('gl');
 setCtx(cv.getContext('2d'));
 const OP = (window.OP = { ready: false });
-let stage, scenes = [], script, plan, firstFrame = null, inFirst = false;
+let stage, scenes = [], script, plan, firstFrame = null, inFirst = false, windowed = false;
+const WIN = { y: 560, h: 1180 };       // layout 'window' (story videos): panel above, 3D window below, nothing overlaps a person or a prop
 const LOOP_FADE = 0.5;
 
 function render(t) {
@@ -16,10 +17,11 @@ function render(t) {
   let i = scenes.length - 1; while (i > 0 && scenes[i].t0 > t) i--;
   const sc = scenes[i], lt = t - sc.t0, k = clamp(lt / Math.max(0.01, sc.t1 - sc.t0));
   stage.show(sc, sc.born); stage.update(lt, k, t, { exposure: sc.exposure, g: t / T.dur });
-  ctx.drawImage(GL, 0, 0, W, H);
+  if (windowed) { ctx.fillStyle = '#05070D'; ctx.fillRect(0, 0, W, H); ctx.drawImage(GL, 0, WIN.y, W, WIN.h); const fg = ctx.createLinearGradient(0, WIN.y + WIN.h - 120, 0, WIN.y + WIN.h + 40); fg.addColorStop(0, 'rgba(5,7,13,0)'); fg.addColorStop(1, 'rgba(5,7,13,1)'); ctx.fillStyle = fg; ctx.fillRect(0, WIN.y + WIN.h - 120, W, 160); } else ctx.drawImage(GL, 0, 0, W, H);
   // hero-linked labels (3D coin-column chart values, projected to the screen)
   const hero = stage.hero();
   if (hero && hero.labels && sc.hero.labels) sc.hero.labels.forEach((lb, j) => { const tp = hero.tops && hero.tops[j]; if (!tp) return; const a = seg(t, sc.t0 + (sc.hero.at || 0.3) + j * 0.3 + 0.9, sc.t0 + (sc.hero.at || 0.3) + j * 0.3 + 1.5); if (a <= 0) return; const [x, y] = stage.project(tp.clone().setY(tp.y + 0.35)); ctx.save(); ctx.globalAlpha = a; ctx.font = '800 46px Playfair, serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#F3D98B'; ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 16; ctx.fillText(lb, x, y); ctx.restore(); });
+  if (windowed && sc.ui && sc.ui.length) drawPanel(t, sc);
   drawScene(sc, t);
   drawChrome(t, T.dur);
   if (plan.counter) drawCounter(t, { ...plan.counter, from: plan.counter.from ?? Lstart(plan.counter.line || 1) - 0.2 }, T.dur);
@@ -44,10 +46,10 @@ function draw(t) {
     script = await (await fetch('script.json', { cache: 'no-store' })).json(); plan = await (await fetch('scenes.json', { cache: 'no-store' })).json();
     await loadTiming();
     buildCaptions(script, !plan.noCaptions);
-    GL.width = Math.round(1080 * RES); GL.height = Math.round(1920 * RES);
+    windowed = plan.layout === 'window'; GL.width = Math.round(1080 * RES); GL.height = Math.round((windowed ? WIN.h : 1920) * RES);
     const E = makeEngine(GL, { w: GL.width, h: GL.height, samples: AA });
     stage = makeStage(E, GL.width, GL.height);
-    scenes = plan.scenes.map((s) => ({ ...s, t0: s.time != null ? s.time : Lstart(s.line) }));
+    scenes = plan.scenes.map((s) => ({ ...s, window: windowed, t0: s.time != null ? s.time : Lstart(s.line) }));
     scenes.sort((a, b) => a.t0 - b.t0); scenes.forEach((s, i) => { s.t1 = i < scenes.length - 1 ? scenes[i + 1].t0 : T.dur; });
     scenes[0].t0 = 0; scenes.forEach((s, i) => { const key = (x) => JSON.stringify([x.set, x.hero]); s.born = i && key(scenes[i - 1]) === key(s) ? scenes[i - 1].born : s.t0; });
     OP.duration = () => T.dur; OP.draw = draw; OP.script = script;
