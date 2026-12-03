@@ -1,0 +1,29 @@
+{
+  "title": "He Lost His Store Over One Lease Clause. Then Came Walmart",
+  "kind": "fin-founder",
+  "voice": "chatterbox",
+  "tempo": 1.0,
+  "exaggeration": 0.5,
+  "lead": 0.3,
+  "gap": 0.22,
+  "outro": 1.0,
+  "music": "luxbeat",
+  "sources": [
+    "Walmart corporate history, corporate.walmart.com/about/history (Walton's 5&10 opened in Bentonville, Arkansas, 1950; the first Walmart opened in Rogers, Arkansas, on July 2, 1962)",
+    "Harvard Business School Working Knowledge, 'Sam Walton: Great from the Start' (1945 Newport variety store, lease without a renewal clause, store lost)",
+    "Wikipedia, Sam Walton (bought the Newport Ben Franklin franchise in 1945 for $25,000, financed largely by a loan from his father-in-law; the lease had no renewal option and the landlord did not renew it; he moved to Bentonville in 1950)",
+    "Encyclopedia of Arkansas, 'This Day in Arkansas History: July 2, 1962' (first Walmart, Rogers)"
+  ],
+  "lines": [
+    { "text": "He built a great store, then lost it over one missing line.", "caps": "He built | a great store, | then lost it | over one | missing line." },
+    { "text": "In 1945, Sam Walton bought a variety store in Newport, Arkansas.", "pause": 0.15 },
+    { "text": "It cost twenty five thousand dollars, mostly borrowed from his father in law.", "emo": 0.45 },
+    { "text": "He worked hard, and the store thrived." },
+    { "text": "But his lease had no renewal clause.", "pause": 0.3, "emo": 0.65 },
+    { "text": "When it ended, the landlord refused to renew, and the store was gone.", "emo": 0.6 },
+    { "text": "Walton moved to Bentonville and opened a new five and dime in 1950.", "pause": 0.2 },
+    { "text": "Twelve years later, in 1962, he opened the first Walmart in Rogers.", "emo": 0.6 },
+    { "text": "Today, Walmart is one of the biggest retailers on earth." },
+    { "text": "Always read the lease.", "pause": 0.35, "emo": 0.6 }
+  ]
+}

@@ -2,7 +2,8 @@
 // No outlines, no cartoon: metal + glass + matte paper, warm key light, cool rim, shallow depth of field (engine.js Bokeh), bloom, film grain.
 //   const S = makeStage(E, W, H);   S.show(sceneSpec)  (builds the hero once per scene)   S.update(lt, k, t)   → renders into E's canvas
 import * as THREE from 'three';
-import { clamp, seg, eo, eob, rnd } from './core/lib.js';
+import { clamp, seg, eo, eob, eio, rnd } from './core/lib.js';
+import { makePerson, buildSet, makeProp } from './world.js';
 
 const TAU = Math.PI * 2;
 export const PAL = { gold: '#D4AF37', gold2: '#F3D98B', gold3: '#8F6B1B', ivory: '#F6F0DF', navy: '#0B1226', ink: '#05070D', emerald: '#34C98E', crimson: '#E5484D' };
@@ -163,11 +164,11 @@ export function makeStage(E, W, H) {
   back.position.set(0, 0.5, -16); scene.add(back);
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.8 })); glow.position.set(0, 0.8, -3); scene.add(glow);
   // lights: warm gold key from the upper left with a soft shadow, cool blue rim from behind, dark hemisphere fill, a small gold point glow
-  const key = new THREE.SpotLight('#FFE2B0', 150, 40, 0.5, 0.7, 1.4); key.position.set(-4.5, 7, 6); key.target.position.set(0, 0.4, 0); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0004; key.shadow.radius = 5;
+  const key = new THREE.SpotLight('#FFE2B0', 150, 40, 0.5, 0.8, 1.4); key.position.set(-4.5, 7, 6); key.target.position.set(0, 0.4, 0); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0004; key.shadow.radius = 5;
   scene.add(key, key.target);
   const rim = new THREE.DirectionalLight('#7FA6FF', 1.7); rim.position.set(4, 3, -5); scene.add(rim);
   const rim2 = new THREE.DirectionalLight('#FFB866', 1.0); rim2.position.set(-4, 1, -4); scene.add(rim2);
-  scene.add(new THREE.HemisphereLight('#6F83C8', '#1A1208', 0.35));
+  const hemi = new THREE.HemisphereLight('#6F83C8', '#1A1208', 0.35); scene.add(hemi);
   const pt = new THREE.PointLight('#FFC266', 2.2, 9, 1.8); pt.position.set(1.4, 0.6, 2.4); scene.add(pt);
   // floor: dark glossy disc, only for grounded heroes
   const floor = new THREE.Mesh(new THREE.CircleGeometry(2.6, 64), new THREE.MeshStandardMaterial({ color: '#0A0D18', metalness: 0.85, roughness: 0.2, envMapIntensity: 0.3, transparent: true, alphaMap: floorAlpha, opacity: 0.8 }));
@@ -194,17 +195,29 @@ export function makeStage(E, W, H) {
     sky.add(row);
   });
   const heroHost = new THREE.Group(); scene.add(heroHost);
+  const worldHost = new THREE.Group(), castHost = new THREE.Group(); scene.add(worldHost, castHost);
+  let world = null, worldKey = '', castKey = '', castObjs = [];
+  const LIGHTS = { dusk: { key: '#FFB070', I: 300, hemi: 0.22, hc: '#8A7AA8', fog: '#1B1424', fd: 0.018, exp: 1.0 }, night: { key: '#9DB4FF', I: 190, hemi: 0.2, hc: '#3A4A9A', fog: '#05070F', fd: 0.02, exp: 1.0 }, day: { key: '#FFF0D6', I: 300, hemi: 0.7, hc: '#9AA8C8', fog: '#222638', fd: 0.012, exp: 1.0 }, gold: { key: '#FFD9A0', I: 300, hemi: 0.25, hc: '#9A8458', fog: '#1A130A', fd: 0.016, exp: 1.0 }, office: { key: '#FFE2B0', I: 240, hemi: 0.25, hc: '#7A83B0', fog: '#0A0D18', fd: 0.012, exp: 1.0 } };
   let hero = null, cur = null, key_ = '', born = 0;
 
   const S = {
     scene, cam, hero: () => hero,
     /** build (or keep) the set + hero of a scene spec { set, hero: { kind, slot, ...opts }, cam } */
     show(sp, bornAt = 0) {
-      const k = JSON.stringify([sp.set, sp.hero]); if (k === key_) { cur = sp; return; } key_ = k; cur = sp; born = bornAt;
+      cur = sp;
+      const wk = sp.world ? JSON.stringify(sp.world) : '';
+      if (wk !== worldKey) { worldKey = wk; worldHost.clear(); world = null; if (sp.world) { world = buildSet(sp.world.type, sp.world.era); if (sp.world.cars === false) world.cars.forEach((c) => (c.visible = false)); worldHost.add(world.group); } sky.visible = false; }
+      const ck = JSON.stringify([sp.cast, sp.props]);
+      if (ck !== castKey) {
+        castKey = ck; castHost.clear(); castObjs = [];
+        (sp.cast || []).forEach((c) => { const p = makePerson(c.look || {}); p.userData.spec = c; ['hold', 'lhold'].forEach((hk) => { if (c[hk]) { const pr = makeProp({ kind: c[hk] }); const hand = hk === 'hold' ? p.userData.hand : p.userData.lhand; if (c[hk] === 'lease') { pr.rotation.set(0.5, 0, 0); pr.position.set(0, -0.02, 0.12); pr.scale.setScalar(1.15); } else if (c[hk] === 'keys') { pr.position.set(0, -0.01, 0.04); } else if (c[hk] === 'briefcase') { pr.position.set(0, -0.2, 0); } hand.add(pr); } }); castHost.add(p); castObjs.push(p); });
+        (sp.props || []).forEach((pp) => { const o = makeProp(pp); o.position.set(...(pp.pos || [0, 0, 0])); if (pp.ry) o.rotation.y = pp.ry * Math.PI / 180; if (pp.s) o.scale.setScalar(pp.s); castHost.add(o); });
+      }
+      const k = JSON.stringify([sp.set, sp.hero]); if (k === key_) { return; } key_ = k; born = bornAt;
       const set = SETS[sp.set || 'vault'] || SETS.vault; back.material.map = gradTex(set.stops, set.glow); back.material.needsUpdate = true;
-      stars.visible = !!set.stars; sky.visible = !!set.skyline;
+      stars.visible = !!set.stars && !sp.world; sky.visible = !!set.skyline && !sp.world;
       heroHost.clear(); const h = sp.hero || { kind: 'none' }; hero = (HEROES[h.kind] || HEROES.none)(h); hero.spec = h; heroHost.add(hero.group);
-      floor.visible = !!hero.grounded;
+      floor.visible = !!hero.grounded && !sp.world;
     },
     /** lt = seconds into the scene, k = scene progress 0..1, t = film time */
     update(lt, k, t, look = {}) {
@@ -212,20 +225,28 @@ export function makeStage(E, W, H) {
       const y = h.y ?? slot[0], sc = (h.scale ?? 1) * slot[1], x = h.x ?? 0;
       heroHost.position.set(x, y, 0); heroHost.scale.setScalar(sc);
       floor.position.set(x, y + (hero.grounded ? -0.01 : -9), 0); floor.scale.setScalar(Math.max(0.6, sc));
-      glow.position.set(x, y + 0.5, -3); glow.material.opacity = 0.22 + 0.06 * Math.sin(t * 0.8);
+      glow.position.set(x, y + 0.5, -3); glow.material.opacity = sp.world ? 0 : 0.22 + 0.06 * Math.sin(t * 0.8);
       hero.update(t - born, t);
+      // story world: cast + set animation, light preset, camera path
+      let wlook = {};
+      if (sp.world) {
+        const L = LIGHTS[sp.light] || LIGHTS.dusk; world.update(t);
+        key.color.set(L.key); key.intensity = L.I; key.angle = 0.9; key.position.set(-4.5, 8, 7); key.target.position.set(0, 0.8, -1.5); hemi.intensity = L.hemi; hemi.color.set(L.hc); scene.fog = new THREE.FogExp2(L.fog, L.fd); wlook = { exposure: L.exp };
+        castObjs.forEach((p) => { const c = p.userData.spec, a = c.at || [0, 0], b = c.to || a, e = eio(k), moving = !!c.to, x = a[0] + (b[0] - a[0]) * e, z = a[1] + (b[1] - a[1]) * e; p.position.set(x, c.y || 0, z); const face = c.face != null ? c.face * Math.PI / 180 : (moving ? Math.atan2(b[0] - a[0], b[1] - a[1]) : 0); p.rotation.y = face + (c.turn ? c.turn * eio(k) * Math.PI / 180 : 0); if (c.s) p.scale.setScalar(c.s); p.userData.pose(c.pose || (moving && k > 0 && k < 1 ? 'walk' : 'stand'), t + (c.phase || 0), k); });
+      } else scene.fog = null;
       // camera: slow moves only
       const mv = sp.cam || 'push', z0 = 10.4;
       const g = look.g ?? k, mvs = { gpush: [z0 - g * 1.3, 0, 0.5 - g * 0.15], gorbit: [z0 - 0.3, (g - 0.5) * 1.3, 0.5], push: [z0 - k * 1.1, 0, 0.5 - k * 0.2], pull: [z0 - 1.1 + k * 1.1, 0, 0.3], orbit: [z0, (k - 0.5) * 1.1, 0.5], drift: [z0 - 0.4, Math.sin(t * 0.25) * 0.35, 0.5 + Math.sin(t * 0.18) * 0.12], still: [z0, 0, 0.5] }[mv] || [z0, 0, 0.5];
-      cam.position.set(mvs[1], mvs[2] + 1.6, mvs[0]); cam.lookAt(0, 0.2, 0);
+      if (sp.camPath) { const cp = sp.camPath, e = eio(k), L2 = (a, b) => a.map((v, i) => v + (b[i] - v) * e); const pp = L2(cp.from, cp.to || cp.from), lk = L2(cp.look, cp.lookTo || cp.look); cam.position.set(pp[0], pp[1], pp[2]); cam.lookAt(lk[0], lk[1], lk[2]); cam.fov = cp.fov || 32; cam.updateProjectionMatrix(); }
+      else { cam.fov = 28; cam.updateProjectionMatrix(); cam.position.set(mvs[1], mvs[2] + 1.6, mvs[0]); cam.lookAt(0, 0.2, 0); }
       // moving parts
       sky.children.forEach((row) => { row.position.x = ((t * row.userData.speed * 3) % 1) * 0; row.children.forEach((b, i) => { /* static layers; parallax comes from the camera */ }); });
       sky.position.x = Math.sin(t * 0.1) * 0.35; sky.position.y = 0.2;
       dust.forEach((d) => { const { n, spread, seed, arr } = d.userData; for (let i = 0; i < n; i++) { const r1 = rnd(i * 3 + seed), r2 = rnd(i * 3 + 1 + seed), r3 = rnd(i * 3 + 2 + seed); arr[i * 3] = (r1 - 0.5) * 2 * spread[0] + Math.sin(t * 0.4 + i) * 0.08; arr[i * 3 + 1] = -3 + (((r2 * spread[1] * 2 + t * (0.1 + r3 * 0.18)) % (spread[1] * 2))) - 0.5; arr[i * 3 + 2] = (r3 - 0.3) * spread[2]; } d.geometry.attributes.position.needsUpdate = true; d.material.opacity = 0.55 + 0.25 * Math.sin(t * 1.3 + seed); });
       stars.material.opacity = 0.55 + 0.25 * Math.sin(t * 0.9);
-      key.intensity = 150 * (look.keyBoost ?? 1);
-      const dist = cam.position.distanceTo(new THREE.Vector3(x, y + 0.4, 0));
-      E.render(scene, cam, { bloom: 0.38, bloomThreshold: 0.92, focus: dist, aperture: 0.00055, maxblur: 0.0085, exposure: look.exposure ?? 1.0, vignette: 0.5, grain: 0.03, sat: 1.05, warm: 0.0, t: Math.floor(t * 24) / 24 });
+      if (!sp.world) { key.intensity = 150 * (look.keyBoost ?? 1); key.color.set('#FFE2B0'); key.angle = 0.5; key.position.set(-4.5, 7, 6); key.target.position.set(0, 0.4, 0); hemi.intensity = 0.35; hemi.color.set('#6F83C8'); }
+      const dist = sp.world ? cam.position.distanceTo(new THREE.Vector3(...(sp.focus || [0, 1.1, 0]))) : cam.position.distanceTo(new THREE.Vector3(x, y + 0.4, 0));
+      E.render(scene, cam, { bloom: 0.38, bloomThreshold: 0.92, focus: dist, aperture: sp.world ? 0.00022 : 0.00055, maxblur: 0.0085, exposure: look.exposure ?? wlook.exposure ?? 1.0, vignette: 0.5, grain: 0.03, sat: 1.05, warm: 0.0, t: Math.floor(t * 24) / 24 });
     },
     /** project a hero-local point to 1080x1920 screen px */
     project(v) { const w = v.clone(); heroHost.localToWorld(w); w.project(cam); return [(w.x * 0.5 + 0.5) * 1080, (1 - (w.y * 0.5 + 0.5)) * 1920]; },

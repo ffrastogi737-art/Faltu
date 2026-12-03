@@ -53,7 +53,7 @@ const KINDS = {
   /** count-up number: u.label, u.from, u.to, u.prefix/suffix/dec, u.at, u.dur, u.note, u.color, u.y */
   count(u, sc, t) {
     const y = u.y ?? 1010, t0 = when(u.at, sc, 0.2), dur = u.dur ?? 1.6, k = eoq(seg(t, t0, t0 + dur)), v = lerp(u.from ?? 0, u.to, k), a = eo(seg(t, sc.t0 + 0.05, sc.t0 + 0.55));
-    ctx.save(); ctx.globalAlpha *= a;
+    scrim(y, 460, 0.55); ctx.save(); ctx.globalAlpha *= a;
     if (u.label) { text(u.label.toUpperCase(), 540, y - 168, { size: 34, weight: 800, ls: 7, fill: G2 }); rule(540, y - 126, 520); }
     const [c0, c1, c2] = tone(u.color), g = ctx.createLinearGradient(0, y - 110, 0, y + 110); g.addColorStop(0, c0); g.addColorStop(0.5, c1); g.addColorStop(1, c2);
     text(fmt(v, u), 540, y + (1 - a) * 20, { size: u.size || 214, weight: 800, family: SERIF, fill: g, shadow: GLOW, maxW: 940 });

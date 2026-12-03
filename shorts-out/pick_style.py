@@ -17,10 +17,12 @@ import re, sys, pathlib, csv, json, collections, statistics as st, datetime as d
 D = pathlib.Path(__file__).parent
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 BANNED = {'chalk-talk'}   # owner 26 Nov 2026: the blackboard theme is deleted and never used again (history rows stay)
-LOCAL = {'lux-finance', 'terminal', 'stack-split', 'comic-pop', 'deep-dive', 'inside-out', 'neon-versus', 'night-file', 'paper-atlas', 'stick-story', 'tall-tale',
+LOCAL = {'lux-story', 'lux-finance', 'terminal', 'stack-split', 'comic-pop', 'deep-dive', 'inside-out', 'neon-versus', 'night-file', 'paper-atlas', 'stick-story', 'tall-tale',
          'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype'}
-PORTED = {'lux-finance', 'terminal', 'stack-split', 'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype'}  # library ids rebuilt as local styles (20 Nov 2026); more via port_style.sh
+PORTED = {'lux-story', 'lux-finance', 'terminal', 'stack-split', 'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype'}  # library ids rebuilt as local styles (20 Nov 2026); more via port_style.sh
 # owner 3 Dec 2026: Rich Habits Daily (`fin`) must look PREMIUM and professional, never a cartoon / kid look ("comic pop is for kids who watch GTA videos").
+# FOUNDER / MONEY STORIES (owner 3 Dec 2026): paper-atlas (the weak 'Spanx' look) is banned for fin; founder stories use `lux-story` = cinematic 3D explainer
+# (street / office world, mannequin characters, moving cars, camera moves) on the lux-finance engine.
 # Everything on the comic-pop engine, every cartoon-people / flat-cartoon / pixel / neon-gaming style and every kid-ish library id is banned for fin only (solo unchanged).
 FIN_BANNED = {'comic-pop', 'comic-panels', 'myth-or-fact', 'tall-tale', 'neon-versus', 'pixel-quest', 'stick-story', 'rubber-hose-reel', 'inside-out',
               'stack-split', 'isotype', 'quiz-countdown', 'top-5-countdown', 'marker-board', 'paper-atlas', 'deep-dive', 'night-file', 'storybook',
@@ -93,7 +95,8 @@ visual-novel: story dialogue skit
 rubber-hose-reel: skit funny story fast
 woodcut-tale: history story dark calm
 neon-line: gaming dark list
-lux-finance: stat money list calm quiz story manifest 3d'''.splitlines():
+lux-finance: stat money list calm quiz manifest 3d
+lux-story: founder story history calm 3d'''.splitlines():
     _k, _v = _line.split(':', 1); TAGS[_k.strip()] = set(_v.split())
 
 def library_ids():
@@ -184,6 +187,7 @@ PAT = {  # tag -> regex counted over the whole script; weight = hits capped at 3
     'dialogue': r'\b(said|says|asked|replied|shouted)\b|["“”]',
     'quote': r'["“][^"”]{12,}["”]',
     'tech': r'\b(phone|app|computer|ai|robot|machine|engine|battery|internet|software|charger)\b',
+    'founder': r'\b(founder|founded|started|bought|opened|store|company|business|startup|built|lease|landlord|bankrupt)\b',
     'space': r'\b(space|planets?|galaxy|moon|universe|nasa)\b',
     'animals': r'\b(animals?|dog|cat|bird|fish|shark|bees?|ants?|snake|whale|lion|goldfish)\b',
 }
@@ -399,6 +403,7 @@ def _test():
     assert sg['comic-pop'] == ss['comic-pop'] - 1 and sg['deep-dive'] == ss['deep-dive'], 'fin: 5+ videos -> +1 (decay); solo keeps +2'
     fr = {x['style'] for x in rank({'stat': 2}, 'fin', [], [], [], None)}
     assert not (fr & FIN_BANNED) and 'lux-finance' in fr and 'comic-pop' in {x['style'] for x in rank({'stat': 2}, 'solo', [], [], [], None)}, 'fin bans cartoon looks, solo keeps them'
+    assert 'paper-atlas' in FIN_BANNED and 'lux-story' in fr and 'paper-atlas' not in {x['style'] for x in rank({'founder': 3}, 'fin', [], [], [], None)}, 'fin founder stories use lux-story'
     assert explore_due(['a'] * 15) and not explore_due(['a'] * 16) and not explore_due(['a'] * 17) and explore_due(['a'] * 18)
     assert apply_cooldown([{'style': 'comic-pop'}, {'style': 'a'}, {'style': 'b'}], ['comic-pop'])[1] == {'comic-pop'}
     assert apply_cooldown([{'style': 'comic-pop'}, {'style': 'a'}], ['comic-pop'])[1] == set(), 'fewer than 2 alternatives: no cooldown'
