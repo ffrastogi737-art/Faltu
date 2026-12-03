@@ -1,3 +1,7 @@
+== 2026-12-03 21:15 IST analytics ==
+Uploads 3 Dec: solo 2/2 (hypnic-jerk 09:05Z, honey 10:30Z, both public read-back), fin 3/3 (subscription-trap 4 Dec 20:00, costco 4 Dec 21:00, newyear-affirm 4 Dec 12:00 IST, all private+scheduled); nothing WAITING. IG honey reel was still PENDING (due 10:45Z): posted by this run, DONE. perf.csv refreshed (13 rows), verdicts no change (chalk-talk@solo OK), 0 post-mortems due. Comments/replies skipped (usage). perf_merge.py crash fixed: row 80 had a stray 15th field (truncated perf.csv; restored from git, row repaired).
+Subs: solo hype 15 (22,662 views, 41 videos), Rich Habits Daily 8 (26,426 views). Monetization 500/1,000 subs: far. Fin new videos 32-226 views, too fresh.
+
 == 2026-12-02 21:15 IST analytics ==
 Uploads 2 Dec: solo 2/2 (hiccups 14:30Z, knuckles 15:30Z, both live public read-back via Windsor, queue lines DONE), fin (Rich Habits Daily) 4 uploaded (compound-5-dollars public 21:00 IST, blakely 3 Dec 12:00, same-paycheck 3 Dec 09:00, manifest 3 Dec 10:00 IST); nothing WAITING UPLOAD. perf.csv refreshed (28 rows), verdicts no change, 0 post-mortems due. Comments: 5 on both channels, none worth a reply (disagreement/one-word); no replies sent. IG not touched in this run (no fin IG).
 Subs: solo hype 12 (20,684 views, 39 videos), Rich Habits Daily 7 (25,792 views, 43 videos, old GTA catalogue). Monetization needs 500/1,000 subs: far. Solo subs flat for days despite ~1k views on winners; conversion is the gap. New fin videos too fresh to judge.
