@@ -113,8 +113,8 @@ Top-3 (match): lux-finance (only allowed premium style for fin)
 **Status:** SCHEDULED 2026-12-04 21:00 IST (https://www.youtube.com/watch?v=a1y58k7j80U), playlist Business Ideas
 Comment hook: "Which brand should we break down next?"
 
-## 08 · `08-walmart-lease-story.mp4` · lux-story · PRIVATE (owner review draft, NOT scheduled, no perf.csv row) (https://www.youtube.com/watch?v=vTyNsmG3dBM)
+## 08 · `08-walmart-lease-story.mp4` · lux-story · SCHEDULED 2026-12-05 11:00 IST (owner approved 3 Dec after review) (https://www.youtube.com/watch?v=vTyNsmG3dBM)
 **Title:** He Lost His Store Over One Lease Clause. Then Came Walmart
 **Format:** first fin founder video in the cinematic 3D `lux-story` look (street / office world, mannequin characters, moving cars, camera move in every shot, panel + 3D window layout), 32 s. Story: Sam Walton, Newport 1945 ($25,000, mostly a family loan), lease without renewal clause, Bentonville 1950, first Walmart Rogers 1962. Contact sheet: shorts-out/fin-channel/review/lux-story-walton-sheet.jpg
 **Sources:** Walmart corporate history; HBS Working Knowledge "Sam Walton: Great from the Start"; Wikipedia Sam Walton; Encyclopedia of Arkansas (July 2, 1962).
-To publish after owner approval: PUT publishAt from `slot.py fin`, add perf.csv row (kind fin-founder, style lux-story).
+Scheduled via slot.py fin (explore, midday bin 11:00 IST); perf.csv row added (kind fin-founder, style lux-story).

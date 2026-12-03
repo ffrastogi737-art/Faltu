@@ -75,3 +75,4 @@ Testing midday bin 11:00 IST, n=1 -> target >= 1.2x channel fair median (604) | 
 Money Affirmation: Say This Like You Already Have It | 2026-12-03 10:00 IST | NEW STYLE lux-finance + manifest format (identity hook, REPEAT 7 TIMES counter) | | 
 2027 Goals Affirmation: Say This Before You Plan | 2026-12-04 12:00 IST | midday bin 12:00 IST (explore, n=0) + manifest moment-hook, skyline set | | 
 Why Honey Never Goes Bad | 2026-12-03 16:00 IST | explore afternoon bin 16:00 (n=0) -> target >= 1.2x channel fair median 568; also first myth-or-fact on a food-science topic | |
+He Lost His Store Over One Lease Clause. Then Came Walmart | 2026-12-05 11:00 IST | midday bin 11:00 IST (explore, n=1) + NEW STYLE lux-story (3D founder story) | | 
