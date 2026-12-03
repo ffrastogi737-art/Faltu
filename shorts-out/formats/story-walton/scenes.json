@@ -1,0 +1,986 @@
+{
+ "mode": "edu",
+ "layout": "window",
+ "loop": true,
+ "scenes": [
+  {
+   "line": 0,
+   "set": "night",
+   "light": "dusk",
+   "world": {
+    "type": "street",
+    "era": "town"
+   },
+   "camPath": {
+    "from": [
+     2.0,
+     1.7,
+     11.4
+    ],
+    "to": [
+     0.5,
+     1.6,
+     10.0
+    ],
+    "look": [
+     0,
+     1.05,
+     -2
+    ],
+    "lookTo": [
+     0,
+     1.05,
+     -2
+    ],
+    "fov": 30
+   },
+   "props": [
+    {
+     "kind": "shop",
+     "text": "VARIETY STORE",
+     "w": 3.4,
+     "h": 3.8,
+     "pos": [
+      0,
+      0,
+      -3.2
+     ],
+     "door": "ajar"
+    }
+   ],
+   "cast": [
+    {
+     "look": {
+      "suit": "#1B2542",
+      "shirt": "#EDE6D3",
+      "hair": "#2A1D14"
+     },
+     "at": [
+      -1.8,
+      0.9
+     ],
+     "to": [
+      -0.3,
+      0.9
+     ],
+     "mv": 0.5,
+     "poses": [
+      [
+       0,
+       "walk"
+      ],
+      [
+       0.5,
+       "point"
+      ],
+      [
+       0.78,
+       "talk"
+      ]
+     ]
+    }
+   ],
+   "ui": [
+    {
+     "kind": "quote",
+     "lines": [
+      "He built a great store,",
+      "then lost it over",
+      "one missing line."
+     ],
+     "size": 66,
+     "hot": [
+      2
+     ],
+     "stag": 0.45
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "set": "night",
+   "light": "dusk",
+   "world": {
+    "type": "street",
+    "era": "town",
+    "cars": false
+   },
+   "camPath": {
+    "from": [
+     -1.6,
+     1.8,
+     12.6
+    ],
+    "to": [
+     0.8,
+     1.7,
+     11.0
+    ],
+    "look": [
+     0,
+     1.05,
+     -2
+    ],
+    "lookTo": [
+     0,
+     1.05,
+     -2
+    ],
+    "fov": 30
+   },
+   "props": [
+    {
+     "kind": "shop",
+     "text": "VARIETY STORE",
+     "w": 3.4,
+     "h": 3.8,
+     "pos": [
+      0,
+      0,
+      -3.2
+     ],
+     "door": "open",
+     "light": "on"
+    }
+   ],
+   "cast": [
+    {
+     "look": {
+      "suit": "#1B2542",
+      "shirt": "#EDE6D3",
+      "hair": "#2A1D14"
+     },
+     "at": [
+      -1.4,
+      0.9
+     ],
+     "to": [
+      0.85,
+      -0.9
+     ],
+     "hold": "keys"
+    },
+    {
+     "look": {
+      "suit": "#2F4A44",
+      "shirt": "#CFC7B4",
+      "female": true,
+      "hair": "#3A2A1C",
+      "accent": false
+     },
+     "at": [
+      -1.9,
+      1.0
+     ],
+     "to": [
+      1.1,
+      -1.3
+     ],
+     "hideAtEnd": true,
+     "phase": 1.1
+    }
+   ],
+   "ui": [
+    {
+     "kind": "count",
+     "label": "Newport, Arkansas",
+     "from": 1945,
+     "to": 1945,
+     "dur": 0.6,
+     "at": "1945,",
+     "group": false,
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "set": "vault",
+   "light": "office",
+   "world": {
+    "type": "office"
+   },
+   "camPath": {
+    "from": [
+     0.4,
+     1.5,
+     6.2
+    ],
+    "to": [
+     -0.5,
+     1.45,
+     5.0
+    ],
+    "look": [
+     0,
+     1.0,
+     -1.2
+    ],
+    "lookTo": [
+     0,
+     1.0,
+     -1.2
+    ],
+    "fov": 30
+   },
+   "props": [
+    {
+     "kind": "coins",
+     "n": 3,
+     "pos": [
+      -0.28,
+      1.0,
+      -1.2
+     ],
+     "move": [
+      0.3,
+      1.0,
+      -1.2
+     ],
+     "arc": 0.15,
+     "s": 0.55
+    }
+   ],
+   "cast": [
+    {
+     "look": {
+      "suit": "#1B2542",
+      "shirt": "#EDE6D3",
+      "hair": "#2A1D14"
+     },
+     "at": [
+      0.75,
+      -1.2
+     ],
+     "face": -80,
+     "pose": "reach"
+    },
+    {
+     "look": {
+      "suit": "#2A2A32",
+      "shirt": "#D8D0BC",
+      "hair": "#B9B9BE",
+      "accent": "#B8892C"
+     },
+     "at": [
+      -0.75,
+      -1.2
+     ],
+     "face": 80,
+     "pose": "give"
+    }
+   ],
+   "ui": [
+    {
+     "kind": "count",
+     "label": "The store cost",
+     "to": 25000,
+     "prefix": "$",
+     "dur": 1.6,
+     "at": "twenty",
+     "note": "mostly a family loan"
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "set": "night",
+   "light": "gold",
+   "world": {
+    "type": "street",
+    "era": "town",
+    "cars": true
+   },
+   "camPath": {
+    "from": [
+     -1.8,
+     1.7,
+     13.0
+    ],
+    "to": [
+     1.2,
+     1.7,
+     11.2
+    ],
+    "look": [
+     0,
+     1.05,
+     -2
+    ],
+    "lookTo": [
+     0,
+     1.05,
+     -2
+    ],
+    "fov": 30
+   },
+   "props": [
+    {
+     "kind": "shop",
+     "text": "VARIETY STORE",
+     "w": 3.4,
+     "h": 3.8,
+     "pos": [
+      0,
+      0,
+      -3.2
+     ],
+     "door": "open"
+    },
+    {
+     "kind": "crate",
+     "pos": [
+      -1.6,
+      0,
+      0.2
+     ]
+    },
+    {
+     "kind": "crate",
+     "pos": [
+      -1.2,
+      0,
+      0.25
+     ],
+     "s": 0.9
+    }
+   ],
+   "cast": [
+    {
+     "look": {
+      "suit": "#1B2542",
+      "shirt": "#EDE6D3",
+      "hair": "#2A1D14"
+     },
+     "at": [
+      -0.7,
+      0.4
+     ],
+     "face": -20,
+     "pose": "work"
+    },
+    {
+     "look": {
+      "suit": "#3A3345",
+      "shirt": "#CFC7B4",
+      "female": false,
+      "hair": "#1A130E",
+      "accent": false
+     },
+     "at": [
+      -2.2,
+      0.9
+     ],
+     "to": [
+      1.1,
+      -1.3
+     ],
+     "hideAtEnd": true
+    },
+    {
+     "look": {
+      "suit": "#40362E",
+      "shirt": "#CFC7B4",
+      "female": true,
+      "hair": "#0E0E10",
+      "accent": false
+     },
+     "at": [
+      2.4,
+      1.1
+     ],
+     "to": [
+      1.1,
+      -1.3
+     ],
+     "hideAtEnd": true,
+     "phase": 2.0
+    },
+    {
+     "look": {
+      "suit": "#23262F",
+      "shirt": "#CFC7B4",
+      "female": false,
+      "hair": "#1A130E",
+      "accent": false
+     },
+     "at": [
+      -3.0,
+      1.2
+     ],
+     "to": [
+      1.1,
+      -1.3
+     ],
+     "hideAtEnd": true,
+     "phase": 0.6
+    }
+   ],
+   "ui": [
+    {
+     "kind": "quote",
+     "lines": [
+      "The store",
+      "thrived."
+     ],
+     "size": 84,
+     "hot": [
+      1
+     ],
+     "stag": 0.5
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "set": "vault",
+   "light": "office",
+   "world": {
+    "type": "office"
+   },
+   "camPath": {
+    "from": [
+     1.2,
+     1.6,
+     3.0
+    ],
+    "to": [
+     -0.6,
+     1.5,
+     2.0
+    ],
+    "look": [
+     0,
+     1.0,
+     -2.9
+    ],
+    "lookTo": [
+     0,
+     1.0,
+     -2.9
+    ],
+    "fov": 30
+   },
+   "props": [
+    {
+     "kind": "lease",
+     "pos": [
+      0.9,
+      1.05,
+      -3.0
+     ],
+     "move": [
+      0.0,
+      0.82,
+      -2.3
+     ],
+     "arc": 0.25,
+     "s": 1.8
+    }
+   ],
+   "cast": [
+    {
+     "look": {
+      "suit": "#1B2542",
+      "shirt": "#EDE6D3",
+      "hair": "#2A1D14"
+     },
+     "at": [
+      -1.0,
+      -3.4
+     ],
+     "face": 14,
+     "poses": [
+      [
+       0,
+       "reach"
+      ],
+      [
+       0.55,
+       "think"
+      ]
+     ]
+    },
+    {
+     "look": {
+      "suit": "#33302C",
+      "shirt": "#D8D0BC",
+      "hair": "#8E8E92",
+      "hat": "#33302C"
+     },
+     "at": [
+      1.05,
+      -3.6
+     ],
+     "face": -18,
+     "poses": [
+      [
+       0,
+       "give"
+      ],
+      [
+       0.5,
+       "point"
+      ]
+     ]
+    }
+   ],
+   "ui": [
+    {
+     "kind": "quote",
+     "lines": [
+      "NO RENEWAL",
+      "CLAUSE"
+     ],
+     "size": 84,
+     "hot": [
+      1
+     ],
+     "stag": 0.35,
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "set": "night",
+   "light": "night",
+   "world": {
+    "type": "street",
+    "era": "town",
+    "cars": false
+   },
+   "camPath": {
+    "from": [
+     1.2,
+     1.7,
+     11.0
+    ],
+    "to": [
+     -0.4,
+     1.8,
+     13.0
+    ],
+    "look": [
+     0,
+     1.05,
+     -2
+    ],
+    "lookTo": [
+     0,
+     1.05,
+     -2
+    ],
+    "fov": 30
+   },
+   "props": [
+    {
+     "kind": "shop",
+     "text": "VARIETY STORE",
+     "w": 3.4,
+     "h": 3.8,
+     "pos": [
+      0,
+      0,
+      -3.2
+     ],
+     "door": "close",
+     "light": "off"
+    }
+   ],
+   "cast": [
+    {
+     "look": {
+      "suit": "#1B2542",
+      "shirt": "#EDE6D3",
+      "hair": "#2A1D14"
+     },
+     "at": [
+      -0.2,
+      0.6
+     ],
+     "to": [
+      -2.2,
+      0.9
+     ],
+     "pose": "sad",
+     "hold": "keys"
+    },
+    {
+     "look": {
+      "suit": "#33302C",
+      "shirt": "#D8D0BC",
+      "hair": "#8E8E92",
+      "hat": "#33302C"
+     },
+     "at": [
+      1.2,
+      0.6
+     ],
+     "face": -45,
+     "pose": "point"
+    }
+   ],
+   "ui": [
+    {
+     "kind": "quote",
+     "lines": [
+      "The lease ended.",
+      "The store was gone."
+     ],
+     "size": 66,
+     "hot": [
+      1
+     ],
+     "stag": 0.5
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "set": "night",
+   "light": "dusk",
+   "world": {
+    "type": "street",
+    "era": "town",
+    "cars": true
+   },
+   "camPath": {
+    "from": [
+     -1.4,
+     1.65,
+     11.9
+    ],
+    "to": [
+     0.8,
+     1.75,
+     10.5
+    ],
+    "look": [
+     0,
+     1.05,
+     -2
+    ],
+    "lookTo": [
+     0,
+     1.05,
+     -2
+    ],
+    "fov": 30
+   },
+   "props": [
+    {
+     "kind": "shop",
+     "text": "WALTON'S 5&10",
+     "w": 3.4,
+     "h": 3.8,
+     "pos": [
+      0,
+      0,
+      -3.2
+     ],
+     "awning": "#1F4D3A",
+     "door": "open",
+     "light": "on"
+    }
+   ],
+   "cast": [
+    {
+     "look": {
+      "suit": "#1B2542",
+      "shirt": "#EDE6D3",
+      "hair": "#2A1D14"
+     },
+     "at": [
+      -1.5,
+      0.9
+     ],
+     "to": [
+      1.05,
+      -1.0
+     ],
+     "hold": "briefcase",
+     "hideAtEnd": true
+    },
+    {
+     "look": {
+      "suit": "#2F4A44",
+      "shirt": "#CFC7B4",
+      "female": true,
+      "hair": "#3A2A1C",
+      "accent": false
+     },
+     "at": [
+      2.4,
+      1.0
+     ],
+     "to": [
+      1.2,
+      -1.3
+     ],
+     "hideAtEnd": true,
+     "phase": 0.8
+    }
+   ],
+   "ui": [
+    {
+     "kind": "count",
+     "label": "Bentonville",
+     "from": 1950,
+     "to": 1950,
+     "dur": 0.6,
+     "at": "in",
+     "group": false,
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "set": "night",
+   "light": "gold",
+   "world": {
+    "type": "street",
+    "era": "town",
+    "cars": true
+   },
+   "camPath": {
+    "from": [
+     2.2,
+     1.9,
+     15.5
+    ],
+    "to": [
+     -1.2,
+     2.1,
+     13.5
+    ],
+    "look": [
+     0,
+     1.05,
+     -2
+    ],
+    "lookTo": [
+     0,
+     1.05,
+     -2
+    ],
+    "fov": 30
+   },
+   "props": [
+    {
+     "kind": "shop",
+     "text": "WAL-MART DISCOUNT CITY",
+     "w": 5.2,
+     "h": 4.2,
+     "pos": [
+      0,
+      0,
+      -3.2
+     ],
+     "awning": "#26324F",
+     "door": "open"
+    }
+   ],
+   "cast": [
+    {
+     "look": {
+      "suit": "#1B2542",
+      "shirt": "#EDE6D3",
+      "hair": "#2A1D14"
+     },
+     "at": [
+      -1.0,
+      0.9
+     ],
+     "pose": "cheer"
+    },
+    {
+     "look": {
+      "suit": "#3A3345",
+      "shirt": "#CFC7B4",
+      "female": true,
+      "hair": "#1A130E",
+      "accent": false
+     },
+     "at": [
+      -2.6,
+      1.2
+     ],
+     "to": [
+      1.4,
+      -1.4
+     ],
+     "hideAtEnd": true
+    },
+    {
+     "look": {
+      "suit": "#40362E",
+      "shirt": "#CFC7B4",
+      "female": false,
+      "hair": "#0E0E10",
+      "accent": false
+     },
+     "at": [
+      2.6,
+      1.3
+     ],
+     "to": [
+      1.4,
+      -1.4
+     ],
+     "hideAtEnd": true,
+     "phase": 1.4
+    },
+    {
+     "look": {
+      "suit": "#23262F",
+      "shirt": "#CFC7B4",
+      "female": true,
+      "hair": "#1A130E",
+      "accent": false
+     },
+     "at": [
+      -3.4,
+      1.1
+     ],
+     "to": [
+      1.4,
+      -1.4
+     ],
+     "hideAtEnd": true,
+     "phase": 0.7
+    }
+   ],
+   "ui": [
+    {
+     "kind": "count",
+     "label": "Rogers, Arkansas",
+     "from": 1962,
+     "to": 1962,
+     "dur": 0.6,
+     "at": "in",
+     "group": false,
+     "color": "gold"
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "set": "night",
+   "light": "night",
+   "world": {
+    "type": "street",
+    "era": "city"
+   },
+   "camPath": {
+    "from": [
+     0,
+     1.6,
+     11
+    ],
+    "to": [
+     0,
+     5.5,
+     15
+    ],
+    "look": [
+     0,
+     2.2,
+     -6
+    ],
+    "lookTo": [
+     0,
+     6.5,
+     -9
+    ],
+    "fov": 36
+   },
+   "cast": [],
+   "ui": [
+    {
+     "kind": "quote",
+     "lines": [
+      "From one store",
+      "to a giant."
+     ],
+     "size": 78,
+     "hot": [
+      1
+     ],
+     "stag": 0.25,
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "set": "vault",
+   "light": "office",
+   "world": {
+    "type": "office"
+   },
+   "camPath": {
+    "from": [
+     1.3,
+     2.0,
+     1.0
+    ],
+    "to": [
+     -0.5,
+     1.9,
+     0.5
+    ],
+    "look": [
+     0,
+     0.9,
+     -2.3
+    ],
+    "lookTo": [
+     0,
+     0.9,
+     -2.3
+    ],
+    "fov": 30
+   },
+   "props": [
+    {
+     "kind": "lease",
+     "pos": [
+      0,
+      0.805,
+      -2.15
+     ],
+     "ry": 6,
+     "s": 2.4
+    },
+    {
+     "kind": "coins",
+     "n": 3,
+     "pos": [
+      -0.8,
+      0.84,
+      -2.3
+     ],
+     "s": 0.6
+    }
+   ],
+   "cast": [],
+   "ui": [
+    {
+     "kind": "quote",
+     "lines": [
+      "Always read",
+      "the lease."
+     ],
+     "size": 88,
+     "hot": [
+      1
+     ],
+     "stag": 0.4,
+     "at": "always"
+    }
+   ]
+  }
+ ]
+}
