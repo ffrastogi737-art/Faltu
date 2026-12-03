@@ -98,3 +98,10 @@ Subscribe to Rich Habits Daily for one money habit every day.
 ```
 Tags: 2027 goals, new year affirmation, affirmations, money mindset, new year goals, repeat after me, rich habits
 Comment hook: "Type READY if you said it"
+
+## 06 · `06-subscription-trap.mp4` · lux-finance · edu (kind fin-trap; format 9 subscription traps; hook "That fifteen dollar subscription costs more than you think."; 27.7 s, 94 words)
+**Title:** Save Money: That $15 Subscription Costs $1,800
+**Format:** premium lux-finance edu: count-ups ($180 a year, $1,800 over 10 years), 3D coin-column growth (illustration, 7% assumed, $2,596), cancel-one call to action. Maths computed in code (monthly compounding). Sources: McKinsey (Siegel, ~6.5-7% real), SmartAsset (~6.5% real since 1957).
+Top-3 (match): lux-finance (only allowed premium style for fin)
+**Status:** WAITING SLOT (see perf.csv)
+Comment hook: "Which subscription will you cancel first?"

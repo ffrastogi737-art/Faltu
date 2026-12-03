@@ -1,0 +1,53 @@
+{
+ "duration": 27.683,
+ "lines": [
+  {
+   "i": 0,
+   "text": "That fifteen dollar subscription costs more than you think.",
+   "start": 0.2,
+   "end": 2.582
+  },
+  {
+   "i": 1,
+   "text": "Fifteen dollars a month is one hundred eighty dollars a year.",
+   "start": 2.882,
+   "end": 5.611
+  },
+  {
+   "i": 2,
+   "text": "Over ten years, that is eighteen hundred dollars.",
+   "start": 5.911,
+   "end": 8.038
+  },
+  {
+   "i": 3,
+   "text": "Now imagine you invested that same fifteen a month instead, at an assumed seven percent a year.",
+   "start": 8.638,
+   "end": 13.212
+  },
+  {
+   "i": 4,
+   "text": "As an illustration, that grows to about twenty six hundred dollars. Not a promise.",
+   "start": 13.812,
+   "end": 17.959
+  },
+  {
+   "i": 5,
+   "text": "The point is not to cancel everything. It is to find the ones you forgot.",
+   "start": 18.259,
+   "end": 21.638
+  },
+  {
+   "i": 6,
+   "text": "Check your statement tonight, and cancel one you do not use.",
+   "start": 21.938,
+   "end": 24.374
+  },
+  {
+   "i": 7,
+   "text": "Which one are you cancelling first? Comment it below.",
+   "start": 24.674,
+   "end": 26.783
+  }
+ ]
+}

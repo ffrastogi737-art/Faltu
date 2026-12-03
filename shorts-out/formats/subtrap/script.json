@@ -1,0 +1,46 @@
+{
+ "title": "That $15 Subscription Costs More Than You Think",
+ "kind": "edu",
+ "theme": "money",
+ "voice": "chatterbox",
+ "tempo": 1.0,
+ "exaggeration": 0.55,
+ "lead": 0.2,
+ "gap": 0.3,
+ "outro": 0.9,
+ "music": "luxbeat",
+ "sources": [
+  "Arithmetic: $15 x 12 = $180 a year; x 10 = $1,800 (computed)",
+  "Illustration: $15 a month at an assumed 7% a year, compounded monthly for 10 years = $2,596 (computed in code, not a promise)",
+  "Assumption 7%: McKinsey (Jeremy Siegel: stocks ~6.5-7% a year after inflation since ~1800); SmartAsset (S&P 500 ~6.5% after inflation since 1957)"
+ ],
+ "lines": [
+  {
+   "text": "That fifteen dollar subscription costs more than you think.",
+   "emo": 0.7
+  },
+  {
+   "text": "Fifteen dollars a month is one hundred eighty dollars a year."
+  },
+  {
+   "text": "Over ten years, that is eighteen hundred dollars."
+  },
+  {
+   "text": "Now imagine you invested that same fifteen a month instead, at an assumed seven percent a year.",
+   "pause": 0.3
+  },
+  {
+   "text": "As an illustration, that grows to about twenty six hundred dollars. Not a promise.",
+   "pause": 0.3
+  },
+  {
+   "text": "The point is not to cancel everything. It is to find the ones you forgot."
+  },
+  {
+   "text": "Check your statement tonight, and cancel one you do not use."
+  },
+  {
+   "text": "Which one are you cancelling first? Comment it below."
+  }
+ ]
+}
