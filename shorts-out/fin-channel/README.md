@@ -103,5 +103,5 @@ Comment hook: "Type READY if you said it"
 **Title:** Save Money: That $15 Subscription Costs $1,800
 **Format:** premium lux-finance edu: count-ups ($180 a year, $1,800 over 10 years), 3D coin-column growth (illustration, 7% assumed, $2,596), cancel-one call to action. Maths computed in code (monthly compounding). Sources: McKinsey (Siegel, ~6.5-7% real), SmartAsset (~6.5% real since 1957).
 Top-3 (match): lux-finance (only allowed premium style for fin)
-**Status:** WAITING SLOT (see perf.csv)
+**Status:** SCHEDULED 2026-12-04 20:00 IST (https://www.youtube.com/watch?v=mEPsZICQmi8), playlist Money Habits
 Comment hook: "Which subscription will you cancel first?"
