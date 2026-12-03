@@ -19,7 +19,7 @@ function docTex(lines = 9) { return tex(256, 360, (g, w, h) => { g.fillStyle = '
 // ---------- people: matte mannequins, 1.78 m, faceless, suit + accent ----------
 const cap = (r, len, m) => { const o = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 6, 16), m); o.castShadow = true; return o; };
 export function makePerson(o = {}) {
-  const g = new THREE.Group(), root = new THREE.Group(); g.add(root); root.scale.setScalar((o.h || 1.78) / 1.82);
+  const g = new THREE.Group(), root = new THREE.Group(); g.add(root); root.position.y = 0.025; root.scale.setScalar((o.h || 1.78) / 1.82);
   const fem = !!o.female, suit = mat(o.suit || '#151C32', { roughness: 0.55 }), shirt = mat(o.shirt || '#EDE6D3', { roughness: 0.7 }), skin = mat(o.skin || '#C9AE94', { roughness: 0.7 }), hair = mat(o.hair || '#1A130E', { roughness: 0.45 }), acc = o.accent === false ? shirt : GOLD();
   if (o.accent && o.accent !== true) acc.color.set(o.accent);
   const legs = [-1, 1].map((sx) => { const p = new THREE.Group(); p.position.set(sx * 0.09, 0.945, 0); root.add(p); const l = cap(0.07, 0.7, fem ? mat('#1A1A22') : suit); l.position.y = -0.46; p.add(l); const sh = new THREE.Mesh(new THREE.BoxGeometry(0.115, 0.075, 0.28), mat('#0B0B0F', { roughness: 0.3, metalness: 0.3 })); sh.position.set(0, -0.905, 0.05); sh.castShadow = true; p.add(sh); return p; });
@@ -82,7 +82,7 @@ export function makeProp(p) {
     const pl = new THREE.PointLight('#FFB866', p.lit === false ? 0 : 7, 8, 1.5); pl.position.set(0, 1.3, d / 2 + 1.3); g.add(pl); g.userData.pl = pl;
     if (p.text) { const sgm = new THREE.MeshBasicMaterial({ map: signTex(p.text), toneMapped: false, color: p.lit === false ? '#555555' : '#FFFFFF' }); g.userData.signMat = sgm; const sg = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.82, w * 0.82 / 4), sgm); sg.position.set(0, h * 0.85, d / 2 + 0.03); g.add(sg); }
   } else if (p.kind === 'tower') {
-    const w = p.w || 2.4, h = p.h || 12, m = new THREE.MeshStandardMaterial({ color: '#0B1020', metalness: 0.9, roughness: 0.12, emissive: '#FFFFFF', emissiveMap: windows().clone(), emissiveIntensity: 0.5, envMapIntensity: 1.1 }); m.emissiveMap.repeat.set(w * 0.8, h * 0.3); m.emissiveMap.wrapS = m.emissiveMap.wrapT = THREE.RepeatWrapping; m.emissiveMap.offset.set(rnd(w * 7), rnd(h)); m.emissiveMap.needsUpdate = true;
+    const w = p.w || 2.4, h = p.h || 12, m = new THREE.MeshStandardMaterial({ color: '#0B1020', metalness: 0.9, roughness: 0.12, emissive: '#FFFFFF', emissiveMap: windows().clone(), emissiveIntensity: 0.38, envMapIntensity: 1.1 }); m.emissiveMap.repeat.set(w * 0.3, h * 0.1); m.emissiveMap.wrapS = m.emissiveMap.wrapT = THREE.RepeatWrapping; m.emissiveMap.offset.set(rnd(w * 7), rnd(h)); m.emissiveMap.needsUpdate = true;
     const t = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), m); t.position.y = h / 2; g.add(t); const cr = new THREE.Mesh(new THREE.BoxGeometry(w * 1.04, 0.12, w * 1.04), GOLD()); cr.position.y = h; g.add(cr);
   } else if (p.kind === 'desk') {
     const top = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.08, 1.0), mat('#2B1A12', { roughness: 0.3, metalness: 0.1 })); top.position.y = 0.76; top.castShadow = top.receiveShadow = true; g.add(top);
