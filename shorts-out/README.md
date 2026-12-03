@@ -473,4 +473,4 @@ For education only. Not medical advice.
 **Tags:** hypnic jerk, why do i jerk awake when falling asleep, sleep start, falling asleep twitch, sleep facts, body facts, did you know, science shorts
 **Hook:** "I am falling!" Sam yells, flat on his own bed. (loop: "...just yell what Sam did:" -> the quote)
 **Experiment:** tall-tale turn on a sleep/body topic (new kind angle: sleep); 47 s, 159 words; slot explore afternoon 16:00 IST.
-**Status:** WAITING UPLOAD (quota) 3 Dec 2026: Composio 429 Video Uploads per day, Windsor rate-limited; retry at 14:00 run via slot.py solo --catchup; hypothesis: explore afternoon 16:00 IST if slot still free
+**Status:** QUEUED: goes public 3 Dec 2026 14:35 IST (https://youtu.be/9CWlIvQo05s), catch-up slot
