@@ -57,3 +57,4 @@ For education only. Not financial advice.   (affirm: "Affirmations for mindset a
 - After 2 weeks of finance data: compare finance vs GTA views per video; recommended decision in the report.
 - Channel trailer (unsubscribedTrailer) = best finance video once there is one (50 units).
 - Owner by hand: profile photo + banner were still GTA look (PLAN.md). Banner URL exists in brandingSettings; check it.
+- 3 Dec 2026 (afternoon run): Archive playlist now holds 20 of ~39 old GTA ids (6 + 14 added one at a time, no 409). Next run: list the playlist, then add the rest of the perf.csv `gta` ids (about 19) in the same way, ~14 per run.
