@@ -504,3 +504,19 @@ For education only. Not medical advice.
 **Hook:** "Run, Roy! The lookout tower is on fire!" (loop: "...one panicked shout:" -> the quote)
 **Experiment:** tall-tale turn after a standard (honey); new kind angle: survival record; 57 s, 165 words; Chatterbox pauses cut to fit 60 s cap.
 **Status:** PUBLIC 4 Dec 2026 13:36 IST (https://youtu.be/Vo26R-uK_Ck)
+
+## 41 · `41-great-stink.mp4` · quiz-countdown (STANDARD turn; history kind; comic-pop engine, A/B vote ending; hook shape: lawmakers fled a smell)
+**Title:** The Smell That Made Parliament Run
+**Description:**
+```
+In 1858 London's lawmakers fled their own parliament because of a smell: the Great Stink of the River Thames.
+The sewer law then passed in about 18 days, and engineer Joseph Bazalgette built over a thousand miles of sewers. The curtain story is reported, not proven.
+Sources: Museum of London (How Bazalgette built London's first super sewer); London Museum (A very smelly summer in the city); Wikipedia (Great Stink); Historic UK (London's Great Stink).
+Would London have fixed it without the stink? Comment A (yes) or B (no).
+For education only. Not medical advice.
+#shorts #history #londonhistory #didyouknow #facts
+```
+**Tags:** great stink london 1858, great stink, joseph bazalgette, london sewers, victorian london, history facts, did you know, history shorts
+**Hook:** In 1858, London's lawmakers ran away from their own parliament. The reason? A smell.
+**Experiment:** STANDARD turn after tall-tale; first history short with A/B vote ending; 29 s, 115 words.
+**Status:** UPLOADING

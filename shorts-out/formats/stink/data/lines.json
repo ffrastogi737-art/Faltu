@@ -1,0 +1,53 @@
+{
+ "duration": 29.113,
+ "lines": [
+  {
+   "i": 0,
+   "text": "In 1858, London's lawmakers ran away from their own parliament. The reason? A smell.",
+   "start": 0.3,
+   "end": 4.32
+  },
+  {
+   "i": 1,
+   "text": "It was a hot summer, and the city's waste flowed straight into the River Thames.",
+   "start": 4.57,
+   "end": 7.876
+  },
+  {
+   "i": 2,
+   "text": "The river baked, and the stink got so bad it was called the Great Stink!",
+   "start": 8.126,
+   "end": 11.108
+  },
+  {
+   "i": 3,
+   "text": "Parliament sat right beside it, and its curtains were reportedly soaked in chloride of lime to hide the smell.",
+   "start": 11.358,
+   "end": 15.343
+  },
+  {
+   "i": 4,
+   "text": "Many people then believed bad smells spread deadly disease, so fear finally moved the lawmakers.",
+   "start": 15.593,
+   "end": 18.998
+  },
+  {
+   "i": 5,
+   "text": "A new sewer law passed in about eighteen days!",
+   "start": 19.248,
+   "end": 21.185
+  },
+  {
+   "i": 6,
+   "text": "Engineer Joseph Bazalgette built over a thousand miles of sewers under the city.",
+   "start": 21.435,
+   "end": 24.676
+  },
+  {
+   "i": 7,
+   "text": "Would London have fixed it without the stink? Comment A for yes, B for no.",
+   "start": 24.926,
+   "end": 28.113
+  }
+ ]
+}
