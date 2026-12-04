@@ -32,4 +32,4 @@
 2026-12-03T09:05:00Z  9CWlIvQo05s  Why You Jerk Awake As You Fall Asleep  DONE (live public read-back 3 Dec 09:06Z)
 2026-12-03T10:30:00Z  y4jFm0oaaTM  Why Honey Never Goes Bad  DONE (live public read-back 3 Dec 10:31Z)
 2026-12-04T06:30:00Z  Vo26R-uK_Ck  The Man Lightning Hit Seven Times  DONE (live public read-back 4 Dec 08:06Z, Composio, after quota delay)
-2026-12-04T11:30:00Z  kOcTOAyhiEM  The Smell That Made Parliament Run  PENDING
+2026-12-04T11:30:00Z  kOcTOAyhiEM  The Smell That Made Parliament Run  DONE (public, API response 4 Dec 11:31Z, Composio)
