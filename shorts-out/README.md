@@ -534,4 +534,4 @@ What was the worst quick fix you have ever seen? Tell us below.
 **Hook:** A hundred and two toads. That was the whole plan.
 **Length:** 53 s · Chatterbox · suspense music · sources in formats/42-cane-toads/script.json
 **Status:** v1 (youtu.be/KD0e2oRzuZQ, private, HELD, never deleted) is superseded by the upgraded v2 render (outback / canefield worlds, low camera, wider lens). v2 status: see the line below.
-**v2 status:** WAITING UPLOAD Contact sheets: shorts-out/review-tall-tale/final0.jpg, final1.jpg
+**v2 status:** QUEUED: uploaded private (https://youtu.be/13St_mM6rCE), goes public 5 Dec 2026 15:00 IST (09:30Z, explore slot). Read-back not done yet. Contact sheets: shorts-out/review-tall-tale/final0.jpg, final1.jpg
