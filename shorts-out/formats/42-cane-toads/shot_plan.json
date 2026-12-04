@@ -1,9 +1,6 @@
 {
  "setting": {
-  "name": "meadow",
-  "o": {
-   "fenceOn": true
-  }
+  "name": "canefield"
  },
  "track": "TALL-TALE",
  "music": "suspense",
@@ -61,10 +58,7 @@
    "line": 0,
    "landmark": "cane field gate with the 102 board",
    "theme": {
-    "name": "meadow",
-    "o": {
-     "fenceOn": true
-    }
+    "name": "canefield"
    },
    "light": "day",
    "cam": "world",
@@ -117,10 +111,9 @@
    "line": 1,
    "landmark": "withered cane rows at dusk",
    "theme": {
-    "name": "meadow",
+    "name": "canefield",
     "o": {
-     "sunset": true,
-     "fenceOn": false
+     "sunset": true
     }
    },
    "light": "dusk",
@@ -290,10 +283,7 @@
    "line": 4,
    "landmark": "Gordonvale cane field release",
    "theme": {
-    "name": "meadow",
-    "o": {
-     "fenceOn": false
-    }
+    "name": "canefield"
    },
    "light": "day",
    "cam": "world",
@@ -410,7 +400,7 @@
      "kind": "model",
      "model": "toad",
      "side": "right",
-     "h": 0.5,
+     "h": 0.42,
      "mood": "sad",
      "anim": "sway"
     },
@@ -418,7 +408,7 @@
      "kind": "model",
      "model": "beetle",
      "side": "front",
-     "h": 0.4,
+     "h": 0.45,
      "anim": "hop"
     }
    ],
@@ -434,10 +424,7 @@
    "line": 6,
    "landmark": "tall cane stalks with a beetle on top",
    "theme": {
-    "name": "meadow",
-    "o": {
-     "fenceOn": false
-    }
+    "name": "canefield"
    },
    "light": "day",
    "cam": "medium",
@@ -490,10 +477,7 @@
    "line": 7,
    "landmark": "hay cart in the yard",
    "theme": {
-    "name": "street",
-    "o": {
-     "era": "old"
-    }
+    "name": "canefield"
    },
    "light": "warm",
    "cam": "medium",
@@ -549,10 +533,9 @@
    "line": 8,
    "landmark": "well bucket at the homestead",
    "theme": {
-    "name": "meadow",
+    "name": "canefield",
     "o": {
-     "sunset": true,
-     "fenceOn": false
+     "sunset": true
     }
    },
    "light": "dusk",
@@ -604,10 +587,7 @@
    "line": 9,
    "landmark": "paddock fence line",
    "theme": {
-    "name": "meadow",
-    "o": {
-     "fenceOn": true
-    }
+    "name": "canefield"
    },
    "light": "day",
    "cam": "medium",
@@ -659,10 +639,7 @@
    "line": 10,
    "landmark": "outback highway heading west",
    "theme": {
-    "name": "coast",
-    "o": {
-     "sunset": true
-    }
+    "name": "outback"
    },
    "light": "warm",
    "cam": "world",
@@ -780,10 +757,7 @@
    "line": 12,
    "landmark": "night camp with tent and fire",
    "theme": {
-    "name": "meadow",
-    "o": {
-     "fenceOn": false
-    }
+    "name": "outback"
    },
    "light": "night",
    "cam": "medium",
@@ -839,10 +813,9 @@
    "line": 13,
    "landmark": "cane tops at sunrise",
    "theme": {
-    "name": "meadow",
+    "name": "canefield",
     "o": {
-     "sunset": true,
-     "fenceOn": false
+     "sunset": true
     }
    },
    "light": "warm",
@@ -897,10 +870,7 @@
    "line": 14,
    "landmark": "giant toad beside the road",
    "theme": {
-    "name": "street",
-    "o": {
-     "era": "modern"
-    }
+    "name": "outback"
    },
    "light": "warm",
    "cam": "medium",
@@ -943,10 +913,7 @@
    "line": 15,
    "landmark": "moonlit pond with one toad",
    "theme": {
-    "name": "meadow",
-    "o": {
-     "fenceOn": false
-    }
+    "name": "canefield"
    },
    "light": "night",
    "cam": "medium",

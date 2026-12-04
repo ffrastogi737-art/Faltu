@@ -443,3 +443,86 @@ export function depthLayers(S, kind) {
     bush(-1.55, -1.1, 1); bush(1.6, -1.4, 0.85);
   }
 }
+
+// ---------- outback / cane country (owner reference, 4 Dec 2026: "Australia Lost A War To Birds" level of world) ----------
+// A big specific world: red dirt with pebbles and dry grass, layered red canyon walls and mesas, purple far mountains, a windmill with a water tank,
+// gum trees, haze for depth, a low golden sun (long shadows) and a big sky. variant 'cane' = tropical Queensland: green sugarcane fields on both sides
+// of a red dirt track, green mountains. Shots stay in the 3D world: place props with pos [x, z] as in meadow.
+function strataTex(base, bands) {
+  return canvasTex('strata' + base + bands.join(), 256, 512, (g, w, h) => {
+    const n = 14; for (let i = 0; i < n; i++) { const t = i / n; g.fillStyle = shade(bands[i % bands.length], 0.82 + rnd(i * 5 + 1) * 0.32); g.fillRect(0, h - (i + 1) * (h / n), w, h / n + 1); }
+    g.globalAlpha = 0.18; for (let i = 0; i < 160; i++) { g.fillStyle = rnd(i * 3) > 0.5 ? '#3A1A10' : '#FFD9A8'; g.fillRect(rnd(i * 7) * w, rnd(i * 11) * h, 2 + rnd(i) * 14, 1 + rnd(i * 2) * 3); }
+    g.globalAlpha = 0.28; g.fillStyle = '#2A0F08'; for (let i = 0; i < 22; i++) g.fillRect(rnd(i * 13) * w, 0, 3 + rnd(i) * 3, h);   // vertical weathering streaks
+  });
+}
+function mesa(r, h, col, bands, seed = 0) {
+  const geo = new THREE.CylinderGeometry(r * 0.78, r, h, 9, 5, false), p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const a = Math.atan2(p.getZ(i), p.getX(i)), k = 1 + (rnd(seed * 17 + Math.round(a * 3) + p.getY(i) * 2) - 0.5) * 0.35; p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); }
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, mat({ color: col, map: strataTex(col, bands), roughness: 0.95 })); m.castShadow = m.receiveShadow = true; m.position.y = h / 2; return m;
+}
+function gum(s = 1, seed = 0) {
+  const g = new THREE.Group(), tm = mat({ color: '#E6D8BC' });
+  const t = cyl(0.1 * s, 0.17 * s, 2.6 * s, tm, 0, 1.3 * s, 0, g, 7); t.rotation.z = (rnd(seed) - 0.5) * 0.25;
+  [[0, 2.9, 0, 1.0], [0.7, 2.5, 0.2, 0.75], [-0.7, 2.6, -0.1, 0.8], [0.1, 3.5, 0.2, 0.7]].forEach(([x, y, z, r], i) => { const l = new THREE.Mesh(new THREE.IcosahedronGeometry(r * s, 1), mat({ color: shade('#7C9A58', 0.85 + rnd(seed + i) * 0.3), flatShading: true })); l.scale.y = 0.62; l.position.set(x * s, y * s, z * s); l.castShadow = true; g.add(l); });
+  return g;
+}
+function windmill(s = 1) {
+  const g = new THREE.Group(), steel = mat({ color: '#9AA3AD', metalness: 0.5, roughness: 0.5 });
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const leg = cyl(0.04 * s, 0.04 * s, 7.4 * s, steel, a * 0.55 * s, 3.5 * s, b * 0.55 * s, g, 6); leg.rotation.z = -a * 0.1; leg.rotation.x = b * 0.1; });
+  for (let y = 1; y < 7; y += 1.5) box(1.0 * s * (1 - y * 0.028), 0.05 * s, 0.05 * s, steel, 0, y * s, 0.5 * s * (1 - y * 0.028), g), box(0.05 * s, 0.05 * s, 1.0 * s * (1 - y * 0.028), steel, 0.5 * s * (1 - y * 0.028), y * s, 0, g);
+  const hub = new THREE.Group(); hub.position.set(0, 7.7 * s, 0.35 * s); g.add(hub);
+  for (let i = 0; i < 14; i++) { const b = box(0.12 * s, 1.5 * s, 0.015 * s, mat({ color: '#D9DEE3', metalness: 0.3 }), 0, 0.85 * s, 0, new THREE.Group()); const gr = new THREE.Group(); gr.rotation.z = i / 14 * Math.PI * 2; gr.add(b); hub.add(gr); }
+  box(0.05 * s, 0.05 * s, 1.0 * s, steel, 0, 7.7 * s, 0.0, g);
+  const tank = cyl(0.8 * s, 0.8 * s, 1.2 * s, mat({ color: '#B8C0C8', metalness: 0.45, roughness: 0.45 }), 2.2 * s, 2.0 * s, 0, g, 18);
+  [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]].forEach(([a, b]) => cyl(0.05 * s, 0.05 * s, 1.5 * s, steel, 2.2 * s + a * s, 0.75 * s, b * s, g, 6));
+  g.hub = hub; return g;
+}
+export function outback(E, { variant = 'red', sunset = false } = {}) {
+  const cane = variant === 'cane', scene = new THREE.Scene();
+  const hor = sunset ? '#FFB27A' : cane ? '#E4F0D4' : '#F6DDB4', top = sunset ? '#5A4FA8' : cane ? '#2F86E0' : '#2C78D4';
+  sky(scene, { top, horizon: hor, ground: hor });
+  scene.fog = new THREE.Fog(new THREE.Color(hor).lerp(new THREE.Color(cane ? '#B9D4A8' : '#D9A57A'), 0.35), cane ? 26 : 34, cane ? 120 : 150);
+  const sun = sunlight(scene, E, { col: sunset ? '#FFA36A' : '#FFD2A0', i: 3.6, pos: [-10, 4.6, 7], sky: cane ? '#BFDCFF' : '#C6D6FF', ground: cane ? '#6A4A2A' : '#A0502E', hemi: 0.62, box: 18 });
+  clouds(scene, [[-34, 24, -95, 15], [22, 32, -105, 20], [62, 20, -85, 12], [-8, 17, -66, 9], [-62, 30, -100, 16], [4, 38, -120, 22]], sunset ? '#FFC0A0' : '#FFFFFF');
+  // ground: red dirt (or red track between cane), pebbles, dry grass
+  const soil = cane ? '#9C4E2E' : '#C8683A';
+  const dirt = canvasTex('outdirt' + soil, 512, 512, (g, w, h) => {
+    g.fillStyle = soil; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) { g.fillStyle = rnd(i * 3) > 0.5 ? shade(soil, 0.78) : shade(soil, 1.22); g.globalAlpha = 0.28; g.beginPath(); g.arc(rnd(i * 7) * w, rnd(i * 11) * h, 1 + rnd(i * 5) * 4, 0, 7); g.fill(); }
+    g.globalAlpha = 1; for (let i = 0; i < 90; i++) { g.strokeStyle = shade(soil, 0.7); g.globalAlpha = 0.25; g.lineWidth = 1 + rnd(i) * 2; g.beginPath(); g.moveTo(rnd(i * 13) * w, rnd(i * 17) * h); g.lineTo(rnd(i * 13) * w + (rnd(i * 3) - 0.5) * 80, rnd(i * 17) * h + (rnd(i * 5) - 0.5) * 80); g.stroke(); }
+  }, [44, 44]);
+  const geo = new THREE.PlaneGeometry(260, 260, 110, 110), p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, (Math.abs(x) < 5 && y > -4 && y < 14 ? 0 : 1) * (Math.sin(x * 0.11) * 0.45 + Math.cos(y * 0.09 + 1) * 0.55)); }
+  geo.computeVertexNormals();
+  const ground = new THREE.Mesh(geo, mat({ map: dirt, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.5; ground.receiveShadow = true; scene.add(ground);
+  const flat = new THREE.Mesh(new THREE.CircleGeometry(11, 48), mat({ map: canvasTex('outdirt' + soil + 'f', 512, 512, (g, w, h) => { g.drawImage(dirt.image, 0, 0); }, [5, 5]), roughness: 1 })); flat.rotation.x = -Math.PI / 2; flat.receiveShadow = true; scene.add(flat);
+  const m4 = new THREE.Matrix4(), col = new THREE.Color();
+  const peb = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.035, 0), new THREE.MeshStandardMaterial({ roughness: 0.9, flatShading: true }), 1500);
+  for (let i = 0; i < 1500; i++) { const a = rnd(i) * 6.28, r = 1 + rnd(i * 3.3) * 20, s = 0.5 + rnd(i * 9) * 1.4; m4.compose(new THREE.Vector3(Math.cos(a) * r, 0.03, Math.sin(a) * r - 3), new THREE.Quaternion(), new THREE.Vector3(s, s * 0.6, s)); peb.setMatrixAt(i, m4); peb.setColorAt(i, col.set(['#8A5A44', '#B27A55', '#6E5A52', '#D49A6A'][i % 4])); }
+  peb.castShadow = true; scene.add(peb);
+  const gr = cane ? '#88A94A' : '#C9A94E', tufts = new THREE.InstancedMesh(new THREE.ConeGeometry(0.012, 0.11, 4), mat({ color: gr }), 2600);
+  for (let i = 0; i < 2600; i++) { const a = rnd(i * 1.7) * 6.28, r = 0.8 + rnd(i * 5.1) * 17; m4.compose(new THREE.Vector3(Math.cos(a) * r, 0.14, Math.sin(a) * r - 3), new THREE.Quaternion().setFromEuler(new THREE.Euler((rnd(i) - 0.5) * 0.5, 0, (rnd(i * 2) - 0.5) * 0.5)), new THREE.Vector3(1, 0.7 + rnd(i * 3), 1)); tufts.setMatrixAt(i, m4); }
+  scene.add(tufts);
+  const far = new THREE.Group(); scene.add(far);                                   // far ranges (hazed by the fog)
+  const farCol = cane ? '#5E9A72' : '#9A78B0';
+  for (let i = 0; i < 9; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(16 + rnd(i) * 14, 12 + rnd(i * 3) * 12, 7), mat({ color: shade(farCol, 0.9 + rnd(i * 5) * 0.2), flatShading: true })); c.position.set(-110 + i * 28, 4, -135 - rnd(i * 7) * 25); far.add(c); }
+  if (!cane) {
+    const bands = ['#B8512E', '#D07A3E', '#9A3F28', '#E0A060', '#A84A30'];
+    [[-22, -26, 8, 17], [-12, -44, 12, 26], [-40, -48, 14, 32], [24, -34, 10, 16], [36, -56, 15, 27], [6, -80, 18, 24], [-60, -80, 20, 36], [60, -86, 18, 30]].forEach(([x, z, r, h], i) => {
+      const m = mesa(r, h, ['#C0613A', '#B2532F', '#CC7242'][i % 3], bands, i); m.position.set(x, h / 2 - 0.5, z); scene.add(m);
+      const cap = mesa(r * 0.75, h * 0.18, '#9A4A30', bands, i + 40); cap.position.set(x, h - 0.5 + h * 0.09, z); scene.add(cap);
+    });
+  } else {
+    [[-34, -50, 14, 15], [-8, -70, 18, 22], [30, -62, 15, 19], [58, -90, 22, 28]].forEach(([x, z, r, h], i) => { const c = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12), mat({ color: shade('#4E8A52', 0.85 + rnd(i) * 0.3), roughness: 1 })); c.scale.set(r, h, r * 0.7); c.position.set(x, h * 0.1, z); scene.add(c); });
+  }
+  const wm = windmill(1.0); wm.position.set(cane ? -16 : 15, -0.4, -24); wm.rotation.y = -0.3; scene.add(wm); scene.userData.windmill = wm.hub;
+  if (!cane) [[-8, -11], [7, -15], [-17, -20], [19, -27], [-3, -30]].forEach(([x, z], i) => { const t = gum(1.2 + rnd(i) * 0.7, i); t.position.set(x, -0.4, z); scene.add(t); });
+  if (cane) {                                                                     // sugarcane fields left and right of the red dirt track
+    const N = 5200, stalk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.03, 0.04, 2.4, 5), mat({ color: '#B9B04A' }), N), leaf = new THREE.InstancedMesh(new THREE.ConeGeometry(0.2, 1.1, 4), mat({ color: '#5FA845', flatShading: true }), N);
+    for (let i = 0; i < N; i++) { const side = i % 2 ? 1 : -1, x = side * (3.2 + rnd(i * 1.3) * 30), z = -5 - rnd(i * 2.9) * 55, hh = 0.85 + rnd(i * 7) * 0.5; stalk.setMatrixAt(i, m4.compose(new THREE.Vector3(x, 1.2 * hh - 0.5, z), new THREE.Quaternion(), new THREE.Vector3(1, hh, 1))); leaf.setMatrixAt(i, m4.compose(new THREE.Vector3(x, 2.6 * hh - 0.5, z), new THREE.Quaternion().setFromEuler(new THREE.Euler((rnd(i) - 0.5) * 0.4, rnd(i * 4) * 6, (rnd(i * 3) - 0.5) * 0.4)), new THREE.Vector3(1, hh, 1))); }
+    stalk.castShadow = leaf.castShadow = true; scene.add(stalk, leaf);
+    [[-12, -14], [11, -18], [-20, -30]].forEach(([x, z], i) => { const p2 = palm(1.3 + rnd(i) * 0.4, 0.14 * (i % 2 ? 1 : -1)); p2.position.set(x, -0.4, z); scene.add(p2); });
+  }
+  return { scene, sun };
+}

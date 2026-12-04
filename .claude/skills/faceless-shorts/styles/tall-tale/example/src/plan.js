@@ -34,7 +34,8 @@ const CAMS = {                                        // head = the figure's hei
   medium: { fov: 40, head: 0.64, y: 1.4 },
   'reaction-push': { fov: 40, head: 0.58, head2: 0.70, y: 1.4 },
   payoff: { fov: 40, head: 0.62, y: 0.7 },
-  world: { fov: 46, head: 0.40, y: 1.7 },               // number-board shots (refRules): a big readable board shares the frame, the person is smaller (min 30 %)
+  world: { fov: 60, head: 0.40, y: 1.7 },
+  full: { fov: 56, head: 0.47, y: 1.15 },                // full-body wide (a low, heroic camera: the world around the person, like the reference)               // number-board shots (refRules): a big readable board shares the frame, the person is smaller (min 30 %)
 };
 const ACTIONS = new Set(['stand', 'walk', 'run', 'sit', 'jump', 'clap', 'point', 'shock', 'worry', 'fall', 'slip', 'lie', 'dizzy',
   'recoil', 'triumph', 'accuse', 'facepalm', 'cower', 'slump', 'smug-stand']);   // the last seven are dramatic reaction stances (poseOf)
@@ -60,7 +61,7 @@ const POS = {
   street: { left: [-2.2, -2.5], centre: [0, -3.0], right: [2.2, -2.5], 'far-left': [-2.8, -6], 'far-right': [2.8, -6], back: [0, -7], front: [0, -1.5] },
   open: { left: [-2.0, -3.0], centre: [0, -3.0], right: [2.0, -2.5], 'far-left': [-2.8, -5.5], 'far-right': [2.6, -5.5], back: [0, -6.5], front: [0, -1.5] },
 };
-const SETKIND = { interior: 'interior', mainStreet: 'street', coast: 'open', meadow: 'open' };
+const SETKIND = { interior: 'interior', mainStreet: 'street', coast: 'open', meadow: 'open', outback: 'open' };
 const LOOKS = { interior: { bloom: 0.3, aperture: 0.001, maxblur: 0.008 }, street: { bloom: 0.15, aperture: 0.0012, maxblur: 0.008 }, open: { bloom: 0.25, aperture: 0.001, maxblur: 0.007 } };
 // the themes (= sets). interior = a room (w x depth, camera on +z, back wall at z = -depth); the rest are the 3D worlds of world.js.
 export const THEMES = {
@@ -75,6 +76,8 @@ export const THEMES = {
   street: { build: 'mainStreet', o: {}, props: [] },
   coast: { build: 'coast', o: {}, props: [] },
   meadow: { build: 'meadow', o: {}, props: [] },
+  outback: { build: 'outback', o: { variant: 'red' }, props: [] },        // red canyon country, windmill, gum trees (owner reference look)
+  canefield: { build: 'outback', o: { variant: 'cane' }, props: [] },     // tropical Queensland: sugarcane fields, green mountains, red dirt track
 };
 const talk = (t) => 0.25 + 0.75 * Math.abs(Math.sin(t * 13)) * (0.6 + 0.4 * Math.sin(t * 5.3));
 const blink = (t, off = 0) => (((t + off) % 3.3) < 0.12 ? 1 : 0);
@@ -267,8 +270,8 @@ function poseOf(c, k, t) {
 /** the set (3D world + people + props) for one theme, built once per distinct theme */
 function buildSet(E, th) {
   const def = THEMES[th.name], o = { ...def.o, ...(th.o || {}) };
-  const S = def.build === 'interior' ? WD.interior(E, o) : def.build === 'mainStreet' ? WD.mainStreet(E, o) : def.build === 'coast' ? WD.coast(E, o) : WD.meadow(E, o);
-  S.kind = SETKIND[def.build]; S.toons = {}; S.shotProps = []; WD.depthLayers(S, S.kind);
+  const S = def.build === 'interior' ? WD.interior(E, o) : def.build === 'mainStreet' ? WD.mainStreet(E, o) : def.build === 'coast' ? WD.coast(E, o) : def.build === 'outback' ? WD.outback(E, o) : WD.meadow(E, o);
+  S.kind = SETKIND[def.build]; S.toons = {}; S.shotProps = []; if (def.build !== 'outback') WD.depthLayers(S, S.kind);
   (def.props || []).forEach((p) => addProp(S, p, null));
   return S;
 }
@@ -369,6 +372,7 @@ export function buildPlanShots(E, plan) {
     const shotProps = (sp.props || []).map((p) => addProp(S, p, i, anchor));
     const cuts = shotProps.filter((pr) => pr.kind === 'model');
     cuts.forEach((pr, j) => { const p = (sp.props || []).filter((x) => x.kind === 'model')[j]; pr.framed = p.side !== undefined || pr.q.z > anchor.z - 1.2; });   // set dressing far behind the cast is not framed with it
+    const camY = plan.refRules && S.kind !== 'interior' ? Math.min(P.y, sp.cam === 'world' ? 0.75 : sp.cam === 'full' ? 0.65 : 0.95) : P.y;   // refRules: a LOW camera shows the horizon, canyon and sky behind the person (reference look)
     let fovV = P.fov, adj = 1;                           // the lens may widen (up to 70) when the room is too small; adj re-aims the requested head
     const state = (k, s, sx, sy) => {
       const T0 = tgt(k), h = headLim(k), a = toRad((sp.yaw || 0) + (mv === 'orbit-left' ? lerp(-7, 7, eio(k)) : mv === 'orbit-right' ? lerp(7, -7, eio(k)) : 0));
@@ -378,7 +382,7 @@ export function buildPlanShots(E, plan) {
       }
       const e = eio(k), tl = mv === 'track-left' ? lerp(0.22, -0.22, e) : mv === 'track-right' ? lerp(-0.22, 0.22, e) : 0;      // sideways track (m)
       const cy = mv === 'crane-up' ? lerp(0, 0.9, e) : mv === 'crane-down' ? lerp(0.9, 0, e) : 0, ty = mv === 'tilt-up' ? lerp(-0.35, 0.3, e) : mv === 'crane-up' ? lerp(0, -0.1, e) : 0;
-      return { pos: new THREE.Vector3(T0.x + D * Math.sin(a) + tl, P.y + cy, T0.z + D * Math.cos(a)), tgt: new THREE.Vector3(T0.x + tl * 0.5, T0.y + ty, T0.z), fov: fo, sx, sy };
+      return { pos: new THREE.Vector3(T0.x + D * Math.sin(a) + tl, camY + cy, T0.z + D * Math.cos(a)), tgt: new THREE.Vector3(T0.x + tl * 0.5, T0.y + ty, T0.z), fov: fo, sx, sy };
     };
     const apply = (st) => {
       cam.fov = st.fov; cam.updateProjectionMatrix(); cam.position.copy(st.pos); cam.lookAt(st.tgt);
@@ -447,7 +451,7 @@ export function buildPlanShots(E, plan) {
     const figH = (c, k) => { apply(state(k, s, sx, sy)); const q = posAt(c, k), hh = c.kid ? 1.4 : PERSON; return (toPx(new THREE.Vector3(q.x, 0, q.z)).y - toPx(new THREE.Vector3(q.x, hh, q.z)).y) / H; };
     let figMin = 1;
     cast.forEach((c) => {
-      const m = Math.min(...KS.map((k) => figH(c, k))), need = c.bg ? FIG_BG : sp.cam === 'world' ? FIG_WORLD : FIG_MIN; if (!c.bg) figMin = Math.min(figMin, m);
+      const m = Math.min(...KS.map((k) => figH(c, k))), need = c.bg ? FIG_BG : (sp.cam === 'world' || sp.cam === 'full') ? FIG_WORLD : FIG_MIN; if (!c.bg) figMin = Math.min(figMin, m);
       if (m < need) throw new Error(`${id} (line ${sp.line}): ${c.who} is too far away (${(m * 100).toFixed(0)} % of the frame height, min ${need * 100} %${c.bg ? ' for a background extra' : ''}). Waist-up / knee-up framing only: stand the people closer together (two-shot about 0.9 m apart), use fewer people or a closer cam${cuts.length ? '. The 3D models widen the frame too: one model beside the person ("side"), small things "front", a smaller "h", or a big model far back with "pos"' : ''}`);
     });
     // props of this shot + the 45 % poster rule

@@ -533,4 +533,5 @@ What was the worst quick fix you have ever seen? Tell us below.
 **Tags:** cane toad, cane toads australia, 1935 cane toad, invasive species, australia facts, history facts, did you know, weird true story, quick fix
 **Hook:** A hundred and two toads. That was the whole plan.
 **Length:** 53 s · Chatterbox · suspense music · sources in formats/42-cane-toads/script.json
-**Status:** QUEUED: uploaded private (https://youtu.be/KD0e2oRzuZQ), goes public 5 Dec 2026 14:00 IST (explore slot, afternoon bin; 08:30Z). Read-back was blocked by quotaExceeded (upload response showed private + solo channel). Contact sheets: shorts-out/review-tall-tale/final0.jpg, final1.jpg
+**Status:** v1 (youtu.be/KD0e2oRzuZQ, private, HELD, never deleted) is superseded by the upgraded v2 render (outback / canefield worlds, low camera, wider lens). v2 status: see the line below.
+**v2 status:** WAITING UPLOAD Contact sheets: shorts-out/review-tall-tale/final0.jpg, final1.jpg
