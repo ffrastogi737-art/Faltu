@@ -519,4 +519,4 @@ For education only. Not medical advice.
 **Tags:** great stink london 1858, great stink, joseph bazalgette, london sewers, victorian london, history facts, did you know, history shorts
 **Hook:** In 1858, London's lawmakers ran away from their own parliament. The reason? A smell.
 **Experiment:** STANDARD turn after tall-tale; first history short with A/B vote ending; 29 s, 115 words.
-**Status:** UPLOADING
+**Status:** QUEUED: goes public 4 Dec 2026 17:00 IST (https://youtu.be/kOcTOAyhiEM)
