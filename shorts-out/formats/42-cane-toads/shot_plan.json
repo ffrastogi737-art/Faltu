@@ -1,0 +1,990 @@
+{
+ "setting": {
+  "name": "meadow",
+  "o": {
+   "fenceOn": true
+  }
+ },
+ "track": "TALL-TALE",
+ "music": "suspense",
+ "refRules": true,
+ "characters": {
+  "reg": {
+   "role": "Reg Mungomery, 1935 Queensland entomologist",
+   "look": {
+    "body": "#C9BE9A",
+    "pattern": "vest",
+    "patCol": "#7A6A44",
+    "hat": "helmet",
+    "hatCol": "#E8DFC4",
+    "neck": "bowtie",
+    "neckCol": "#8A2E2E",
+    "extra": [
+     "glasses",
+     "mustache"
+    ]
+   }
+  },
+  "farm": {
+   "role": "Queensland sugarcane farmer",
+   "look": {
+    "body": "#4F7DB0",
+    "pattern": "overalls",
+    "patCol": "#34567F",
+    "hat": "cowboy",
+    "hatCol": "#B08D57",
+    "beard": "chops",
+    "beardCol": "#7A4A28",
+    "neck": "scarf",
+    "neckCol": "#D9534F"
+   }
+  },
+  "ranger": {
+   "role": "Northern Territory park ranger",
+   "look": {
+    "body": "#6B7F3A",
+    "pattern": "coat",
+    "patCol": "#46562A",
+    "hat": "cap",
+    "hatCol": "#3E4A2C",
+    "neck": "tie",
+    "neckCol": "#C9A13B",
+    "extra": [
+     "glasses",
+     "mustache"
+    ]
+   }
+  }
+ },
+ "shots": [
+  {
+   "line": 0,
+   "landmark": "cane field gate with the 102 board",
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "fenceOn": true
+    }
+   },
+   "light": "day",
+   "cam": "world",
+   "move": "dolly-in",
+   "cast": [
+    {
+     "who": "reg",
+     "pos": [
+      0.0,
+      -3.0
+     ],
+     "mood": "smirk",
+     "action": "smug-stand",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "numboard",
+     "text": "102",
+     "sub": "* TOADS",
+     "word": "hundred",
+     "pos": [
+      0.0,
+      -2.4
+     ],
+     "w": 1.7,
+     "h": 0.75
+    },
+    {
+     "kind": "model",
+     "model": "cane",
+     "pos": [
+      -1.8,
+      -6.5
+     ],
+     "h": 2.4,
+     "anim": "sway"
+    }
+   ],
+   "gag": "Reg beams proudly at a plan that is only 102 toads",
+   "cues": [
+    {
+     "word": "toads",
+     "type": "ding"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "landmark": "withered cane rows at dusk",
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": true,
+     "fenceOn": false
+    }
+   },
+   "light": "dusk",
+   "cam": "medium",
+   "move": "crane-down",
+   "cast": [
+    {
+     "who": "farm",
+     "pos": [
+      -0.2,
+      -3.2
+     ],
+     "mood": "worried",
+     "action": "worry",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "cane",
+     "side": "right",
+     "h": 1.8
+    },
+    {
+     "kind": "model",
+     "model": "beetle",
+     "side": "front",
+     "h": 0.45,
+     "anim": "hop",
+     "mood": "angry"
+    }
+   ],
+   "gag": "The angry beetle hops around the farmer's boots",
+   "cues": [
+    {
+     "word": "grubs",
+     "type": "scratch"
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "landmark": "government lab with a HAWAII crate",
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#7C8F6A",
+     "motif": "#8CA17A",
+     "floor": "#5A4636",
+     "ceiling": "#4A3C30",
+     "signText": "CANE BUREAU 1935"
+    }
+   },
+   "light": "warm",
+   "cam": "two-shot",
+   "move": "orbit-left",
+   "cast": [
+    {
+     "who": "reg",
+     "pos": [
+      -0.45,
+      -5.2
+     ],
+     "mood": "happy",
+     "action": "point",
+     "talk": true
+    },
+    {
+     "who": "farm",
+     "pos": [
+      0.45,
+      -5.2
+     ],
+     "mood": "worried",
+     "action": "stand"
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "crate",
+     "label": "HAWAII",
+     "side": "front",
+     "h": 0.5,
+     "anim": "shake"
+    }
+   ],
+   "gag": "The HAWAII crate shakes while the farmer looks doubtful",
+   "cues": [
+    {
+     "word": "Hawaii!",
+     "type": "ding"
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "landmark": "harbour wharf with the ship",
+   "theme": {
+    "name": "coast",
+    "o": {
+     "era": "old"
+    }
+   },
+   "light": "dusk",
+   "cam": "world",
+   "move": "track-right",
+   "cast": [
+    {
+     "who": "reg",
+     "pos": [
+      -0.1,
+      -3.0
+     ],
+     "mood": "shock",
+     "action": "recoil",
+     "talk": true,
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "numboard",
+     "text": "101/102",
+     "sub": "* ALIVE",
+     "word": "one",
+     "pos": [
+      -0.1,
+      -2.4
+     ],
+     "w": 1.7,
+     "h": 0.75
+    },
+    {
+     "kind": "model",
+     "model": "ship",
+     "pos": [
+      1.9,
+      -10
+     ],
+     "h": 2.4
+    },
+    {
+     "kind": "model",
+     "model": "toad",
+     "pos": [
+      0.55,
+      -2.4
+     ],
+     "y": 0.85,
+     "h": 0.65,
+     "anim": "hop"
+    }
+   ],
+   "gag": "A toad hops onto Reg's boot and he jumps",
+   "cues": [
+    {
+     "word": "survives.",
+     "type": "ding"
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "landmark": "Gordonvale cane field release",
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "fenceOn": false
+    }
+   },
+   "light": "day",
+   "cam": "world",
+   "move": "crane-up",
+   "cast": [
+    {
+     "who": "farm",
+     "pos": [
+      0.0,
+      -3.0
+     ],
+     "mood": "happy",
+     "action": "triumph",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "numboard",
+     "text": "2,400",
+     "sub": "* TOADS",
+     "word": "hundred",
+     "pos": [
+      -0.25,
+      -2.4
+     ],
+     "w": 1.7,
+     "h": 0.75
+    },
+    {
+     "kind": "model",
+     "model": "toad",
+     "pos": [
+      -0.5,
+      -2.4
+     ],
+     "y": 0.85,
+     "h": 0.65,
+     "anim": "hop"
+    },
+    {
+     "kind": "model",
+     "model": "toad",
+     "pos": [
+      0.9,
+      -6.2
+     ],
+     "h": 1.3,
+     "anim": "hop",
+     "flip": true
+    },
+    {
+     "kind": "model",
+     "model": "cane",
+     "pos": [
+      -0.8,
+      -5.5
+     ],
+     "h": 2.2,
+     "anim": "sway",
+     "n": 4,
+     "spread": 0.6
+    },
+    {
+     "kind": "model",
+     "model": "cane",
+     "pos": [
+      1.0,
+      -6.5
+     ],
+     "h": 2.2,
+     "anim": "sway",
+     "n": 4,
+     "spread": 0.6
+    }
+   ],
+   "cues": [
+    {
+     "word": "free",
+     "type": "pop"
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "landmark": "farmhouse porch",
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#A7845C",
+     "motif": "#B7946C",
+     "floor": "#6B4A32",
+     "ceiling": "#4A3C30",
+     "signText": "CANE FARM"
+    }
+   },
+   "light": "warm",
+   "cam": "medium",
+   "move": "track-left",
+   "cast": [
+    {
+     "who": "farm",
+     "pos": [
+      0.0,
+      -5.0
+     ],
+     "mood": "happy",
+     "action": "clap",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "toad",
+     "side": "right",
+     "h": 0.5,
+     "mood": "sad",
+     "anim": "sway"
+    },
+    {
+     "kind": "model",
+     "model": "beetle",
+     "side": "front",
+     "h": 0.4,
+     "anim": "hop"
+    }
+   ],
+   "gag": "The toad yawns while the beetle waves right in front of it",
+   "cues": [
+    {
+     "word": "yawn.",
+     "type": "gulp"
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "landmark": "tall cane stalks with a beetle on top",
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "fenceOn": false
+    }
+   },
+   "light": "day",
+   "cam": "medium",
+   "move": "tilt-up",
+   "cast": [
+    {
+     "who": "farm",
+     "pos": [
+      -0.3,
+      -3.2
+     ],
+     "mood": "tired",
+     "action": "facepalm",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "cane",
+     "pos": [
+      0.5,
+      -4.4
+     ],
+     "h": 1.7,
+     "n": 3,
+     "spread": 0.3
+    },
+    {
+     "kind": "model",
+     "model": "beetle",
+     "pos": [
+      0.5,
+      -4.2
+     ],
+     "y": 1.65,
+     "h": 0.7,
+     "anim": "bob",
+     "mood": "happy"
+    }
+   ],
+   "cues": [
+    {
+     "word": "high",
+     "type": "riser"
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "landmark": "hay cart in the yard",
+   "theme": {
+    "name": "street",
+    "o": {
+     "era": "old"
+    }
+   },
+   "light": "warm",
+   "cam": "medium",
+   "move": "orbit-left",
+   "cast": [
+    {
+     "who": "farm",
+     "pos": [
+      0.0,
+      -3.0
+     ],
+     "mood": "shock",
+     "action": "recoil",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "cart",
+     "pos": [
+      0.9,
+      -5.6
+     ],
+     "load": "hay",
+     "h": 1.3
+    },
+    {
+     "kind": "model",
+     "model": "toad",
+     "side": "front",
+     "h": 0.45,
+     "anim": "hop"
+    },
+    {
+     "kind": "model",
+     "model": "chicken",
+     "side": "left",
+     "h": 0.45,
+     "mood": "scared",
+     "anim": "shake"
+    }
+   ],
+   "gag": "A chicken shakes with fear at a toad that wants to eat it",
+   "cues": [
+    {
+     "word": "everything",
+     "type": "gulp"
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "landmark": "well bucket at the homestead",
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": true,
+     "fenceOn": false
+    }
+   },
+   "light": "dusk",
+   "cam": "medium",
+   "move": "orbit-right",
+   "cast": [
+    {
+     "who": "farm",
+     "pos": [
+      -0.2,
+      -3.2
+     ],
+     "mood": "wide",
+     "action": "cower",
+     "talk": true,
+     "fx": [
+      "sweat-fly"
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "dog",
+     "side": "front",
+     "h": 0.5,
+     "mood": "x",
+     "anim": "wobble"
+    },
+    {
+     "kind": "model",
+     "model": "bucket",
+     "pos": [
+      -0.9,
+      -5.4
+     ],
+     "h": 0.6
+    }
+   ],
+   "gag": "The dog wobbles with X eyes after licking the toad",
+   "cues": [
+    {
+     "word": "poison,",
+     "type": "thud"
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "landmark": "paddock fence line",
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "fenceOn": true
+    }
+   },
+   "light": "day",
+   "cam": "medium",
+   "move": "crane-up",
+   "cast": [
+    {
+     "who": "farm",
+     "pos": [
+      -0.3,
+      -3.2
+     ],
+     "mood": "angry",
+     "action": "accuse",
+     "talk": true,
+     "fx": [
+      "steam"
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "toad",
+     "side": "right",
+     "h": 0.5,
+     "anim": "hop"
+    },
+    {
+     "kind": "model",
+     "model": "toad",
+     "pos": [
+      0.9,
+      -6.2
+     ],
+     "h": 1.0,
+     "anim": "hop",
+     "flip": true
+    }
+   ],
+   "gag": "Toads hop calmly over the fence behind the angry farmer",
+   "cues": [
+    {
+     "word": "fence!",
+     "type": "slam"
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "landmark": "outback highway heading west",
+   "theme": {
+    "name": "coast",
+    "o": {
+     "sunset": true
+    }
+   },
+   "light": "warm",
+   "cam": "world",
+   "move": "crane-down",
+   "cast": [
+    {
+     "who": "ranger",
+     "pos": [
+      0.0,
+      -3.0
+     ],
+     "mood": "neutral",
+     "action": "point",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "numboard",
+     "text": "50 KM",
+     "sub": "* A YEAR",
+     "word": "fifty",
+     "pos": [
+      0.0,
+      -2.4
+     ],
+     "w": 1.7,
+     "h": 0.75
+    },
+    {
+     "kind": "model",
+     "model": "toad",
+     "pos": [
+      -1.1,
+      -6.0
+     ],
+     "h": 1.1,
+     "anim": "hop"
+    },
+    {
+     "kind": "model",
+     "model": "toad",
+     "pos": [
+      1.1,
+      -7.0
+     ],
+     "h": 1.2,
+     "anim": "hop",
+     "flip": true
+    }
+   ],
+   "cues": [
+    {
+     "word": "fifty",
+     "type": "ding"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "landmark": "signpost at the state border",
+   "theme": {
+    "name": "street",
+    "o": {
+     "era": "modern"
+    }
+   },
+   "light": "day",
+   "cam": "medium",
+   "move": "orbit-left",
+   "cast": [
+    {
+     "who": "ranger",
+     "pos": [
+      0.0,
+      -3.0
+     ],
+     "mood": "smirk",
+     "action": "smug-stand",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "sign",
+     "pos": [
+      0.45,
+      -4.0
+     ],
+     "y": 1.5,
+     "lines": [
+      "QLD \u00b7 NT",
+      "NSW \u00b7 WA"
+     ],
+     "w": 0.62,
+     "h": 0.4
+    },
+    {
+     "kind": "model",
+     "model": "toad",
+     "side": "right",
+     "h": 0.5,
+     "anim": "hop",
+     "flip": true
+    }
+   ],
+   "cues": [
+    {
+     "word": "four",
+     "type": "ding"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "landmark": "night camp with tent and fire",
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "fenceOn": false
+    }
+   },
+   "light": "night",
+   "cam": "medium",
+   "move": "orbit-right",
+   "cast": [
+    {
+     "who": "ranger",
+     "pos": [
+      -0.2,
+      -3.0
+     ],
+     "mood": "angry",
+     "action": "facepalm",
+     "talk": true,
+     "fx": [
+      "sweat"
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "fire",
+     "pos": [
+      -0.9,
+      -5.0
+     ],
+     "h": 0.8,
+     "anim": "sway"
+    },
+    {
+     "kind": "model",
+     "model": "rat",
+     "pos": [
+      0.4,
+      -4.25
+     ],
+     "col": "#C9A074",
+     "h": 0.75,
+     "mood": "x",
+     "anim": "wobble"
+    }
+   ],
+   "gag": "The ranger facepalms while the little animal ignores him",
+   "cues": [
+    {
+     "word": "bites",
+     "type": "hit"
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "landmark": "cane tops at sunrise",
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": true,
+     "fenceOn": false
+    }
+   },
+   "light": "warm",
+   "cam": "medium",
+   "move": "track-right",
+   "cast": [
+    {
+     "who": "farm",
+     "pos": [
+      -0.45,
+      -3.2
+     ],
+     "mood": "tired",
+     "action": "slump",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "cane",
+     "pos": [
+      0.55,
+      -4.9
+     ],
+     "h": 1.7,
+     "n": 3,
+     "spread": 0.3
+    },
+    {
+     "kind": "model",
+     "model": "beetle",
+     "pos": [
+      0.55,
+      -4.6
+     ],
+     "y": 1.65,
+     "h": 0.7,
+     "anim": "hop",
+     "mood": "happy"
+    }
+   ],
+   "gag": "The beetle bounces happily on top of the cane",
+   "cues": [
+    {
+     "word": "munching,",
+     "type": "gulp"
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "landmark": "giant toad beside the road",
+   "theme": {
+    "name": "street",
+    "o": {
+     "era": "modern"
+    }
+   },
+   "light": "warm",
+   "cam": "medium",
+   "move": "orbit-left",
+   "cast": [
+    {
+     "who": "reg",
+     "pos": [
+      0.0,
+      -3.0
+     ],
+     "mood": "sad",
+     "action": "slump",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "toad",
+     "pos": [
+      0.85,
+      -4.2
+     ],
+     "h": 1.3,
+     "flip": true,
+     "mood": "neutral",
+     "anim": "sway"
+    }
+   ],
+   "gag": "A giant toad blinks right behind Reg",
+   "cues": [
+    {
+     "word": "Australia.",
+     "type": "boom"
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "landmark": "moonlit pond with one toad",
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "fenceOn": false
+    }
+   },
+   "light": "night",
+   "cam": "medium",
+   "move": "pull",
+   "cast": [
+    {
+     "who": "farm",
+     "pos": [
+      -0.2,
+      -3.2
+     ],
+     "mood": "sly",
+     "action": "smug-stand",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "toad",
+     "side": "front",
+     "h": 0.4,
+     "col": "#B89C68",
+     "anim": "hop"
+    },
+    {
+     "kind": "model",
+     "model": "lantern",
+     "side": "right",
+     "h": 0.5
+    }
+   ],
+   "cues": [
+    {
+     "word": "just",
+     "type": "heartbeat"
+    }
+   ]
+  }
+ ]
+}

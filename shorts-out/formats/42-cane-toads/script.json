@@ -1,0 +1,100 @@
+{
+ "title": "The Toad That Australia Could Not Stop",
+ "speed": 1.0,
+ "lead": 0.15,
+ "outro": 0.15,
+ "gap": 0.3,
+ "music": "suspense",
+ "sources": [
+  "PestSmart (Australian Government, Centre for Invasive Species Solutions): 'How did the cane toad arrive in Australia' (Reg Mungomery brought 102 toads from Hawaii in June 1935, all but one survived; 2,400 released near Gordonvale on 19 August 1935; target = native beetle grubs eating cane roots; ranges across Queensland, the Northern Territory, New South Wales and Western Australia)",
+  "Australian Government Dept of Agriculture, Water and the Environment: Cane toad fact sheet (cane-toad-fs.pdf): toads now move west at about 40-60 km a year; toxic; linked to declines of northern quolls and large goannas",
+  "National Museum of Australia, 'Introduction of cane toads' (2,400 toads released in the Gordonvale area in 1935)",
+  "Western Australia DBCA, 'Cane toads' (the front advances about 50 km a year on average)",
+  "University of Western Australia cane toad fact sheet: cane toads were unsuccessful in controlling the cane beetles",
+  "Dramatized: dialogue lines are illustrative; numbers (102, 101 survivors, 2,400, 1935, about 50 km a year) are as cited. The beetles-sit-high detail is the common explanation for the failure (adult beetles feed up on the cane, out of a ground-hunting toad's reach)"
+ ],
+ "lines": [
+  {
+   "text": "A hundred and two toads. That was the whole plan.",
+   "emo": 0.95
+  },
+  {
+   "text": "It is 1935 in Queensland, and beetle grubs eat the cane roots.",
+   "emo": 0.8,
+   "pause": 0.3
+  },
+  {
+   "text": "\"Bring toads from Hawaii!\" says scientist Reg Mungomery. \"Toads eat beetles!\"",
+   "emo": 0.9,
+   "pause": 0.3
+  },
+  {
+   "text": "He sails home, and all but one toad survives.",
+   "emo": 0.85,
+   "pause": 0.3
+  },
+  {
+   "text": "In August, farmers set twenty-four hundred toads free in the cane fields.",
+   "emo": 0.85,
+   "pause": 0.3
+  },
+  {
+   "text": "\"Eat, little heroes!\" cheers a farmer. The toads just yawn.",
+   "emo": 0.9,
+   "pause": 0.3
+  },
+  {
+   "text": "But the beetles sit high on the stalks. Toads cannot jump that high.",
+   "emo": 0.85,
+   "pause": 0.5
+  },
+  {
+   "text": "So the toads eat everything else that fits in their mouths.",
+   "emo": 0.8,
+   "pause": 0.3
+  },
+  {
+   "text": "Their skin is poison, and one curious dog learns the hard way.",
+   "emo": 0.85,
+   "pause": 0.3
+  },
+  {
+   "text": "\"Build a fence!\" shouts a farmer. The toads hop over it.",
+   "emo": 0.9,
+   "pause": 0.3
+  },
+  {
+   "text": "Today the toad front marches west about fifty kilometres a year.",
+   "emo": 0.85,
+   "pause": 0.3
+  },
+  {
+   "text": "They now live in four states and territories.",
+   "emo": 0.8,
+   "pause": 0.3
+  },
+  {
+   "text": "\"Do not eat that!\" yells a ranger, but the quoll bites anyway.",
+   "emo": 0.9,
+   "pause": 0.3
+  },
+  {
+   "text": "And the beetles? Still munching, high on the stalks.",
+   "emo": 0.85,
+   "pause": 0.4
+  },
+  {
+   "text": "One quick fix became a problem still hopping across Australia.",
+   "emo": 0.8,
+   "pause": 0.5
+  },
+  {
+   "text": "So remember, quick fixes can grow, and it can all start with just",
+   "emo": 0.8,
+   "pause": 0.4
+  }
+ ],
+ "tempo": 1.03,
+ "exaggeration": 0.75,
+ "capMax": 2
+}

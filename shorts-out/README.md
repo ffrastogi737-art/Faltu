@@ -520,3 +520,17 @@ For education only. Not medical advice.
 **Hook:** In 1858, London's lawmakers ran away from their own parliament. The reason? A smell.
 **Experiment:** STANDARD turn after tall-tale; first history short with A/B vote ending; 29 s, 115 words.
 **Status:** PUBLIC 4 Dec 2026 17:00 IST (https://youtu.be/kOcTOAyhiEM)
+
+## 42 · `42-cane-toads.mp4` · tall-tale (TALL-TALE turn; odd-history/invasive-species kind; 3D mini-movie in the new 6-rule reference look: 4 big number boards 102 / 101/102 / 2,400 / 50 KM, 16 different landmarks, 8 gags, 1-2 word captions; hook shape: number first)
+**Title:** The Toad That Australia Could Not Stop
+**Description:**
+```
+In 1935, 102 cane toads were brought from Hawaii to Queensland to eat the beetles ruining the sugarcane. 2,400 were released, the toads could not reach the beetles, and today the toad front still moves west about 50 km a year.
+Sources: PestSmart (Australian Government) 'How did the cane toad arrive in Australia'; Australian Government Dept of Agriculture cane toad fact sheet; National Museum of Australia 'Introduction of cane toads'; WA DBCA 'Cane toads'. Dialogue is dramatized.
+What was the worst quick fix you have ever seen? Tell us below.
+#shorts #canetoad #australia #history #didyouknow #facts
+```
+**Tags:** cane toad, cane toads australia, 1935 cane toad, invasive species, australia facts, history facts, did you know, weird true story, quick fix
+**Hook:** A hundred and two toads. That was the whole plan.
+**Length:** 53 s · Chatterbox · suspense music · sources in formats/42-cane-toads/script.json
+**Status:** QUEUED (private), goes public 5 Dec 2026 14:00 IST (explore slot, afternoon bin). Contact sheets: shorts-out/review-tall-tale/final0.jpg, final1.jpg
