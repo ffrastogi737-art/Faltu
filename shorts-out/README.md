@@ -503,4 +503,4 @@ For education only. Not medical advice.
 **Tags:** roy sullivan, struck by lightning seven times, human lightning rod, spark ranger, lightning survivor, guinness world record, true story, did you know
 **Hook:** "Run, Roy! The lookout tower is on fire!" (loop: "...one panicked shout:" -> the quote)
 **Experiment:** tall-tale turn after a standard (honey); new kind angle: survival record; 57 s, 165 words; Chatterbox pauses cut to fit 60 s cap.
-**Status:** QUEUED: switch to public delayed by YouTube quota (quotaExceeded at 12:00 IST); retry after reset 13:35 IST (https://youtu.be/Vo26R-uK_Ck)
+**Status:** PUBLIC 4 Dec 2026 13:36 IST (https://youtu.be/Vo26R-uK_Ck)
