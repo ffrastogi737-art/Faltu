@@ -269,6 +269,24 @@ export function sign(lines = ['KEEP OUT'], { w = 1.1, h = 0.42, bg = '#7A1F1F', 
   g.add(face(w - 0.04, h - 0.04, t, 0.026)); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => cyl(0.016, 0.016, 0.02, mat({ color: '#B9B2A4', metalness: 0.6, roughness: 0.4 }), a * (w / 2 - 0.05), b * (h / 2 - 0.05), 0.04, g, 10).rotation.x = Math.PI / 2);
   return g;
 }
+/** a big number board standing in the story (owner reference, 4 Dec 2026): the number is the star, readable at a glance on a phone. Two posts, a bright board,
+ *  `sub` = a small footnote line under the number ("* TOADS"). It pops in at the start of the shot. */
+export function numboard(text = '102', { sub = '', w = 2.0, h = 1.0, bg = '#FFD23F', fg = '#1B1730', legs = 0.1 } = {}) {
+  const g = new THREE.Group(), pm = mat({ color: '#6B4A32' });
+  [-1, 1].forEach((s) => box(0.07, legs + h * 0.5, 0.07, pm, s * (w / 2 - 0.2), (legs + h * 0.5) / 2, -0.03, g));
+  const board = new THREE.Group(); board.position.y = legs + h / 2; g.add(board);
+  box(w, h, 0.06, mat({ color: '#1B1730' }), 0, 0, 0, board);
+  const t = canvasTex('nb' + text + sub + bg + fg, Math.round(w * 400), Math.round(h * 400), (c, cw, ch) => {
+    c.fillStyle = bg; c.fillRect(0, 0, cw, ch); c.strokeStyle = fg; c.lineWidth = 10; c.strokeRect(14, 14, cw - 28, ch - 28);
+    c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const hasSub = !!sub, fs = fit(c, text, cw * 0.86, ch * (hasSub ? 0.66 : 0.82), 900);
+    c.fillText(text, cw / 2, ch * (hasSub ? 0.43 : 0.54));
+    if (sub) { fit(c, sub, cw * 0.8, ch * 0.16, 900); c.fillText(sub, cw / 2, ch * 0.84); }
+  });
+  board.add(face(w - 0.04, h - 0.04, t, 0.032));
+  g.reveal = (k, lt = 0) => { const e = Math.min(1, lt / 0.3), c1 = 1.70158, c3 = c1 + 1, x = e - 1, bk = 1 + c3 * x * x * x + c1 * x * x; board.scale.setScalar(Math.max(0.01, bk)); };
+  return g;
+}
 /** a breaker panel: a column of small switches and one big main lever. flip: the main lever throws down during the shot and the lamp turns red */
 export function breaker({ switches = 4, flip = false, w = 0.72, h = 1.0 } = {}) {
   const g = new THREE.Group(); box(w, h, 0.12, mat({ color: '#7C8590', metalness: 0.4, roughness: 0.5 }), 0, 0, 0, g); box(w - 0.1, h - 0.1, 0.03, mat({ color: '#586069', roughness: 0.6 }), 0, 0, 0.06, g);

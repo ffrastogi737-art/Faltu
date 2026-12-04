@@ -1,5 +1,7 @@
 # Tall Tale 3D: cinematic mini-movies (the @aiwithcb formula), 9:16, 45-60 s
 
+> **Solo hype videos (from 4 Dec 2026): also follow section 11 (six owner reference rules, enforced with `"refRules": true`).**
+
 A gripping true story played out by story-dressed 2D cartoon characters (thick ink outlines, big round white heads) inside matching
 3D sets full of real objects. Knee-up / waist-up framing, characters in conflict who talk in the moment, a camera that never stops,
 3+ looks (sets or lighting), a suspense underscore, and a last line that loops into the first. No lectures, no whiteboards, no sitcom cast.
@@ -96,7 +98,7 @@ The cut-out is a card: it turns up to 32 deg toward the camera (a 3/4 view) and 
 - Something new at least every 3rd shot (a prop, a set or light change, a costume or soot change).
 
 ## 7. Captions
-2-3 words, clean bold white (Inter Black, black edge, soft shadow), centred in the lower safe zone (y 1400, max width 920); the spoken word turns
+2-3 words (1-2 with `capMax`: 2, section 11), clean bold white (Inter Black, black edge, soft shadow), centred in the lower safe zone (y 1400, max width 920); the spoken word turns
 #FFE600 at 105 %. Words keep the script's spelling and punctuation.
 
 ## 8. Shot plan (`shot_plan.json`, one shot per script line)
@@ -111,7 +113,7 @@ The cut-out is a card: it turns up to 32 deg toward the camera (a 3/4 view) and 
 `pos`: `[x, z]` metres (camera on +z; rooms: people near z -5, back wall z -9; outdoors: people near z -3). Cue `word` must be in the line.
 
 Keys added 22 Nov 2026 (all validated at build time): shot `light` = one of day warm dusk night alarm spot; shot `move` = one of push pull orbit-left orbit-right dolly-in dolly-out track-left track-right crane-up crane-down tilt-up; cast `mood`, `action`, `fx` as in section 4;
-props `kind` = model solid poster lockers barbell desk calendar sign breaker clock phone marker papers (section 6).
+props `kind` = model solid numboard poster lockers barbell desk calendar sign breaker clock phone marker papers (section 6).
 Example model props: `{ "kind": "model", "model": "pig", "col": "#3A3640", "mood": "angry", "side": "right", "anim": "wobble" }`,
 `{ "kind": "model", "model": "pig", "pose": "dead", "mood": "x", "side": "front", "h": 0.5 }`, `{ "kind": "model", "model": "flag", "design": "uk", "pos": [-0.75, -5.5], "h": 3.0, "flip": true }`. Example: `{ "kind": "breaker", "pos": [-2.0, -8.82], "y": 1.55, "flip": true, "w": 0.55, "h": 0.78 }`,
 `{ "kind": "phone", "pos": [-0.72, -4.6], "ry": 14, "lines": ["HQ", "Bolt armor NOW"] }`, cast `{ "who": "general", "action": "accuse", "fx": ["steam"], "talk": true }`.
@@ -132,3 +134,23 @@ Example model props: `{ "kind": "model", "model": "pig", "col": "#3A3640", "mood
 - Alarm and night are dark on purpose; keep a light prop (papers, a phone, a lamp) in those shots so the story object still reads.
 - Props behind a person are hidden by them: put the story object beside the shoulder, not behind the back.
 - Cut-outs keep their state between shots; props only show in their own shot.
+
+## 11. Reference rules (owner 4 Dec 2026): SOLO HYPE only, switched on with `"refRules": true` in `shot_plan.json`
+Learned from the owner's reference channel 'Australia Lost A War To Birds' (46 s, analysed frame by frame; we carry over the craft in our own words and art, never the content).
+The fin channel (Rich Habits Daily) keeps its premium look and never uses tall-tale. With `refRules` on, the build ENFORCES rules 1-6 below (`validateRef` / `validateRefTiming` in `plan.js`); every other rule of this file still applies.
+1. **The number or the big word is on screen in the first 2 seconds, big and clean, with a spoken hook.** Enforced: shot 1 must carry a `numboard`, and its `word` must be spoken inside the first 2.5 s (line 0 starts with the number: "A hundred and two toads. That was the whole plan.").
+2. **Numbers and counts sit on big, readable boards that stay in the story, not small panels.** Prop `{ "kind": "numboard", "text": "102", "sub": "* TOADS", "word": "hundred", "pos": [x, z], "w": 1.7, "h": 0.75 }` (text 8 chars at most, `sub` = a footnote line, `legs` = height off the ground, default 0.1; it pops in with a spring at the start of the shot).
+   Enforced: 3+ numboards per video, each w >= 1.6 and h >= 0.7, each with a `word` that is spoken in that shot's own line (the number lands on its word), fills 8 %+ of the frame, at most 10 % off screen, at most 25 % hidden by a person.
+   How it fits the 9:16 frame: the cast is anchored at the top, so the board stands on the ground IN FRONT of the person (pos [cast x, cast z + 0.6], about z -2.4 for a person at z -3.0), over the knees, under the caption line. Use `"cam": "world"` for board shots
+   (person 40 % of the frame, minimum 30 % in this preset only; models next to the cast must stay small: `front` or `pos` far behind). At most about a third of the shots.
+3. **The world is big and specific: a clear landmark in every shot, a different place each time, never one street repeated.** Enforced: every shot has `"landmark": "<text>"` (3+ chars) and no landmark text repeats in the video.
+   Writing rule: the landmark is a real thing on screen (a gate, a wharf and ship, a porch, a fence line, a signpost, a tent and fire, a tall cane stalk): change the theme or the light too, and add the story's own 3D models.
+4. **The camera changes angle shot to shot (high, close, side tracking, low), so there is something new every 2-3 seconds.** Enforced: `move` set explicitly on every shot, no move repeated twice in a row, 6+ different moves per video, 4+ shots with a high / low / side move
+   (`crane-up`, `crane-down`, `tilt-up`, `track-left`, `track-right`). Writing rule: a close cut after a wide one, a cut every line (one line = 2-4 s).
+5. **One small gag or visual joke every 8-10 seconds** (a character's reaction, a prop that goes wrong, a sly look). Enforced: shots carry `"gag": "<what the joke is>"` (8+ chars) and a visible mechanism (a funny mood / stance on a cast member, or a prop with `anim` / `motion`);
+   4+ gags per video, and no stretch longer than 11 s (start, between gags, end) without one. Writing rule: the gag serves the fact (the toad yawns at the beetle it was brought to eat), it never replaces it.
+6. **Captions are short: one or two words, and each word lands on the shot that shows it.** Enforced: `"capMax": 2` in `script.json` (captions.js then never holds more than 2 words; the build checks it). The number on a board and the spoken number land together (rule 2's `word`).
+   Writing rule: the line that says the thing is the line that shows it; no line mentions a thing the shot does not show.
+Also new with these rules: models **toad** (`col`, `mood`, `pose`), **beetle** (`col`, `mood`), **cane** (`n` stalks, `spread` = clump width; a slim bundle `n: 3, spread: 0.3`); model `y` lifts a model off the ground (a beetle on top of a cane stalk); `world` cam preset.
+Build order for a rules video: script (number first, 14-16 lines, `capMax: 2`) -> voice -> plan with the `mkplan` pattern (one helper function per prop kind, a python generator is easier to iterate than hand-edited JSON) -> `node tools/capture.mjs check` (fix the named shot) -> contact sheets -> LOOK.
+Frame sizes learned: a model wider than the person that is not `front` / far `pos` widens the frame and fails the 45 % rule; keep models next to the cast to 0.5 m wide, and put wide things (a tent, a cart, a ship) 1.5 m+ behind the cast with `pos`.

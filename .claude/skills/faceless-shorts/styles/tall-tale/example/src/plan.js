@@ -13,18 +13,19 @@
 // action: stand walk run sit jump clap point shock worry fall slip lie dizzy.   pos: [x, z] metres (or left centre right far-left far-right back front).
 import * as THREE from 'three';
 import { clamp, lerp, eio, eo } from './core/lib.js';
-import { L, Wd, T } from './core/timing.js';
+import { L, Wd, T, lineWords } from './core/timing.js';
 import { camera, LIGHT_RIGS, applyRig } from './core/engine.js';
 import * as WD from './core/world.js';
 import * as PR from './core/props.js';
 import { Toon } from './core/toon.js';
 import { MODELS, model, MODEL_ANIMS } from './core/models.js';
 import { CREW } from './cast.js';
+import { captionList } from './core/captions.js';
 
 const W = 1080, H = 1920, PERSON = 1.75;
 export const SAFE = { l: 70, r: 1010, t: 170, b: 1300 };
 const HEAD_MIN = 0.07, HEAD_MAX = 0.75, JUMP = 1.6, BLEND = 0.4, POSTER_MAX = 0.10, POSTER_SHARE = 0.2;
-const FIG_MIN = 0.45, FIG_BG = 0.30;                 // hard floor: a character smaller than 45 % of the frame height is too far away (background extras: 30 %)
+const FIG_MIN = 0.45, FIG_BG = 0.30, FIG_WORLD = 0.30;                 // hard floor: a character smaller than 45 % of the frame height is too far away (background extras: 30 %)
 const SHOTS = [14, 18], WORDS = [135, 175], SECS = [45, 60], ROOM_MAX = 30;   // the mini-movie format; ROOM_MAX = longest stretch (s) in one set + light
 const ROOM_CAM_Z = 1.6;                              // inside a room the camera stays in front of the floor edge (z 2)
 const CAMS = {                                        // head = the figure's height as a share of the 1080x1920 frame: knee-up / waist-up, 55-70 %
@@ -33,12 +34,13 @@ const CAMS = {                                        // head = the figure's hei
   medium: { fov: 40, head: 0.64, y: 1.4 },
   'reaction-push': { fov: 40, head: 0.58, head2: 0.70, y: 1.4 },
   payoff: { fov: 40, head: 0.62, y: 0.7 },
+  world: { fov: 46, head: 0.40, y: 1.7 },               // number-board shots (refRules): a big readable board shares the frame, the person is smaller (min 30 %)
 };
 const ACTIONS = new Set(['stand', 'walk', 'run', 'sit', 'jump', 'clap', 'point', 'shock', 'worry', 'fall', 'slip', 'lie', 'dizzy',
   'recoil', 'triumph', 'accuse', 'facepalm', 'cower', 'slump', 'smug-stand']);   // the last seven are dramatic reaction stances (poseOf)
 const MOODS = new Set(['neutral', 'smug', 'smirk', 'happy', 'laugh', 'shock', 'wide', 'worried', 'angry', 'sad', 'sly', 'proud', 'tired', 'dizzy']);
 const FX = new Set(['steam', 'sweat', 'sweat-fly']);   // cast[].fx: angry steam off the head, a sweat drop, sweat flying off the face
-const PROP_KINDS = new Set(['model', 'solid', 'poster', 'lockers', 'barbell', 'desk', 'calendar', 'sign', 'breaker', 'clock', 'phone', 'marker', 'papers']);
+const PROP_KINDS = new Set(['model', 'solid', 'poster', 'lockers', 'barbell', 'desk', 'calendar', 'sign', 'breaker', 'clock', 'phone', 'marker', 'papers', 'numboard']);
 const DIEGETIC = new Set(['calendar', 'sign', 'breaker', 'clock', 'phone', 'marker', 'papers']);   // story details that live inside the 3D set (STYLE.md section 6)
 const WALL_Y = { calendar: 1.75, sign: 2.0, breaker: 1.45, clock: 2.55, phone: 1.5 };   // default hanging / floating height (m); marker + papers stand on the floor
 const LECTURE = new Set(['diagram', 'whiteboard', 'board', 'easel', 'chart', 'slide', 'blackboard']);   // banned: no character explains in front of a board
@@ -145,6 +147,11 @@ export function validatePlan(plan) {
         if (txt.some((t) => t.length > 18)) throw new Error(`${id}: ${p.kind} text "${txt.find((t) => t.length > 18)}" is longer than 18 characters: it is a prop, not a paragraph`);
         if (p.kind === 'calendar' && (p.cross || []).some((d) => !Number.isInteger(d) || d < 1 || d > 30)) throw new Error(`${id}: calendar "cross" days are 1-30`);
       }
+      if (p.kind === 'numboard') {
+        if (p.text === undefined || String(p.text).length > 8) throw new Error(`${id}: a numboard "text" is the number itself (8 characters at most, e.g. "102", "2,400")`);
+        if (p.sub && String(p.sub).length > 18) throw new Error(`${id}: numboard "sub" (footnote) is 18 characters at most`);
+        if (!Array.isArray(p.pos)) throw new Error(`${id}: a numboard needs "pos": [x, z] (it stands in the set, near the cast)`);
+      }
       if (p.kind === 'solid' && !(p.parts || []).length) throw new Error(`${id}: a solid needs "parts"`);
       if (p.kind === 'model') {
         if (!MODELS[p.model]) throw new Error(`${id}: "model": "${p.model}" is not in the 3D library (${Object.keys(MODELS).join(', ')}). Build a new model in core/models.js for a new object`);
@@ -162,7 +169,55 @@ export function validatePlan(plan) {
   for (let i = 0; i + 2 < plan.shots.length; i++)
     if (!novel[i] && !novel[i + 1] && !novel[i + 2])
       throw new Error(`shots ${i + 1}-${i + 3} (lines ${plan.shots[i].line}-${plan.shots[i + 2].line}): nothing new for 3 shots in a row. Add a 3D prop, a set or light change, a costume change ("wear") or a state change ("soot")`);
+  if (plan.refRules) validateRef(plan);
   return plan;
+}
+
+// ── owner reference rules (4 Dec 2026, "Australia Lost A War To Birds" analysed from frames), switched on by "refRules": true in shot_plan.json ──
+// 1 the big number in the first 2 s (numboard in shot 1, its spoken word inside the first 2.5 s: checked in buildPlanShots)   2 numbers on big in-story boards (3+ numboards, w >= 1.6, h >= 0.8)
+// 3 a clear landmark per shot ("landmark": text, all different, plus a place change at least every 2nd shot)   4 the camera changes angle every shot (no repeated move, 6+ different moves, 4+ high / low / side)
+// 5 a gag every 8-10 s ("gag": text on a shot with a visible mechanism; the time gaps are checked in buildPlanShots)   6 captions of 1-2 words ("capMax": 2 in script.json, checked in buildPlanShots)
+const HIGH_LOW = new Set(['crane-up', 'crane-down', 'tilt-up', 'track-left', 'track-right']);
+const FUNNY_MOOD = new Set(['sly', 'smirk', 'shock', 'wide', 'worried', 'dizzy', 'angry', 'laugh', 'proud']);
+function validateRef(plan) {
+  const sh = plan.shots, n = sh.length, id = (i) => `shot ${i + 1} (line ${sh[i].line})`;
+  const nb = sh.map((sp) => (sp.props || []).filter((p) => p.kind === 'numboard'));
+  if (!nb[0].length) throw new Error(`${id(0)}: rule 1: the first shot must carry the big number on a numboard (it is on screen in the first 2 s)`);
+  if (nb.flat().length < 3) throw new Error(`rule 2: only ${nb.flat().length} numboards. Numbers and counts sit on big boards in the story: at least 3 ("numboard", w >= 1.6, h >= 0.7)`);
+  sh.forEach((sp, i) => nb[i].forEach((p) => {
+    if ((p.w || 2.0) < 1.6 || (p.h || 1.0) < 0.7) throw new Error(`${id(i)}: rule 2: a numboard is big (w >= 1.6, h >= 0.7), not a small panel`);
+    if (!p.word) throw new Error(`${id(i)}: rule 2/6: a numboard needs "word": the spoken word it shows (it must be in this shot's line so the number lands on the word)`);
+  }));
+  const lm = sh.map((sp, i) => { if (!sp.landmark || String(sp.landmark).length < 3) throw new Error(`${id(i)}: rule 3: every shot needs a "landmark" (a farm, a truck, a fence, a sign...)`); return String(sp.landmark).toLowerCase().trim(); });
+  lm.forEach((l, i) => { const j = lm.indexOf(l); if (j !== i) throw new Error(`${id(i)}: rule 3: landmark "${sh[i].landmark}" is already used in ${id(j)}. Every shot shows a different landmark`); });
+  sh.forEach((sp, i) => {
+    if (i && sp.move === sh[i - 1].move) throw new Error(`${id(i)}: rule 4: the camera move "${sp.move}" repeats the shot before. Change the angle every shot`);
+    if (!sp.move) throw new Error(`${id(i)}: rule 4: set "move" explicitly (no default moves in a reference-rule video)`);
+  });
+  const mv = new Set(sh.map((sp) => sp.move));
+  if (mv.size < 6) throw new Error(`rule 4: only ${mv.size} different camera moves (need 6+: ${Object.keys(MOVES).join(', ')})`);
+  if (sh.filter((sp) => HIGH_LOW.has(sp.move)).length < 4) throw new Error(`rule 4: fewer than 4 high / low / side shots (crane-up, crane-down, tilt-up, track-left, track-right)`);
+  const gags = sh.map((sp, i) => (sp.gag ? i : -1)).filter((i) => i >= 0);
+  if (gags.length < 4) throw new Error(`rule 5: only ${gags.length} shots carry a "gag" (one small visual joke every 8-10 s: at least 4 in 45 s)`);
+  gags.forEach((i) => {
+    const sp = sh[i], mood = (sp.cast || []).some((c) => FUNNY_MOOD.has(c.mood) || ['recoil', 'cower', 'facepalm', 'slip', 'fall', 'accuse', 'smug-stand'].includes(c.action)),
+      prop = (sp.props || []).some((p) => p.anim && p.anim !== 'none' || p.motion);
+    if (String(sp.gag).length < 8 || !(mood || prop)) throw new Error(`${id(i)}: rule 5: a gag needs a text (what the joke is) and a visible mechanism: a reaction (mood / stance) or a moving prop (anim / motion)`);
+  });
+}
+/** timing rules that need the narration (rules 1, 5, 6) */
+function validateRefTiming(plan) {
+  const sh = plan.shots;
+  const f = lineWords(sh[0].line).find((w) => String(w.w).toLowerCase().replace(/[^a-z0-9]/g, '') === String((sh[0].props.find((p) => p.kind === 'numboard') || {}).word || '').toLowerCase());
+  if (!f || f.s > 2.5) throw new Error(`rule 1: the big number's word "${(sh[0].props.find((p) => p.kind === 'numboard') || {}).word}" is spoken at ${f ? f.s.toFixed(1) : '?'} s: it must land inside the first 2.5 s (the hook line starts with the number)`);
+  sh.forEach((sp, i) => (sp.props || []).filter((p) => p.kind === 'numboard').forEach((p) => {
+    if (!lineWords(sp.line).some((w) => String(w.w).toLowerCase().replace(/[^a-z0-9]/g, '') === String(p.word).toLowerCase())) throw new Error(`shot ${i + 1}: rule 2/6: numboard word "${p.word}" is not spoken in this shot's line`);
+  }));
+  const at = sh.map((sp, i) => (sp.gag ? (i === 0 ? 0 : L(sp.line)) : null)).filter((x) => x !== null);
+  const pts = [0, ...at, T.dur];
+  for (let i = 1; i < pts.length; i++) if (pts[i] - pts[i - 1] > 11) throw new Error(`rule 5: no gag between ${pts[i - 1].toFixed(0)} s and ${pts[i].toFixed(0)} s (${(pts[i] - pts[i - 1]).toFixed(0)} s): put a gag at least every 10 s`);
+  const mx = Math.max(...captionList().map((c) => c.words.length));
+  if (mx > 2) throw new Error(`rule 6: a caption holds ${mx} words (max 2): set "capMax": 2 in script.json`);
 }
 
 function place(kind, pos) {
@@ -228,7 +283,7 @@ function propPos(S, kind, pos) {
 }
 function addProp(S, p, shot, anchor = null) {
   const wall = typeof p.pos === 'string', h = p.h || (p.kind === 'diagram' ? 1.4 : 1.2);
-  const y = p.kind === 'poster' ? (p.y ?? 2.3) : p.kind === 'diagram' ? (p.y ?? (wall ? 2.3 : 0.6 + h / 2)) : DIEGETIC.has(p.kind) ? (p.y ?? WALL_Y[p.kind] ?? 0) : 0;
+  const y = p.kind === 'poster' ? (p.y ?? 2.3) : p.kind === 'diagram' ? (p.y ?? (wall ? 2.3 : 0.6 + h / 2)) : DIEGETIC.has(p.kind) ? (p.y ?? WALL_Y[p.kind] ?? 0) : p.kind === 'model' ? (p.y || 0) : 0;
   const g = p.kind === 'poster' ? PR.poster(p.lines || ['NOTICE'], { w: p.w || 2.0, h: p.h || 1.2, bg: p.bg || '#F4EBD6', fg: p.fg || '#1F1C33', accent: p.accent || '#B5372E' })
     : p.kind === 'diagram' ? PR.diagram(p.ops || [], { w: p.w || 2.0, h, bg: p.bg || '#F4EBD6', fg: p.fg || '#1F1C33', title: p.title || '', legs: wall ? 0 : y })
     : p.kind === 'solid' ? PR.solid(p.parts || [])
@@ -237,6 +292,7 @@ function addProp(S, p, shot, anchor = null) {
     : p.kind === 'sign' ? PR.sign(p.lines || ['KEEP OUT'], { bg: p.bg, fg: p.fg, w: p.w, h: p.h })
     : p.kind === 'breaker' ? PR.breaker({ flip: !!p.flip, switches: p.switches, w: p.w, h: p.h })
     : p.kind === 'clock' ? PR.clock({ hour: p.hour ?? 12, min: p.min ?? 0, spin: p.spin ?? 0.25, r: p.r, hang: p.hang })
+    : p.kind === 'numboard' ? PR.numboard(String(p.text), { sub: p.sub || '', w: p.w || 2.0, h: p.h || 1.0, bg: p.bg, fg: p.fg, legs: p.legs ?? 0.1 })
     : p.kind === 'phone' ? PR.phone({ lines: p.lines, glow: p.glow })
     : p.kind === 'marker' ? PR.marker({ label: p.label || '39 FT', h: p.h2 })
     : p.kind === 'papers' ? PR.papers({ lines: p.lines, n: p.n })
@@ -280,6 +336,7 @@ export function buildPlanShots(E, plan) {
   if (lecture) throw new Error(`line ${lecture.i}: "${lecture.text}" reads like a textbook definition. Show it happening to the characters instead`);
   const lastTxt = String((T.lines[T.lines.length - 1] || {}).text || '').trim();
   if (plan.loop !== false && /[.!?]["')]*$/.test(lastTxt)) throw new Error(`the last script line ends with "${lastTxt.slice(-1)}": write it mid-sentence so it flows into line 1 and the video loops cleanly (or set "loop": false)`);
+  if (plan.refRules) validateRefTiming(plan);
   const cam = camera(36), sets = new Map(), shots = [], cues = [], report = [];
   const setFor = (th) => { const key = JSON.stringify(th); if (!sets.has(key)) sets.set(key, buildSet(E, th)); return sets.get(key); };
   let prevEnd = null;
@@ -390,7 +447,7 @@ export function buildPlanShots(E, plan) {
     const figH = (c, k) => { apply(state(k, s, sx, sy)); const q = posAt(c, k), hh = c.kid ? 1.4 : PERSON; return (toPx(new THREE.Vector3(q.x, 0, q.z)).y - toPx(new THREE.Vector3(q.x, hh, q.z)).y) / H; };
     let figMin = 1;
     cast.forEach((c) => {
-      const m = Math.min(...KS.map((k) => figH(c, k))), need = c.bg ? FIG_BG : FIG_MIN; if (!c.bg) figMin = Math.min(figMin, m);
+      const m = Math.min(...KS.map((k) => figH(c, k))), need = c.bg ? FIG_BG : sp.cam === 'world' ? FIG_WORLD : FIG_MIN; if (!c.bg) figMin = Math.min(figMin, m);
       if (m < need) throw new Error(`${id} (line ${sp.line}): ${c.who} is too far away (${(m * 100).toFixed(0)} % of the frame height, min ${need * 100} %${c.bg ? ' for a background extra' : ''}). Waist-up / knee-up framing only: stand the people closer together (two-shot about 0.9 m apart), use fewer people or a closer cam${cuts.length ? '. The 3D models widen the frame too: one model beside the person ("side"), small things "front", a smaller "h", or a big model far back with "pos"' : ''}`);
     });
     // props of this shot + the 45 % poster rule
@@ -419,6 +476,20 @@ export function buildPlanShots(E, plan) {
       const q = toPx(new THREE.Box3().setFromObject(pr.g).getCenter(new THREE.Vector3()));
       if (q.z < 0 || q.z > 1 || q.x < 40 || q.x > W - 40 || q.y < 40 || q.y > H - 40)
         throw new Error(`${id} (line ${sp.line}): the solid at [${pr.q.x}, ${pr.q.z}] is off screen. Props are part of the story: put them within about 0.7 m of the people (or right behind them)`);
+    });
+    shotProps.forEach((pr, j) => {                       // a numboard must be big and readable (owner reference rule 2): on screen, 8 %+ of the frame, not hidden by people
+      if (pr.kind !== 'numboard') return;
+      const bp = (sp.props || [])[j], y0 = bp.legs ?? 0.1, y1 = y0 + (bp.h || 1.0);
+      for (const k of [0.3, 1]) {
+        apply(state(k, s, sx, sy));
+        const r = rectPx(toPx, pr.q.x, pr.q.z, bp.w || 2.0, y0, y1), vis = clipArea(r) / Math.max(1, area(r)), share = clipArea(r) / (W * H);
+        if (vis < 0.9) throw new Error(`${id} (line ${sp.line}): the numboard "${bp.text}" is ${(100 - vis * 100).toFixed(0)} % off screen (box ${r.l | 0},${r.t | 0}..${r.r | 0},${r.b | 0} at k=${k}). Move it toward the cast or use cam "world"`);
+        if (share < 0.08) throw new Error(`${id} (line ${sp.line}): the numboard "${bp.text}" fills only ${(share * 100).toFixed(0)} % of the frame (min 8 %): move it closer to the lens or make it bigger`);
+        for (const c of cast) {
+          const q = posAt(c, k), hh = c.kid ? 1.4 : PERSON;
+          if (pr.q.z < q.z - 0.05) { const body = rectPx(toPx, q.x, q.z, 0.6, 0, hh), ov = overlap(r, body) / Math.max(1, area(r)); if (ov > 0.25) throw new Error(`${id} (line ${sp.line}): ${c.who} hides ${(ov * 100).toFixed(0)} % of the numboard "${bp.text}" (max 25 %)`); }
+        }
+      }
     });
     shotProps.forEach((pr) => {
       if (pr.kind !== 'poster' && pr.kind !== 'diagram') return;

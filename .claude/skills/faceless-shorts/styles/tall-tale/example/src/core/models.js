@@ -376,6 +376,50 @@ export const MODELS = {
     add(g, tube([[-0.12, 0.07, 0], [-0.26, 0.03, 0.03], [-0.4, 0.07, -0.03], [-0.52, 0.03, 0.02]], 0.012), pk);
     return lay(g, o);
   } },
+  /** a cane toad, nose to +x: warty olive-brown body, bony brow, poison glands behind the eyes. col, mood, pose 'dead' | 'side' */
+  toad: { m: 0.34, ink: 0.008, build(o) {
+    const g = new THREE.Group(), c = o.col || '#8A6E3F', bel = '#E3D3A8', dk = shade(c, 0.72);
+    add(g, SPH(0.15, 28, 20), c, [0, 0.14, 0], [0, 0, 0], [1.25, 0.88, 1.05]);                 // fat body
+    add(g, SPH(0.1, 24, 16), bel, [0.04, 0.085, 0], [0, 0, 0], [1.2, 0.6, 0.95]);              // pale belly
+    add(g, SPH(0.095, 24, 18), c, [0.17, 0.2, 0], [0, 0, 0], [1.2, 0.85, 1.25]);               // broad head
+    add(g, BOX(0.15, 0.012, 0.015), INK, [0.255, 0.168, 0], [0, 0, 0]);                         // wide mouth line
+    [-1, 1].forEach((s) => {
+      add(g, SPH(0.03, 12, 10), dk, [0.1, 0.255, s * 0.055], [0, 0, 0], [1.5, 0.9, 1]);        // brow ridge
+      add(g, SPH(0.05, 16, 12), shade(c, 0.85), [0.03, 0.235, s * 0.1], [0, 0, 0], [1.6, 0.8, 1]); // parotoid gland
+      add(g, SPH(0.065, 16, 12), c, [-0.1, 0.07, s * 0.12], [0, 0, 0], [1.9, 0.75, 0.95]);     // folded hind leg
+      add(g, SPH(0.03, 10, 8), c, [-0.2, 0.02, s * 0.16], [0, 0, 0], [2.1, 0.5, 1.5]);         // hind foot
+      add(g, CAP(0.022, 0.07), c, [0.13, 0.05, s * 0.09], [0, 0, 0.25]);                       // front leg
+      add(g, SPH(0.022, 10, 8), c, [0.165, 0.012, s * 0.095], [0, 0, 0], [1.8, 0.5, 1.5]);     // front foot
+    });
+    for (let i = 0; i < 14; i++) add(g, SPH(0.011, 8, 6), dk, [-0.12 + rnd(i) * 0.28, 0.17 + rnd(i + 20) * 0.08, (rnd(i + 40) - 0.5) * 0.2]);   // warts
+    eyes(g, 0.2, 0.255, 0.07, 0.024, o.mood);
+    return lay(g, o);
+  } },
+  /** a grey-backed cane beetle, head to +x. col, mood */
+  beetle: { m: 0.12, ink: 0.004, build(o) {
+    const g = new THREE.Group(), c = o.col || '#6B4A32';
+    add(g, SPH(0.06, 20, 14), c, [0, 0.07, 0], [0, 0, 0], [1.35, 0.85, 1]);                  // shell
+    add(g, BOX(0.006, 0.05, 0.1), INK, [0.0, 0.1, 0], [0, 0, 0]);                              // wing line
+    add(g, SPH(0.035, 16, 12), shade(c, 0.8), [0.085, 0.065, 0]);                              // head
+    [-1, 1].forEach((s) => {
+      add(g, CYL(0.003, 0.003, 0.07, 5), INK, [0.12, 0.1, s * 0.03], [s * 0.5, 0, -0.9]);       // feelers
+      for (let i = 0; i < 3; i++) add(g, CYL(0.003, 0.003, 0.07, 5), INK, [-0.03 + i * 0.04, 0.025, s * 0.055], [s * 0.9, 0, 0]);   // legs
+    });
+    eyes(g, 0.105, 0.085, 0.022, 0.011, o.mood);
+    return g;
+  } },
+  /** a clump of sugarcane: tall jointed stalks with leaf tufts on top. h = height, n = stalks (7), spread = clump width factor (1; 0.3 = a slim bundle) */
+  cane: { m: 2.2, ink: 0.012, build(o) {
+    const g = new THREE.Group(), c = o.col || '#B9A33F';
+    const N = o.n || 7, SP = o.spread || 1;
+    for (let i = 0; i < N; i++) {
+      const a = i / N * Math.PI * 2 + 0.4, r = (0.14 + rnd(i) * 0.12) * SP, h = 1.7 + rnd(i + 9) * 0.5, x = Math.cos(a) * r, z = Math.sin(a) * r;
+      add(g, CYL(0.03, 0.034, h, 10), c, [x, h / 2, z], [Math.sin(a) * 0.05, 0, -Math.cos(a) * 0.05]);
+      for (let j = 1; j < 6; j++) add(g, TOR(0.034, 0.008, 12), shade(c, 0.7), [x, h * j / 6, z], [Math.PI / 2, 0, 0]);
+      for (let l = 0; l < 4; l++) add(g, CONE(0.04, 0.55 * Math.min(1, SP + 0.4), 6), '#5FA845', [x + Math.cos(l * 1.57) * 0.12 * SP, h + 0.02, z + Math.sin(l * 1.57) * 0.12 * SP], [Math.sin(l * 1.57) * 0.9 * Math.min(1, SP + 0.3), 0, -Math.cos(l * 1.57) * 0.9 * Math.min(1, SP + 0.3)]);
+    }
+    return g;
+  } },
   /** a wooden farm wagon, pull bar to +x. col = planks, load: 'hay' | 'crates' | none */
   cart: { m: 1.2, ink: 0.025, build(o) {
     const g = new THREE.Group(), c = o.col || '#C68C52', dk = shade(c, 0.75);

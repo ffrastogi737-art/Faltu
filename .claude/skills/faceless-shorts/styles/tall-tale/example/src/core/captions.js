@@ -1,6 +1,7 @@
 // Captions (owner 21 Nov 2026): 2-3 words on screen at a time, white heavy sans with a black outline and a soft shadow.
 // The word being spoken is #FFE600 and grows to 105 %. The block sits in the lower safe zone (CAP.y), clear of the Shorts
 // buttons and of the bodies (plan.js keeps the cast above y 1300). Words keep their punctuation and the script's spelling.
+// script.json "capMax": 2 = one or two words per caption (owner reference rule 6, 4 Dec 2026; 3 by default).
 // A script line may set "caps": "He bet | his life | savings" to choose the chunks; otherwise they're made automatically.
 import { ctx, clamp, lerp, seg, eob } from './lib.js';
 import { T, lineWords } from './timing.js';
@@ -11,12 +12,12 @@ let caps = [];
 const SHORT = /^(a|an|the|to|of|in|on|at|by|and|but|or|so|is|it|he|she|we|i|his|her|my|no|up|for|was)$/i;
 
 /** groups of word indices: up to 3 words, a break after punctuation, and never more than ~16 characters */
-function groups(spoken) {
+function groups(spoken, max = 3) {
   const out = []; let cur = [];
   spoken.forEach((w, j) => {
     cur.push(j);
     const len = cur.reduce((n, k) => n + spoken[k].length, 0);
-    if (/[,.!?;:]$/.test(w) || cur.length >= 3 || len >= 16) { out.push(cur); cur = []; }
+    if (/[,.!?;:]$/.test(w) || cur.length >= max || len >= 16) { out.push(cur); cur = []; }
   });
   if (cur.length) out.push(cur);
   return out;
@@ -34,7 +35,7 @@ export function buildCaptions(script) {
         const n = c.split(/\s+/).length, idx = []; for (let j = from; j < Math.min(ws.length, from + n); j++) idx.push(j);
         from += n; if (idx.length) caps.push(mk(idx));
       });
-    } else groups(spoken).forEach((g) => caps.push(mk(g)));
+    } else groups(spoken, script.capMax || 3).forEach((g) => caps.push(mk(g)));
   });
   caps.forEach((c, k) => { const next = caps[k + 1], lineEnd = T.lines[c.line].end; c.e = next ? (next.s - lineEnd > 0.6 && next.line !== c.line ? lineEnd + 0.25 : next.s) : T.dur; });
   return caps;
