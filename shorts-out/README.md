@@ -489,3 +489,18 @@ For education only. Not medical advice.
 **Hook:** Check your honey jar: that expiry date is basically a myth!
 **Experiment:** explore afternoon 16:00 IST; 23 s, 90 words; the "3,000-year-old tomb honey" claim was dropped on purpose (sources disagree).
 **Status:** PUBLIC 3 Dec 2026 16:00 IST (https://youtu.be/y4jFm0oaaTM)
+
+## 40 · `40-lightning-seven.mp4` · tall-tale (TALL-TALE turn; odd-history/survival kind; 3D mini-movie: burning-tower meadow / clinic / cabin / lakeside; hook shape: shouted quote in medias res)
+**Title:** The Man Lightning Hit Seven Times
+**Description:**
+```
+Roy Sullivan, a Virginia park ranger, survived lightning seven times between 1942 and 1977, and Guinness World Records still lists it as the most lightning strikes survived by one person.
+Dramatized mini-movie: the dialogue is illustrative, the strike years and the record are as cited. If you hear thunder, go indoors.
+Sources: Guinness World Records (Most lightning strikes survived); The Washington Post (2013, "Lightning strikes: a man hit seven times"); The Weather Network (Roy Sullivan, 25 June 1977).
+For education only. Not medical advice.
+#shorts #lightning #truestory #didyouknow #facts #history
+```
+**Tags:** roy sullivan, struck by lightning seven times, human lightning rod, spark ranger, lightning survivor, guinness world record, true story, did you know
+**Hook:** "Run, Roy! The lookout tower is on fire!" (loop: "...one panicked shout:" -> the quote)
+**Experiment:** tall-tale turn after a standard (honey); new kind angle: survival record; 57 s, 165 words; Chatterbox pauses cut to fit 60 s cap.
+**Status:** BUILT 4 Dec 2026, uploading

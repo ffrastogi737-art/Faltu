@@ -1,0 +1,87 @@
+{
+ "title": "The Man Lightning Hit Seven Times",
+ "lead": 0.15,
+ "outro": 0.15,
+ "gap": 0.3,
+ "music": "suspense",
+ "tempo": 1.03,
+ "exaggeration": 0.75,
+ "speed": 1.0,
+ "sources": [
+  "Guinness World Records: Most lightning strikes survived (Roy Sullivan, Shenandoah National Park ranger, seven strikes 1942-1977; 1972 hair set on fire)",
+  "The Washington Post (2013): Lightning strikes: a man hit seven times (the 'Spark Ranger' Roy Sullivan; 1942 lookout tower)",
+  "The Weather Network: Roy Sullivan struck seven times, 25 June 1977 while fishing",
+  "Dramatized: the dialogue lines are illustrative; the strike years and records are as cited"
+ ],
+ "lines": [
+  {
+   "text": "\"Run, Roy! The lookout tower is on fire!\"",
+   "emo": 0.95,
+   "pause": 0.4
+  },
+  {
+   "text": "It is 1942 in Virginia, and lightning has just hit the tower where ranger Roy Sullivan hides.",
+   "pause": 0.3
+  },
+  {
+   "text": "He sprints outside. The next bolt finds him there.",
+   "emo": 0.85,
+   "pause": 0.4
+  },
+  {
+   "text": "He survives. \"Lucky,\" says the doctor. \"That never happens twice.\"",
+   "emo": 0.85,
+   "pause": 0.5
+  },
+  {
+   "text": "But in 1969, it does. Lightning burns off his eyebrows.",
+   "emo": 0.8,
+   "pause": 0.3
+  },
+  {
+   "text": "\"Roy, stay indoors!\" begs a friend.",
+   "emo": 0.9
+  },
+  {
+   "text": "He cannot. His job is outside, on a mountain, in the weather.",
+   "pause": 0.3
+  },
+  {
+   "text": "In 1972, lightning sets his hair on fire.",
+   "emo": 0.85,
+   "pause": 0.3
+  },
+  {
+   "text": "In 1977, Roy is out fishing when strike number seven hits.",
+   "emo": 0.85,
+   "pause": 0.3
+  },
+  {
+   "text": "Seven strikes. Thirty-five years. Roy walks away from every one.",
+   "emo": 0.8,
+   "pause": 0.5
+  },
+  {
+   "text": "Picture a lottery nobody wants to win. Roy won it seven times.",
+   "pause": 0.3
+  },
+  {
+   "text": "Guinness World Records still lists him: the most lightning strikes survived by one person.",
+   "pause": 0.3
+  },
+  {
+   "text": "Why him? Nobody can say. But decades outdoors in storm country give lightning many chances.",
+   "pause": 0.3
+  },
+  {
+   "text": "If you hear thunder, go indoors. That is the safest move.",
+   "emo": 0.8,
+   "pause": 0.4
+  },
+  {
+   "text": "And that is why the story still starts with one panicked shout:",
+   "emo": 0.8,
+   "pause": 0.4
+  }
+ ]
+}

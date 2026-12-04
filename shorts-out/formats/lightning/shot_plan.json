@@ -1,0 +1,807 @@
+{
+ "setting": {
+  "name": "meadow",
+  "o": {
+   "sunset": true,
+   "fenceOn": false
+  }
+ },
+ "track": "TALL-TALE",
+ "music": "suspense",
+ "characters": {
+  "roy": {
+   "role": "Roy Sullivan, Virginia park ranger",
+   "look": {
+    "body": "#3F6B3A",
+    "pattern": "vest",
+    "patCol": "#7A5A2C",
+    "hat": "cowboy",
+    "hatCol": "#B08D57",
+    "neck": "scarf",
+    "neckCol": "#E5C07B",
+    "extra": [
+     "mustache"
+    ]
+   }
+  },
+  "pal": {
+   "role": "fellow ranger friend",
+   "look": {
+    "body": "#8C4A2F",
+    "pattern": "check",
+    "patCol": "#E8D8B8",
+    "hat": "cap",
+    "hatCol": "#2B2B33",
+    "neck": "bowtie",
+    "neckCol": "#E5484D",
+    "extra": [
+     "glasses"
+    ]
+   }
+  },
+  "doc": {
+   "role": "1940s country doctor",
+   "look": {
+    "body": "#F2F2F0",
+    "pattern": "coat",
+    "patCol": "#CFD8DC",
+    "hat": "bowler",
+    "hatCol": "#5B4A7A",
+    "neck": "tie",
+    "neckCol": "#5B4A7A",
+    "extra": [
+     "glasses"
+    ]
+   }
+  }
+ },
+ "shots": [
+  {
+   "line": 0,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": true,
+     "fenceOn": false
+    }
+   },
+   "light": "alarm",
+   "cam": "medium",
+   "move": "dolly-in",
+   "cast": [
+    {
+     "who": "roy",
+     "pos": [
+      -0.2,
+      -3.2
+     ],
+     "mood": "wide",
+     "action": "recoil",
+     "talk": false,
+     "fx": [
+      "sweat-fly"
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "fire",
+     "side": "right",
+     "h": 0.5,
+     "anim": "sway"
+    }
+   ],
+   "focus": "roy",
+   "cues": [
+    {
+     "word": "fire",
+     "type": "boom"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": true,
+     "fenceOn": false
+    }
+   },
+   "light": "dusk",
+   "cam": "medium",
+   "move": "push",
+   "cast": [
+    {
+     "who": "roy",
+     "pos": [
+      -0.2,
+      -3.2
+     ],
+     "mood": "worried",
+     "action": "cower",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "sign",
+     "pos": [
+      0.9,
+      -4.6
+     ],
+     "lines": [
+      "SHENANDOAH",
+      "1942"
+     ]
+    },
+    {
+     "kind": "model",
+     "model": "fire",
+     "side": "left",
+     "h": 0.5,
+     "anim": "sway"
+    }
+   ],
+   "cues": [
+    {
+     "word": "hit",
+     "type": "hit"
+    }
+   ],
+   "focus": "roy"
+  },
+  {
+   "line": 2,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": true,
+     "fenceOn": false
+    }
+   },
+   "light": "alarm",
+   "cam": "medium",
+   "move": "push",
+   "cast": [
+    {
+     "who": "roy",
+     "pos": [
+      -0.2,
+      -3.2
+     ],
+     "mood": "wide",
+     "action": "recoil",
+     "fx": [
+      "sweat-fly"
+     ],
+     "talk": true,
+     "soot": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "rock",
+     "side": "front",
+     "h": 0.35
+    }
+   ],
+   "focus": "roy",
+   "cues": [
+    {
+     "word": "bolt",
+     "type": "slam"
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#8A7A5E",
+     "motif": "#9A8A6E",
+     "floor": "#5A4636",
+     "ceiling": "#4A3C30",
+     "signText": "CLINIC"
+    }
+   },
+   "light": "warm",
+   "cam": "two-shot",
+   "move": "orbit-left",
+   "cast": [
+    {
+     "who": "doc",
+     "pos": [
+      -0.4,
+      -5.2
+     ],
+     "mood": "worried",
+     "action": "accuse",
+     "talk": true
+    },
+    {
+     "who": "roy",
+     "pos": [
+      0.4,
+      -5.2
+     ],
+     "mood": "dizzy",
+     "action": "slump",
+     "soot": true,
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "bottle",
+     "label": "TONIC",
+     "side": "front",
+     "h": 0.6
+    }
+   ],
+   "cues": [
+    {
+     "word": "twice",
+     "type": "scratch"
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": false,
+     "fenceOn": false
+    }
+   },
+   "light": "day",
+   "cam": "medium",
+   "move": "crane-down",
+   "cast": [
+    {
+     "who": "roy",
+     "pos": [
+      -0.2,
+      -3.2
+     ],
+     "mood": "dizzy",
+     "action": "stand",
+     "soot": true,
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "calendar",
+     "pos": [
+      1.3,
+      -4.4
+     ],
+     "y": 1.9,
+     "month": "1969",
+     "mark": 15
+    },
+    {
+     "kind": "model",
+     "model": "rock",
+     "side": "right",
+     "h": 0.5
+    }
+   ],
+   "focus": "roy",
+   "cues": [
+    {
+     "word": "burns",
+     "type": "hit"
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#6B5B3E",
+     "motif": "#7B6B4E",
+     "floor": "#4A3626",
+     "ceiling": "#3A2C20",
+     "signText": "RANGER CABIN"
+    }
+   },
+   "light": "night",
+   "cam": "two-shot",
+   "move": "orbit-right",
+   "cast": [
+    {
+     "who": "pal",
+     "pos": [
+      -0.4,
+      -5.2
+     ],
+     "mood": "worried",
+     "action": "point",
+     "fx": [
+      "steam"
+     ],
+     "talk": true
+    },
+    {
+     "who": "roy",
+     "pos": [
+      0.4,
+      -5.2
+     ],
+     "mood": "tired",
+     "action": "stand"
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "lantern",
+     "side": "front",
+     "h": 0.55
+    },
+    {
+     "kind": "clock",
+     "pos": [
+      1.6,
+      -8.8
+     ],
+     "hour": 3,
+     "min": 20,
+     "hang": 2.4
+    }
+   ],
+   "cues": [
+    {
+     "word": "indoors",
+     "type": "heartbeat"
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": false,
+     "fenceOn": false
+    }
+   },
+   "light": "day",
+   "cam": "medium",
+   "move": "push",
+   "cast": [
+    {
+     "who": "roy",
+     "pos": [
+      -0.2,
+      -3.2
+     ],
+     "mood": "tired",
+     "action": "stand",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "tent",
+     "side": "front",
+     "h": 0.6
+    }
+   ],
+   "focus": "roy"
+  },
+  {
+   "line": 7,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": true,
+     "fenceOn": false
+    }
+   },
+   "light": "dusk",
+   "cam": "medium",
+   "move": "dolly-in",
+   "cast": [
+    {
+     "who": "roy",
+     "pos": [
+      -0.2,
+      -3.2
+     ],
+     "mood": "wide",
+     "action": "recoil",
+     "fx": [
+      "sweat-fly",
+      "steam"
+     ],
+     "talk": true,
+     "soot": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "bucket",
+     "fill": "#8EDCF5",
+     "side": "front",
+     "h": 0.45
+    },
+    {
+     "kind": "model",
+     "model": "fire",
+     "side": "right",
+     "h": 0.5
+    }
+   ],
+   "focus": "roy",
+   "cues": [
+    {
+     "word": "fire",
+     "type": "boom"
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "theme": {
+    "name": "coast",
+    "o": {}
+   },
+   "light": "warm",
+   "cam": "medium",
+   "move": "orbit-left",
+   "cast": [
+    {
+     "who": "roy",
+     "pos": [
+      -0.2,
+      -3.2
+     ],
+     "mood": "happy",
+     "action": "sit",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "rowboat",
+     "side": "front",
+     "h": 0.5,
+     "anim": "bob"
+    }
+   ],
+   "focus": "roy",
+   "cues": [
+    {
+     "word": "seven",
+     "type": "slam"
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": true,
+     "fenceOn": false
+    }
+   },
+   "light": "spot",
+   "cam": "medium",
+   "move": "push",
+   "cast": [
+    {
+     "who": "roy",
+     "pos": [
+      -0.2,
+      -3.2
+     ],
+     "mood": "proud",
+     "action": "triumph",
+     "talk": true,
+     "soot": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "calendar",
+     "pos": [
+      1.3,
+      -4.4
+     ],
+     "y": 1.9,
+     "month": "7",
+     "cross": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "kind": "model",
+     "model": "lantern",
+     "side": "left",
+     "h": 0.5
+    }
+   ],
+   "focus": "roy",
+   "cues": [
+    {
+     "word": "every",
+     "type": "hit"
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#8A7A5E",
+     "motif": "#9A8A6E",
+     "floor": "#5A4636",
+     "ceiling": "#4A3C30",
+     "signText": "CLINIC"
+    }
+   },
+   "light": "warm",
+   "cam": "two-shot",
+   "move": "orbit-right",
+   "cast": [
+    {
+     "who": "pal",
+     "pos": [
+      -0.4,
+      -5.2
+     ],
+     "mood": "laugh",
+     "action": "clap",
+     "talk": true
+    },
+    {
+     "who": "roy",
+     "pos": [
+      0.4,
+      -5.2
+     ],
+     "mood": "smirk",
+     "action": "smug-stand"
+    }
+   ],
+   "props": [
+    {
+     "kind": "papers",
+     "pos": [
+      0.0,
+      -4.0
+     ],
+     "lines": [
+      "LOTTERY",
+      "WINNER"
+     ]
+    },
+    {
+     "kind": "model",
+     "model": "coins",
+     "side": "front",
+     "h": 0.6
+    }
+   ],
+   "cues": [
+    {
+     "word": "lottery",
+     "type": "ding"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#8A7A5E",
+     "motif": "#9A8A6E",
+     "floor": "#5A4636",
+     "ceiling": "#4A3C30",
+     "signText": "CLINIC"
+    }
+   },
+   "light": "spot",
+   "cam": "medium",
+   "move": "dolly-in",
+   "cast": [
+    {
+     "who": "doc",
+     "pos": [
+      -0.2,
+      -5.2
+     ],
+     "mood": "proud",
+     "action": "stand",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "papers",
+     "pos": [
+      0.9,
+      -4.2
+     ],
+     "lines": [
+      "GUINNESS",
+      "RECORD"
+     ]
+    },
+    {
+     "kind": "model",
+     "model": "gold",
+     "side": "right",
+     "h": 0.4
+    }
+   ],
+   "focus": "doc",
+   "cues": [
+    {
+     "word": "Guinness",
+     "type": "ding"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": false,
+     "fenceOn": false
+    }
+   },
+   "light": "day",
+   "cam": "medium",
+   "move": "push",
+   "cast": [
+    {
+     "who": "roy",
+     "pos": [
+      -0.2,
+      -3.2
+     ],
+     "mood": "neutral",
+     "action": "stand",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "rock",
+     "side": "front",
+     "h": 0.5
+    }
+   ],
+   "focus": "roy"
+  },
+  {
+   "line": 13,
+   "theme": {
+    "name": "room",
+    "o": {
+     "wall": "#6B5B3E",
+     "motif": "#7B6B4E",
+     "floor": "#4A3626",
+     "ceiling": "#3A2C20",
+     "signText": "RANGER CABIN"
+    }
+   },
+   "light": "night",
+   "cam": "medium",
+   "move": "push",
+   "cast": [
+    {
+     "who": "pal",
+     "pos": [
+      -0.2,
+      -5.2
+     ],
+     "mood": "sad",
+     "action": "point",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "lantern",
+     "side": "right",
+     "h": 0.5
+    },
+    {
+     "kind": "sign",
+     "pos": [
+      1.5,
+      -8.8
+     ],
+     "lines": [
+      "GO INDOORS"
+     ]
+    }
+   ],
+   "focus": "pal",
+   "cues": [
+    {
+     "word": "thunder",
+     "type": "boom"
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "theme": {
+    "name": "meadow",
+    "o": {
+     "sunset": true,
+     "fenceOn": false
+    }
+   },
+   "light": "alarm",
+   "cam": "two-shot",
+   "move": "orbit-left",
+   "cast": [
+    {
+     "who": "pal",
+     "pos": [
+      -0.4,
+      -3.2
+     ],
+     "mood": "wide",
+     "action": "stand",
+     "fx": [
+      "sweat-fly"
+     ],
+     "talk": true
+    },
+    {
+     "who": "roy",
+     "pos": [
+      0.4,
+      -3.2
+     ],
+     "mood": "wide",
+     "action": "stand"
+    }
+   ],
+   "props": [
+    {
+     "kind": "model",
+     "model": "fire",
+     "side": "front",
+     "h": 0.5,
+     "anim": "sway"
+    }
+   ],
+   "cues": [
+    {
+     "word": "shout",
+     "type": "riser"
+    }
+   ]
+  }
+ ]
+}
