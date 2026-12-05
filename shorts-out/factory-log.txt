@@ -75,3 +75,4 @@ solo  41-great-stink (2026-12-04) built uploaded kOcTOAyhiEM
 solo  43-venus-day (2026-12-05) built uploaded fsupJfMb47I
 fin  09-credit-card-debt (2026-12-05) built uploaded yQQakUcJgpE (private, publishAt pending quota)
 fin  10-payday-affirmation (2026-12-05) built uploaded eWO_-ybLtPM
+fin  11-emergency-400 (2026-12-05) built uploaded VdUS9UgjD6U

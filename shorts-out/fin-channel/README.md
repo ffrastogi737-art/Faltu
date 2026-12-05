@@ -171,4 +171,4 @@ For education only. Not financial advice.
 ```
 **Tags:** emergency fund, how much emergency fund, save money, $400 emergency, personal finance, money habits, budgeting for beginners, saving habit, rich habits daily
 **Comment hook:** "Would you start with $8 this week? Comment YES."
-**Status:** BUILT, uploading (slot 2026-12-06 11:00 IST, explore)
+**Status:** SCHEDULED 2026-12-06 11:00 IST (https://www.youtube.com/watch?v=VdUS9UgjD6U), playlist Money Habits
