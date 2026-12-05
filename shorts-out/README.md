@@ -535,3 +535,19 @@ What was the worst quick fix you have ever seen? Tell us below.
 **Length:** 53 s · Chatterbox · suspense music · sources in formats/42-cane-toads/script.json
 **Status:** v1 (youtu.be/KD0e2oRzuZQ, private, HELD, never deleted) is superseded by the upgraded v2 render (outback / canefield worlds, low camera, wider lens). v2 status: see the line below.
 **v2 status:** QUEUED: uploaded private (https://youtu.be/13St_mM6rCE), goes public 5 Dec 2026 15:00 IST (09:30Z, explore slot). Read-back not done yet. Contact sheets: shorts-out/review-tall-tale/final0.jpg, final1.jpg
+
+## 43 · `43-venus-day.mp4` · myth-or-fact (STANDARD turn after tall-tale; space-scale kind; comic-pop engine, MYTH/FACT stamps; hook shape: impossible-sounding claim)
+**Title:** A Day on Venus Is Longer Than Its Year
+**Description:**
+```
+A day on Venus is longer than its year: it spins once in about 243 Earth days but circles the Sun in about 225.
+Myth or fact: Venus is hottest because it is closest to the Sun? Myth, Mercury is closer; Venus's thick CO2 air traps heat. And it spins backwards, so the Sun rises in the west.
+Sources: NASA Science / Space Place (Venus facts); Snopes fact check (one day on Venus is longer than a year); Royal Museums Greenwich (interesting facts about Venus).
+Which planet is the weirdest? Tell us below.
+For education only.
+#shorts #venus #space #astronomy #didyouknow #facts
+```
+**Tags:** venus facts, day on venus, venus year, venus spins backwards, space facts, planets, astronomy shorts, did you know, myth or fact
+**Hook:** On Venus, one spin takes longer than a whole year. Wait, what?
+**Experiment:** first space-scale kind; myth-or-fact WIN style; 24 s, 92 words.
+**Status:** see perf.csv / publish-queue.txt

@@ -1,0 +1,41 @@
+{
+ "duration": 24.257,
+ "lines": [
+  {
+   "i": 0,
+   "text": "On Venus, one spin takes longer than a whole year. Wait, what?",
+   "start": 0.3,
+   "end": 3.025
+  },
+  {
+   "i": 1,
+   "text": "Venus is the hottest planet because it is closest to the Sun. Myth! Mercury is closer, but thick carbon dioxide air traps the heat.",
+   "start": 3.275,
+   "end": 8.736
+  },
+  {
+   "i": 2,
+   "text": "Venus circles the Sun in about 225 Earth days, but spins just once in 243!",
+   "start": 8.986,
+   "end": 12.818
+  },
+  {
+   "i": 3,
+   "text": "So a Venus day is shorter than its year. Myth! The spin is the longer one.",
+   "start": 13.068,
+   "end": 16.312
+  },
+  {
+   "i": 4,
+   "text": "And it spins backwards, so the Sun rises in the west. Fact!",
+   "start": 16.562,
+   "end": 19.328
+  },
+  {
+   "i": 5,
+   "text": "Sunrise to sunrise takes about 117 Earth days. Which planet is the weirdest?",
+   "start": 19.578,
+   "end": 23.257
+  }
+ ]
+}
