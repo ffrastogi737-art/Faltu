@@ -1,0 +1,46 @@
+{
+ "title": "How a $3,000 Credit Card Balance Costs About $4,985",
+ "kind": "edu",
+ "theme": "debt",
+ "voice": "chatterbox",
+ "tempo": 0.95,
+ "exaggeration": 0.55,
+ "lead": 0.2,
+ "gap": 0.3,
+ "outro": 0.9,
+ "music": "luxbeat",
+ "sources": [
+  "Bankrate: average credit card interest rate 19.71% (Nov 4, 2026)",
+  "Federal Reserve G.19 Consumer Credit, Q3 2026: credit card accounts at commercial banks 21.19% APR (all accounts), 22.36% (accounts assessed interest)",
+  "Illustration only: $3,000 balance, 20% APR (assumed, between the two reports), $75 fixed monthly payment, no new purchases, monthly compounding, computed in code: 67 payments, total paid about $4,985, interest about $1,985"
+ ],
+ "lines": [
+  {
+   "text": "A three thousand dollar credit card balance can cost you almost five thousand.",
+   "emo": 0.75
+  },
+  {
+   "text": "Say the card charges twenty percent interest, close to what banks report today."
+  },
+  {
+   "text": "You pay seventy five dollars a month, and never use the card again."
+  },
+  {
+   "text": "In month one, about fifty dollars of that payment is just interest.",
+   "pause": 0.2
+  },
+  {
+   "text": "The balance shrinks slowly, and it takes about five and a half years to clear."
+  },
+  {
+   "text": "In total, you pay almost five thousand dollars.",
+   "pause": 0.25
+  },
+  {
+   "text": "That is an illustration, not a prediction. Pay more each month, and the interest shrinks."
+  },
+  {
+   "text": "Would you pay off debt first, or save first? Comment below."
+  }
+ ]
+}

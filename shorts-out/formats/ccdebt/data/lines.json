@@ -1,0 +1,53 @@
+{
+ "duration": 31.494,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A three thousand dollar credit card balance can cost you almost five thousand.",
+   "start": 0.2,
+   "end": 3.602
+  },
+  {
+   "i": 1,
+   "text": "Say the card charges twenty percent interest, close to what banks report today.",
+   "start": 3.902,
+   "end": 7.609
+  },
+  {
+   "i": 2,
+   "text": "You pay seventy five dollars a month, and never use the card again.",
+   "start": 7.909,
+   "end": 11.148
+  },
+  {
+   "i": 3,
+   "text": "In month one, about fifty dollars of that payment is just interest.",
+   "start": 11.648,
+   "end": 15.214
+  },
+  {
+   "i": 4,
+   "text": "The balance shrinks slowly, and it takes about five and a half years to clear.",
+   "start": 15.514,
+   "end": 18.93
+  },
+  {
+   "i": 5,
+   "text": "In total, you pay almost five thousand dollars.",
+   "start": 19.48,
+   "end": 21.72
+  },
+  {
+   "i": 6,
+   "text": "That is an illustration, not a prediction. Pay more each month, and the interest shrinks.",
+   "start": 22.02,
+   "end": 27.105
+  },
+  {
+   "i": 7,
+   "text": "Would you pay off debt first, or save first? Comment below.",
+   "start": 27.405,
+   "end": 30.594
+  }
+ ]
+}

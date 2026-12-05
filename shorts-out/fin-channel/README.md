@@ -118,3 +118,20 @@ Comment hook: "Which brand should we break down next?"
 **Format:** first fin founder video in the cinematic 3D `lux-story` look (street / office world, mannequin characters, moving cars, camera move in every shot, panel + 3D window layout), 32 s. Story: Sam Walton, Newport 1945 ($25,000, mostly a family loan), lease without renewal clause, Bentonville 1950, first Walmart Rogers 1962. Contact sheet: shorts-out/fin-channel/review/lux-story-walton-sheet.jpg
 **Sources:** Walmart corporate history; HBS Working Knowledge "Sam Walton: Great from the Start"; Wikipedia Sam Walton; Encyclopedia of Arkansas (July 2, 1962).
 Scheduled via slot.py fin (explore, midday bin 11:00 IST); perf.csv row added (kind fin-founder, style lux-story).
+
+## 09 · `09-credit-card-debt.mp4` · lux-finance · edu (kind fin-trap; format 9 EMI / credit-card traps; hook "A three thousand dollar credit card balance can cost you almost five thousand."; 31.5 s)
+**Title:** Credit Card Debt: How $3,000 Becomes $4,985
+**Description:**
+```
+Credit card debt: how a $3,000 balance can cost you almost $5,000.
+Illustration: $3,000 at an assumed 20% APR, paying $75 a month with no new purchases, takes about 67 payments (5.6 years) and about $4,985 in total, roughly $1,985 of it interest. Not a prediction.
+Series: Money Myths and Traps
+Sources: Bankrate average credit card rate 19.71% (Nov 4, 2026); Federal Reserve G.19 Consumer Credit Q3 2026 (21.19% all accounts).
+Would you pay off debt first, or save first? Comment below.
+Subscribe to Rich Habits Daily for one money habit every day.
+For education only. Not financial advice.
+#shorts #creditcarddebt #personalfinance #debtfree #moneyhabits
+```
+**Tags:** credit card debt, pay off credit card, credit card interest, how credit card interest works, debt free, personal finance, money mistakes, minimum payment trap, rich habits daily
+**Comment hook:** "Would you pay off debt first, or save first?"
+**Status:** see perf.csv
