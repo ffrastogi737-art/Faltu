@@ -33,3 +33,5 @@ lux-finance@fin LOSE 2026-12-04 auto: n=4 median 12 vs channel median 51
 lux-finance@fin OK 2026-12-04 manual override: the auto LOSE above is premature (06 and 07 went public under 1 h before the count, 05 only 9 h; premium look approved by owner 3 Dec); re-judge on 6 Dec when all 4 are 24 h+ old
 lux-finance@fin LOSE 2026-12-05 auto: n=4 median 12 vs channel median 51
 lux-finance@fin OK 2026-12-05 manual override: auto LOSE premature (06/07/08 under 24 h old, premium look owner-approved 3 Dec); re-judge 6 Dec
+comic-pop@solo WIN 2026-12-05 auto: n=6 median 780 vs channel median 514
+lux-finance@fin LOSE 2026-12-05 auto: n=6 median 10 vs channel median 49

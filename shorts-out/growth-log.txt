@@ -1,4 +1,8 @@
 == 2026-12-03 21:15 IST analytics ==
+== 2026-12-05 21:15 IST analytics ==
+Uploads 5 Dec: solo 2/2 (venus-day 08:39Z, cane-toads-v2 09:30Z, both public read-back via Windsor), fin 3/3 (walmart 11:00, credit-card 16:00, payday 20:00 IST; emergency-400 scheduled 6 Dec 11:00 IST); nothing WAITING. IG solo reels venus + toads DONE; ig-solo30-wrinkle stale PENDING (old video, left); great-stink (solo41) has no IG entry. perf.csv refreshed (95 rows). Verdicts: comic-pop@solo WIN (n=6, median 780), lux-finance@fin LOSE (n=6, median 10).
+Views total: solo hype 25,782 (49 videos), Rich Habits Daily 27,192 (58). Best fin: walmart-lease 336. Subs not re-read this run (last 15 / 8). Monetization 500/1,000 subs: far. Comments: 2 replies (solo lightning, fin affirmation).
+
 Uploads 3 Dec: solo 2/2 (hypnic-jerk 09:05Z, honey 10:30Z, both public read-back), fin 3/3 (subscription-trap 4 Dec 20:00, costco 4 Dec 21:00, newyear-affirm 4 Dec 12:00 IST, all private+scheduled); nothing WAITING. IG honey reel was still PENDING (due 10:45Z): posted by this run, DONE. perf.csv refreshed (13 rows), verdicts no change (chalk-talk@solo OK), 0 post-mortems due. Comments/replies skipped (usage). perf_merge.py crash fixed: row 80 had a stray 15th field (truncated perf.csv; restored from git, row repaired).
 Subs: solo hype 15 (22,662 views, 41 videos), Rich Habits Daily 8 (26,426 views). Monetization 500/1,000 subs: far. Fin new videos 32-226 views, too fresh.
 
