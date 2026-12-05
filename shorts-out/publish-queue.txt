@@ -35,4 +35,4 @@
 2026-12-04T11:30:00Z  kOcTOAyhiEM  The Smell That Made Parliament Run  DONE (public, API response 4 Dec 11:31Z, Composio)
 2026-12-05T08:30:00Z  KD0e2oRzuZQ  The Toad That Australia Could Not Stop  HELD (v1 superseded by the upgraded v2 render, 4 Dec; stays private, never deleted)
 2026-12-05T09:30:00Z  13St_mM6rCE  The Toad That Australia Could Not Stop  PENDING
-2026-12-05T06:30:00Z  fsupJfMb47I  A Day on Venus Is Longer Than Its Year  PENDING
+2026-12-05T06:30:00Z  fsupJfMb47I  A Day on Venus Is Longer Than Its Year  DONE

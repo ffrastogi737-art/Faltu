@@ -1,0 +1,59 @@
+{
+ "duration": 23.425,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Payday? Pause. Say this first.",
+   "start": 0.5,
+   "end": 3.036
+  },
+  {
+   "i": 1,
+   "text": "Say it with me.",
+   "start": 3.936,
+   "end": 4.738
+  },
+  {
+   "i": 2,
+   "text": "I pay myself first.",
+   "start": 5.788,
+   "end": 6.995
+  },
+  {
+   "i": 3,
+   "text": "I save with intention.",
+   "start": 7.895,
+   "end": 9.157
+  },
+  {
+   "i": 4,
+   "text": "My future self says thank you.",
+   "start": 10.057,
+   "end": 11.768
+  },
+  {
+   "i": 5,
+   "text": "One more time, calmly.",
+   "start": 13.218,
+   "end": 15.248
+  },
+  {
+   "i": 6,
+   "text": "I pay myself first.",
+   "start": 16.298,
+   "end": 17.504
+  },
+  {
+   "i": 7,
+   "text": "I save with intention.",
+   "start": 18.404,
+   "end": 19.835
+  },
+  {
+   "i": 8,
+   "text": "My future self says thank you.",
+   "start": 20.735,
+   "end": 22.525
+  }
+ ]
+}

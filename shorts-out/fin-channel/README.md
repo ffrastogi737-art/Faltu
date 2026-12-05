@@ -135,3 +135,21 @@ For education only. Not financial advice.
 **Tags:** credit card debt, pay off credit card, credit card interest, how credit card interest works, debt free, personal finance, money mistakes, minimum payment trap, rich habits daily
 **Comment hook:** "Would you pay off debt first, or save first?"
 **Status:** SCHEDULED 2026-12-05 16:00 IST (https://www.youtube.com/watch?v=yQQakUcJgpE), publishAt read back, playlist Money Myths and Traps
+
+## 10 · `10-payday-affirmation.mp4` · lux-finance · manifest LOOP (23.4 s, hook shape = call-out "Payday? Pause. Say this first.", theme saving, affirmation #22, hero = gold bars, vault set)
+**Title:** Payday Affirmation: Pay Yourself First
+**Description:**
+```
+Payday? Pause. Say this first. A calm saving affirmation for mindset and focus, to repeat 7 times.
+
+Affirmations for mindset and focus. Not financial advice. Results are not guaranteed.
+
+Series: Money Affirmations
+Type "SAVED" in the comments if you said it.
+Subscribe to Rich Habits Daily for one money habit every day.
+
+#shorts #moneyaffirmations #payday #saving #moneymindset
+```
+Tags: money affirmations, payday affirmation, pay yourself first, saving affirmation, daily affirmations, money mindset, repeat after me, rich habits daily
+Comment hook: "Type SAVED if you said it"
+**Status:** BUILT, uploading (slot 2026-12-05 20:00 IST, exploit)

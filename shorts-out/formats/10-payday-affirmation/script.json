@@ -1,0 +1,53 @@
+{
+ "title": "Payday Affirmation: Pay Yourself First",
+ "kind": "manifest",
+ "theme": "saving",
+ "voice": "chatterbox",
+ "tempo": 0.9,
+ "exaggeration": 0.3,
+ "lead": 0.5,
+ "gap": 0.55,
+ "outro": 0.9,
+ "music": "lux",
+ "sources": [
+  "Mindset content: self-affirmation wording only. No factual or financial claims are made in this video."
+ ],
+ "lines": [
+  {
+   "text": "Payday? Pause. Say this first.",
+   "pause": 0
+  },
+  {
+   "text": "Say it with me.",
+   "pause": 0.35
+  },
+  {
+   "text": "I pay myself first.",
+   "pause": 0.5
+  },
+  {
+   "text": "I save with intention.",
+   "pause": 0.35
+  },
+  {
+   "text": "My future self says thank you.",
+   "pause": 0.35
+  },
+  {
+   "text": "One more time, calmly.",
+   "pause": 0.9
+  },
+  {
+   "text": "I pay myself first.",
+   "pause": 0.5
+  },
+  {
+   "text": "I save with intention.",
+   "pause": 0.35
+  },
+  {
+   "text": "My future self says thank you.",
+   "pause": 0.35
+  }
+ ]
+}

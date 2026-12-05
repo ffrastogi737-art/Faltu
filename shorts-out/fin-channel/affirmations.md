@@ -72,4 +72,4 @@ Use each affirmation by pasting its lines into script.json after `Repeat after m
 48. I celebrate small wins on my way. / Every step down is progress.
 49. I picture a lighter month. / I work toward it / with patience.
 
-**Used so far:** #1 (video 04, money; hook shape identity), #36 (video 05, New Year 2027; hook shape moment).
+**Used so far:** #22 (video 10, saving; hook shape call-out), #1 (video 04, money; hook shape identity), #36 (video 05, New Year 2027; hook shape moment).
