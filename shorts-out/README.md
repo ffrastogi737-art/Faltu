@@ -550,4 +550,4 @@ For education only.
 **Tags:** venus facts, day on venus, venus year, venus spins backwards, space facts, planets, astronomy shorts, did you know, myth or fact
 **Hook:** On Venus, one spin takes longer than a whole year. Wait, what?
 **Experiment:** first space-scale kind; myth-or-fact WIN style; 24 s, 92 words.
-**Status:** see perf.csv / publish-queue.txt
+**Status:** QUEUED: uploaded private (https://youtu.be/fsupJfMb47I), goes public 5 Dec 2026 12:00 IST (06:30Z, exploit slot)
