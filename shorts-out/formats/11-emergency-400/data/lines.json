@@ -1,0 +1,53 @@
+{
+ "duration": 34.431,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A surprise four hundred dollar bill. Could you pay it today?",
+   "start": 0.2,
+   "end": 2.401
+  },
+  {
+   "i": 1,
+   "text": "In the Federal Reserve's latest survey, sixty-three percent of adults said yes, using cash or a card they would pay off right away.",
+   "start": 2.901,
+   "end": 9.491
+  },
+  {
+   "i": 2,
+   "text": "That leaves about thirty-seven percent who would need another way to pay.",
+   "start": 9.991,
+   "end": 13.015
+  },
+  {
+   "i": 3,
+   "text": "About twelve percent said they could not pay it at all.",
+   "start": 13.515,
+   "end": 15.737
+  },
+  {
+   "i": 4,
+   "text": "So here is a tiny habit. Four hundred dollars divided by fifty-two weeks is about eight dollars a week.",
+   "start": 16.337,
+   "end": 21.707
+  },
+  {
+   "i": 5,
+   "text": "Eight dollars a week, and in one year you hold a four hundred dollar buffer.",
+   "start": 22.207,
+   "end": 25.368
+  },
+  {
+   "i": 6,
+   "text": "That is an illustration, not a promise. It just shows how small a first cushion can be.",
+   "start": 25.868,
+   "end": 30.272
+  },
+  {
+   "i": 7,
+   "text": "Would you start with eight dollars this week? Comment yes.",
+   "start": 30.872,
+   "end": 33.531
+  }
+ ]
+}

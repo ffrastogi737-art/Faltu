@@ -1,0 +1,52 @@
+{
+ "title": "Emergency Fund: Could You Cover a $400 Surprise?",
+ "kind": "edu",
+ "theme": "emergency-fund",
+ "voice": "chatterbox",
+ "tempo": 1.0,
+ "exaggeration": 0.55,
+ "lead": 0.2,
+ "gap": 0.3,
+ "outro": 0.9,
+ "music": "luxbeat",
+ "sources": [
+  "Federal Reserve Board, Economic Well-Being of U.S. Households in 2025 (SHED, published May 13 2026): 63% of adults would cover a $400 expense with cash or equivalent; 12% could not pay by any means",
+  "InvestmentNews / MoneyTalksNews coverage of the same 2025 Fed SHED survey (63%)",
+  "Computed: 400 / 52 = 7.69 per week (illustration)"
+ ],
+ "lines": [
+  {
+   "text": "A surprise four hundred dollar bill. Could you pay it today?",
+   "pause": 0,
+   "emo": 0.7
+  },
+  {
+   "text": "In the Federal Reserve's latest survey, sixty-three percent of adults said yes, using cash or a card they would pay off right away.",
+   "pause": 0.2
+  },
+  {
+   "text": "That leaves about thirty-seven percent who would need another way to pay.",
+   "pause": 0.2
+  },
+  {
+   "text": "About twelve percent said they could not pay it at all.",
+   "pause": 0.2
+  },
+  {
+   "text": "So here is a tiny habit. Four hundred dollars divided by fifty-two weeks is about eight dollars a week.",
+   "pause": 0.3
+  },
+  {
+   "text": "Eight dollars a week, and in one year you hold a four hundred dollar buffer.",
+   "pause": 0.2
+  },
+  {
+   "text": "That is an illustration, not a promise. It just shows how small a first cushion can be.",
+   "pause": 0.2
+  },
+  {
+   "text": "Would you start with eight dollars this week? Comment yes.",
+   "pause": 0.3
+  }
+ ]
+}

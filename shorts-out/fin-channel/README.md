@@ -152,4 +152,23 @@ Subscribe to Rich Habits Daily for one money habit every day.
 ```
 Tags: money affirmations, payday affirmation, pay yourself first, saving affirmation, daily affirmations, money mindset, repeat after me, rich habits daily
 Comment hook: "Type SAVED if you said it"
-**Status:** BUILT, uploading (slot 2026-12-05 20:00 IST, exploit)
+**Status:** SCHEDULED 2026-12-05 20:00 IST (https://www.youtube.com/watch?v=eWO_-ybLtPM), playlist Money Affirmations
+
+## 11 · `11-emergency-400.mp4` · lux-finance · edu (kind fin-habit; format 1 small saving; hook "A surprise four hundred dollar bill. Could you pay it today?"; 34.4 s, 99 words)
+**Title:** Emergency Fund: Could You Cover a $400 Surprise?
+**Format:** premium lux-finance edu: count-ups (63 %, 37 %, 12 %, $7.69), line chart to $400 (illustration), comment CTA. 37 % = 100 - 63 computed. Maths 400/52 = 7.69.
+**Description:**
+```
+Emergency fund basics: could you cover a surprise $400 bill today?
+In the Federal Reserve's 2025 survey, 63% of US adults said they would cover a $400 expense with cash or a card paid off right away, and about 12% said they could not pay it at all.
+Illustration: $400 divided by 52 weeks is about $7.69 a week. Not a promise, just a small first cushion.
+Series: Money Habits
+Sources: Federal Reserve Board, Economic Well-Being of U.S. Households in 2025 (SHED, May 2026); InvestmentNews coverage of the same survey.
+Would you start with $8 this week? Comment YES.
+Subscribe to Rich Habits Daily for one money habit every day.
+For education only. Not financial advice.
+#shorts #emergencyfund #savemoney #personalfinance #moneyhabits
+```
+**Tags:** emergency fund, how much emergency fund, save money, $400 emergency, personal finance, money habits, budgeting for beginners, saving habit, rich habits daily
+**Comment hook:** "Would you start with $8 this week? Comment YES."
+**Status:** BUILT, uploading (slot 2026-12-06 11:00 IST, explore)
