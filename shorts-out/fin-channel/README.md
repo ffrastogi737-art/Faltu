@@ -134,4 +134,4 @@ For education only. Not financial advice.
 ```
 **Tags:** credit card debt, pay off credit card, credit card interest, how credit card interest works, debt free, personal finance, money mistakes, minimum payment trap, rich habits daily
 **Comment hook:** "Would you pay off debt first, or save first?"
-**Status:** UPLOADED PRIVATE (https://youtu.be/yQQakUcJgpE), NOT yet scheduled: quotaExceeded on the schedule call. TODO after 08:00Z reset: PUT publishAt 2026-12-05T10:30:00Z (16:00 IST), add to playlist Money Myths and Traps (PLMIw4-q8BCXw...)
+**Status:** SCHEDULED 2026-12-05 16:00 IST (https://www.youtube.com/watch?v=yQQakUcJgpE), publishAt read back, playlist Money Myths and Traps
