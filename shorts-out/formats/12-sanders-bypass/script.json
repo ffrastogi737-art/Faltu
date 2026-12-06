@@ -1,0 +1,64 @@
+{
+  "title": "At 65, He Had a $105 Check. Then Came KFC",
+  "kind": "fin-founder",
+  "voice": "chatterbox",
+  "tempo": 1.0,
+  "exaggeration": 0.5,
+  "lead": 0.3,
+  "gap": 0.22,
+  "outro": 1.0,
+  "music": "luxbeat",
+  "sources": [
+    "Wikipedia, Colonel Sanders (1955 planned route of Interstate 75 bypassed Corbin, Sanders sold his properties; began franchising at 65 living on a Social Security check; franchisees paid four cents per chicken, later five; sold the company in 1964 for $2 million)",
+    "History.com, '8 Facts About the Real Colonel Sanders' (65 years old, $105 Social Security check, sold KFC in 1964 for $2 million)",
+    "Wikipedia, Pete Harman / History of KFC (Salt Lake City friend Pete Harman became the first franchisee in 1952, paid about four then five cents per chicken)",
+    "Univ. of Houston Hilton College Hospitality Hall of Honor, Colonel Harland Sanders (franchise model and 1964 sale)",
+    "Dates differ by a year between sources for the restaurant sale (1955 route plan, 1956 sale); the video avoids stating that year."
+  ],
+  "lines": [
+    {
+      "text": "At sixty five, he had a one hundred five dollar check. That was it.",
+      "caps": "At 65, | a $105 check. | That was it.",
+      "emo": 0.6
+    },
+    {
+      "text": "Harland Sanders ran a roadside cafe in Corbin, Kentucky.",
+      "pause": 0.15
+    },
+    {
+      "text": "Then a new highway bypassed his town, and he sold up.",
+      "emo": 0.55,
+      "pause": 0.2
+    },
+    {
+      "text": "Now he lived on a one hundred five dollar Social Security check.",
+      "emo": 0.45
+    },
+    {
+      "text": "So he hit the road, restaurant to restaurant, selling his chicken recipe.",
+      "pause": 0.15
+    },
+    {
+      "text": "The deal: four cents for every chicken sold.",
+      "emo": 0.55,
+      "pause": 0.2
+    },
+    {
+      "text": "His friend Pete Harman signed first, in Salt Lake City, in 1952.",
+      "pause": 0.15
+    },
+    {
+      "text": "Soon his chicken was on menus across the country."
+    },
+    {
+      "text": "In 1964, he sold the company for two million dollars.",
+      "emo": 0.6,
+      "pause": 0.25
+    },
+    {
+      "text": "A bypass ended one plan. His recipe started the next.",
+      "pause": 0.35,
+      "emo": 0.6
+    }
+  ]
+}

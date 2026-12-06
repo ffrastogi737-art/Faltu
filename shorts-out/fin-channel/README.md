@@ -172,3 +172,21 @@ For education only. Not financial advice.
 **Tags:** emergency fund, how much emergency fund, save money, $400 emergency, personal finance, money habits, budgeting for beginners, saving habit, rich habits daily
 **Comment hook:** "Would you start with $8 this week? Comment YES."
 **Status:** SCHEDULED 2026-12-06 11:00 IST (https://www.youtube.com/watch?v=VdUS9UgjD6U), playlist Money Habits
+
+## 12 · `12-sanders-bypass.mp4` · lux-story · founder (kind fin-founder; format 2 true founder story; hook "At sixty five, he had a one hundred five dollar check. That was it."; 33.8 s, 107 words; Walton lux-story look: lit street, mannequin cast, count-ups $105 / 4 cents / 1952 / $2,000,000)
+**Title:** At 65, He Had a $105 Check. Then Came KFC
+**Description:**
+```
+At 65, Harland Sanders had a $105 Social Security check and a recipe. A new highway had just bypassed his Kentucky cafe.
+So he hit the road and licensed the recipe to other restaurants for about four cents per chicken sold. By 1964 he sold the company for $2 million. A true story, not a promise: most plans do not end this way.
+Series: Business Ideas (founder stories)
+Sources: Wikipedia, Colonel Sanders and Pete Harman; History.com "8 Facts About the Real Colonel Sanders"; University of Houston Hilton College Hospitality Hall of Honor. Dialogue-free dramatization; figures as reported (sources differ by a year on the cafe sale).
+Which founder story should we tell next? Comment below.
+Subscribe to Rich Habits Daily for one money habit every day.
+For education only. Not financial advice.
+#shorts #colonelsanders #kfc #businessstory #entrepreneur
+```
+**Tags:** colonel sanders story, kfc history, how kfc started, founder story, business stories, entrepreneur stories, franchise story, how brands make money, rich habits daily
+**Comment hook:** "Which founder story should we tell next? Comment below."
+Top-3 (match): lux-story (the one fin look that won: 08-walmart 339 views vs lux-finance median 10; story format)
+**Status:** BUILT, uploading
