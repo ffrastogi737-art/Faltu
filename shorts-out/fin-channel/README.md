@@ -189,4 +189,4 @@ For education only. Not financial advice.
 **Tags:** colonel sanders story, kfc history, how kfc started, founder story, business stories, entrepreneur stories, franchise story, how brands make money, rich habits daily
 **Comment hook:** "Which founder story should we tell next? Comment below."
 Top-3 (match): lux-story (the one fin look that won: 08-walmart 339 views vs lux-finance median 10; story format)
-**Status:** BUILT, uploading
+**Status:** WAITING publishAt (quota): uploaded PRIVATE (https://youtu.be/l7sCclkPWrc) but quotaExceeded hit the publishAt PUT and the playlist add; target slot 6 Dec 2026 16:00 IST (10:30Z, exploit). Next run after 13:30 IST: PUT publishAt 2026-12-06T10:30:00Z (read back), add to playlist Business Ideas PLYk1uOwWh5cI.

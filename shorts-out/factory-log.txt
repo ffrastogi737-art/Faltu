@@ -77,3 +77,4 @@ fin  09-credit-card-debt (2026-12-05) built uploaded yQQakUcJgpE (private, publi
 fin  10-payday-affirmation (2026-12-05) built uploaded eWO_-ybLtPM
 fin  11-emergency-400 (2026-12-05) built uploaded VdUS9UgjD6U
 solo  44-phosphenes (2026-12-06) built uploaded HMqcuuMdCGs (private, goes public 12:00 IST)
+fin  12-sanders-bypass (2026-12-06) built uploaded l7sCclkPWrc (private, publishAt WAITING quota)
