@@ -584,4 +584,4 @@ Subscribe to solo hype for a new weird fact every day.
 **Hook:** Why does your nose run when you cry? Because your eyes have a secret drain.
 **Length:** 31 s · Chatterbox · hype music · sources in formats/nose-cry/script.json
 **Experiment:** second marker-board body fact (nose 932); afternoon bin explore 16:00 IST.
-**Status:** UPLOAD PENDING
+**Status:** QUEUED: uploaded private (https://youtu.be/e9GOrfPld7Y), goes public 6 Dec 2026 16:00 IST (10:30Z, explore slot)

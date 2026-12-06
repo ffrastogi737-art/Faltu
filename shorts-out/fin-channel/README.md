@@ -207,4 +207,4 @@ Subscribe to Rich Habits Daily for one money habit every day.
 ```
 **Tags:** money affirmations, daily affirmations, spending affirmation, money mindset, discipline affirmation, wealth mindset, affirmations for success, budgeting mindset, rich habits daily
 **Comment hook:** Type "PAUSED" in the comments if you said it.
-**Status:** UPLOAD PENDING (target 6 Dec 2026 20:00 IST, exploit, night bin), playlist Money Affirmations
+**Status:** SCHEDULED 2026-12-06 20:00 IST (https://www.youtube.com/watch?v=QVoQwkj4iaM), publishAt 14:30Z read back; playlist Money Affirmations add pending (next care run)
