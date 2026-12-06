@@ -567,4 +567,4 @@ For education only.
 **Hook:** More than two thousand years ago, a Greek pressed his eye and saw fire.
 **Length:** 49 s · Chatterbox · suspense music · sources in formats/44-phosphenes/script.json
 **Experiment:** body-science is the top kind (median 973) but tall-tale body-science only once (hypnic 1041); tests number-first hook on a body fact with an ancient-history frame. Top-3 (match): tall-tale only (TRACK rule).
-**Status:** BUILT, uploading
+**Status:** QUEUED: uploaded private (https://youtu.be/HMqcuuMdCGs), goes public 6 Dec 2026 12:00 IST (06:30Z, exploit slot)
