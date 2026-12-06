@@ -1,0 +1,25 @@
+# LOOP LOG (see LOOP.md). Newest first inside each section.
+## WEEK 1 (6-12 Dec 2026): ONE change per channel
+SOLO: hook shape. Every hook is a 'Why ...?' question (topic family stays body / psychology / everyday science; styles inside-out, myth-or-fact, comic-pop, isotype; slot unchanged = slot.py).
+  Why: solo videos with a question hook have median 932 views (n=21) vs 339 (n=20); winners (>= 2x median 429): 12 of 17 are questions. 3 a day.
+FIN: hook shape. Every hook starts with a concrete number or a question ('Save $5 a day for 10 years: the real number'); template isotype only, formats (i) real number and (ii) affirmation only; topic family and slot unchanged. 2 a day.
+  Why: the only fin video above 2x median with a frozen format is the isotype 'Save five dollars a day. What do you have after ten years?' (234 views = 5.1x); statement-hook lux-finance videos sit at 0.1x-1x.
+## RATIOS on 6 Dec (python3 shorts-out/loop_ratio.py "2026-12-06 12:00")
+SOLO median 429.5, 36 videos older than 48 h with a public date: WIN 17 (47%), LOSE 7, mid 12. Best: 07-cant-tickle-yourself 3.15x (1,352), 12-stomach-growl 3.09x (1,326), 15-ears-pop 2.99x (1,283).
+  Worst: 09-plane-window-hole 0.00x, 03-brain-freeze 0.00x, 02-knocker-up 0.01x, 04-gta6-13-years 0.06x, 31b-molasses-3d 0.25x.
+  Share of winners by style: inside-out 4, tall-tale 4, comic-pop 3, myth-or-fact 2, others 4. What the winners share: question hooks (12/17), body / everyday-science topics.
+FIN median 46: only 5 videos are 48 h old (WIN 2, LOSE 0); provisional at 24 h: 8 videos, WIN 3, LOSE 2. Best: 08-walmart-lease-story 7.37x (339, lux-story, founder story), 01-five-dollars 5.09x (234, isotype), 04-money-affirmation 3.72x (171).
+  Worst: 06-subscription-trap 0.15x, 07-costco-membership 0.26x, 05-newyear-2027-affirmation 1.00x, 03-same-paycheck 1.13x, 02-blakely-spanx 1.87x. Newer fin videos (09-13) are under 24 h: judged on their 48 h mark.
+## POST-MORTEMS (ONE cause, ONE change)
+2026-12-06 | SOLO POSTMORTEM 09-plane-window-hole | 1 view = 0.00x | cause: slot/launch (stick-story, 14 Nov 14:00, channel day 2, no audience yet) | change: none; stick-story median 15 (n=4) is outside the freeze, not used again
+2026-12-06 | SOLO POSTMORTEM 03-brain-freeze | 2 views = 0.00x | cause: slot (inside-out, 13 Nov 20:10, channel day 1; same style later median 1,149) | change: none, a launch-day artifact, not the style
+2026-12-06 | SOLO POSTMORTEM 02-knocker-up | 3 views = 0.01x | cause: topic (stick-story weird-jobs statement title, channel day 1) | change: no statement titles, use 'Why ...?'
+2026-12-06 | SOLO POSTMORTEM 04-gta6-13-years | 27 views = 0.06x | cause: topic (GTA news on the solo channel at 01:00 IST) | change: none, GTA dropped
+2026-12-06 | SOLO POSTMORTEM 31b-molasses-3d | 106 views = 0.25x | cause: topic (second upload of the same story as 31-molasses-flood) | change: never re-upload a story as a fix
+2026-12-06 | FIN POSTMORTEM 06-subscription-trap | 7 views = 0.15x | cause: topic (generic subscription cost, lux-finance, 20:00 IST) | change: frozen format (i), concrete number first
+2026-12-06 | FIN POSTMORTEM 07-costco-membership | 12 views = 0.26x | cause: hook (statement 'Costco's real product is not the food', brand analysis outside the 2 formats) | change: dropped format, question/number hook
+2026-12-06 | FIN POSTMORTEM 05-newyear-2027-affirmation | 46 views = 1.00x (not a LOSE) | cause: hook (affirmation intro 'Before you plan 2027, say this.' has no concrete number or question) | change: affirmation hooks start with a number ('Say this 3 times before payday')
+2026-12-06 | FIN POSTMORTEM 03-same-paycheck | 52 views = 1.13x (not a LOSE) | cause: title (vague 'Money Habits: Same Paycheck, Two Paths') | change: put the real dollar result in the title
+2026-12-06 | FIN POSTMORTEM 02-blakely-spanx | 86 views = 1.87x (not a LOSE) | cause: hook (hook field is '000' = never stored; paper-atlas is banned) | change: store the real hook text in perf.csv
+## RET (retention: avgViewSec / views / subs)
+(first rows come from the next 21:00 analytics run)

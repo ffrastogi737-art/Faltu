@@ -1,5 +1,7 @@
 # Shorts factory: step by step
 
+> **30-DAY FREEZE until 5 Jan 2027: read `shorts-out/LOOP.md` first (owner 6 Dec 2026).** Frozen formats, daily targets solo 3 + fin 2, hook rule, one-variable-per-week. Where this file says solo 2 / fin 3, read solo 3 / fin 2; fin uses the `isotype` template only; morning run = 1 solo + 1 fin, afternoon run = 2 solo + 1 fin (slot.py gives the times).
+
 > **FIN OVERRIDE (owner, 2 Dec 2026): read this before anything below.** The old Kratos Playz YouTube channel (account `youtube_volt-equal`, Windsor 119632, channel id UCO8lnJFO1TLtHPkn9cCNPng) is now **Rich Habits Daily**, a MONEY / BUSINESS / PERSONAL-FINANCE shorts channel for an ENGLISH audience (USD, English voice and captions). Its channel key in perf.csv, slot.py and pick_style.py is **`fin`** (legacy rows keep `gta`; slot.py treats gta + fin as the same YouTube channel so old bookings still block slots). Wherever this file says Kratos / Kratos Playz / gta / GTA, read **fin / Rich Habits Daily**; **NO GTA or gaming videos, no gta-commentary, no react clips, no Instagram entries for fin** (Instagram @solohype_1 is solo only). Daily targets: **solo 2, fin 3**; morning run = 1 solo + 1 fin, afternoon run = 1 solo + 2 fin. Channel plan, series and formats: `shorts-out/fin-channel/PLAN.md`; README of finished videos: `shorts-out/fin-channel/README.md`.
 > **FIN LOOK (owner 3 Dec 2026):** fin videos are PREMIUM, never cartoon: `pick_style.py` bans comic-pop / comic-panels / myth-or-fact / tall-tale / neon-versus / pixel-quest / stick-story / isotype / stack-split ... for fin; the template is `lux-finance` (`bash .claude/skills/faceless-shorts/scripts/new_video.sh lux-finance <name>`; read its STYLE.md; Chatterbox voice via tools/voice.py, words.py, `capture.mjs check|cues`, `tools/mix.py`, `tools/loudness.py`, `SOFTWARE_GL=1 QS='&res=0.8&aa=0&shadow=1024' FPS=24 node tools/capture.mjs video`). Manifestation format: fin-channel/PLAN.md `manifest` + affirmations.md (no income promises).
 > **FIN HARD RULES:** no promise of returns, no "get rich quick", no advice to buy a specific stock / coin / fund, no fake income or lifestyle claims, no affiliate or course sales. Every number checked against 2 reliable sources (listed in script.json "sources" and the description); compound-interest style maths is computed in code and shown as an illustration ("if", "assuming X % a year, not a promise"). Every description ends with "For education only. Not financial advice." and also carries "Subscribe to Rich Habits Daily for one money habit every day." Titles honest. YouTube category for fin: 27 (Education) or 22. Fin topic kinds: `fin-*` in pick_style.py KINDS.
@@ -13,7 +15,7 @@
 > daily quota (resets 13:30 IST); a timed retry via send_later at 13:35 IST handles a missed public switch.
 
 ## DAILY PLAN (owner, 22 Nov 2026; replaces saver mode, "ONE video per run", the 08:55 / 16:55 factory and the 11:25 / 19:25 publisher)
-Daily targets (IST day): **solo hype 2, fin (Rich Habits Daily) 3** (of the 3 fin: **1 manifestation video + 2 finance-education videos, all in the premium `lux-finance` look**, owner 3 Dec 2026, see fin-channel/PLAN.md PREMIUM LOOK + manifest) = 5 uploads, split around the YouTube quota reset (13:30 IST) so each Pacific day holds
+Daily targets (IST day, LOOP.md 6 Dec 2026): **solo hype 3, fin (Rich Habits Daily) 2** (fin: the two frozen formats only, 'the real number' habit + affirmation loop, template `isotype` only, until 5 Jan 2027) = 5 uploads, split around the YouTube quota reset (13:30 IST) so each Pacific day holds
 about 5 uploads (afternoon 3 + next morning 2). Every publish time comes from `slot.py` (see SLOT): never a fixed hour, never hand-picked. A NORMAL new upload calls `slot.py solo|fin` (no flag): the explore/exploit best-time picker, spread over the day.
 `slot.py <ch> --catchup` is for recovery only: a genuinely overdue video (guard) or a WAITING UPLOAD retry.
 Five ticks, each wakes the Jarvis chat, which calls create_session (one run per tick, skip a tick if the same kind of run started in the last
@@ -22,7 +24,7 @@ Five ticks, each wakes the Jarvis chat, which calls create_session (one run per 
 |---|---|---|
 | 08:30 | MORNING FACTORY ("Shorts factory run") | 00 verdicts + post-mortems (no perf refresh), P, then 2 videos one after the other: 1 solo + 1 fin, uploaded PRIVATE |
 | 09:30 | PUBLISH GUARD ("Shorts publish guard") | PRE-PUBLISH GUARD below |
-| 14:00 | AFTERNOON FACTORY ("Shorts factory run") | first every WAITING UPLOAD (oldest first, `slot.py <ch> --catchup`), P, then 3 videos: 1 solo + 2 fin, uploaded PRIVATE |
+| 14:00 | AFTERNOON FACTORY ("Shorts factory run") | first every WAITING UPLOAD (oldest first, `slot.py <ch> --catchup`), P, then 3 videos: 2 solo + 1 fin, uploaded PRIVATE |
 | 15:30 | PUBLISH GUARD ("Shorts publish guard") | PRE-PUBLISH GUARD below |
 | 21:00 | ANALYTICS ("Shorts analytics run") | one retry of every WAITING UPLOAD (`--catchup`), then the perf refresh + CHANNEL CARE, only when all daily uploads are scheduled |
 A factory run builds ONE video at a time: research, hook, script, template match, build, deliver, upload, write its perf.csv row (and its
@@ -157,7 +159,10 @@ Commit lines end with the session attribution the system gives you.
 3. Post-mortems: `python3 shorts-out/pick_style.py solo postmortem` and `... fin postmortem` list counted videos (24 h+ old) under 0.5x the channel
    median that have no line yet. Write ONE line each in discovery-log.txt (format printed by the tool; cause = weak-hook | pacing | topic-saturation |
    voiceover | style-look | slot | other, with evidence and the fix), at most 5 per run, newest first. Past mistakes must not repeat.
-4. Commit `perf.csv`, `style-verdicts.txt` and `discovery-log.txt` with the run.
+4. LOOP (6 Dec 2026, LOOP.md): `python3 shorts-out/loop_ratio.py` prints the 48 h ratio (views / channel median) per video; WIN >= 2x, LOSE < 0.5x. Every LOSE gets ONE line in `shorts-out/loop-log.txt`
+   (ONE cause: hook | topic | title | slot | voice, and ONE change to try next). Only ONE variable changes per week per channel (hook shape OR topic family OR slot): check the WEEK block of loop-log.txt before changing anything.
+   Hook rule: the 3-second hook is a question or a concrete number first, on screen and spoken; check the first 2 s of every video before upload. Inside the freeze only the frozen styles are picked (`pick_style.py` enforces it).
+5. Commit `perf.csv`, `style-verdicts.txt`, `discovery-log.txt` and `loop-log.txt` with the run.
 Honest limit: the tick is an agent session, so step 00 is its first instruction; no OS job runs it without the agent.
 
 ## P. PUBLISH DUE (every run, factory and publisher; first)
@@ -201,7 +206,7 @@ and leave it alone. slot.py stays the only source of any new time.
 6. Then step P for anything else due, commit, push, one Hindi line (start with ⚠️ DIKKAT only for a failure, an unverified draft or a conflict).
 
 ## 0. WHICH VIDEOS (factory runs; saver mode and "one video per run" are retired, 22 Nov 2026)
-- The run's list is fixed by DAILY PLAN: MORNING = 1 solo + 1 fin; AFTERNOON = 1 solo + 2 fin.
+- The run's list is fixed by DAILY PLAN: MORNING = 1 solo + 1 fin; AFTERNOON = 2 solo + 1 fin (LOOP.md: solo 3, fin 2).
 - Before each video, count today's uploads (public or scheduled for today's IST date) with slot.py's own counter:
   `python3 -c "import sys,datetime as dt;sys.path.insert(0,'shorts-out');import slot;n=dt.datetime.now(dt.timezone.utc).replace(tzinfo=None);[print(c,slot.today_count(c,slot.load_rows(c),n),'/',slot.DAILY[c]) for c in ('solo','fin')]"`
   A channel already at its daily target (a re-run, or an earlier run did its part): skip that video. Both at target: no building, only P and the report.
@@ -403,7 +408,8 @@ Step P of a later run posts it. No send_later. Backfill: max 1 older video a day
 ## CHANNEL CARE (21:00 IST ANALYTICS run only, after the retry of WAITING UPLOAD; short)
 - Gate: run the perf refresh and everything below ONLY when every daily upload is scheduled (no entry still `WAITING UPLOAD` after the one retry).
   If one is still waiting: skip this section, say so in the report; the next 14:00 run uploads it first. Optional API writes (titles, comments) come last.
-- Sundays: the BRAIN.md weekly review and one discovery experiment run here.
+- Sundays: the BRAIN.md weekly review and the LOOP.md weekly review (top 3 / bottom 3, what winners share, ONE change for next week, written in loop-log.txt). During the freeze the discovery experiment is only a new topic or hook inside the frozen formats.
+- LOOP retention check (every analytics run): per video read averageViewDuration and views vs subscribers (Composio YOUTUBE_QUERY_ANALYTICS, dimensions video; no rows -> Windsor) and append `RET | file | avgViewSec | views | subsGained` to loop-log.txt. High views but no subscribers -> a stronger subscribe reason (series, 'Part 2 tomorrow'); low views but good retention -> better hook / title. Then run loop_ratio.py and write the post-mortems (LOOP.md d).
 - Refresh `shorts-out/perf.csv`: a Haiku subagent runs `shorts-out/perf_refresh.py` in COMPOSIO_REMOTE_WORKBENCH, saves the printed
   lines, then `python3 shorts-out/perf_merge.py < lines.txt`. A 48 h+ video with n>=2 evidence goes to style-verdicts.txt.
 - Stats for both channels + Instagram (INSTAGRAM_GET_IG_USER_MEDIA fields id,caption,permalink,timestamp,like_count,
