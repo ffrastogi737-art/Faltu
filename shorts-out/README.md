@@ -551,3 +551,20 @@ For education only.
 **Hook:** On Venus, one spin takes longer than a whole year. Wait, what?
 **Experiment:** first space-scale kind; myth-or-fact WIN style; 24 s, 92 words.
 **Status:** QUEUED: uploaded private (https://youtu.be/fsupJfMb47I), goes public 5 Dec 2026 12:00 IST (06:30Z, exploit slot)
+
+## 44 · `44-phosphenes.mp4` · tall-tale (TALL-TALE turn after Venus; body-science kind; 3D mini-movie, 6-rule reference look: boards 2000+ / 0 / 2 SEC, 14 landmarks, 14 gags, 1-2 word captions; hook shape: number first)
+**Title:** Why You See Stars When You Rub Your Eyes
+**Description:**
+```
+Why do you see stars when you rub your eyes? More than 2,000 years ago, a Greek thinker named Alcmaeon pressed his eye and decided it was full of fire. Today we know pressure on the eyeball fires retinal cells like light, and the brain reads it as light.
+The flashes (phosphenes) also come from a hard sneeze, a cough or standing up too fast, and fade in seconds. Rubbing hard can hurt your eye, and flashes that keep coming deserve an eye exam. Dialogue is dramatized.
+Sources: Duke Eye Center (stars after rubbing our eyes); Cleveland Clinic (Phosphenes); Wikipedia (Phosphene, Alcmaeon of Croton).
+What do you see when you rub your eyes? Tell us below.
+For education only.
+#shorts #eyes #bodyfacts #didyouknow #facts #science
+```
+**Tags:** why do you see stars when you rub your eyes, phosphenes, rubbing eyes stars, eye facts, body facts, human body, ancient greece, alcmaeon, science facts, did you know
+**Hook:** More than two thousand years ago, a Greek pressed his eye and saw fire.
+**Length:** 49 s · Chatterbox · suspense music · sources in formats/44-phosphenes/script.json
+**Experiment:** body-science is the top kind (median 973) but tall-tale body-science only once (hypnic 1041); tests number-first hook on a body fact with an ancient-history frame. Top-3 (match): tall-tale only (TRACK rule).
+**Status:** BUILT, uploading

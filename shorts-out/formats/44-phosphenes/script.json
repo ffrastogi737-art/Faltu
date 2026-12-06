@@ -1,0 +1,88 @@
+{
+ "title": "Why You See Stars When You Rub Your Eyes",
+ "speed": 1.0,
+ "lead": 0.15,
+ "outro": 0.15,
+ "gap": 0.3,
+ "music": "suspense",
+ "sources": [
+  "Duke Eye Center: What's really happening when we see stars after rubbing our eyes (rubbing raises pressure in the eyeball, which activates retinal cells the way light does; brain reads it as light)",
+  "Cleveland Clinic: Phosphenes (pressure on the eyeball stimulates photoreceptors; also sneezing, coughing, straining, standing up quickly; usually brief, a few seconds; frequent flashes warrant an eye exam)",
+  "Wikipedia: Phosphene (Alcmaeon of Croton, 5th century BC, first described light from pressing the eye; Theophrastus reports his view that the eye holds fire that flashes out when struck; pressure activates retinal ganglion cells like light; after release the lit patch lasts about 1-2 seconds)",
+  "Gross CG (1999) 'A hole in the head' / Neuroscientist history of phosphenes: Alcmaeon one of the earliest neuroscientists",
+  "Dramatized: the student's question and dialogue are illustrative; Alcmaeon's fire-in-the-eye idea and the pressure explanation are as cited. Over 2,000 years = 5th century BC to 2026."
+ ],
+ "tempo": 1.03,
+ "exaggeration": 0.75,
+ "capMax": 2,
+ "lines": [
+  {
+   "text": "More than two thousand years ago, a Greek pressed his eye and saw fire.",
+   "emo": 0.95
+  },
+  {
+   "text": "\"Fire!\" yells Alcmaeon of Croton, blinking hard. \"My eye is full of fire!\"",
+   "emo": 0.9,
+   "pause": 0.3
+  },
+  {
+   "text": "\"Hit the eye, and the fire flashes out,\" he tells his students.",
+   "emo": 0.85,
+   "pause": 0.3
+  },
+  {
+   "text": "A student frowns. \"Master, my eyes are shut. Zero light gets in. Where is the fire from?\"",
+   "emo": 0.9,
+   "pause": 0.4
+  },
+  {
+   "text": "Alcmaeon has no answer. The students nod anyway.",
+   "emo": 0.8,
+   "pause": 0.6
+  },
+  {
+   "text": "Today an eye doctor has one: \"Pressure.\"",
+   "emo": 0.85,
+   "pause": 0.5
+  },
+  {
+   "text": "Push on your eyeball, and your retina cells fire, just like they do for real light.",
+   "emo": 0.8,
+   "pause": 0.3
+  },
+  {
+   "text": "Your brain gets the signal and shrugs. \"Light,\" it decides. It cannot tell the difference.",
+   "emo": 0.85,
+   "pause": 0.4
+  },
+  {
+   "text": "So a press looks like a flash, and a rub looks like drifting stars.",
+   "emo": 0.85,
+   "pause": 0.3
+  },
+  {
+   "text": "A hard sneeze does it. So does a cough, or standing up too fast.",
+   "emo": 0.8,
+   "pause": 0.3
+  },
+  {
+   "text": "The stars fade in about two seconds.",
+   "emo": 0.8,
+   "pause": 0.5
+  },
+  {
+   "text": "But rubbing hard can hurt your eye, so be gentle.",
+   "emo": 0.8,
+   "pause": 0.3
+  },
+  {
+   "text": "And if the flashes keep coming, see an eye doctor.",
+   "emo": 0.85,
+   "pause": 0.5
+  },
+  {
+   "text": "So when you see stars, remember: your brain is making them up, exactly as it did",
+   "emo": 0.85
+  }
+ ]
+}
