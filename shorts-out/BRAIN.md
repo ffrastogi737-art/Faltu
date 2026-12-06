@@ -5,6 +5,8 @@ Instagram @solohype_1 growth. Platform-safety limits in CLAUDE.md stay: they are
 not creative limits. Everything else (topic, language, style, format, length, time, number of videos, even which channel
 gets the effort) is my call, decided by evidence. Read this file, then FACTORY.md (the how), then act.
 
+> **30-DAY FREEZE until 5 Jan 2027 (owner 6 Dec 2026): read `shorts-out/LOOP.md` FIRST.** Its rules (frozen formats, solo 3 + fin 2 a day, 48 h ratio, one variable per week, hook rule) override anything below that conflicts, including the 70/20/10 explore split.
+
 ## The loop (every run, in this order, lean)
 1. **OBSERVE** (FACTORY step 00 runs first on every tick: refresh + merge perf.csv, then verdicts are written automatically) (cheap, numbers only): subscribers + views per channel (YOUTUBE_LIST_CHANNELS statistics), refresh
    `perf.csv` (perf_refresh.py by a Haiku subagent), queues, comments. **Subscribers are the monetization metric, not

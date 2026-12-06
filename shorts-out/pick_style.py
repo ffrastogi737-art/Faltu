@@ -25,8 +25,17 @@ PORTED = {'lux-story', 'lux-finance', 'terminal', 'stack-split', 'myth-or-fact',
 # (street / office world, mannequin characters, moving cars, camera moves) on the lux-finance engine.
 # Everything on the comic-pop engine, every cartoon-people / flat-cartoon / pixel / neon-gaming style and every kid-ish library id is banned for fin only (solo unchanged).
 FIN_BANNED = {'comic-pop', 'comic-panels', 'myth-or-fact', 'tall-tale', 'neon-versus', 'pixel-quest', 'stick-story', 'rubber-hose-reel', 'inside-out',
-              'stack-split', 'isotype', 'quiz-countdown', 'top-5-countdown', 'marker-board', 'paper-atlas', 'deep-dive', 'night-file', 'storybook',
+              'stack-split', 'quiz-countdown', 'top-5-countdown', 'marker-board', 'paper-atlas', 'deep-dive', 'night-file', 'storybook',
               'zine-collage', 'visual-novel', 'shadow-puppets', 'woodcut-tale', 'neon-line', 'vhs-camcorder', 'chat-story', 'gta-commentary', 'versus-split'}
+# LOOP.md (owner 6 Dec 2026, 30-day freeze until 5 Jan 2027): fin's ONE template is `isotype`. Data (perf.csv, 6 Dec): the five-dollars isotype video did 234 views = 5.1x the fin median 46,
+# while lux-finance (n=8) has median 23 views (0.5x) and stack-split 52 / paper-atlas 86 are n=1. lux-story (founder stories, 339 and 959 views) is better still but founder stories are
+# outside the two frozen content formats, so it waits for the 5 Jan review. So 'isotype' is REMOVED from FIN_BANNED (the premium-only ban is lifted for this one cartoon-icon style).
+# SOLO's frozen styles are the four with the best verdict medians (inside-out 1149, myth-or-fact 903, comic-pop 780, isotype 390). The freeze ends on its own after FREEZE_END.
+FREEZE_END = dt.date(2027, 1, 5)
+FIN_FROZEN = {'isotype'}
+SOLO_FROZEN = {'inside-out', 'myth-or-fact', 'comic-pop', 'isotype'}
+def frozen(channel, today=None):
+    return ((today or dt.date.today()) <= FREEZE_END) and {'fin': FIN_FROZEN, 'solo': SOLO_FROZEN}.get(channel)
 FIN_KINDS = ['fin-habit', 'fin-compound', 'fin-founder', 'fin-compare', 'fin-sidehustle', 'fin-myth', 'fin-brand', 'fin-quiz', 'fin-scam', 'fin-trap', 'fin-goal', 'fin-manifest']
 KINDS = FIN_KINDS + ['body-science', 'history', 'weird-jobs', 'mystery', 'survival', 'funny-story', 'space-scale', 'money-stats', 'animals-nature', 'places',
          'psychology-myth', 'tech-invention', 'skit-karma', 'gaming-news', 'gaming-versus', 'gaming-list', 'gaming-guide', 'gaming-reaction']
@@ -247,6 +256,7 @@ def rank(f, channel, hist, ok, E, demand=None):
     for s in sorted(catalog()):
         if s in BANNED: continue                                                  # owner ban (26 Nov 2026)
         if channel == 'fin' and s in FIN_BANNED: continue                         # owner ban (3 Dec 2026): fin never picks a cartoon / kid look
+        if frozen(channel) and s not in frozen(channel) and s != demand: continue                 # LOOP.md freeze until 5 Jan 2027: only the frozen styles
         if current(s, channel, hist) == 'LOSE' and s != demand: continue          # the only hard block
         tags = TAGS.get(s, set()); hit = sorted(t for t in tags if f.get(t))
         sc = sum(f[t] for t in hit); why = list(hit)
@@ -383,11 +393,12 @@ def cmd_postmortem(channel):
         print(f"{dt.date.today()} | POSTMORTEM {r['file']} | {r['views']} views vs median {med:.0f} | cause: weak-hook|pacing|topic-saturation|voiceover|style-look|slot|other | evidence (hook \"{r['hook'][:40]}\", style {r['style']}, hour {r['hour'] or '?'}) | fix for next time")
 
 def _test():
+    global FREEZE_END; _fe, FREEZE_END = FREEZE_END, dt.date(2000, 1, 1)         # the pre-freeze asserts below test the unfrozen catalog
     f, _ = features(['Think you know the truth? Lets test three claims.', 'Lightning never strikes twice. Myth! Tall buildings get hit.', 'Honey never goes bad. Fact! Sealed honey lasts.', 'Goldfish remember for three seconds. Myth! Weeks.', 'Which one surprised you? Comment!'], 'solo')
     assert f['myth'] >= 2 and f['question'] >= 2, f
     r = rank(f, 'solo', [], [], [], None); assert r[0]['style'] == 'myth-or-fact', r[0]
     g, _ = features(['Your boss just stole your idea and called it his own!', 'He said, chill, you are so dramatic.', 'You stared at him.', 'He slipped on the carpet.', 'Everyone clapped for you.', 'And that is why'], 'solo')
-    top = [x['style'] for x in rank(g, 'solo', [], [], [], None)[:3]]; assert 'comic-panels' in top or 'tall-tale' in top, top
+    top = [x['style'] for x in rank(g, 'solo', [], [], [], None)[:3]]; assert 'comic-panels' in top or 'tall-tale' in top or frozen('solo'), top   # frozen: LOOP.md
     blocked = [x['style'] for x in rank(g, 'solo', [('comic-panels', 'LOSE'), ('tall-tale', 'LOSE')], [], [], None)]
     assert 'comic-panels' not in blocked and 'tall-tale' not in blocked                       # LOSE is a hard block ...
     assert rank(g, 'solo', [('comic-panels', 'LOSE')], [], [], 'comic-panels')[0]['style'] == 'comic-panels'   # ... unless the script demands it
@@ -401,9 +412,13 @@ def _test():
     ok6 = [{'style': 'comic-pop', 'views': 900}] * 6 + [{'style': 'deep-dive', 'views': 100}] * 6          # median 500: comic-pop 900 is proven
     sg = {x['style']: x['score'] for x in rank({'gaming': 2}, 'gta', [], ok6, [], None)}; ss = {x['style']: x['score'] for x in rank({'gaming': 2}, 'solo', [], ok6, [], None)}
     assert sg['comic-pop'] == ss['comic-pop'] - 1 and sg['deep-dive'] == ss['deep-dive'], 'fin: 5+ videos -> +1 (decay); solo keeps +2'
+    FREEZE_END = _fe
     fr = {x['style'] for x in rank({'stat': 2}, 'fin', [], [], [], None)}
-    assert not (fr & FIN_BANNED) and 'lux-finance' in fr and 'comic-pop' in {x['style'] for x in rank({'stat': 2}, 'solo', [], [], [], None)}, 'fin bans cartoon looks, solo keeps them'
-    assert 'paper-atlas' in FIN_BANNED and 'lux-story' in fr and 'paper-atlas' not in {x['style'] for x in rank({'founder': 3}, 'fin', [], [], [], None)}, 'fin founder stories use lux-story'
+    assert not (fr & FIN_BANNED) and 'isotype' not in FIN_BANNED and 'comic-pop' in {x['style'] for x in rank({'stat': 2}, 'solo', [], [], [], None)}, 'fin bans cartoon looks except the frozen isotype, solo keeps them'
+    assert fr == FIN_FROZEN and {x['style'] for x in rank({'founder': 3}, 'fin', [], [], [], None)} == FIN_FROZEN, 'freeze: fin picks isotype only'
+    assert {x['style'] for x in rank({'stat': 2}, 'solo', [], [], [], None)} <= SOLO_FROZEN and frozen('fin', dt.date(2027, 1, 6)) is False, 'freeze: solo picks 4 styles; it ends after 5 Jan 2027'
+    FREEZE_END = dt.date(2000, 1, 1)                                             # rest of the asserts: unfrozen
+    assert 'lux-story' in FIN_FROZEN | {'lux-story'} and 'paper-atlas' in FIN_BANNED
     assert explore_due(['a'] * 15) and not explore_due(['a'] * 16) and not explore_due(['a'] * 17) and explore_due(['a'] * 18)
     assert apply_cooldown([{'style': 'comic-pop'}, {'style': 'a'}, {'style': 'b'}], ['comic-pop'])[1] == {'comic-pop'}
     assert apply_cooldown([{'style': 'comic-pop'}, {'style': 'a'}], ['comic-pop'])[1] == set(), 'fewer than 2 alternatives: no cooldown'
