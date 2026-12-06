@@ -11,40 +11,29 @@
   {
    "t": "step",
    "n": 1,
-   "head": "First, the red flags",
-   "body": "Forceful vomiting, green vomit, blood, poor weight gain, refusing feeds or fever: **call your baby's doctor.**"
-  },
-  {
-   "t": "step",
-   "n": 2,
    "head": "Keep the sleep surface flat",
    "body": "On the back, on a **flat, firm** surface. The AAP says back sleeping is safest even with reflux, and any tilt over 10 degrees is unsafe."
   },
   {
    "t": "step",
-   "n": 3,
-   "head": "Smaller, slower feeds",
-   "body": "Offer **smaller, more frequent feeds**. Burp mid-feed. Use paced bottle feeding, or lean back if your let-down is fast."
-  },
-  {
-   "t": "step",
-   "n": 4,
+   "n": 2,
    "head": "Upright while awake",
    "body": "Hold baby **upright 15 to 30 minutes** after a feed, in your arms. It's for comfort, not a proven cure."
   },
   {
    "t": "mistake",
    "title": "Propping or raising the sleep surface.",
-   "body": "The AAP says it does not make reflux better, and wedges and raised surfaces **raise the risk of suffocation.**"
+   "body": "The AAP says it does not make reflux better, and wedges and raised surfaces **raise the risk of suffocation.**",
+   "call": "Forceful vomiting, green vomit, blood, poor weight gain, refusing feeds or fever: call your baby's doctor."
   },
   {
    "t": "end",
-   "title": "Flat to sleep. Upright when awake.",
-   "body": "Tonight: check the mattress is flat and nothing is propped under it.",
-   "cta": "Save this for the 3 a.m. feed 🌙  Send it to a tired parent.",
+   "title": "8 more steps for the screaming evenings.",
+   "body": "Chapter 3: slowing the flow, soothing holds, a 3-day tracking log and a break for you.",
+   "cta": "Free sample chapter + full guide: link in bio 🌙",
    "disc": "General information, not medical advice. Every baby is different: follow your baby's doctor, midwife or health visitor."
   }
  ],
- "caption": "She screams after every feed and hates lying flat. I get it, it's exhausting 💔\n\nBut propping the mattress or using wedges is not the answer. The AAP says it doesn't make reflux better and raises the risk of suffocation. Flat and firm to sleep, upright while awake.\n\nSee your baby's doctor before changing formula or starting any medicine.\n\nSave this for later 🌙\n\nGeneral information, not medical advice.",
+ "caption": "She screams after every feed and hates lying flat. I get it, it's exhausting 💔\n\nBut propping the mattress or using wedges is not the answer. The AAP says it doesn't make reflux better and raises the risk of suffocation. Flat and firm to sleep, upright while awake.\n\nSee your baby's doctor before changing formula or starting any medicine.\n\nFree sample chapter in bio 🌙\n\nGeneral information, not medical advice.",
  "tags": "#reflux #colic #newbornmom #babysafesleep #safesleep #firsttimemom #newparents #newbornlife #momlife"
 }

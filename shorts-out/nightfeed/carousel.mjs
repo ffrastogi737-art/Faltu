@@ -24,7 +24,7 @@ i{position:absolute;background:#fff;border-radius:50%}
 .big{position:absolute;right:60px;bottom:20px;font:700 360px/1 Bitter;color:#ffffff1f}
 h1{position:absolute;left:80px;right:80px;top:520px;font:700 98px/1.08 Bitter}
 .sub{position:absolute;left:80px;right:120px;top:880px;font:italic 600 46px/1.3 Bitter;color:#fff3dc}
-.swipe{position:absolute;left:80px;bottom:90px;font-weight:700;font-size:34px;letter-spacing:3px;color:#fff3dc}
+.brand{position:absolute;right:80px;bottom:96px;font:italic 600 34px Bitter;color:#fff3dc}.swipe{position:absolute;left:80px;bottom:90px;font-weight:700;font-size:34px;letter-spacing:3px;color:#fff3dc}
 .wave{position:absolute;left:-10%;width:120%;border-radius:50%}
 .num{position:absolute;left:80px;top:210px;width:130px;height:130px;border-radius:50%;background:${PAL[k].a};color:#fff;font:700 70px/130px DM;text-align:center}
 .head{position:absolute;left:80px;right:80px;top:390px;font:700 88px/1.1 Bitter;color:#1c2160}
@@ -35,15 +35,15 @@ h1{position:absolute;left:80px;right:80px;top:520px;font:700 98px/1.08 Bitter}
 .warn .lab{font-weight:700;letter-spacing:5px;font-size:28px;color:#7a5a00;margin-bottom:26px}
 .warn .t{font:700 58px/1.25 Bitter;color:#3a2a00}.warn .t2{font:400 44px/1.4 DM;color:#5a4200;margin-top:34px}
 .call{background:#e3f3f1;border:3px solid #8ccfc7;border-radius:30px;padding:34px 40px;font:400 38px/1.4 DM;color:#0f4640}
-.end1{position:absolute;left:80px;right:80px;top:470px;font:700 88px/1.12 Bitter}
+.end1{position:absolute;left:80px;right:80px;top:430px;font:700 82px/1.12 Bitter}
 .end2{position:absolute;left:80px;right:100px;top:760px;font:italic 600 46px/1.35 Bitter;color:#fff3dc}
-.cta{position:absolute;left:80px;right:80px;top:960px;font-weight:700;font-size:40px;color:#f9e08c}
+.cta{position:absolute;left:80px;top:1010px;background:#f9e08c;color:#1c2160;font-weight:700;font-size:38px;padding:26px 44px;border-radius:60px}
 .disc{position:absolute;left:80px;right:80px;bottom:70px;font-size:30px;line-height:1.45;color:#ffffffcc}`;
 function slide(p, s, i, n) {
   const k = p.kind, pill = `<div class="pill">${k.toUpperCase()} · CHAPTER ${String(p.chapter).padStart(2, '0')}</div>`;
   const dots = `<div class="dots">${Array.from({ length: n }, (_, j) => `<s class="${j === i ? 'on' : ''}"></s>`).join('')}</div>`;
   const deco = k === 'sleep' ? `<div class="moon"></div>${stars(60, 7 + i)}` : Array.from({ length: 9 }, (_, j) => `<div class="bub" style="left:${(j * 137) % 90}%;top:${(j * 211) % 75}%;width:${90 + (j * 53) % 150}px;height:${90 + (j * 53) % 150}px"></div>`).join('');
-  if (s.t === 'cover') return `<body class="night c">${deco}${pill}<div class="big">${String(p.chapter).padStart(2, '0')}</div><h1>${b(s.title)}</h1><div class="sub">${b(s.sub)}</div><div class="swipe">SWIPE →</div></body>`;
+  if (s.t === 'cover') return `<body class="night c">${deco}${pill}<div class="big">${String(p.chapter).padStart(2, '0')}</div><h1>${b(s.title)}</h1><div class="sub">${b(s.sub)}</div><div class="swipe">SWIPE →</div><div class="brand">🌙 Nightlight Notes</div></body>`;
   if (s.t === 'step') return `<body class="cream">${pill}<div class="num">${s.n}</div><div class="head">${b(s.head)}</div><div class="body">${b(s.body)}</div>${dots}</body>`;
   if (s.t === 'mistake') return `<body class="cream">${pill}<div class="stack"><div class="warn"><div class="ex">!</div><div class="lab">THE #1 MISTAKE TO AVOID</div><div class="t">${b(s.title)}</div><div class="t2">${b(s.body)}</div></div>${s.call ? `<div class="call">📞 ${b(s.call)}</div>` : ''}</div>${dots}</body>`;
   return `<body class="night c">${deco}<div class="end1">${b(s.title)}</div><div class="end2">${b(s.body)}</div><div class="cta">${s.cta}</div><div class="disc">${s.disc}</div></body>`;
