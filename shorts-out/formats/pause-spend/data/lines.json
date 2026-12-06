@@ -1,0 +1,59 @@
+{
+ "duration": 23.776,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Before you buy it, say this.",
+   "start": 0.5,
+   "end": 2.323
+  },
+  {
+   "i": 1,
+   "text": "Repeat after me.",
+   "start": 3.223,
+   "end": 4.131
+  },
+  {
+   "i": 2,
+   "text": "I pause before I spend.",
+   "start": 5.181,
+   "end": 6.916
+  },
+  {
+   "i": 3,
+   "text": "I ask: does this fit my plan?",
+   "start": 7.816,
+   "end": 9.795
+  },
+  {
+   "i": 4,
+   "text": "I answer calmly.",
+   "start": 10.695,
+   "end": 11.791
+  },
+  {
+   "i": 5,
+   "text": "Once more, slowly.",
+   "start": 13.241,
+   "end": 14.747
+  },
+  {
+   "i": 6,
+   "text": "I pause before I spend.",
+   "start": 15.797,
+   "end": 17.425
+  },
+  {
+   "i": 7,
+   "text": "I ask: does this fit my plan?",
+   "start": 18.325,
+   "end": 20.659
+  },
+  {
+   "i": 8,
+   "text": "I answer calmly.",
+   "start": 21.559,
+   "end": 22.876
+  }
+ ]
+}

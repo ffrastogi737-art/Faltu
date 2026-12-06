@@ -1,0 +1,53 @@
+{
+ "title": "Before You Buy It: Say This Money Affirmation",
+ "kind": "manifest",
+ "theme": "discipline",
+ "voice": "chatterbox",
+ "tempo": 0.9,
+ "exaggeration": 0.3,
+ "lead": 0.5,
+ "gap": 0.55,
+ "outro": 0.9,
+ "music": "lux",
+ "sources": [
+  "Mindset content: self-affirmation wording only. No factual or financial claims are made in this video."
+ ],
+ "lines": [
+  {
+   "text": "Before you buy it, say this.",
+   "pause": 0
+  },
+  {
+   "text": "Repeat after me.",
+   "pause": 0.35
+  },
+  {
+   "text": "I pause before I spend.",
+   "pause": 0.5
+  },
+  {
+   "text": "I ask: does this fit my plan?",
+   "pause": 0.35
+  },
+  {
+   "text": "I answer calmly.",
+   "pause": 0.35
+  },
+  {
+   "text": "Once more, slowly.",
+   "pause": 0.9
+  },
+  {
+   "text": "I pause before I spend.",
+   "pause": 0.5
+  },
+  {
+   "text": "I ask: does this fit my plan?",
+   "pause": 0.35
+  },
+  {
+   "text": "I answer calmly.",
+   "pause": 0.35
+  }
+ ]
+}

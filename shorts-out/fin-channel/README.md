@@ -190,3 +190,21 @@ For education only. Not financial advice.
 **Comment hook:** "Which founder story should we tell next? Comment below."
 Top-3 (match): lux-story (the one fin look that won: 08-walmart 339 views vs lux-finance median 10; story format)
 **Status:** WAITING publishAt (quota): uploaded PRIVATE (https://youtu.be/l7sCclkPWrc) but quotaExceeded hit the publishAt PUT and the playlist add; target slot 6 Dec 2026 16:00 IST (10:30Z, exploit). Next run after 13:30 IST: PUT publishAt 2026-12-06T10:30:00Z (read back), add to playlist Business Ideas PLYk1uOwWh5cI.
+
+## 13 · `13-pause-before-spend.mp4` · lux-finance · manifest LOOP (23.8 s, hook shape = stop-the-thought "Before you buy it, say this.", theme discipline, affirmation #12, hero = cash bundles, night set)
+**Title:** Before You Buy It: Say This Money Affirmation
+**Description:**
+```
+Before you buy it, say this. A calm discipline affirmation for mindset and focus, to repeat 7 times.
+
+Affirmations for mindset and focus. Not financial advice. Results are not guaranteed.
+
+Series: Money Affirmations
+Type "PAUSED" in the comments if you said it.
+Subscribe to Rich Habits Daily for one money habit every day.
+
+#shorts #moneyaffirmations #moneymindset #spendingdiscipline #dailyaffirmations
+```
+**Tags:** money affirmations, daily affirmations, spending affirmation, money mindset, discipline affirmation, wealth mindset, affirmations for success, budgeting mindset, rich habits daily
+**Comment hook:** Type "PAUSED" in the comments if you said it.
+**Status:** UPLOAD PENDING (target 6 Dec 2026 20:00 IST, exploit, night bin), playlist Money Affirmations

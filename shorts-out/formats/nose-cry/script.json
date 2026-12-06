@@ -1,0 +1,120 @@
+{
+ "title": "Why Your Nose Runs When You Cry",
+ "lead": 0.15,
+ "outro": 1.0,
+ "gap": 0.28,
+ "music": "hype",
+ "speed": 1.05,
+ "sources": [
+  "Popular Science, 'Why Does Crying Make My Nose Run?': tears drain through the puncta and nasolacrimal duct into the nose",
+  "Mental Floss, 'Why Your Nose Runs When You Cry': excess tears drain into the nose and mix with existing mucus; no extra mucus is made"
+ ],
+ "lines": [
+  {
+   "text": "Why does your nose run when you cry? Because your eyes have a secret drain.",
+   "vis": {
+    "k": "Q",
+    "icon": "eye",
+    "head": "SECRET DRAIN?"
+   },
+   "emo": 0.85
+  },
+  {
+   "text": "Look at the inner corner of your eyelid. There are two tiny holes there.",
+   "vis": {
+    "k": "I",
+    "icon": "eye",
+    "head": "TWO TINY HOLES",
+    "sub": "INNER CORNER"
+   }
+  },
+  {
+   "text": "They are called puncta, and they drain your tears all day long.",
+   "vis": {
+    "k": "I",
+    "icon": "water",
+    "head": "PUNCTA",
+    "sub": "DRAIN TEARS"
+   }
+  },
+  {
+   "text": "From there, the tears flow down a thin tube, straight into your nose.",
+   "vis": {
+    "k": "C",
+    "items": [
+     [
+      "eye",
+      "TEAR DUCT"
+     ],
+     [
+      "nose",
+      "YOUR NOSE"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Normally it is such a small trickle, you never notice it.",
+   "vis": {
+    "k": "I",
+    "icon": "water",
+    "head": "TINY TRICKLE",
+    "sub": "NEVER NOTICED"
+   }
+  },
+  {
+   "text": "But when you cry, your eyes make far more tears than those holes can handle.",
+   "vis": {
+    "k": "I",
+    "icon": "water",
+    "head": "TOO MANY TEARS",
+    "sub": "DRAIN OVERFLOWS",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Some spill down your cheeks. The rest pour into your nose.",
+   "vis": {
+    "k": "C",
+    "items": [
+     [
+      "water",
+      "OVERFLOW"
+     ],
+     [
+      "nose",
+      "RUNNY NOSE"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "So that runny nose is mostly tears, mixing with the mucus you already have.",
+   "vis": {
+    "k": "I",
+    "icon": "nose",
+    "head": "MOSTLY TEARS",
+    "sub": "NOT EXTRA MUCUS",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Your eyes and your nose share one set of plumbing.",
+   "vis": {
+    "k": "I",
+    "icon": "bubble",
+    "head": "ONE PIPE",
+    "sub": "EYES TO NOSE"
+   }
+  },
+  {
+   "text": "So next time you cry, thank the drain you never knew you had.",
+   "vis": {
+    "k": "Q",
+    "icon": "eye",
+    "head": "SECRET DRAIN?"
+   },
+   "emo": 0.85
+  }
+ ]
+}

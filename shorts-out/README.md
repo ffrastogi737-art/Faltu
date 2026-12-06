@@ -568,3 +568,20 @@ For education only.
 **Length:** 49 s · Chatterbox · suspense music · sources in formats/44-phosphenes/script.json
 **Experiment:** body-science is the top kind (median 973) but tall-tale body-science only once (hypnic 1041); tests number-first hook on a body fact with an ancient-history frame. Top-3 (match): tall-tale only (TRACK rule).
 **Status:** QUEUED: uploaded private (https://youtu.be/HMqcuuMdCGs), target public 6 Dec 2026 12:00 IST but YouTube quota is exhausted until 13:30 IST: switch at the 08:05Z (13:35 IST) timer instead (06:30Z timer will fail with quotaExceeded)
+
+## 45 · `45-nose-cry.mp4` · marker-board (body-science kind; hook shape: question + answer; 30.7 s, 128 words; match picked inside-out 7 / marker-board 4, marker-board built because it is data-driven and cheap, the 35-nose precedent made 932)
+**Title:** Why Your Nose Runs When You Cry
+**Description:**
+```
+Why does your nose run when you cry? Because your eyes have a secret drain: two tiny holes in the inner corner of each eyelid.
+Tears drain through the puncta and a thin duct into your nose, so when you cry the extra tears overflow into it and mix with the mucus you already have.
+Sources: Popular Science, "Why Does Crying Make My Nose Run?"; Mental Floss, "Why Your Nose Runs When You Cry".
+Did you ever notice this? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+#shorts #eyes #bodyfacts #didyouknow #facts #science
+```
+**Tags:** why does your nose run when you cry, runny nose when crying, tear ducts, puncta, body facts, human body, eye facts, science facts, did you know
+**Hook:** Why does your nose run when you cry? Because your eyes have a secret drain.
+**Length:** 31 s · Chatterbox · hype music · sources in formats/nose-cry/script.json
+**Experiment:** second marker-board body fact (nose 932); afternoon bin explore 16:00 IST.
+**Status:** UPLOAD PENDING

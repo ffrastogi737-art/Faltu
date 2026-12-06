@@ -1,0 +1,189 @@
+{
+ "mode": "manifest",
+ "noCaptions": true,
+ "loop": true,
+ "counter": {
+  "n": 7,
+  "line": 2,
+  "label": "REPEAT 7 TIMES"
+ },
+ "hook": {
+  "text": "Type \u201cPAUSED\u201d if you said it",
+  "from": 4.2,
+  "y": 1410
+ },
+ "scenes": [
+  {
+   "line": 0,
+   "set": "night",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "cash",
+    "slot": "top",
+    "scale": 0.8
+   },
+   "ui": [
+    {
+     "kind": "quote",
+     "lines": [
+      "Before you",
+      "buy it,",
+      "say this."
+     ],
+     "size": 104,
+     "y": 1000,
+     "hot": [
+      2
+     ],
+     "stag": 0.25,
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "set": "night",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "cash",
+    "slot": "top",
+    "scale": 0.8
+   },
+   "ui": [
+    {
+     "kind": "quote",
+     "lines": [
+      "Repeat",
+      "after me."
+     ],
+     "size": 108,
+     "y": 1000,
+     "hot": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "set": "night",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "cash",
+    "slot": "top",
+    "scale": 0.8
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1030
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "set": "night",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "cash",
+    "slot": "top",
+    "scale": 0.8
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1030
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "set": "night",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "cash",
+    "slot": "top",
+    "scale": 0.8
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1030
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "set": "night",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "cash",
+    "slot": "top",
+    "scale": 0.8
+   },
+   "ui": [
+    {
+     "kind": "quote",
+     "lines": [
+      "Once more,",
+      "slowly."
+     ],
+     "size": 100,
+     "y": 1000,
+     "hot": [
+      1
+     ],
+     "italic": true
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "set": "night",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "cash",
+    "slot": "top",
+    "scale": 0.8
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1030
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "set": "night",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "cash",
+    "slot": "top",
+    "scale": 0.8
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1030
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "set": "night",
+   "cam": "gorbit",
+   "hero": {
+    "kind": "cash",
+    "slot": "top",
+    "scale": 0.8
+   },
+   "ui": [
+    {
+     "kind": "affirm",
+     "y": 1030
+    }
+   ]
+  }
+ ]
+}
