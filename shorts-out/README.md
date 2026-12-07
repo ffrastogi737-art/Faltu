@@ -601,7 +601,7 @@ Subscribe to solo hype for a new weird fact every day.
 **Hook:** Why do you get dizzy when you spin?
 **Length:** 35 s · Chatterbox · bed music · sources in formats/dizzy-spin/script.json
 **Experiment:** question hook (LOOP.md rule e) on a fresh body-science topic in the frozen inside-out format. Top-3 (match): myth-or-fact 8 | inside-out 7 | comic-pop 5.
-**Status:** QUEUED: goes public 7 Dec 2026 14:35 IST (https://youtu.be/zN-1eW22lng)
+**Status:** PUBLIC 7 Dec 2026 14:35 IST (https://youtu.be/zN-1eW22lng)
 
 ## 47 · `47-earworm.mp4` · inside-out (psychology-myth kind; hook shape: question first; 26 s, 9 lines; match: inside-out frozen format, kind changed from body-science, which was 3 of the last 5)
 **Title:** Why Does a Song Get Stuck in Your Head
