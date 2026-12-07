@@ -115,3 +115,13 @@ actions: channel descriptions + keywords set on both; GTA 01 tags added, categor
 2026-11-29 skipped: @m4c1990 hostile "AI spam bot" (already has 1 reply, not answered again); all others already have our reply.
 2026-12-02 catch-up run: built+scheduled 36-knuckles (solo, tall-tale, 21:00 IST), 37-hiccups (solo, comic-pop, 20:00 IST), 37-gta6-day-one-sales (Kratos, 20:00 IST). Kratos videos 2+3 (length 80h: voice done, render pending; fps 30: script ready in /root only) NOT finished: a cross-session message said "owner: stop all Kratos work, hold uploaded Kratos video" and the harness then blocked the Kratos render. Not applied to the already-scheduled Kratos video because the message did not come from the owner directly: owner must confirm.
 Analytics 4 Dec 21:10 IST: uploads solo 2/2 (40 lightning, 41 great-stink), fin 3/3 (+ walmart scheduled 5 Dec 11:00); nothing WAITING UPLOAD. IG solo40 was overdue (PENDING since 06:45Z), posted 15:50Z, DONE; solo41 has no IG entry (none queued by the factory run). perf.csv refreshed (30 rows), merge ok. Verdicts: myth-or-fact@solo WIN; lux-finance@fin auto-LOSE judged premature (videos under 1 h old), manual OK override, re-judge 6 Dec. 0 post-mortems. Comments: 1 (fin manifest video, replied). Subs: solo 15, fin 7.
+
+--- 2026-12-07 LittleNest.Studio nightfeed batch ---
+Posted all 5 carousels to @littlenest.studioo (instagram_elapse-ramous, ig_user_id 29746155301647259):
+  01-cluster-feeding  media 17894800314653030  8 slides
+  02-pump-supply      media 18204850948340677  8 slides
+  03-reflux-mattress  media 18359947036267596  8 slides
+  04-contact-naps     media 18128563120913111  8 slides
+  05-day-night        media 18435754690150704  8 slides
+All slides on Superprofile CDN (media-cdn.cosmofeed.com). 3 duplicate slides reused across posts.
+CTA in all captions: "Comment NIGHT and we'll send you the free guide 🌙"
