@@ -567,7 +567,7 @@ For education only.
 **Hook:** More than two thousand years ago, a Greek pressed his eye and saw fire.
 **Length:** 49 s · Chatterbox · suspense music · sources in formats/44-phosphenes/script.json
 **Experiment:** body-science is the top kind (median 973) but tall-tale body-science only once (hypnic 1041); tests number-first hook on a body fact with an ancient-history frame. Top-3 (match): tall-tale only (TRACK rule).
-**Status:** QUEUED: goes public 7 Dec 2026 15:05 IST (https://youtu.be/HMqcuuMdCGs) (catch-up after the 6 Dec quota miss)
+**Status:** QUEUED: PUBLIC 7 Dec 2026 15:05 IST (https://youtu.be/HMqcuuMdCGs) (catch-up after the 6 Dec quota miss)
 
 ## 45 · `45-nose-cry.mp4` · marker-board (body-science kind; hook shape: question + answer; 30.7 s, 128 words; match picked inside-out 7 / marker-board 4, marker-board built because it is data-driven and cheap, the 35-nose precedent made 932)
 **Title:** Why Your Nose Runs When You Cry
