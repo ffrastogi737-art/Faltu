@@ -1,0 +1,24 @@
+{
+  "title": "Why Does a Song Get Stuck in Your Head",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 0.9,
+  "gap": 0.22,
+  "music": "bed",
+  "sources": [
+    "Cleveland Clinic Health Essentials, 'Why Songs Get Stuck in Your Head' (scientific term involuntary musical imagery; chewing gum can reduce musical thoughts by interfering with verbal memory; shifting attention such as a puzzle helps)",
+    "British Psychological Society, 'Z: the Zeigarnik effect' and Hyman et al. 2012 (a partly played song may feel incomplete and return; proposed, small study); Cognition Today and Scientific American on repetition and catchy structure"
+  ],
+  "lines": [
+    { "text": "Why does a song get stuck in your head?", "caps": "WHY DOES A *SONG | GET *STUCK?" },
+    { "text": "Scientists call it an earworm, or involuntary musical imagery.", "caps": "SCIENTISTS CALL IT | AN *EARWORM" },
+    { "text": "Your brain grabs a small piece of music and plays it on a loop.", "caps": "A SMALL *PIECE | ON A *LOOP" },
+    { "text": "One idea is that a half played song feels unfinished, so your brain keeps replaying it.", "caps": "FEELS *UNFINISHED | SO IT *REPLAYS" },
+    { "text": "Catchy tunes with repeating parts make the loop even easier to start.", "caps": "CATCHY *REPEATING | PARTS" },
+    { "text": "Playing the whole song again does not reliably fix it.", "caps": "THE WHOLE SONG | WON'T *FIX IT" },
+    { "text": "But chewing gum can help, because it disrupts the silent singing in your head.", "caps": "CHEW *GUM | IT BREAKS THE *SINGING" },
+    { "text": "Or give your brain a puzzle, and the song usually fades.", "caps": "TRY A *PUZZLE | THE SONG *FADES" },
+    { "text": "Your brain is not broken. It is just stuck on repeat. Why does a song get stuck?", "caps": "NOT *BROKEN | JUST *REPEAT" }
+  ]
+}
