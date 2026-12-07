@@ -602,3 +602,20 @@ Subscribe to solo hype for a new weird fact every day.
 **Length:** 35 s · Chatterbox · bed music · sources in formats/dizzy-spin/script.json
 **Experiment:** question hook (LOOP.md rule e) on a fresh body-science topic in the frozen inside-out format. Top-3 (match): myth-or-fact 8 | inside-out 7 | comic-pop 5.
 **Status:** QUEUED: goes public 7 Dec 2026 14:35 IST (https://youtu.be/zN-1eW22lng)
+
+## 47 · `47-earworm.mp4` · inside-out (psychology-myth kind; hook shape: question first; 26 s, 9 lines; match: inside-out frozen format, kind changed from body-science, which was 3 of the last 5)
+**Title:** Why Does a Song Get Stuck in Your Head
+**Description:**
+```
+Why does a song get stuck in your head? Scientists call it an earworm (involuntary musical imagery): your brain grabs a small piece of music and replays it on a loop.
+One idea is that a half played song feels unfinished, so it keeps coming back. Chewing gum can help in studies, and so can giving your brain a puzzle.
+Sources: Cleveland Clinic, "Why Songs Get Stuck in Your Head"; British Psychological Society, "The Zeigarnik effect"; Cognition Today, "Musical Earworms".
+Which song is stuck in your head right now? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+#shorts #earworm #psychology #didyouknow #facts #music
+```
+**Tags:** why does a song get stuck in your head, earworm, involuntary musical imagery, stuck song, psychology facts, brain facts, music psychology, did you know
+**Hook:** Why does a song get stuck in your head?
+**Length:** 26 s · Chatterbox · bed music · sources in formats/earworm/script.json
+**Experiment:** question hook (LOOP rule e), psychology kind inside the frozen inside-out format; Zeigarnik reason worded as "one idea, not proven".
+**Status:** QUEUED: goes public 7 Dec 2026 16:00 IST (https://youtu.be/6du5JDvLTZI)
