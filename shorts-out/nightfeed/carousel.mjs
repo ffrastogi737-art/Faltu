@@ -30,7 +30,7 @@ h1{position:absolute;left:80px;right:80px;top:520px;font:700 98px/1.08 Bitter}
 .head{position:absolute;left:80px;right:80px;top:390px;font:700 88px/1.1 Bitter;color:#1c2160}
 .body{position:absolute;left:80px;right:90px;top:690px;font:400 56px/1.42 DM;color:#2c3070}.body b{color:${PAL[k].a}}
 .src{position:absolute;left:80px;bottom:120px;font-size:30px;color:#6b6fa8;font-style:italic}.dots{position:absolute;left:0;right:0;bottom:60px;text-align:center}.dots s{display:inline-block;width:16px;height:16px;border-radius:50%;background:#1c216033;margin:0 8px}.dots s.on{background:${PAL[k].a}}
-.stack{position:absolute;left:70px;right:70px;top:200px;display:flex;flex-direction:column;gap:40px}.warn{background:#fff0c2;border:4px solid #e5b92e;border-radius:40px;padding:60px 60px 70px}
+.mid1{position:absolute;left:80px;right:80px;top:330px;font:700 96px/1.1 Bitter}.mid2{position:absolute;left:80px;right:100px;top:760px;font:400 48px/1.4 DM;color:#fff3dc}.mid3{position:absolute;left:80px;top:1000px;background:#f9e08c;color:#1c2160;font-weight:700;font-size:56px;padding:30px 60px;border-radius:70px}.stack{position:absolute;left:70px;right:70px;top:200px;display:flex;flex-direction:column;gap:40px}.warn{background:#fff0c2;border:4px solid #e5b92e;border-radius:40px;padding:60px 60px 70px}
 .warn .ex{width:90px;height:90px;border-radius:50%;background:#e5a700;color:#fff;font:700 62px/90px DM;text-align:center;margin-bottom:30px}
 .warn .lab{font-weight:700;letter-spacing:5px;font-size:28px;color:#7a5a00;margin-bottom:26px}
 .warn .t{font:700 58px/1.25 Bitter;color:#3a2a00}.warn .t2{font:400 44px/1.4 DM;color:#5a4200;margin-top:34px}
@@ -46,12 +46,14 @@ function slide(p, s, i, n) {
   if (s.t === 'cover') return `<body class="night c">${deco}${pill}<div class="big">${String(p.chapter).padStart(2, '0')}</div><h1>${b(s.title)}</h1><div class="sub">${b(s.sub)}</div><div class="swipe">SWIPE →</div><div class="brand">🌙 Nightlight Notes</div></body>`;
   if (s.t === 'step') return `<body class="cream">${pill}<div class="num">${s.n}</div><div class="head">${b(s.head)}</div><div class="body">${b(s.body)}</div>${s.src?`<div class="src">Source: ${s.src}</div>`:''}${dots}</body>`;
   if (s.t === 'mistake') return `<body class="cream">${pill}<div class="stack"><div class="warn"><div class="ex">!</div><div class="lab">THE #1 MISTAKE TO AVOID</div><div class="t">${b(s.title)}</div><div class="t2">${b(s.body)}</div></div>${s.call ? `<div class="call">📞 ${b(s.call)}</div>` : ''}</div>${dots}</body>`;
+  if (s.t === 'mid') return `<body class="night c">${deco}<div class="mid1">${b(s.title)}</div><div class="mid2">${b(s.body)}</div><div class="mid3">Comment NIGHT 🌙</div></body>`;
   return `<body class="night c">${deco}<div class="end1">${b(s.title)}</div><div class="end2">${b(s.body)}</div><div class="cta">${s.cta}</div><div class="disc">${s.disc}</div></body>`;
 }
 const ids = process.argv.slice(2), files = fs.readdirSync(path.join(D, 'posts')).filter(f => f.endsWith('.json') && (!ids.length || ids.some(x => f.includes(x))));
 const br = await chromium.launch(), pg = await br.newPage({ viewport: { width: 1080, height: 1350 } });
 for (const f of files) {
-  const p = JSON.parse(fs.readFileSync(path.join(D, 'posts', f))), dir = path.join(D, 'out', p.id); fs.mkdirSync(dir, { recursive: true });
+  const p = JSON.parse(fs.readFileSync(path.join(D, 'posts', f))); if (!p.slides.some(x => x.t === 'mid')) p.slides.splice(Math.ceil(p.slides.length / 2), 0, { t: 'mid', title: 'Want the full steps?', body: 'Comment **NIGHT** and we\'ll send you a free sample chapter.' });
+  const dir = path.join(D, 'out', p.id); fs.mkdirSync(dir, { recursive: true });
   for (let i = 0; i < p.slides.length; i++) {
     await pg.setContent(`<html><head><style>${css(p.kind)}</style></head>${slide(p, p.slides[i], i, p.slides.length)}</html>`);
     const bad = await pg.evaluate(() => [...document.querySelectorAll('.body,.warn,.head,h1,.sub,.disc,.end2,.cta,.call')].filter(e => e.getBoundingClientRect().bottom > 1290 || e.scrollWidth > e.clientWidth + 2).map(e => e.className || e.tagName));
