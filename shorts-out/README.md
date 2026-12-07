@@ -618,4 +618,4 @@ Subscribe to solo hype for a new weird fact every day.
 **Hook:** Why does a song get stuck in your head?
 **Length:** 26 s · Chatterbox · bed music · sources in formats/earworm/script.json
 **Experiment:** question hook (LOOP rule e), psychology kind inside the frozen inside-out format; Zeigarnik reason worded as "one idea, not proven".
-**Status:** QUEUED: goes public 7 Dec 2026 16:00 IST (https://youtu.be/6du5JDvLTZI)
+**Status:** QUEUED: PUBLIC 7 Dec 2026 16:00 IST (https://youtu.be/6du5JDvLTZI)
