@@ -43,16 +43,19 @@ function slide(p, s, i, n) {
   const k = p.kind, pill = `<div class="pill">${k.toUpperCase()} · CHAPTER ${String(p.chapter).padStart(2, '0')}</div>`;
   const dots = `<div class="dots">${Array.from({ length: n }, (_, j) => `<s class="${j === i ? 'on' : ''}"></s>`).join('')}</div>`;
   const deco = k === 'sleep' ? `<div class="moon"></div>${stars(60, 7 + i)}` : Array.from({ length: 9 }, (_, j) => `<div class="bub" style="left:${(j * 137) % 90}%;top:${(j * 211) % 75}%;width:${90 + (j * 53) % 150}px;height:${90 + (j * 53) % 150}px"></div>`).join('');
-  if (s.t === 'cover') return `<body class="night c">${deco}${pill}<div class="big">${String(p.chapter).padStart(2, '0')}</div><h1>${b(s.title)}</h1><div class="sub">${b(s.sub)}</div><div class="swipe">SWIPE →</div><div class="brand">🌙 Nightlight Notes</div></body>`;
+  if (s.t === 'cover') return `<body class="night c">${deco}${pill}<div class="big">${String(p.chapter).padStart(2, '0')}</div><h1>${b(s.title)}</h1><div class="sub">${b(s.sub)}</div><div class="swipe">SWIPE →</div><div class="brand">🌙 LittleNest.Studio</div></body>`;
   if (s.t === 'step') return `<body class="cream">${pill}<div class="num">${s.n}</div><div class="head">${b(s.head)}</div><div class="body">${b(s.body)}</div>${s.src?`<div class="src">Source: ${s.src}</div>`:''}${dots}</body>`;
   if (s.t === 'mistake') return `<body class="cream">${pill}<div class="stack"><div class="warn"><div class="ex">!</div><div class="lab">THE #1 MISTAKE TO AVOID</div><div class="t">${b(s.title)}</div><div class="t2">${b(s.body)}</div></div>${s.call ? `<div class="call">📞 ${b(s.call)}</div>` : ''}</div>${dots}</body>`;
   if (s.t === 'mid') return `<body class="night c">${deco}<div class="mid1">${b(s.title)}</div><div class="mid2">${b(s.body)}</div><div class="mid3">Comment NIGHT 🌙</div></body>`;
+  if (s.t === 'follow') return `<body class="night c">${deco}<div class="moon"></div><div style="position:absolute;left:80px;right:80px;top:360px;font:700 100px/1.1 Bitter;color:#fff">Follow us for more free guides like this.</div><div style="position:absolute;left:80px;right:80px;top:720px;font:italic 600 48px/1.4 Bitter;color:#f9e08c">Every week — one new thing that makes nights easier. Don't miss it.</div><div style="position:absolute;left:80px;top:1020px;background:#f9e08c;color:#1c2160;font-weight:700;font-size:44px;padding:28px 54px;border-radius:60px">👉 @littlenest.studioo</div></body>`;
   return `<body class="night c">${deco}<div class="end1">${b(s.title)}</div><div class="end2">${b(s.body)}</div><div class="cta">${s.cta}</div><div class="disc">${s.disc}</div></body>`;
 }
 const ids = process.argv.slice(2), files = fs.readdirSync(path.join(D, 'posts')).filter(f => f.endsWith('.json') && (!ids.length || ids.some(x => f.includes(x))));
 const br = await chromium.launch(), pg = await br.newPage({ viewport: { width: 1080, height: 1350 } });
 for (const f of files) {
-  const p = JSON.parse(fs.readFileSync(path.join(D, 'posts', f))); if (!p.slides.some(x => x.t === 'mid')) p.slides.splice(Math.ceil(p.slides.length / 2), 0, { t: 'mid', title: 'Want the full steps?', body: 'Comment **NIGHT** and we\'ll send you a free sample chapter.' });
+  const p = JSON.parse(fs.readFileSync(path.join(D, 'posts', f)));
+  if (!p.slides.some(x => x.t === 'mid')) p.slides.splice(Math.ceil(p.slides.length / 2), 0, { t: 'mid', title: 'Want the full guide?', body: 'Comment **NIGHT** and we\'ll send you the free guide.' });
+  if (!p.slides.some(x => x.t === 'follow')) p.slides.push({ t: 'follow' });
   const dir = path.join(D, 'out', p.id); fs.mkdirSync(dir, { recursive: true });
   for (let i = 0; i < p.slides.length; i++) {
     await pg.setContent(`<html><head><style>${css(p.kind)}</style></head>${slide(p, p.slides[i], i, p.slides.length)}</html>`);

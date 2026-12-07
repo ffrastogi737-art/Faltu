@@ -61,6 +61,13 @@ gets the effort) is my call, decided by evidence. Read this file, then FACTORY.m
   (money, login, OTP). Otherwise silence is fine: the owner is not reading.
 - If a run finds a missed publish (private video past its slot), fix it first, then continue.
 
+## FOLLOW CTA — ALL CHANNELS / ALL CONTENT (owner 7 Dec 2026)
+Every piece of content on every channel and page gets a follow CTA. No exceptions.
+- **Carousels (LittleNest):** last slide = follow slide (auto-inserted by `carousel.mjs`). Text: "Follow us for more free guides like this. Every week — one new thing that makes nights easier." + `@littlenest.studioo` pill.
+- **Reels / Shorts (all channels):** last 2-3 s = animated text overlay. Fade-in + slight upward slide. Example: "Follow @solohype_1 — new fact every day 🔥" / "Follow @littlenest.studioo — free guide every week 🌙". Channel-specific handle and hook.
+- **YouTube (solo hype + Rich Habits Daily):** end-screen card + a spoken follow CTA in the last line of every script ("Subscribe so you don't miss next week's guide").
+- The hook must feel like urgency, not a request: "Every week I post something that actually helps" > "Please follow."
+
 ## SELF-DISCOVERY (owner 19 Nov 2026: "tu kuch bhi discovery kar sakta hai")
 I am allowed to discover anything that could grow the channels, without asking: new topic kinds, formats (long-form, series,
 quizzes, podcasts-style, Hindi/other languages), styles (the 62 library ids, or inventing our own), tools and free

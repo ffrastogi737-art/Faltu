@@ -3,7 +3,7 @@ Product: PDF "Easier Night Feeds, More Sleep for You" (70 pp, 15 chapters, newbo
 ## Brand (owner 6 Dec: "branding nahi hai, tu decide kar")
 Name **Nightlight Notes** (handle try @nightlightnotes; backups @sleepyparentnotes, @moonlightfeeds; handle availability NOT verified: Instagram is not searchable from here, owner checks in the app). Why: the dim nightlight is in the guide's own night-feed advice; "notes" = short teasers; no medical-clinic or sleep-promise sound; distinct from the "The Night Feed" podcast and Usborne's "Night Feed Club". Profile pic: `profile-pic.png`.
 Profile name: `Nightlight Notes | Newborn Nights` (max 30)
-Bio: `🌙 Calmer night feeds, more sleep for you` / `👶 Newborn to 4 months` / `📖 Free sample chapter ↓` / `Not medical advice`
+Bio: `🌙 Calmer night feeds, more sleep for you` / `👶 Newborn to 4 months` / `📖 Free guide ↓` / `Not medical advice`
 Link: free sample chapter (the sample PDF = cover + index + full Chapter 1 + CTA page); later the full guide.
 ## Teaser rule (owner 6 Dec: "poori PDF har din slide/reel mein mat daal, log laana hai, ye curiosity ki kahani hai")
 Each post = ONE hook + 2 real, useful tips + the #1 mistake / safety line (safety info is always free) + an end slide saying how many more steps and what else is inside the chapter. Never a whole chapter in one post. Funnel: any post -> free sample chapter (lead) -> full guide (sale, link when owner gives it).
@@ -30,6 +30,12 @@ PDF link + price + brand name; target country first (US/UK suggested); handle; w
 - Only use a researched fact when two sources agree or it is on an official page; if sources conflict (e.g. hours of newborn sleep) leave it out.
 - Posts 01-04 were built from the ebook before this rule: they show 2 steps + the mistake only; before posting, re-check each against its official source and add `src`.
 ## FUNNEL (owner 7 Dec)
-1. Every post ends: "Comment NIGHT and we'll send you the free sample chapter" (end-slide button, caption, and the last line of a reel's voice).
-2. Comment -> DM with the sample PDF (Superprofile Auto-DM on comment keyword NIGHT if the account can use it, else by hand). DM text: "Hi! Here is the free sample chapter (Chapter 1, night waking). Hope it helps tonight. Not medical advice."
-3. If they reply or ask for more -> send the selling link + price ONCE. At most 1 follow-up; never mass DMs, never DM people who did not comment. Sale link needs the owner's link and price.
+1. Every post ends: "Comment NIGHT for your free guide" (end-slide button, caption, last line of reel voice).
+2. Comment -> DM with free guide PDF (by hand until SuperProfile plan upgrades). DM text: "Hi! Here's your free Night Feed Guide — 7 things that actually make night feeds easier. Hope it helps tonight 🌙 Not medical advice."
+3. If they reply or ask for more -> send the selling link + price ONCE. At most 1 follow-up; never mass DMs, never DM people who did not comment.
+## FOLLOW CTA RULE (owner 7 Dec: "same for other channel or page")
+Every piece of content across ALL channels/accounts ends with a follow CTA:
+- **LittleNest carousels**: auto-inserted last slide (@littlenest.studioo, "Every week — one new thing that makes nights easier") — `carousel.mjs` handles this automatically
+- **LittleNest reels**: last 2-3 seconds text overlay + TTS: "Follow @littlenest.studioo for a free guide every week"
+- **solo hype / fin posts & reels** (after 5 Jan 2027 freeze ends): last overlay/slide says "Follow @solohype_1 / @richhabitsdaily for more" — same pattern
+- Hook formula: benefit-first ("free guides every week") + FOMO ("don't miss it") — no "please follow", always value-first
