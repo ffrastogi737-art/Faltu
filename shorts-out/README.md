@@ -585,3 +585,20 @@ Subscribe to solo hype for a new weird fact every day.
 **Length:** 31 s · Chatterbox · hype music · sources in formats/nose-cry/script.json
 **Experiment:** second marker-board body fact (nose 932); afternoon bin explore 16:00 IST.
 **Status:** PUBLIC 6 Dec 2026 16:00 IST (https://youtu.be/e9GOrfPld7Y)
+
+## 46 · `46-dizzy-spin.mp4` · inside-out (body-science kind; hook shape: question first; 35.4 s, 12 lines; match: myth-or-fact 8 / inside-out 7 / comic-pop 5 / isotype 0, inside-out built for the body-science median 1149)
+**Title:** Why You Get Dizzy When You Spin
+**Description:**
+```
+Why do you get dizzy when you spin? Your inner ear has three fluid-filled loops that tell your brain you are turning. When you stop, the fluid keeps moving for a few seconds while your eyes see a still room, so your brain gets two stories that do not match.
+Your eyes flick side to side (nystagmus) until the fluid settles. Dizziness that does not go away deserves a doctor's check.
+Sources: Popular Science, "Why do I feel dizzy after spinning?"; Fysiobasen, "Why do you feel dizzy after spinning?"; SDR Foundation, "Post rotary nystagmus".
+Have you ever spun until you fell over? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+#shorts #bodyfacts #dizzy #didyouknow #facts #science
+```
+**Tags:** why do you get dizzy when you spin, dizzy after spinning, inner ear, nystagmus, body facts, human body, science facts, did you know
+**Hook:** Why do you get dizzy when you spin?
+**Length:** 35 s · Chatterbox · bed music · sources in formats/dizzy-spin/script.json
+**Experiment:** question hook (LOOP.md rule e) on a fresh body-science topic in the frozen inside-out format. Top-3 (match): myth-or-fact 8 | inside-out 7 | comic-pop 5.
+**Status:** WAITING UPLOAD (quota): Composio and Windsor YouTube quota both exhausted at 08:40 IST 7 Dec; upload with the 14:00 IST run (`slot.py solo --catchup`).

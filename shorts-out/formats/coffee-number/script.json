@@ -1,0 +1,88 @@
+{
+ "title": "A $6 Coffee, 5 Days a Week: The Real 10-Year Number",
+ "lead": 0.3,
+ "outro": 1.0,
+ "gap": 0.3,
+ "music": "hype",
+ "sources": [
+  "SEC Investor.gov: Compound Interest Calculator (compound interest formula, regular monthly contributions)",
+  "Investopedia: Compound Interest, formula and examples (future value of a series of deposits)",
+  "Maths computed in code: $6 x 5 x 52 = $1,560 a year = $130 a month for 120 months: $15,600 at 0 %, about $22,500 at 7 % a year compounded monthly. The $6 price is an example, not a statistic. Illustration, not a promise."
+ ],
+ "lines": [
+  {
+   "text": "A six dollar coffee, five days a week. What is that worth in ten years?",
+   "vis": {
+    "k": "Q",
+    "icon": "coin",
+    "head": "$6 COFFEE?"
+   },
+   "emo": 0.85
+  },
+  {
+   "text": "Six dollars, five days a week, is one thousand, five hundred sixty dollars a year.",
+   "vis": {
+    "k": "I",
+    "icon": "calendar",
+    "head": "$1,560 A YEAR",
+    "sub": "$6 x 5 DAYS x 52 WEEKS"
+   }
+  },
+  {
+   "text": "After ten years, that is fifteen thousand, six hundred dollars, just from saving.",
+   "vis": {
+    "k": "G",
+    "head": "10 YEARS OF $6 COFFEES",
+    "sub": "$1,560 A YEAR, JUST SAVING",
+    "n": 10,
+    "per": 1560,
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Now say you invest it, and it grows at seven percent a year.",
+   "vis": {
+    "k": "I",
+    "icon": "growth",
+    "head": "IF 7% A YEAR",
+    "sub": "AN ILLUSTRATION"
+   }
+  },
+  {
+   "text": "That habit could become about twenty two thousand, five hundred dollars. Boom!",
+   "vis": {
+    "k": "S",
+    "big": "$22,500",
+    "label": "IF 7% A YEAR. NOT A PROMISE",
+    "at": "dollars"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Returns are never guaranteed, and markets can fall, so this is maths, not a promise.",
+   "vis": {
+    "k": "I",
+    "icon": "growth",
+    "head": "NOT A PROMISE",
+    "sub": "MARKETS CAN FALL"
+   }
+  },
+  {
+   "text": "You do not have to quit coffee. Even skipping two a week changes the number.",
+   "vis": {
+    "k": "I",
+    "icon": "cash",
+    "head": "SKIP JUST 2 A WEEK"
+   }
+  },
+  {
+   "text": "Which small habit would you swap? Comment below, and subscribe for one money habit every day.",
+   "vis": {
+    "k": "Q",
+    "icon": "cash",
+    "head": "COMMENT BELOW"
+   },
+   "emo": 0.85
+  }
+ ]
+}

@@ -208,3 +208,19 @@ Subscribe to Rich Habits Daily for one money habit every day.
 **Tags:** money affirmations, daily affirmations, spending affirmation, money mindset, discipline affirmation, wealth mindset, affirmations for success, budgeting mindset, rich habits daily
 **Comment hook:** Type "PAUSED" in the comments if you said it.
 **Status:** SCHEDULED 2026-12-06 20:00 IST (https://www.youtube.com/watch?v=QVoQwkj4iaM), publishAt 14:30Z read back; playlist Money Affirmations add pending (next care run)
+
+## 14 · `14-coffee-number.mp4` · isotype · "the real number" (kind fin-compound; frozen format i; 30.3 s; hook = concrete number + question; match: isotype only)
+**Title:** A $6 Coffee, 5 Days a Week: The Real 10-Year Number
+**Description:**
+```
+A six dollar coffee, five days a week is $1,560 a year. Over ten years that is $15,600 just saved, and about $22,500 if it grew at 7% a year (compounded monthly). The $6 price is an example. This is maths, not a promise: returns are never guaranteed and markets can fall.
+Sources: SEC Investor.gov, Compound Interest Calculator; Investopedia, Compound Interest. Maths computed in code.
+Which small habit would you swap? Comment below.
+Subscribe to Rich Habits Daily for one money habit every day.
+For education only. Not financial advice.
+#shorts #money #savingmoney #personalfinance #moneyhabits #compoundinterest
+```
+**Tags:** coffee money habit, save money, compound interest, personal finance, money habits, how much does coffee cost, saving money tips, the real number
+**Hook:** A six dollar coffee, five days a week. What is that worth in ten years?
+**Experiment:** same frozen format as 01-five-dollars (5.1x), new daily-habit topic (coffee) and number-first hook.
+**Status:** WAITING UPLOAD (quota): both YouTube routes exhausted until 13:30 IST 7 Dec.

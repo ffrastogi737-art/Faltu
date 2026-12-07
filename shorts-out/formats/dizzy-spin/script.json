@@ -1,0 +1,27 @@
+{
+  "title": "Why You Get Dizzy When You Spin",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 0.9,
+  "gap": 0.22,
+  "music": "bed",
+  "sources": [
+    "Popular Science, 'Why do I feel dizzy after spinning?' (fluid in the inner ear keeps moving after the body stops)",
+    "Fysiobasen, 'Why do you feel dizzy after spinning?' and SDR Foundation, 'Post rotary nystagmus' (semicircular canals, endolymph, nystagmus, head movement worsens it)"
+  ],
+  "lines": [
+    { "text": "Why do you get dizzy when you spin?", "caps": "WHY DO YOU GET *DIZZY | WHEN YOU *SPIN?" },
+    { "text": "Deep inside each ear, you have three tiny loops filled with fluid.", "caps": "TINY *LOOPS | FILLED WITH *FLUID" },
+    { "text": "When you spin, that fluid slides along and tells your brain, we are turning.", "caps": "YOU *SPIN | FLUID *SLIDES | BRAIN: *TURNING" },
+    { "text": "Then you stop. But the fluid does not.", "caps": "YOU *STOP | THE FLUID *DOESN'T" },
+    { "text": "It keeps sloshing for a few seconds, still shouting turning, turning.", "caps": "STILL *SLOSHING | STILL SHOUTING *TURNING" },
+    { "text": "Meanwhile, your eyes see a room that is perfectly still.", "caps": "EYES SEE A *STILL | *ROOM" },
+    { "text": "Two stories that do not match, and your brain panics.", "caps": "TWO *STORIES | THAT DON'T *MATCH" },
+    { "text": "Your eyes start flicking side to side, and the whole room seems to swing.", "caps": "EYES *FLICK | THE ROOM *SWINGS" },
+    { "text": "That flick even has a name: nystagmus.", "caps": "IT'S CALLED | *NYSTAGMUS" },
+    { "text": "Tilt your head right now, and it gets even worse.", "caps": "TILT YOUR *HEAD | IT GETS *WORSE" },
+    { "text": "Wait a few seconds, the fluid settles, and the room stops.", "caps": "THE FLUID *SETTLES | THE ROOM *STOPS" },
+    { "text": "Your brain is fine. Your ear fluid is just still spinning. Why do you get dizzy?", "caps": "YOUR BRAIN IS *FINE | THE FLUID IS *SPINNING" }
+  ]
+}
