@@ -1,0 +1,88 @@
+{
+ "title": "A $15 Subscription for 10 Years: The Real Number",
+ "lead": 0.3,
+ "outro": 1.0,
+ "gap": 0.3,
+ "music": "hype",
+ "sources": [
+  "SEC Investor.gov: Compound Interest Calculator (compound interest formula, regular monthly contributions)",
+  "Investopedia: Compound Interest, formula and examples (future value of a series of deposits)",
+  "Maths computed in code: $15 x 12 = $180 a year; 120 months = $1,800 at 0 %, about $2,600 at 7 % a year compounded monthly. The $15 price is an example, not a statistic. Illustration, not a promise."
+ ],
+ "lines": [
+  {
+   "text": "A fifteen dollar subscription you forgot about. What does it cost in ten years?",
+   "vis": {
+    "k": "Q",
+    "icon": "calendar",
+    "head": "$15 A MONTH?"
+   },
+   "emo": 0.85
+  },
+  {
+   "text": "Fifteen dollars a month is one hundred eighty dollars a year.",
+   "vis": {
+    "k": "I",
+    "icon": "calendar",
+    "head": "$180 A YEAR",
+    "sub": "$15 x 12 MONTHS"
+   }
+  },
+  {
+   "text": "After ten years, that is one thousand, eight hundred dollars, gone.",
+   "vis": {
+    "k": "G",
+    "head": "10 YEARS OF $15",
+    "sub": "$180 A YEAR",
+    "n": 10,
+    "per": 180,
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Now say you had invested that same fifteen dollars a month, growing at seven percent a year.",
+   "vis": {
+    "k": "I",
+    "icon": "growth",
+    "head": "IF INVESTED AT 7%",
+    "sub": "AN ILLUSTRATION"
+   }
+  },
+  {
+   "text": "It could be about twenty six hundred dollars instead. Wow!",
+   "vis": {
+    "k": "S",
+    "big": "$2,600",
+    "label": "IF 7% A YEAR. NOT A PROMISE",
+    "at": "dollars"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Returns are never guaranteed, and markets can fall, so this is maths, not a promise.",
+   "vis": {
+    "k": "I",
+    "icon": "growth",
+    "head": "NOT A PROMISE",
+    "sub": "MARKETS CAN FALL"
+   }
+  },
+  {
+   "text": "If you use it every week, keep it. The trick is to check what you actually use.",
+   "vis": {
+    "k": "I",
+    "icon": "cash",
+    "head": "KEEP WHAT YOU USE"
+   }
+  },
+  {
+   "text": "Which subscription would you cancel? Comment below, and subscribe for one money habit every day.",
+   "vis": {
+    "k": "Q",
+    "icon": "cash",
+    "head": "COMMENT BELOW"
+   },
+   "emo": 0.85
+  }
+ ]
+}

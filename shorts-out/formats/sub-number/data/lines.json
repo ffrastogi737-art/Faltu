@@ -1,0 +1,53 @@
+{
+ "duration": 29.751,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A fifteen dollar subscription you forgot about. What does it cost in ten years?",
+   "start": 0.3,
+   "end": 3.583
+  },
+  {
+   "i": 1,
+   "text": "Fifteen dollars a month is one hundred eighty dollars a year.",
+   "start": 3.883,
+   "end": 6.003
+  },
+  {
+   "i": 2,
+   "text": "After ten years, that is one thousand, eight hundred dollars, gone.",
+   "start": 6.303,
+   "end": 10.143
+  },
+  {
+   "i": 3,
+   "text": "Now say you had invested that same fifteen dollars a month, growing at seven percent a year.",
+   "start": 10.443,
+   "end": 14.046
+  },
+  {
+   "i": 4,
+   "text": "It could be about twenty six hundred dollars instead. Wow!",
+   "start": 14.346,
+   "end": 17.135
+  },
+  {
+   "i": 5,
+   "text": "Returns are never guaranteed, and markets can fall, so this is maths, not a promise.",
+   "start": 17.435,
+   "end": 20.748
+  },
+  {
+   "i": 6,
+   "text": "If you use it every week, keep it. The trick is to check what you actually use.",
+   "start": 21.048,
+   "end": 24.326
+  },
+  {
+   "i": 7,
+   "text": "Which subscription would you cancel? Comment below, and subscribe for one money habit every day.",
+   "start": 24.626,
+   "end": 28.751
+  }
+ ]
+}
