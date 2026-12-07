@@ -567,7 +567,7 @@ For education only.
 **Hook:** More than two thousand years ago, a Greek pressed his eye and saw fire.
 **Length:** 49 s · Chatterbox · suspense music · sources in formats/44-phosphenes/script.json
 **Experiment:** body-science is the top kind (median 973) but tall-tale body-science only once (hypnic 1041); tests number-first hook on a body fact with an ancient-history frame. Top-3 (match): tall-tale only (TRACK rule).
-**Status:** QUEUED: uploaded private (https://youtu.be/HMqcuuMdCGs), target public 6 Dec 2026 12:00 IST but YouTube quota is exhausted until 13:30 IST: switch at the 08:05Z (13:35 IST) timer instead (06:30Z timer will fail with quotaExceeded)
+**Status:** QUEUED: goes public 7 Dec 2026 15:05 IST (https://youtu.be/HMqcuuMdCGs) (catch-up after the 6 Dec quota miss)
 
 ## 45 · `45-nose-cry.mp4` · marker-board (body-science kind; hook shape: question + answer; 30.7 s, 128 words; match picked inside-out 7 / marker-board 4, marker-board built because it is data-driven and cheap, the 35-nose precedent made 932)
 **Title:** Why Your Nose Runs When You Cry
@@ -601,4 +601,4 @@ Subscribe to solo hype for a new weird fact every day.
 **Hook:** Why do you get dizzy when you spin?
 **Length:** 35 s · Chatterbox · bed music · sources in formats/dizzy-spin/script.json
 **Experiment:** question hook (LOOP.md rule e) on a fresh body-science topic in the frozen inside-out format. Top-3 (match): myth-or-fact 8 | inside-out 7 | comic-pop 5.
-**Status:** WAITING UPLOAD (quota): Composio and Windsor YouTube quota both exhausted at 08:40 IST 7 Dec; upload with the 14:00 IST run (`slot.py solo --catchup`).
+**Status:** QUEUED: goes public 7 Dec 2026 14:35 IST (https://youtu.be/zN-1eW22lng)

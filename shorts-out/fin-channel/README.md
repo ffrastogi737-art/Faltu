@@ -223,4 +223,4 @@ For education only. Not financial advice.
 **Tags:** coffee money habit, save money, compound interest, personal finance, money habits, how much does coffee cost, saving money tips, the real number
 **Hook:** A six dollar coffee, five days a week. What is that worth in ten years?
 **Experiment:** same frozen format as 01-five-dollars (5.1x), new daily-habit topic (coffee) and number-first hook.
-**Status:** WAITING UPLOAD (quota): both YouTube routes exhausted until 13:30 IST 7 Dec.
+**Status:** SCHEDULED 2026-12-07 14:35 IST (https://www.youtube.com/watch?v=b_eMy8zfWn4), publishAt 09:05Z read back; playlist add pending (care run)
