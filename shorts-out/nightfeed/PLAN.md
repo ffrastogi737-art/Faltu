@@ -23,3 +23,13 @@ Sample PDF bug to fix before it goes out: its last page says the guide covers "n
 day-night confusion (13) · bottle refusal (10) · 20-min naps / put the clock away (14) · formula guilt (12) · split the night shift (11) · painful latch (2) · safe sleep ABC (6) · swaddle stop-by-rolling (15) · wake windows (14) · mum's mental health + helplines (end).
 ## Needed from owner
 PDF link + price + brand name; target country first (US/UK suggested); handle; which tool posts (Superprofile / Composio / Windsor: check which one sees the new account after connect).
+
+## CONTENT RULE (owner 7 Dec: "ebook ki zyada info bahar nahi jaani chahiye, warna free mein jaayegi to lega kaun")
+- Topics = the 15 chapters. Each post uses AT MOST ONE small detail from the ebook (a teaser, e.g. "Chapter 13 has a 10-step plan"); the rest of the post comes from my OWN research of official sources (NHS, AAP, CDC, Lullaby Trust, NICE) on the same topic, with `src` shown on the slide. Never copy a chapter's step list, tables, checklist or wording.
+- The ebook's value stays inside: full step lists, the 1-page checklists, #1-mistake pages, shift plans, handoff notes, the red-flag page. Free = general official advice + a hook.
+- Only use a researched fact when two sources agree or it is on an official page; if sources conflict (e.g. hours of newborn sleep) leave it out.
+- Posts 01-04 were built from the ebook before this rule: they show 2 steps + the mistake only; before posting, re-check each against its official source and add `src`.
+## FUNNEL (owner 7 Dec)
+1. Every post ends: "Comment NIGHT and we'll send you the free sample chapter" (end-slide button, caption, and the last line of a reel's voice).
+2. Comment -> DM with the sample PDF (Superprofile Auto-DM on comment keyword NIGHT if the account can use it, else by hand). DM text: "Hi! Here is the free sample chapter (Chapter 1, night waking). Hope it helps tonight. Not medical advice."
+3. If they reply or ask for more -> send the selling link + price ONCE. At most 1 follow-up; never mass DMs, never DM people who did not comment. Sale link needs the owner's link and price.
