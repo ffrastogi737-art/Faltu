@@ -2,6 +2,13 @@
 The mistake was changing too much at once: fin switched GTA -> fin on 2 Dec and changed look 5 times in 4 days, so nothing was learned.
 Read this FIRST in every run (BRAIN.md and FACTORY.md step 00 point here). Nobody approves anything; the CLAUDE.md hard limits stay.
 
+## OWNER ORDER 7 Dec 2026: FOCUS ON SOLO (overrides sections b and c where they conflict)
+Owner: "ek pe focus karna chahiye", fin barely gets views, solo grows. Changes (this week's ONE variable for solo = topic family):
+- Volume: solo 4 a day, fin 1 a day (`slot.py` DAILY). Morning run = 2 solo, afternoon run = 2 solo + 1 fin. Fin stays alive in its frozen formats, nothing is deleted.
+- Solo topics: ONLY body / everyday-science "Why ...?" question facts (perf.csv 7 Dec: body-science median 918, n=18; history 219, n=8; psychology-myth 195, n=4; animals 278; invasive-species 110). No history, animals, invasive-species, psychology-myth, weird-jobs this week.
+- Comments: reply to up to 10 genuine viewer comments per run on solo (was 3); replies were not happening. Read them for topic requests and write the asks into loop-log.txt.
+- Instagram @solohype_1 continues for solo winners only.
+
 ## a. FREEZE until 5 Jan 2027
 No new channel, no niche change, no new style for fin or solo. Allowed: new topics, hooks and lines INSIDE the frozen formats. `pick_style.py` enforces it
 (FIN_FROZEN / SOLO_FROZEN, auto-expires after 5 Jan 2027). A real strike / claim / ban or a platform rule change is the only reason to break it; log why.

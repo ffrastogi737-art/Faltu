@@ -22,7 +22,7 @@ BINS = {'morning': (9, 10), 'midday': (11, 12, 13), 'afternoon': (14, 15, 16), '
 ORDER = list(BINS)
 AUTO_AVOID = {13}                                                # 13:00-13:59: quota-reset publishes land there; never picked automatically
 EXPLORE_EVERY, PROVEN_N, PROMOTE = 3, 3, 1.5
-DAILY = {'solo': 3, 'fin': 2, 'gta': 0}                                    # LOOP.md 6 Dec 2026 (was solo 2 / fin 3): daily upload target per channel (FACTORY CHECK), IST calendar day
+DAILY = {'solo': 4, 'fin': 1, 'gta': 0}                                    # owner 7 Dec 2026: focus on solo (was solo 3 / fin 2): daily upload target per channel (FACTORY CHECK), IST calendar day
 CATCHUP = 'catchup'                                              # slot_mode of a same-day catch-up upload
 CATCHUP_LEAD = dt.timedelta(minutes=20)                          # a catch-up slot is at least this far ahead
 CATCHUP_END = dt.time(23, 30)                                    # IST: no catch-up at or after this time (rollover to tomorrow)
@@ -210,9 +210,9 @@ def _test():
     gtr = lambda file, pub, mode='', vid='g1': {'channel': 'gta', 'file': file, 'video_id': vid, 'public_ist': pub, 'views': '', 'views_72h': '', 'slot_mode': mode, 'checked': ''}
     assert dt.datetime(2026, 11, 21, 13, 0) in taken_utc('fin', [gtr('c', '2026-11-21 18:30', CATCHUP, 'g2')])
     # 8. today's quota full: the gate does nothing, normal explore/exploit for the upcoming days
-    today_full = [row('t1', '2026-11-21 09:49', 0, vid='t1'), row('t2', '2026-11-21 09:50', 0, vid='t2'), row('t3', '2026-11-21 10:20', 0, vid='t3')]   # DAILY solo 3
+    today_full = [row('t1', '2026-11-21 09:49', 0, vid='t1'), row('t2', '2026-11-21 09:50', 0, vid='t2'), row('t3', '2026-11-21 10:20', 0, vid='t3'), row('t4', '2026-11-21 10:40', 0, vid='t4')]   # DAILY solo 4
     now21 = dt.datetime(2026, 11, 21, 10, 0)                                    # 15:30 IST
-    d = decide(now21, today_full, 'solo'); assert d['mode'] in ('explore', 'exploit') and d['today'] == 3, d
+    d = decide(now21, today_full, 'solo'); assert d['mode'] in ('explore', 'exploit') and d['today'] == 4, d
     gtoday = [gtr(f'g{i}', '2026-11-21 09:00', '', f'gx{i}') for i in range(2)]
     d = decide(now21, gtoday, 'fin'); assert d['mode'] in ('explore', 'exploit') and d['today'] == 2, d
     # 9. today short: catch-up at the earliest open slot (>= now + 20 min, rounded to 5 min), then 30 min clear of taken times
@@ -235,7 +235,7 @@ def _test():
     best_am = [row(f'b{i}', '2026-11-18 10:00', 900, v72=900, vid=f'b{i}', mode='exploit') for i in range(4)] + [row('e1', '2026-11-18 20:00', 5, vid='e1', mode='explore')]
     d = decide(now, best_am, 'solo', gate=False)                                # now = 14:23 IST on 20 Nov
     assert (d['utc'] + IST_OFF).date() == dt.date(2026, 11, 20), d
-    d = decide(now, best_am + [row('t1', '2026-11-20 09:00', 0, vid='t1', mode='exploit'), row('t2', '2026-11-20 11:00', 0, vid='t2', mode='exploit'), row('t3', '2026-11-20 16:00', 0, vid='t3', mode='exploit')], 'solo', gate=False)
+    d = decide(now, best_am + [row('t1', '2026-11-20 09:00', 0, vid='t1', mode='exploit'), row('t2', '2026-11-20 11:00', 0, vid='t2', mode='exploit'), row('t3', '2026-11-20 16:00', 0, vid='t3', mode='exploit'), row('t4', '2026-11-20 18:00', 0, vid='t4', mode='exploit')], 'solo', gate=False)
     assert (d['utc'] + IST_OFF).date() == dt.date(2026, 11, 21), d                         # today full -> tomorrow
     print('slot.py: self-check OK')
 

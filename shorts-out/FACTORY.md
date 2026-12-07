@@ -1,5 +1,6 @@
 # Shorts factory: step by step
 
+> **OWNER ORDER 7 Dec 2026: FOCUS ON SOLO (see LOOP.md): solo 4 + fin 1 a day, morning = 2 solo, afternoon = 2 solo + 1 fin, solo topics body/everyday-science "Why ...?" only, reply to up to 10 solo comments per run.**
 > **30-DAY FREEZE until 5 Jan 2027: read `shorts-out/LOOP.md` first (owner 6 Dec 2026).** Frozen formats, daily targets solo 3 + fin 2, hook rule, one-variable-per-week. Where this file says solo 2 / fin 3, read solo 3 / fin 2; fin uses the `isotype` template only; morning run = 1 solo + 1 fin, afternoon run = 2 solo + 1 fin (slot.py gives the times).
 
 > **FIN OVERRIDE (owner, 2 Dec 2026): read this before anything below.** The old Kratos Playz YouTube channel (account `youtube_volt-equal`, Windsor 119632, channel id UCO8lnJFO1TLtHPkn9cCNPng) is now **Rich Habits Daily**, a MONEY / BUSINESS / PERSONAL-FINANCE shorts channel for an ENGLISH audience (USD, English voice and captions). Its channel key in perf.csv, slot.py and pick_style.py is **`fin`** (legacy rows keep `gta`; slot.py treats gta + fin as the same YouTube channel so old bookings still block slots). Wherever this file says Kratos / Kratos Playz / gta / GTA, read **fin / Rich Habits Daily**; **NO GTA or gaming videos, no gta-commentary, no react clips, no Instagram entries for fin** (Instagram @solohype_1 is solo only). Daily targets: **solo 2, fin 3**; morning run = 1 solo + 1 fin, afternoon run = 1 solo + 2 fin. Channel plan, series and formats: `shorts-out/fin-channel/PLAN.md`; README of finished videos: `shorts-out/fin-channel/README.md`.
@@ -39,7 +40,7 @@ Every factory run does these in this order. Stop a step if the tokens or the tim
    and the Instagram reels that are due. Fix what the records say is wrong. Keep tool output small.
 2. RESEARCH + HOOK + SCRIPT (Sonnet, heavy): only after CHECK. Fresh WebSearch for the strongest topic, then the hook and the script (DECIDE 1-2),
    THEN the template match (DECIDE 3). Never the other way round.
-3. COMMENTS (Haiku): read new comments on the last 4 days of videos on both channels; reply to at most 3 per channel.
+3. COMMENTS (Haiku): read new comments on the last 4 days of videos on both channels; reply to at most 10 on solo and 3 on fin per run (owner 7 Dec 2026).
 4. BUILD + UPLOAD (Sonnet for build and QA, Haiku for upload, Instagram posts and logs).
 - Target shortfall (SAME-DAY QUOTA GUARANTEE, 21 Nov 2026): `slot.py <ch> --catchup` checks today's count (videos public or scheduled
   for today's IST date, catch-up rows included) against DAILY (solo 2, fin 3). Only with `slot.py <ch> --catchup` (recovery: a genuinely overdue video or a WAITING UPLOAD retry; NEVER for a normal new
