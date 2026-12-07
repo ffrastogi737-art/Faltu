@@ -80,3 +80,5 @@ solo  44-phosphenes (2026-12-06) built uploaded HMqcuuMdCGs (private, goes publi
 fin  12-sanders-bypass (2026-12-06) built uploaded l7sCclkPWrc (private, publishAt WAITING quota)
 solo  45-nose-cry (2026-12-06) built uploaded e9GOrfPld7Y (private, public 16:00 IST)
 fin  13-pause-before-spend (2026-12-06) built uploaded QVoQwkj4iaM (scheduled 20:00 IST)
+solo  46-dizzy-spin (2026-12-07)
+fin  14-coffee-number (2026-12-07)

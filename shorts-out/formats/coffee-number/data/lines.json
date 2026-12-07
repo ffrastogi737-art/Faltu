@@ -1,0 +1,53 @@
+{
+ "duration": 30.297,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A six dollar coffee, five days a week. What is that worth in ten years?",
+   "start": 0.3,
+   "end": 3.766
+  },
+  {
+   "i": 1,
+   "text": "Six dollars, five days a week, is one thousand, five hundred sixty dollars a year.",
+   "start": 4.066,
+   "end": 8.054
+  },
+  {
+   "i": 2,
+   "text": "After ten years, that is fifteen thousand, six hundred dollars, just from saving.",
+   "start": 8.354,
+   "end": 11.699
+  },
+  {
+   "i": 3,
+   "text": "Now say you invest it, and it grows at seven percent a year.",
+   "start": 11.999,
+   "end": 14.269
+  },
+  {
+   "i": 4,
+   "text": "That habit could become about twenty two thousand, five hundred dollars. Boom!",
+   "start": 14.569,
+   "end": 18.043
+  },
+  {
+   "i": 5,
+   "text": "Returns are never guaranteed, and markets can fall, so this is maths, not a promise.",
+   "start": 18.343,
+   "end": 21.741
+  },
+  {
+   "i": 6,
+   "text": "You do not have to quit coffee. Even skipping two a week changes the number.",
+   "start": 22.041,
+   "end": 25.079
+  },
+  {
+   "i": 7,
+   "text": "Which small habit would you swap? Comment below, and subscribe for one money habit every day.",
+   "start": 25.379,
+   "end": 29.297
+  }
+ ]
+}

@@ -23,3 +23,4 @@ FIN median 46: only 5 videos are 48 h old (WIN 2, LOSE 0); provisional at 24 h: 
 2026-12-06 | FIN POSTMORTEM 02-blakely-spanx | 86 views = 1.87x (not a LOSE) | cause: hook (hook field is '000' = never stored; paper-atlas is banned) | change: store the real hook text in perf.csv
 ## RET (retention: avgViewSec / views / subs)
 (first rows come from the next 21:00 analytics run)
+2026-12-07 | WAITING UPLOAD: 46-dizzy-spin (solo), 14-coffee-number (fin): Composio + Windsor YouTube quota exhausted 08:40 IST; HMqcuuMdCGs (44-phosphenes) PENDING since 06 Dec 12:00 IST, live state unreadable; afternoon run: check it first.

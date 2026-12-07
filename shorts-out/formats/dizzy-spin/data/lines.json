@@ -1,0 +1,77 @@
+{
+ "duration": 35.371,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why do you get dizzy when you spin?",
+   "start": 0.3,
+   "end": 1.658
+  },
+  {
+   "i": 1,
+   "text": "Deep inside each ear, you have three tiny loops filled with fluid.",
+   "start": 1.878,
+   "end": 4.713
+  },
+  {
+   "i": 2,
+   "text": "When you spin, that fluid slides along and tells your brain, we are turning.",
+   "start": 4.933,
+   "end": 9.025
+  },
+  {
+   "i": 3,
+   "text": "Then you stop. But the fluid does not.",
+   "start": 9.245,
+   "end": 10.97
+  },
+  {
+   "i": 4,
+   "text": "It keeps sloshing for a few seconds, still shouting turning, turning.",
+   "start": 11.19,
+   "end": 14.607
+  },
+  {
+   "i": 5,
+   "text": "Meanwhile, your eyes see a room that is perfectly still.",
+   "start": 14.827,
+   "end": 17.095
+  },
+  {
+   "i": 6,
+   "text": "Two stories that do not match, and your brain panics.",
+   "start": 17.315,
+   "end": 20.146
+  },
+  {
+   "i": 7,
+   "text": "Your eyes start flicking side to side, and the whole room seems to swing.",
+   "start": 20.366,
+   "end": 23.527
+  },
+  {
+   "i": 8,
+   "text": "That flick even has a name: nystagmus.",
+   "start": 23.747,
+   "end": 25.816
+  },
+  {
+   "i": 9,
+   "text": "Tilt your head right now, and it gets even worse.",
+   "start": 26.036,
+   "end": 27.894
+  },
+  {
+   "i": 10,
+   "text": "Wait a few seconds, the fluid settles, and the room stops.",
+   "start": 28.114,
+   "end": 30.51
+  },
+  {
+   "i": 11,
+   "text": "Your brain is fine. Your ear fluid is just still spinning. Why do you get dizzy?",
+   "start": 30.73,
+   "end": 34.471
+  }
+ ]
+}
