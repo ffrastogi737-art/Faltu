@@ -223,7 +223,7 @@ For education only. Not financial advice.
 **Tags:** coffee money habit, save money, compound interest, personal finance, money habits, how much does coffee cost, saving money tips, the real number
 **Hook:** A six dollar coffee, five days a week. What is that worth in ten years?
 **Experiment:** same frozen format as 01-five-dollars (5.1x), new daily-habit topic (coffee) and number-first hook.
-**Status:** SCHEDULED 2026-12-07 14:35 IST (https://www.youtube.com/watch?v=b_eMy8zfWn4), publishAt 09:05Z read back; playlist add pending (care run)
+**Status:** PUBLIC 7 Dec 2026 14:35 IST (live read-back 7 Dec 10:12Z); was SCHEDULED (https://www.youtube.com/watch?v=b_eMy8zfWn4), publishAt 09:05Z read back; playlist add pending (care run)
 
 ## 15 · `15-sub-number.mp4` · isotype · "the real number" (kind fin-trap; frozen format i; 29.8 s; hook = concrete number + question; match: isotype only, Top-3: isotype 2)
 **Title:** A $15 Subscription for 10 Years: The Real Number
