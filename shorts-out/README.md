@@ -635,4 +635,4 @@ Subscribe to solo hype for a new weird fact every day.
 **Hook:** Why do onions make you cry?
 **Length:** 29 s · Chatterbox · bed music · sources in formats/onion-cry/script.json
 **Experiment:** question hook (LOOP rule e), everyday-science topic in the frozen inside-out format.
-**Status:** BUILT, uploading
+**Status:** QUEUED: PUBLIC 9 Dec 2026 19:55 IST (https://youtu.be/-ro6FswXu2I)
