@@ -42,4 +42,4 @@ Every piece of content across ALL channels/accounts ends with a follow CTA:
 
 ## RULES added 9 Dec 2026 (audit)
 - Post at most ONE LittleNest carousel a day (5 in 15 minutes on 7 Dec looked like spam). Account: instagram_elapse-ramous only.
-- The "Comment NIGHT -> free guide" promise has NO automation yet (Superprofile is not connected to @littlenest.studioo; free-guide.pdf is not hosted). Do not post more until the owner connects it or a hand-reply step exists.
+- Owner 9 Dec: the free-guide DMs after "Comment NIGHT" are done BY THE OWNER BY HAND (no automation, no paid plan). Runs never reply or DM. The daily post is back on: ONE carousel a day, run by the 21:00 IST analytics tick, procedure in `DAILY.md`, log in `posted.txt`.
