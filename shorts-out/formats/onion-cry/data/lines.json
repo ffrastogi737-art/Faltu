@@ -1,0 +1,71 @@
+{
+ "duration": 29.09,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why do onions make you cry?",
+   "start": 0.3,
+   "end": 1.5
+  },
+  {
+   "i": 1,
+   "text": "The onion is not sad. It is defending itself.",
+   "start": 1.72,
+   "end": 3.679
+  },
+  {
+   "i": 2,
+   "text": "Inside its cells, an enzyme and sulfur compounds are kept apart.",
+   "start": 3.899,
+   "end": 6.753
+  },
+  {
+   "i": 3,
+   "text": "Your knife slices the cells open, and the two finally mix.",
+   "start": 6.973,
+   "end": 9.562
+  },
+  {
+   "i": 4,
+   "text": "A second enzyme quickly turns that mix into a tiny gas.",
+   "start": 9.782,
+   "end": 11.985
+  },
+  {
+   "i": 5,
+   "text": "The gas drifts up and lands on the wet surface of your eye.",
+   "start": 12.205,
+   "end": 14.256
+  },
+  {
+   "i": 6,
+   "text": "Nerves in your eye shout, this stings!",
+   "start": 14.476,
+   "end": 16.472
+  },
+  {
+   "i": 7,
+   "text": "So your brain sends tears to wash it away.",
+   "start": 16.692,
+   "end": 18.807
+  },
+  {
+   "i": 8,
+   "text": "It is not feelings. It is a chemical alarm.",
+   "start": 19.027,
+   "end": 21.19
+  },
+  {
+   "i": 9,
+   "text": "Cook the onion, and the alarm stops, because heat destroys those enzymes.",
+   "start": 21.41,
+   "end": 24.599
+  },
+  {
+   "i": 10,
+   "text": "Your eyes are fine. The onion just fought back. So, why do onions make you cry?",
+   "start": 24.819,
+   "end": 28.19
+  }
+ ]
+}

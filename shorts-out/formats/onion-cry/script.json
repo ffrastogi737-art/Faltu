@@ -1,0 +1,27 @@
+{
+  "title": "Why Do Onions Make You Cry",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 0.9,
+  "gap": 0.22,
+  "music": "bed",
+  "sources": [
+    "American Chemical Society, Molecule of the Week: syn-Propanethial-S-oxide (cutting an onion frees enzymes that make a volatile irritant that triggers the lachrymal glands)",
+    "Royal Society of Chemistry, 'Why chopping onions can turn on the waterworks' and University of Bristol chemistry 'Molecule of the Month: propanethial S-oxide' (alliinase then lachrymatory-factor synthase; the gas reacts with the eye's moisture and irritates it)",
+    "Imai et al., Nature 2002, 'Food chemistry: Onion tears and a tear-free onion' / PubMed 28708375 (lachrymatory-factor synthase crystal structure; heat destroys the enzymes)"
+  ],
+  "lines": [
+    { "text": "Why do onions make you cry?", "caps": "WHY DO *ONIONS | MAKE YOU *CRY?" },
+    { "text": "The onion is not sad. It is defending itself.", "caps": "ONION IS *NOT SAD | IT'S *DEFENDING" },
+    { "text": "Inside its cells, an enzyme and sulfur compounds are kept apart.", "caps": "AN *ENZYME | AND *SULFUR | KEPT *APART" },
+    { "text": "Your knife slices the cells open, and the two finally mix.", "caps": "THE *KNIFE | SLICES THEM *OPEN | AND THEY *MIX" },
+    { "text": "A second enzyme quickly turns that mix into a tiny gas.", "caps": "A SECOND *ENZYME | MAKES A *GAS" },
+    { "text": "The gas drifts up and lands on the wet surface of your eye.", "caps": "THE GAS *DRIFTS UP | HITS YOUR *EYE" },
+    { "text": "Nerves in your eye shout, this stings!", "caps": "EYE NERVES *SHOUT | THIS *STINGS" },
+    { "text": "So your brain sends tears to wash it away.", "caps": "BRAIN SENDS *TEARS | TO *WASH IT AWAY" },
+    { "text": "It is not feelings. It is a chemical alarm.", "caps": "NOT *FEELINGS | A *CHEMICAL ALARM" },
+    { "text": "Cook the onion, and the alarm stops, because heat destroys those enzymes.", "caps": "COOK IT | *HEAT KILLS | THE *ENZYMES" },
+    { "text": "Your eyes are fine. The onion just fought back. So, why do onions make you cry?", "caps": "YOUR EYES ARE *FINE | THE ONION *FOUGHT BACK" }
+  ]
+}

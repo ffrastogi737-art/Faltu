@@ -619,3 +619,20 @@ Subscribe to solo hype for a new weird fact every day.
 **Length:** 26 s · Chatterbox · bed music · sources in formats/earworm/script.json
 **Experiment:** question hook (LOOP rule e), psychology kind inside the frozen inside-out format; Zeigarnik reason worded as "one idea, not proven".
 **Status:** QUEUED: PUBLIC 7 Dec 2026 16:00 IST (https://youtu.be/6du5JDvLTZI)
+
+## 48 · `48-onion-tears.mp4` · inside-out (body-science kind; hook shape: question first; 29 s, 11 lines; match: myth-or-fact 8 | inside-out 7 | comic-pop 5, tall-tale turn blocked by LOSE, inside-out chosen because the story needs the x-ray eye + cell cutaway)
+**Title:** Why Do Onions Make You Cry
+**Description:**
+```
+Why do onions make you cry? Cutting an onion breaks its cells, two enzymes mix, and a tiny irritating gas drifts into your eyes, so your brain sends tears to wash it out.
+Cooking the onion destroys those enzymes, which is why cooked onions do not sting.
+Sources: American Chemical Society, "syn-Propanethial-S-oxide" (Molecule of the Week); Royal Society of Chemistry, "Why chopping onions can turn on the waterworks"; University of Bristol, "Molecule of the Month: propanethial S-oxide".
+What is your best trick for chopping onions? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+#shorts #onion #science #didyouknow #facts #humanbody
+```
+**Tags:** why do onions make you cry, onion tears, cutting onions, propanethial s-oxide, science facts, body facts, kitchen science, did you know
+**Hook:** Why do onions make you cry?
+**Length:** 29 s · Chatterbox · bed music · sources in formats/onion-cry/script.json
+**Experiment:** question hook (LOOP rule e), everyday-science topic in the frozen inside-out format.
+**Status:** BUILT, uploading
