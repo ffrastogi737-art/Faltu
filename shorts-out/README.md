@@ -636,3 +636,20 @@ Subscribe to solo hype for a new weird fact every day.
 **Length:** 29 s · Chatterbox · bed music · sources in formats/onion-cry/script.json
 **Experiment:** question hook (LOOP rule e), everyday-science topic in the frozen inside-out format.
 **Status:** QUEUED: PUBLIC 9 Dec 2026 19:55 IST (https://youtu.be/-ro6FswXu2I)
+
+## 49 · `49-body-myths.mp4` · myth-or-fact (body-science kind; hook shape: question first; 22 s, 6 lines; match: myth-or-fact 8, WIN-verdict format, different structure from the onion video)
+**Title:** 4 Body Claims: Which One Is True?
+**Description:**
+```
+Four body claims, one is true. Shaving does not make hair thicker, you do not lose most of your body heat through your head, and sugar does not make kids hyper. But stress can turn hair gray, at least in a Harvard study on mice.
+Which one did you believe?
+Sources: BMJ 2007 "Medical myths" (Vreeman & Carroll); Mayo Clinic on shaving and hair growth; Cleveland Clinic and Live Science on head heat loss (BMJ 2008); Wolraich et al., JAMA 1995 on sugar; Zhang et al., Nature 2020 and the Harvard Gazette on stress and gray hair.
+Which one did you believe? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+#shorts #mythorfact #bodyfacts #didyouknow #facts #science
+```
+**Tags:** body myths, myth or fact, shaving hair thicker myth, head heat loss myth, sugar hyperactivity myth, stress gray hair, science facts, did you know
+**Hook:** Four body claims. Which one is actually true?
+**Length:** 22 s · Chatterbox 0.8 / 1.12 · hype music · sources in formats/body-myths/script.json
+**Experiment:** question hook, multi-claim myth-or-fact (myth-or-fact has the best verdict median, n=3, 903) on body-science; gray-hair FACT worded as a mouse study.
+**Status:** BUILT, uploading

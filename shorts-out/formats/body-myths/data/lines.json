@@ -1,0 +1,41 @@
+{
+ "duration": 22.014,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Four body claims. Which one is actually true?",
+   "start": 0.3,
+   "end": 2.366
+  },
+  {
+   "i": 1,
+   "text": "Shaving makes hair grow back thicker. Myth! It only feels coarse because the cut tip is blunt.",
+   "start": 2.616,
+   "end": 6.721
+  },
+  {
+   "i": 2,
+   "text": "You lose most of your body heat through your head. Myth! It is only about seven to ten percent.",
+   "start": 6.971,
+   "end": 10.648
+  },
+  {
+   "i": 3,
+   "text": "Sugar makes kids hyper. Myth! Tests that checked it found no effect.",
+   "start": 10.898,
+   "end": 14.104
+  },
+  {
+   "i": 4,
+   "text": "Stress can turn hair gray. Fact! In a Harvard mouse study, stress nerves used up the cells that make hair color.",
+   "start": 14.354,
+   "end": 19.185
+  },
+  {
+   "i": 5,
+   "text": "Which one did you believe? Tell us below.",
+   "start": 19.435,
+   "end": 21.014
+  }
+ ]
+}

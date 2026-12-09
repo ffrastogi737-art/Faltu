@@ -1,0 +1,72 @@
+{
+ "title": "4 Body Claims: Which One Is True?",
+ "lead": 0.3,
+ "outro": 1.0,
+ "gap": 0.25,
+ "music": "hype",
+ "sources": [
+  "BMJ 2007, 'Medical myths' (Vreeman & Carroll): shaving does not thicken hair, head heat loss and sugar-hyperactivity are myths; Mayo Clinic, 'Does shaving make hair grow back thicker?' (no, the blunt cut tip only feels coarser)",
+  "BMJ 2008 Christmas issue, 'Hat on or off?' via Live Science and Cleveland Clinic (head loses about 7-10 percent of body heat, like other bare skin); Wolraich et al., JAMA 1995 meta-analysis (sugar does not change children's behavior)",
+  "Zhang et al., Nature 2020, 'Hyperactivation of sympathetic nerves drives depletion of melanocyte stem cells', and Harvard Gazette, 'New findings suggest how stress may trigger gray hair' (mouse study, said as such)"
+ ],
+ "lines": [
+  {
+   "text": "Four body claims. Which one is actually true?",
+   "vis": {
+    "k": "Q",
+    "icon": "brain",
+    "head": "WHICH ONE IS TRUE?"
+   },
+   "emo": 0.85
+  },
+  {
+   "text": "Shaving makes hair grow back thicker. Myth! It only feels coarse because the cut tip is blunt.",
+   "vis": {
+    "k": "M",
+    "head": "SHAVING = THICKER HAIR",
+    "verdict": "MYTH",
+    "at": "Myth",
+    "sub": "BLUNT TIP, SAME HAIR"
+   }
+  },
+  {
+   "text": "You lose most of your body heat through your head. Myth! It is only about seven to ten percent.",
+   "vis": {
+    "k": "M",
+    "head": "MOST HEAT LEAVES YOUR HEAD",
+    "verdict": "MYTH",
+    "at": "Myth",
+    "sub": "ABOUT 7 TO 10 PERCENT"
+   }
+  },
+  {
+   "text": "Sugar makes kids hyper. Myth! Tests that checked it found no effect.",
+   "vis": {
+    "k": "M",
+    "head": "SUGAR MAKES KIDS HYPER",
+    "verdict": "MYTH",
+    "at": "Myth",
+    "sub": "TESTS FOUND NO EFFECT"
+   }
+  },
+  {
+   "text": "Stress can turn hair gray. Fact! In a Harvard mouse study, stress nerves used up the cells that make hair color.",
+   "vis": {
+    "k": "M",
+    "head": "STRESS TURNS HAIR GRAY",
+    "verdict": "FACT",
+    "at": "Fact",
+    "sub": "HARVARD MOUSE STUDY"
+   }
+  },
+  {
+   "text": "Which one did you believe? Tell us below.",
+   "vis": {
+    "k": "Q",
+    "icon": "eye",
+    "head": "WHICH DID YOU BELIEVE?"
+   },
+   "emo": 0.85
+  }
+ ]
+}
