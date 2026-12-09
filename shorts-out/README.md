@@ -653,3 +653,20 @@ Subscribe to solo hype for a new weird fact every day.
 **Length:** 22 s · Chatterbox 0.8 / 1.12 · hype music · sources in formats/body-myths/script.json
 **Experiment:** question hook, multi-claim myth-or-fact (myth-or-fact has the best verdict median, n=3, 903) on body-science; gray-hair FACT worded as a mouse study.
 **Status:** QUEUED (Windsor publishAt): PUBLIC 9 Dec 2026 20:25 IST (https://youtu.be/GAhM2TEF40I)
+
+## 50 · `50-bruise-colors.mp4` · comic-pop (body-science kind; hook shape: question first; 22 s, 10 lines; match: comic-pop auto-vertical engine, same as top video 15-ears-pop)
+**Title:** Why Does a Bruise Change Colors
+**Description:**
+```
+Why does a bruise change colors? Blood trapped under your skin looks dark red, blue and purple, then cleanup cells break it down into a green pigment (biliverdin) and a yellow one (bilirubin). Leftover iron can leave a brownish stain.
+Most bruises fade within a few weeks.
+Sources: Discover Magazine, "Why do Bruises Turn Yellow, Purple and Green?"; The Scientist, "What Makes Bruises Change Color Over Time?"; The Blood Project (American Society of Hematology), "Bruises".
+What color is your bruise right now? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+#shorts #bruise #humanbody #science #didyouknow #facts
+```
+**Tags:** why does a bruise change colors, bruise colors, bruise healing, biliverdin bilirubin, body facts, human body, science facts, did you know
+**Hook:** Why does a bruise change colors?
+**Length:** 22 s · Chatterbox 0.7 / 1.08 · hype music · sources in formats/bruise-colors/script.json
+**Experiment:** question hook, comic-pop colour-per-fact structure (S color cards) on body-science; color timing kept vague (no bruise-age claim).
+**Status:** BUILT, uploading

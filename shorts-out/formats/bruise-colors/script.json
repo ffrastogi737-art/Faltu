@@ -1,0 +1,103 @@
+{
+ "title": "Why Does a Bruise Change Colors",
+ "lead": 0.3,
+ "outro": 1.0,
+ "gap": 0.3,
+ "music": "hype",
+ "sources": [
+  "Discover Magazine, \"Why do Bruises Turn Yellow, Purple and Green?\" (blood breaks down: heme to green biliverdin to yellow bilirubin, iron stored as brown hemosiderin)",
+  "The Scientist, \"What Makes Bruises Change Color Over Time?\" and The Blood Project (American Society of Hematology), \"Bruises\" (stages of hemoglobin breakdown; color is not a reliable way to date a bruise)"
+ ],
+ "lines": [
+  {
+   "text": "Why does a bruise change colors?",
+   "vis": {
+    "k": "Q",
+    "icon": "skin",
+    "head": "BRUISE COLORS?!"
+   },
+   "emo": 0.85
+  },
+  {
+   "text": "When you get hit, tiny blood vessels under your skin break,",
+   "vis": {
+    "k": "I",
+    "icon": "skin",
+    "head": "VESSELS BREAK",
+    "sub": "UNDER THE SKIN"
+   }
+  },
+  {
+   "text": "and blood leaks out with nowhere to go.",
+   "vis": {
+    "k": "I",
+    "icon": "water",
+    "head": "BLOOD LEAKS",
+    "sub": "TRAPPED UNDER SKIN"
+   }
+  },
+  {
+   "text": "That trapped blood looks dark red, then blue and purple.",
+   "vis": {
+    "k": "S",
+    "big": "PURPLE",
+    "label": "TRAPPED BLOOD",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Then cleanup cells start breaking the blood down.",
+   "vis": {
+    "k": "I",
+    "icon": "person",
+    "head": "CLEANUP CREW",
+    "sub": "BREAKS DOWN BLOOD"
+   }
+  },
+  {
+   "text": "The red part turns into a green pigment,",
+   "vis": {
+    "k": "S",
+    "big": "GREEN",
+    "label": "BILIVERDIN",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "and then into a yellow one!",
+   "vis": {
+    "k": "S",
+    "big": "YELLOW",
+    "label": "BILIRUBIN",
+    "fx": "boom"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Some iron is left behind, and that can leave a brownish stain.",
+   "vis": {
+    "k": "S",
+    "big": "BROWN",
+    "label": "LEFTOVER IRON"
+   }
+  },
+  {
+   "text": "Most bruises fade within a few weeks.",
+   "vis": {
+    "k": "I",
+    "icon": "clock",
+    "head": "A FEW WEEKS",
+    "sub": "THEN IT IS GONE"
+   }
+  },
+  {
+   "text": "So what color is your bruise right now?",
+   "vis": {
+    "k": "Q",
+    "icon": "skin",
+    "head": "WHAT COLOR NOW?"
+   },
+   "emo": 0.85
+  }
+ ]
+}
