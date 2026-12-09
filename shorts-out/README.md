@@ -669,7 +669,7 @@ Subscribe to solo hype for a new weird fact every day.
 **Hook:** Why does a bruise change colors?
 **Length:** 22 s · Chatterbox 0.7 / 1.08 · hype music · sources in formats/bruise-colors/script.json
 **Experiment:** question hook, comic-pop colour-per-fact structure (S color cards) on body-science; color timing kept vague (no bruise-age claim).
-**Status:** QUEUED: PUBLIC 9 Dec 2026 20:55 IST (https://youtu.be/F1tyJH4o1Vc)
+**Status:** PUBLIC 9 Dec 2026 20:55 IST (https://youtu.be/F1tyJH4o1Vc)
 
 ## 51 · `51-smell-house.mp4` · inside-out (body-science kind; hook shape: question first; 32 s, 11 lines; match: inside-out frozen format, new x-ray nose + brain components, different structure from the onion video)
 **Title:** Why Can't You Smell Your Own House
