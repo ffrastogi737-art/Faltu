@@ -1,0 +1,59 @@
+{
+  "title": "Why Can't You Smell Your Own House",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 0.9,
+  "gap": 0.22,
+  "music": "bed",
+  "sources": [
+    "Mental Floss, 'Science explains why you can't smell your own house' and Discover Magazine, 'Nose blindness can prevent you from smelling some odors in your home' (olfactory adaptation; Pamela Dalton, Monell Chemical Senses Center: roughly half the perceived intensity is lost within the first minute, a central filtering effect, receptors are not broken)",
+    "CBS News Minnesota, 'How does nose blindness work?' and HowStuffWorks, 'Why can't I smell my own house?' (smell fades when constant, leaving and returning lets you smell it again; helps you notice new smells)"
+  ],
+  "lines": [
+    {
+      "text": "Why can't you smell your own house?",
+      "caps": "WHY CAN'T YOU *SMELL | YOUR OWN *HOUSE?"
+    },
+    {
+      "text": "Guests walk in and smell it right away. You smell nothing.",
+      "caps": "GUESTS *SMELL IT | YOU SMELL *NOTHING"
+    },
+    {
+      "text": "Smells are picked up by tiny receptors high inside your nose.",
+      "caps": "TINY *RECEPTORS | INSIDE YOUR *NOSE"
+    },
+    {
+      "text": "They send a signal to your brain: smell detected!",
+      "caps": "SIGNAL TO YOUR *BRAIN | SMELL *DETECTED"
+    },
+    {
+      "text": "But if the same smell never goes away, your brain gets bored.",
+      "caps": "SAME SMELL *FOREVER | BRAIN GETS *BORED"
+    },
+    {
+      "text": "Within a minute, that smell already feels about half as strong.",
+      "caps": "WITHIN A *MINUTE | HALF AS *STRONG"
+    },
+    {
+      "text": "Scientists call it olfactory adaptation, or nose blindness.",
+      "caps": "OLFACTORY *ADAPTATION | OR NOSE *BLINDNESS"
+    },
+    {
+      "text": "Your nose is not broken. Your brain is just filtering it out.",
+      "caps": "NOSE IS *NOT BROKEN | BRAIN *FILTERS IT"
+    },
+    {
+      "text": "That frees you to notice something new, like smoke.",
+      "caps": "FREES YOU TO NOTICE | SOMETHING *NEW"
+    },
+    {
+      "text": "Want to smell your home? Step outside, then walk back in.",
+      "caps": "STEP *OUTSIDE | THEN WALK *BACK IN"
+    },
+    {
+      "text": "Your nose is fine. Your brain just stopped reporting it. So, why can't you smell your own house?",
+      "caps": "YOUR NOSE IS *FINE | YOUR BRAIN *STOPPED REPORTING"
+    }
+  ]
+}

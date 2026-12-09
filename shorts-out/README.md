@@ -670,3 +670,20 @@ Subscribe to solo hype for a new weird fact every day.
 **Length:** 22 s · Chatterbox 0.7 / 1.08 · hype music · sources in formats/bruise-colors/script.json
 **Experiment:** question hook, comic-pop colour-per-fact structure (S color cards) on body-science; color timing kept vague (no bruise-age claim).
 **Status:** QUEUED: PUBLIC 9 Dec 2026 20:55 IST (https://youtu.be/F1tyJH4o1Vc)
+
+## 51 · `51-smell-house.mp4` · inside-out (body-science kind; hook shape: question first; 32 s, 11 lines; match: inside-out frozen format, new x-ray nose + brain components, different structure from the onion video)
+**Title:** Why Can't You Smell Your Own House
+**Description:**
+```
+Why can't you smell your own house? Your nose and brain adapt to a smell that never goes away, so within about a minute it feels roughly half as strong. It is called olfactory adaptation, or nose blindness, and your nose is not broken.
+Step outside for a while, then walk back in, and you can smell your home again.
+Sources: Mental Floss, "Science explains why you can't smell your own house"; Discover Magazine, "Nose blindness can prevent you from smelling some odors in your home" (Monell Chemical Senses Center); CBS News Minnesota, "How does nose blindness work?"
+What does your home smell like? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+#shorts #nose #smell #science #didyouknow #facts
+```
+**Tags:** why can't you smell your own house, nose blindness, olfactory adaptation, sense of smell, body facts, human body, science facts, did you know
+**Hook:** Why can't you smell your own house?
+**Length:** 32 s · Chatterbox · bed music · sources in formats/smell-house/script.json
+**Experiment:** question hook, everyday-science topic in the frozen inside-out format; "about half within a minute" attributed to the Monell researcher.
+**Status:** BUILT, uploading
