@@ -686,4 +686,4 @@ Subscribe to solo hype for a new weird fact every day.
 **Hook:** Why can't you smell your own house?
 **Length:** 32 s · Chatterbox · bed music · sources in formats/smell-house/script.json
 **Experiment:** question hook, everyday-science topic in the frozen inside-out format; "about half within a minute" attributed to the Monell researcher.
-**Status:** BUILT, uploading
+**Status:** QUEUED: PUBLIC 9 Dec 2026 21:25 IST (https://youtu.be/-Kf1aq65Op8)
