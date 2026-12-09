@@ -1,0 +1,101 @@
+{
+ "title": "Baby only naps 20 minutes",
+ "voice": "af_heart",
+ "speed": 0.98,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.28,
+ "music": "bed",
+ "sources": [
+  "Lullaby Trust: sleeping position (back for every sleep, day or night; firm flat mattress, clear sleep space)",
+  "UK parenting guides citing NHS framing + patient.info: short newborn cycles (about 40-60 min), 20-45 min naps common, sleepy cues over the clock",
+  "Caveat: nap-length numbers come from secondary parenting sites, not an NHS/AAP page; phrased as \"common\", no promise"
+ ],
+ "lines": [
+  {
+   "text": "Baby only naps twenty minutes?",
+   "vis": {
+    "k": "Q",
+    "icon": "clock",
+    "head": "20-MIN NAPS?",
+    "emo": 0.8
+   }
+  },
+  {
+   "text": "Newborn sleep cycles are short,",
+   "vis": {
+    "k": "I",
+    "icon": "brain",
+    "head": "SHORT CYCLES",
+    "sub": "NEWBORN SLEEP"
+   }
+  },
+  {
+   "text": "so a twenty to forty-five minute nap is common.",
+   "vis": {
+    "k": "S",
+    "big": "20-45 MIN",
+    "label": "A COMMON NEWBORN NAP"
+   }
+  },
+  {
+   "text": "So put the clock away.",
+   "vis": {
+    "k": "I",
+    "icon": "clock",
+    "head": "CLOCK AWAY",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Comment NIGHT for your free guide.",
+   "vis": {
+    "k": "Q",
+    "icon": "hand",
+    "head": "COMMENT NIGHT",
+    "sub": "FREE GUIDE"
+   }
+  },
+  {
+   "text": "Watch your baby instead.",
+   "vis": {
+    "k": "I",
+    "icon": "eye",
+    "head": "WATCH BABY"
+   }
+  },
+  {
+   "text": "Glazed eyes and slower movements mean sleepy.",
+   "vis": {
+    "k": "C",
+    "items": [
+     [
+      "eye",
+      "GLAZED EYES"
+     ],
+     [
+      "hand",
+      "SLOWER MOVES"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Every nap, on their back, on a flat, firm surface.",
+   "vis": {
+    "k": "S",
+    "big": "BACK + FLAT",
+    "label": "EVERY NAP, FIRM SURFACE"
+   }
+  },
+  {
+   "text": "Follow Little Nest Studio for a free guide every week.",
+   "vis": {
+    "k": "I",
+    "icon": "sun",
+    "head": "FOLLOW US",
+    "sub": "@littlenest.studioo"
+   }
+  }
+ ]
+}
