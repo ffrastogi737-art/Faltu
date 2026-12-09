@@ -1,7 +1,7 @@
 # Shorts factory: step by step
 
 > **OWNER ORDER 7 Dec 2026: FOCUS ON SOLO (see LOOP.md): solo 4 + fin 1 a day, morning = 2 solo, afternoon = 2 solo + 1 fin, solo topics body/everyday-science "Why ...?" only, reply to up to 10 solo comments per run.**
-> **30-DAY FREEZE until 5 Jan 2027: read `shorts-out/LOOP.md` first (owner 6 Dec 2026).** Frozen formats, daily targets solo 3 + fin 2, hook rule, one-variable-per-week. Where this file says solo 2 / fin 3, read solo 3 / fin 2; fin uses the `isotype` template only; morning run = 1 solo + 1 fin, afternoon run = 2 solo + 1 fin (slot.py gives the times).
+> **30-DAY FREEZE until 5 Jan 2027: read `shorts-out/LOOP.md` first (owner 6 Dec 2026).** Frozen formats, daily targets solo 4 + fin 1 (owner 7 Dec), hook rule, one-variable-per-week. Where this file says solo 2 / fin 3 or solo 3 / fin 2, read solo 4 / fin 1; fin uses the `isotype` template only; morning run = 1 solo + 1 fin, afternoon run = 2 solo + 1 fin (slot.py gives the times).
 
 > **FIN OVERRIDE (owner, 2 Dec 2026): read this before anything below.** The old Kratos Playz YouTube channel (account `youtube_volt-equal`, Windsor 119632, channel id UCO8lnJFO1TLtHPkn9cCNPng) is now **Rich Habits Daily**, a MONEY / BUSINESS / PERSONAL-FINANCE shorts channel for an ENGLISH audience (USD, English voice and captions). Its channel key in perf.csv, slot.py and pick_style.py is **`fin`** (legacy rows keep `gta`; slot.py treats gta + fin as the same YouTube channel so old bookings still block slots). Wherever this file says Kratos / Kratos Playz / gta / GTA, read **fin / Rich Habits Daily**; **NO GTA or gaming videos, no gta-commentary, no react clips, no Instagram entries for fin** (Instagram @solohype_1 is solo only). Daily targets: **solo 2, fin 3**; morning run = 1 solo + 1 fin, afternoon run = 1 solo + 2 fin. Channel plan, series and formats: `shorts-out/fin-channel/PLAN.md`; README of finished videos: `shorts-out/fin-channel/README.md`.
 > **FIN LOOK (owner 3 Dec 2026):** fin videos are PREMIUM, never cartoon: `pick_style.py` bans comic-pop / comic-panels / myth-or-fact / tall-tale / neon-versus / pixel-quest / stick-story / isotype / stack-split ... for fin; the template is `lux-finance` (`bash .claude/skills/faceless-shorts/scripts/new_video.sh lux-finance <name>`; read its STYLE.md; Chatterbox voice via tools/voice.py, words.py, `capture.mjs check|cues`, `tools/mix.py`, `tools/loudness.py`, `SOFTWARE_GL=1 QS='&res=0.8&aa=0&shadow=1024' FPS=24 node tools/capture.mjs video`). Manifestation format: fin-channel/PLAN.md `manifest` + affirmations.md (no income promises).
@@ -16,16 +16,16 @@
 > daily quota (resets 13:30 IST); a timed retry via send_later at 13:35 IST handles a missed public switch.
 
 ## DAILY PLAN (owner, 22 Nov 2026; replaces saver mode, "ONE video per run", the 08:55 / 16:55 factory and the 11:25 / 19:25 publisher)
-Daily targets (IST day, LOOP.md 6 Dec 2026): **solo hype 3, fin (Rich Habits Daily) 2** (fin: the two frozen formats only, 'the real number' habit + affirmation loop, template `isotype` only, until 5 Jan 2027) = 5 uploads, split around the YouTube quota reset (13:30 IST) so each Pacific day holds
+Daily targets (IST day, LOOP.md 6 Dec 2026): **solo hype 4, fin (Rich Habits Daily) 1** (fin: the two frozen formats only, 'the real number' habit + affirmation loop, template `isotype` only, until 5 Jan 2027) = 5 uploads (the whole quota: no optional API writes before these are done), split around the YouTube quota reset (13:30 IST) so each Pacific day holds
 about 5 uploads (afternoon 3 + next morning 2). Every publish time comes from `slot.py` (see SLOT): never a fixed hour, never hand-picked. A NORMAL new upload calls `slot.py solo|fin` (no flag): the explore/exploit best-time picker, spread over the day.
 `slot.py <ch> --catchup` is for recovery only: a genuinely overdue video (guard) or a WAITING UPLOAD retry.
 Five ticks, each wakes the Jarvis chat, which calls create_session (one run per tick, skip a tick if the same kind of run started in the last
 3 h; guard ticks: last 45 min):
 | IST | run (session title) | does |
 |---|---|---|
-| 08:30 | MORNING FACTORY ("Shorts factory run") | 00 verdicts + post-mortems (no perf refresh), P, then 2 videos one after the other: 1 solo + 1 fin, uploaded PRIVATE |
+| 08:30 | MORNING FACTORY ("Shorts factory run") | 00 verdicts + post-mortems (no perf refresh), P, then 2 solo videos one after the other, uploaded PRIVATE |
 | 09:30 | PUBLISH GUARD ("Shorts publish guard") | PRE-PUBLISH GUARD below |
-| 14:00 | AFTERNOON FACTORY ("Shorts factory run") | first every WAITING UPLOAD (oldest first, `slot.py <ch> --catchup`), P, then 3 videos: 2 solo + 1 fin, uploaded PRIVATE |
+| 14:00 | AFTERNOON FACTORY ("Shorts factory run") | first every WAITING UPLOAD (oldest first, `slot.py <ch> --catchup`), P, then 3 videos: 2 solo + 1 fin, uploaded PRIVATE; Instagram is posted only for solo |
 | 15:30 | PUBLISH GUARD ("Shorts publish guard") | PRE-PUBLISH GUARD below |
 | 21:00 | ANALYTICS ("Shorts analytics run") | one retry of every WAITING UPLOAD (`--catchup`), then the perf refresh + CHANNEL CARE, only when all daily uploads are scheduled |
 A factory run builds ONE video at a time: research, hook, script, template match, build, deliver, upload, write its perf.csv row (and its
@@ -35,7 +35,7 @@ Tokens: one sub-agent at a time, Haiku for upload and queue edits, 2D styles onl
 
 ## RUN ORDER (owner, 19 Nov 2026: check first, then research, then comments, then new videos)
 Every factory run does these in this order. Stop a step if the tokens or the time are tight; never skip CHECK.
-1. CHECK (Haiku, light): today's live count per channel (IST day): Rich Habits Daily (fin) target 3, solo hype target 2, plus the
+1. CHECK (Haiku, light): today's live count per channel (IST day): Rich Habits Daily (fin) target 1, solo hype target 4 (owner 7 Dec), plus the
    weekly long video. Check what is due (step P), what is private with no publishAt (fix it or report it), duplicates,
    and the Instagram reels that are due. Fix what the records say is wrong. Keep tool output small.
 2. RESEARCH + HOOK + SCRIPT (Sonnet, heavy): only after CHECK. Fresh WebSearch for the strongest topic, then the hook and the script (DECIDE 1-2),
@@ -43,7 +43,7 @@ Every factory run does these in this order. Stop a step if the tokens or the tim
 3. COMMENTS (Haiku): read new comments on the last 4 days of videos on both channels; reply to at most 10 on solo and 3 on fin per run (owner 7 Dec 2026).
 4. BUILD + UPLOAD (Sonnet for build and QA, Haiku for upload, Instagram posts and logs).
 - Target shortfall (SAME-DAY QUOTA GUARANTEE, 21 Nov 2026): `slot.py <ch> --catchup` checks today's count (videos public or scheduled
-  for today's IST date, catch-up rows included) against DAILY (solo 2, fin 3). Only with `slot.py <ch> --catchup` (recovery: a genuinely overdue video or a WAITING UPLOAD retry; NEVER for a normal new
+  for today's IST date, catch-up rows included) against DAILY (solo 4, fin 1). Only with `slot.py <ch> --catchup` (recovery: a genuinely overdue video or a WAITING UPLOAD retry; NEVER for a normal new
   upload, owner 22 Nov 2026) and while today is short it returns `mode=catchup`: the earliest
   open IST slot today (>= now + 20 min, rounded to 5 min, 30 min clear of every taken time, before 23:30 IST). Tomorrow's explore/exploit
   bins are used only when today is full, or after 23:30 IST (then the note `catchup: none ...` is printed; the shortfall stays visible).
@@ -207,7 +207,7 @@ and leave it alone. slot.py stays the only source of any new time.
 6. Then step P for anything else due, commit, push, one Hindi line (start with ⚠️ DIKKAT only for a failure, an unverified draft or a conflict).
 
 ## 0. WHICH VIDEOS (factory runs; saver mode and "one video per run" are retired, 22 Nov 2026)
-- The run's list is fixed by DAILY PLAN: MORNING = 1 solo + 1 fin; AFTERNOON = 2 solo + 1 fin (LOOP.md: solo 3, fin 2).
+- The run's list is fixed by DAILY PLAN: MORNING = 2 solo; AFTERNOON = 2 solo + 1 fin (LOOP.md: solo 4, fin 1).
 - Before each video, count today's uploads (public or scheduled for today's IST date) with slot.py's own counter:
   `python3 -c "import sys,datetime as dt;sys.path.insert(0,'shorts-out');import slot;n=dt.datetime.now(dt.timezone.utc).replace(tzinfo=None);[print(c,slot.today_count(c,slot.load_rows(c),n),'/',slot.DAILY[c]) for c in ('solo','fin')]"`
   A channel already at its daily target (a re-run, or an earlier run did its part): skip that video. Both at target: no building, only P and the report.
@@ -264,7 +264,7 @@ The script chooses the template; a template never forces the script.
    open question that the poll card shows, written so its last words flow into the first line (loop-ready). Script target 95-115 words (24-28 s); poll card held >= 2 s.
    Voice -16 LUFS, beat -28 LUFS, SFX about -19 dBFS (mix.py itself is never changed). Top progress bar + 2-frame micro-shake are built into the renderer; fonts are Anton + Montserrat ExtraBold (in the style folder), audio plays to the last frame.
    Reaction mode (`render_commentary.py --react-clip`, STYLE.md, rules in CLAUDE.md) is an extra gta format only when the owner asks for it: perf style `gta-react`, creator credit mandatory, not part of the 50/50.
-5c. **solo only: 50/50 TALL-TALE <-> STANDARD** (owner 21 Nov 2026; gta keeps its own 5b and pick_style.py's gta rules are untouched).
+5c. **solo only (7 Dec 2026: topics = body / everyday-science 'Why ...?' questions only, see LOOP.md OWNER ORDER; the tall-tale track too, e.g. 'Why You Jerk Awake As You Fall Asleep'): 50/50 TALL-TALE <-> STANDARD** (owner 21 Nov 2026; gta keeps its own 5b and pick_style.py's gta rules are untouched).
    The track of the next solo video is the OPPOSITE of the track of the last solo upload in perf.csv (rows with a real video id; planned rows do not count). No history: TALL-TALE.
    `python3 shorts-out/pick_style.py solo match script.json` prints `TRACK (solo 50/50): TALL-TALE|STANDARD`. `--track tall|standard` is a dry run only (prints "simulated").
    - TALL-TALE turn: match keeps only tall-tale. Build from a shot plan (`styles/tall-tale/STYLE.md`: section 8 pipeline). Content (owner 21 Nov 2026, the @aiwithcb formula): a true historical paradox,
@@ -420,7 +420,7 @@ Step P of a later run posts it. No send_later. Backfill: max 1 older video a day
   (YOUTUBE_UPDATE_VIDEO title, only after the day's uploads are done: it costs quota); log old -> new title and the
   result in experiments.txt. A good title cannot save a topic nobody wants: if it still loses, drop the topic kind.
 - Timing: read the bins in `slot.py <ch>` (the bin counts are in its output). Promotions are automatic; nothing to swap by hand.
-- Votes: public GTA videos from the last 4 days: count A/B in YouTube (YOUTUBE_LIST_COMMENT_THREADS2, account
+- DEAD since 2 Dec (GTA stopped, never post a vote / 'You decide Part 2' comment): Votes: public GTA videos from the last 4 days: count A/B in YouTube (YOUTUBE_LIST_COMMENT_THREADS2, account
   youtube_volt-equal) and Instagram comments; write counts into the gta6 README entry. If the channel has not commented
   on a video yet, post ONE comment (YOUTUBE_POST_COMMENT channelId UCO8lnJFO1TLtHPkn9cCNPng): "You decide Part 2 👇\nA =
   <A>\nB = <B>\nReply with just A or B, the winner gets the next video! 🔥".

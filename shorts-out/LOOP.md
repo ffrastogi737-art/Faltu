@@ -22,7 +22,7 @@ No new channel, no niche change, no new style for fin or solo. Allowed: new topi
   The old lux-finance affirmations (171, 46, 34, 40 views) are the proof that look is not the only problem: hooks and topics must carry it too.
 
 ## c. Volume
-solo 3 a day, fin 2 a day (`slot.py` DAILY = {'solo': 3, 'fin': 2}, the only source of times). Solo has the audience; fin gets fewer, frozen-format videos.
+solo 4 a day, fin 1 a day (`slot.py` DAILY = {'solo': 4, 'fin': 1}, owner 7 Dec; the only source of times). Solo has the audience; fin gets fewer, frozen-format videos.
 
 ## d. Measure every video at 48 h
 `python3 shorts-out/loop_ratio.py` (ratio = views / channel median; solo 429, fin 46, recompute weekly from perf.csv; rows without public_ist are skipped; add `24` as 2nd arg for a provisional 24 h view).
