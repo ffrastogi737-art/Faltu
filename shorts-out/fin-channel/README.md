@@ -250,4 +250,4 @@ For education only. Not financial advice.
 **Tags:** lunch money, how much do I spend on lunch, save money, personal finance, money habits, compound interest, saving money tips, the real number, rich habits daily
 **Hook:** A twelve dollar lunch out, three days a week. What does it cost in ten years?
 **Experiment:** same frozen format as 01 / 14 / 15, new topic (eating out).
-**Status:** SCHEDULED 2026-12-09 20:15 IST (https://youtu.be/Q0Wkg4sHc6M), publishAt 14:45Z read back; playlist Money Habits added
+**Status:** PUBLIC 2026-12-09 20:15 IST (https://youtu.be/Q0Wkg4sHc6M), publishAt 14:45Z read back; playlist Money Habits added
