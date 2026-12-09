@@ -232,3 +232,22 @@ For education only. Not financial advice.
 **Hook:** A fifteen dollar subscription you forgot about. What does it cost in ten years?
 **Experiment:** same frozen format as 01-five-dollars / 14-coffee-number, new topic (subscriptions).
 **Status:** SCHEDULED 2026-12-07 16:00 IST (https://www.youtube.com/watch?v=e9e628zExhw), publishAt 10:30Z read back; playlist add pending (care run)
+
+## 16 · `16-lunch-number.mp4` · isotype · "the real number" (kind fin-compound; frozen format i; 30.4 s; hook = concrete number + question; match: isotype only, Top-3: isotype 1; the EXPLORE RUN line from pick_style is ignored because of the 30-day freeze, LOOP.md)
+**Title:** A $12 Lunch Out, 3 Days a Week: The Real 10-Year Number
+**Description:**
+```
+A $12 lunch out, three days a week: what is the real 10-year number? $12 x 3 x 52 weeks = $1,872 a year, or $18,720 in ten years.
+If that same money (about $156 a month) were invested at an assumed 7 % a year, it could grow to about $27,000. An illustration, not a promise.
+The maths: $156 x 120 months = $18,720 at 0 %; about $27,000 at 7 % a year, compounded monthly. Returns are never guaranteed and markets can fall. The $12 price is an example.
+Series: Money Habits
+Sources: SEC Investor.gov Compound Interest Calculator; Investopedia: Compound Interest.
+How many lunches out do you buy a week? Comment below.
+Subscribe to Rich Habits Daily for one money habit every day.
+For education only. Not financial advice.
+#shorts #savemoney #moneyhabits #personalfinance #compoundinterest
+```
+**Tags:** lunch money, how much do I spend on lunch, save money, personal finance, money habits, compound interest, saving money tips, the real number, rich habits daily
+**Hook:** A twelve dollar lunch out, three days a week. What does it cost in ten years?
+**Experiment:** same frozen format as 01 / 14 / 15, new topic (eating out).
+**Status:** BUILT, uploading
