@@ -186,7 +186,7 @@ Load Composio tools with ToolSearch "+composio", start with COMPOSIO_SEARCH_TOOL
    Publish with COMPOSIO_MULTI_EXECUTE_TOOL INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH {"ig_user_id": "me", "creation_id",
    "max_wait_seconds": 50} (account instagram_osiery-fun); on timeout / 408 call publish again with the SAME creation_id
    (a new container only if the first reached ERROR). Permalink via INSTAGRAM_GET_IG_MEDIA. Status -> `DONE <permalink>`
-   or `FAILED <reason>`. ALWAYS account `instagram_osiery-fun` (the default Instagram is the jewellery shop: never post there).
+   or `FAILED <reason>`. ALWAYS account `instagram_osiery-fun` (the Composio default Instagram is NOT ours for solo: it is now @littlenest.studioo; always pass the account explicitly).
 3. Commit and push. The **publisher** run stops here and replies in one Hindi line.
 
 ## PRE-PUBLISH GUARD (22 Nov 2026; the 09:30 and 15:30 IST "Shorts publish guard" runs; replaces the old publisher)

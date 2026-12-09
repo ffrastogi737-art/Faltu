@@ -39,3 +39,7 @@ Every piece of content across ALL channels/accounts ends with a follow CTA:
 - **LittleNest reels**: last 2-3 seconds text overlay + TTS: "Follow @littlenest.studioo for a free guide every week"
 - **solo hype / fin posts & reels** (after 5 Jan 2027 freeze ends): last overlay/slide says "Follow @solohype_1 / @richhabitsdaily for more" — same pattern
 - Hook formula: benefit-first ("free guides every week") + FOMO ("don't miss it") — no "please follow", always value-first
+
+## RULES added 9 Dec 2026 (audit)
+- Post at most ONE LittleNest carousel a day (5 in 15 minutes on 7 Dec looked like spam). Account: instagram_elapse-ramous only.
+- The "Comment NIGHT -> free guide" promise has NO automation yet (Superprofile is not connected to @littlenest.studioo; free-guide.pdf is not hosted). Do not post more until the owner connects it or a hand-reply step exists.
