@@ -41,6 +41,6 @@
 2026-12-07T09:05:00Z  zN-1eW22lng  Why You Get Dizzy When You Spin  DONE (public, API response 7 Dec 09:06Z, Composio)
 2026-12-07T10:30:00Z  6du5JDvLTZI  Why Does a Song Get Stuck in Your Head  DONE (public, API response 7 Dec 10:31Z, Composio)
 2026-12-09T14:25:00Z  -ro6FswXu2I  Why Do Onions Make You Cry  DONE (public, API response 9 Dec 14:25Z, Composio)
-2026-12-09T14:55:00Z  GAhM2TEF40I  4 Body Claims: Which One Is True?  PENDING
+2026-12-09T14:55:00Z  GAhM2TEF40I  4 Body Claims: Which One Is True?  DONE (public read-back 9 Dec 14:57Z, Composio, Windsor publishAt)
 2026-12-09T15:25:00Z  F1tyJH4o1Vc  Why Does a Bruise Change Colors  PENDING
 2026-12-09T15:55:00Z  -Kf1aq65Op8  Why Can't You Smell Your Own House  PENDING

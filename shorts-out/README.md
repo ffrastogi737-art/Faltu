@@ -652,7 +652,7 @@ Subscribe to solo hype for a new weird fact every day.
 **Hook:** Four body claims. Which one is actually true?
 **Length:** 22 s · Chatterbox 0.8 / 1.12 · hype music · sources in formats/body-myths/script.json
 **Experiment:** question hook, multi-claim myth-or-fact (myth-or-fact has the best verdict median, n=3, 903) on body-science; gray-hair FACT worded as a mouse study.
-**Status:** QUEUED (Windsor publishAt): PUBLIC 9 Dec 2026 20:25 IST (https://youtu.be/GAhM2TEF40I)
+**Status:** PUBLIC 9 Dec 2026 20:25 IST (https://youtu.be/GAhM2TEF40I)
 
 ## 50 · `50-bruise-colors.mp4` · comic-pop (body-science kind; hook shape: question first; 22 s, 10 lines; match: comic-pop auto-vertical engine, same as top video 15-ears-pop)
 **Title:** Why Does a Bruise Change Colors
