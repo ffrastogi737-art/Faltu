@@ -635,7 +635,7 @@ Subscribe to solo hype for a new weird fact every day.
 **Hook:** Why do onions make you cry?
 **Length:** 29 s · Chatterbox · bed music · sources in formats/onion-cry/script.json
 **Experiment:** question hook (LOOP rule e), everyday-science topic in the frozen inside-out format.
-**Status:** QUEUED: PUBLIC 9 Dec 2026 19:55 IST (https://youtu.be/-ro6FswXu2I)
+**Status:** PUBLIC 9 Dec 2026 19:55 IST (https://youtu.be/-ro6FswXu2I)
 
 ## 49 · `49-body-myths.mp4` · myth-or-fact (body-science kind; hook shape: question first; 22 s, 6 lines; match: myth-or-fact 8, WIN-verdict format, different structure from the onion video)
 **Title:** 4 Body Claims: Which One Is True?
