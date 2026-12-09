@@ -669,4 +669,4 @@ Subscribe to solo hype for a new weird fact every day.
 **Hook:** Why does a bruise change colors?
 **Length:** 22 s · Chatterbox 0.7 / 1.08 · hype music · sources in formats/bruise-colors/script.json
 **Experiment:** question hook, comic-pop colour-per-fact structure (S color cards) on body-science; color timing kept vague (no bruise-age claim).
-**Status:** BUILT, uploading
+**Status:** QUEUED: PUBLIC 9 Dec 2026 20:55 IST (https://youtu.be/F1tyJH4o1Vc)
