@@ -22,6 +22,19 @@ FIN median 46: only 5 videos are 48 h old (WIN 2, LOSE 0); provisional at 24 h: 
 2026-12-06 | FIN POSTMORTEM 03-same-paycheck | 52 views = 1.13x (not a LOSE) | cause: title (vague 'Money Habits: Same Paycheck, Two Paths') | change: put the real dollar result in the title
 2026-12-06 | FIN POSTMORTEM 02-blakely-spanx | 86 views = 1.87x (not a LOSE) | cause: hook (hook field is '000' = never stored; paper-atlas is banned) | change: store the real hook text in perf.csv
 ## RET (retention: avgViewSec / views / subs)
+2026-12-10 | RET | 13St_mM6rCE | 43s (80%) | 511 | 0 subs
+2026-12-10 | RET | HMqcuuMdCGs | 24s (48%) | 1151 | 1 sub
+2026-12-10 | RET | zN-1eW22lng | 24s (68%) | 1118 | 0 subs
+2026-12-10 | RET | 6du5JDvLTZI | 18s (69%) | 1106 | 1 sub
+2026-12-10 | RET | 9CWlIvQo05s | 29s (61%) | 1045 | 0 subs
+2026-12-10 | RET | y4jFm0oaaTM | 17s (73%) | 1023 | 1 sub
+2026-12-10 | RET | fsupJfMb47I | 15s (60%) | 273 | 0 subs
+2026-12-10 | RET | fin l7sCclkPWrc | 37s (110%) | 993 | 0 subs; fin pIhVZURr_kQ 40s (186% loop) 140 views 1 sub
+2026-12-10 | RET note | solo body-science videos hold 17-29 s and 48-73%, 1000+ views each but only 3 subs per ~6,000 views (0.5 per 1,000): views are not the problem, the subscribe reason is. Next: end card line 'Part 2 tomorrow' / series name on the last 2 s of each body video (ONE change, hook shape stays).
+2026-12-10 | SOLO POSTMORTEM 43-venus-day | 273 views = 0.45x | cause: topic (astronomy, outside the body-science family; same slot band as winners) | change: none, body-science only this week
+2026-12-10 | FIN POSTMORTEM 15-sub-number | 23 views = 0.47x | cause: hook (statement-style 'A fifteen dollar subscription you forgot about' repeats the 06-subscription-trap topic that lost) | change: do not repeat a losing topic with a new look; pick a new real-number habit
+2026-12-10 | solo 21:00 analytics: 55-blink (YIxb0sq0WAE) public 15:40Z (10 min after slot, Composio switch worked); 54-butterflies (4ooRhTTmLyc) overdue since 11:30Z, NOT flipped (guard rule), rescheduled by slot.py --catchup to 11 Dec 18:00 IST (12:30Z), perf slot_mode catchup, IG entry moved to 12:45Z. Solo IG blink reel posted https://www.instagram.com/reel/Dgxf5eQCaIJ/
+2026-12-10 | comments: replied to 2 genuine solo viewers (fever joke, earworm snippet); fin: all genuine comments already answered. No topic requests this run.
 (first rows come from the next 21:00 analytics run)
 2026-12-07 | WAITING UPLOAD: 46-dizzy-spin (solo), 14-coffee-number (fin): Composio + Windsor YouTube quota exhausted 08:40 IST; HMqcuuMdCGs (44-phosphenes) PENDING since 06 Dec 12:00 IST, live state unreadable; afternoon run: check it first.
 2026-12-10 | solo 52-spicy-burn: 12:00 IST public switch hit quotaExceeded (Composio exhausted; Windsor write was denied by auto mode). Stays private; retry timer 08:05Z after the 08:00Z reset.

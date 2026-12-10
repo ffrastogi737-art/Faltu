@@ -1,7 +1,7 @@
-2026-12-07 | 01-cluster-feeding | 17894800314653030 | carousel | 14 | 
-2026-12-07 | 02-pump-supply | 18204850948340677 | carousel | 14 | 
-2026-12-07 | 03-reflux-mattress | 18359947036267596 | carousel | 14 | 
-2026-12-07 | 04-contact-naps | 18128563120913111 | carousel | 14 | 
-2026-12-07 | 05-day-night | 18435754690150704 | carousel | 14 | 
+2026-12-07 | 01-cluster-feeding | 17894800314653030 | carousel | 14 | 0
+2026-12-07 | 02-pump-supply | 18204850948340677 | carousel | 14 | 0
+2026-12-07 | 03-reflux-mattress | 18359947036267596 | carousel | 14 | 0
+2026-12-07 | 04-contact-naps | 18128563120913111 | carousel | 14 | 0
+2026-12-07 | 05-day-night | 18435754690150704 | carousel | 14 | 0
 2026-12-09 | 06-bottle-refusal | 18190205347426501 | carousel | 22 | 
 2026-12-10 | reel-01-naps | 18059232146592511 | reel | 17 |

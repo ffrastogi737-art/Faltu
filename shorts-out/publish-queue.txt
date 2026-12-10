@@ -47,5 +47,5 @@
 2026-12-10T06:30:00Z  dZb-AXjh5lw  Why Does Spicy Food Burn  FAILED (YouTube shows it as "Deleted video" in the uploads playlist, 10 Dec 08:20Z; re-uploaded as a new id)
 2026-12-10T12:30:00Z  2to9iabPIxA  Why Do You Shiver With a Fever  DONE (public read-back 10 Dec 12:31Z, Composio)
 2026-12-10T10:30:00Z  jmmAuqkCDrc  Why Does Spicy Food Burn  DONE (public read-back 10 Dec 10:31Z, Composio)
-2026-12-10T11:30:00Z  4ooRhTTmLyc  Why Do You Get Butterflies in Your Stomach  PENDING
-2026-12-10T15:30:00Z  YIxb0sq0WAE  Why Do You Blink So Often  PENDING
+2026-12-11T12:30:00Z  4ooRhTTmLyc  Why Do You Get Butterflies in Your Stomach  PENDING (rescheduled from 10 Dec 11:30Z: overdue, slot.py --catchup)
+2026-12-10T15:30:00Z  YIxb0sq0WAE  Why Do You Blink So Often  DONE (public, API response 10 Dec 15:40Z, Composio)

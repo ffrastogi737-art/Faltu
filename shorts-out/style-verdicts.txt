@@ -42,3 +42,7 @@ inside-out@solo OK 2026-12-10 auto: n=10 median 124 vs channel median 308
 marker-board@solo WIN 2026-12-10 auto: n=2 median 520 vs channel median 308
 isotype@fin LOSE 2026-12-10 auto: n=4 median 0 vs channel median 37
 isotype@fin OK 2026-12-10 manual: auto-LOSE judged premature, the 3 videos of 7-9 Dec have 0 views only because no perf refresh has run since upload (21:00 run refreshes); re-judge after the next refresh
+chalk-talk@solo OK 2026-12-10 auto: n=4 median 722 vs channel median 604
+inside-out@solo WIN 2026-12-10 auto: n=12 median 1123 vs channel median 604
+marker-board@solo OK 2026-12-10 auto: n=2 median 640 vs channel median 604
+myth-or-fact@solo OK 2026-12-10 auto: n=5 median 854 vs channel median 604
