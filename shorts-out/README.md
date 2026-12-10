@@ -721,7 +721,7 @@ General information, not medical advice.
 **Hook:** Why do you shiver when you have a fever?
 **Length:** 31 s · Chatterbox 0.7 / 1.08 · bed music · sources in formats/fever/script.json
 **Experiment:** question hook, new body system (brain thermostat) in the frozen inside-out format; evening explore slot.
-**Status:** QUEUED: goes public 10 Dec 2026 18:00 IST (https://youtu.be/2to9iabPIxA)
+**Status:** PUBLIC 10 Dec 2026 18:00 IST (https://youtu.be/2to9iabPIxA)
 
 ## 54 · `54-butterflies.mp4` · comic-pop (auto-vertical; body-science kind; hook shape: question first; 31 s, 11 lines; match #2 after the TALL-TALE turn was blocked: myth-or-fact 7 | comic-pop 6 | inside-out 4 (used twice in a row))
 **Title:** Why Do You Get Butterflies in Your Stomach
