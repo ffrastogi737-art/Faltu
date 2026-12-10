@@ -251,3 +251,22 @@ For education only. Not financial advice.
 **Hook:** A twelve dollar lunch out, three days a week. What does it cost in ten years?
 **Experiment:** same frozen format as 01 / 14 / 15, new topic (eating out).
 **Status:** PUBLIC 2026-12-09 20:15 IST (https://youtu.be/Q0Wkg4sHc6M), publishAt 14:45Z read back; playlist Money Habits added
+
+## 17 · `17-gym-number.mp4` · isotype · "the real number" (kind fin-compound; frozen format i; 27.5 s; hook = concrete number + question; match: isotype only, Top-3: isotype 0)
+**Title:** A $30 Gym You Never Use: The Real 10-Year Number
+**Description:**
+```
+A $30 gym membership you never use: what is the real 10-year number? $30 x 12 months = $360 a year, or $3,600 in ten years.
+If that same $30 a month were invested at an assumed 7 % a year, it could grow to about $5,200. An illustration, not a promise.
+The maths: $30 x 120 months = $3,600 at 0 %; about $5,190 at 7 % a year, compounded monthly. Returns are never guaranteed and markets can fall. The $30 price is an example.
+Series: Money Habits
+Sources: SEC Investor.gov Compound Interest Calculator; Investopedia: Compound Interest.
+Is there a membership you forgot you pay for? Comment below.
+Subscribe to Rich Habits Daily for one money habit every day.
+For education only. Not financial advice.
+#shorts #savemoney #moneyhabits #personalfinance #compoundinterest
+```
+**Tags:** gym membership cost, unused subscriptions, how much does a gym cost in 10 years, save money, personal finance, money habits, compound interest, the real number, rich habits daily
+**Hook:** A thirty dollar gym membership you never use. What does it cost in ten years?
+**Experiment:** same frozen format as 01 / 14 / 15 / 16, new topic (unused membership), hook shape "you never use".
+**Status:** BUILT, uploading (publishAt 10 Dec 2026 16:00 IST)
