@@ -704,3 +704,21 @@ Subscribe to solo hype for a new weird fact every day.
 **Length:** 33 s · Chatterbox 0.7 / 1.08 · bed music · sources in formats/spicy/script.json
 **Experiment:** question hook, new body-system topic (nerve sensors, not nose/eyes/ears) in the frozen inside-out format; milk-remedy claim left out on purpose (evidence mixed).
 **Status:** QUEUED: goes public 10 Dec 2026 12:00 IST (https://youtu.be/dZb-AXjh5lw)
+
+## 53 · `53-fever-chills.mp4` · inside-out (body-science kind; hook shape: question first; 31 s, 11 lines; match: inside-out frozen format, new dial / germ / vessel components)
+**Title:** Why Do You Shiver With a Fever
+**Description:**
+```
+Why do you shiver when you have a fever? A tiny area of your brain works like a thermostat, normally set to about 37 °C. When germs show up, chemical signals turn the setting up, so your normal temperature suddenly feels too low.
+Your muscles shiver to make heat and the blood vessels in your skin tighten to keep it in, so you feel cold while you heat up. The chills stop once you reach the new target.
+Sources: StatPearls (NCBI NBK507838), "Physiology, Fever"; PMC6047205, fever and hypothalamic thermoregulation review; Gavi VaccinesWork, "Why we get chills when we're burning up with fever"
+Have you ever had the fever chills? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #fever #bodyfacts #science #didyouknow #facts
+```
+**Tags:** why do you shiver with a fever, fever chills, body temperature, hypothalamus, thermostat, body facts, science facts, did you know
+**Hook:** Why do you shiver when you have a fever?
+**Length:** 31 s · Chatterbox 0.7 / 1.08 · bed music · sources in formats/fever/script.json
+**Experiment:** question hook, new body system (brain thermostat) in the frozen inside-out format; evening explore slot.
+**Status:** BUILT, uploading

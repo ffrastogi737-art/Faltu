@@ -1,0 +1,27 @@
+{
+  "title": "Why Do You Shiver With a Fever",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 0.9,
+  "gap": 0.22,
+  "music": "bed",
+  "sources": [
+    "StatPearls (NCBI NBK507838), Physiology of fever: pyrogens / prostaglandin E2 raise the hypothalamic set point; the body shivers and constricts skin vessels until it reaches the new set point, and chills stop",
+    "PMC6047205, review of fever and hypothalamic thermoregulation (same mechanism; vasoconstriction and shivering raise body temperature)",
+    "Gavi VaccinesWork, 'Why we get chills when we are burning up with fever' (you feel cold because your temperature is below the new target; normal core temperature is about 37 C)"
+  ],
+  "lines": [
+    { "text": "Why do you shiver when you have a fever?", "caps": "WHY DO YOU *SHIVER | WITH A *FEVER?" },
+    { "text": "It feels backwards. You are hot, but you feel freezing.", "caps": "YOU'RE *HOT | BUT *FREEZING" },
+    { "text": "Deep in your brain, a tiny area works like a thermostat.", "caps": "A BRAIN *THERMOSTAT" },
+    { "text": "Normally, it is set to about thirty seven degrees Celsius.", "caps": "SET TO *37 | DEGREES *CELSIUS" },
+    { "text": "When germs show up, chemical signals tell it to turn the setting up.", "caps": "GERMS *SHOW UP | TURN IT *UP" },
+    { "text": "Now your normal body temperature is too low for your brain.", "caps": "NORMAL IS *TOO LOW" },
+    { "text": "So your body races to catch up. Your muscles shiver to make heat.", "caps": "MUSCLES *SHIVER | TO MAKE *HEAT" },
+    { "text": "And blood vessels in your skin squeeze shut to keep that heat inside.", "caps": "SKIN VESSELS *SQUEEZE | HEAT STAYS *IN" },
+    { "text": "Your skin gets less warm blood, so you feel cold, even while you heat up.", "caps": "LESS *WARM BLOOD | SO YOU FEEL *COLD" },
+    { "text": "Once you reach the new target, the chills stop.", "caps": "NEW *TARGET | CHILLS *STOP" },
+    { "text": "Your body is not failing. It is following new orders. So, why do you shiver with a fever?", "caps": "FOLLOWING *NEW ORDERS | WHY *SHIVER?" }
+  ]
+}
