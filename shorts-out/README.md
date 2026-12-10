@@ -739,4 +739,4 @@ General information, not medical advice.
 **Hook:** Why do you get butterflies in your stomach when you are nervous?
 **Length:** 31 s · Chatterbox 0.7 / 1.08 · hype music · sources in formats/butterflies/script.json
 **Experiment:** question hook, new body system (gut-brain) in comic-pop (WIN verdict n=6) instead of a third inside-out in a row; evening slot.
-**Status:** BUILT, uploading (goes public 10 Dec 2026 17:00 IST)
+**Status:** QUEUED: goes public 10 Dec 2026 17:00 IST (https://youtu.be/4ooRhTTmLyc)
