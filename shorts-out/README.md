@@ -740,3 +740,21 @@ General information, not medical advice.
 **Length:** 31 s · Chatterbox 0.7 / 1.08 · hype music · sources in formats/butterflies/script.json
 **Experiment:** question hook, new body system (gut-brain) in comic-pop (WIN verdict n=6) instead of a third inside-out in a row; evening slot.
 **Status:** QUEUED: goes public 10 Dec 2026 17:00 IST (https://youtu.be/4ooRhTTmLyc)
+
+## 55 · `55-blink.mp4` · myth-or-fact (body-science kind; hook shape: number question first; 25 s, 8 lines; match #1 myth-or-fact, SAMENESS RISK noted: new colours, eye icon, MYTH then FACT stamps)
+**Title:** Why Do You Blink So Often
+**Description:**
+```
+Why do you blink fifteen to twenty times every minute? Your eyes need only about three blinks a minute to stay wet, so the rest may do something else.
+Studies found people blink at tiny breaks in what they watch, and brain scans showed a blink briefly shifts attention networks. Scientists suggest it may be a tiny mental reset (still being studied).
+Sources: Nakano et al., PNAS 2013 (PubMed 23267078); Frontiers in Human Neuroscience 2017 (doi 10.3389/fnhum.2017.00489); Medical News Today on the Nakano study
+How many times did you blink during this video? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #blinking #brain #bodyfacts #science #didyouknow #facts
+```
+**Tags:** why do we blink, how often do you blink, blinking brain, blink reset, eye facts, body facts, science facts, did you know
+**Hook:** Why do you blink fifteen to twenty times every minute?
+**Length:** 25 s · Chatterbox 0.8 / 1.12 · hype music · sources in formats/blink/script.json
+**Experiment:** number+question hook, new topic (eyes/attention) in myth-or-fact (WIN verdict); 21:00 night slot.
+**Status:** BUILT, uploading (goes public 10 Dec 2026 21:00 IST)

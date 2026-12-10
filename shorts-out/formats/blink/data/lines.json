@@ -1,0 +1,53 @@
+{
+ "duration": 25.274,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why do you blink fifteen to twenty times every minute?",
+   "start": 0.3,
+   "end": 2.6
+  },
+  {
+   "i": 1,
+   "text": "You blink to keep your eyes wet. Myth! Eyes need only about three blinks a minute for that.",
+   "start": 2.85,
+   "end": 6.27
+  },
+  {
+   "i": 2,
+   "text": "So what are the other blinks for?",
+   "start": 6.52,
+   "end": 8.002
+  },
+  {
+   "i": 3,
+   "text": "Scientists noticed that people blink at tiny breaks in what they are watching, like when a scene changes.",
+   "start": 8.252,
+   "end": 11.694
+  },
+  {
+   "i": 4,
+   "text": "In brain scans, a blink briefly switched your attention off, and a resting network of the brain on.",
+   "start": 11.944,
+   "end": 15.106
+  },
+  {
+   "i": 5,
+   "text": "When researchers blacked out the screen instead, that brain effect did not show up. Fact!",
+   "start": 15.356,
+   "end": 18.871
+  },
+  {
+   "i": 6,
+   "text": "So a blink may be a tiny mental reset, not just window wipers for your eyes.",
+   "start": 19.121,
+   "end": 22.293
+  },
+  {
+   "i": 7,
+   "text": "How many times did you blink during this video?",
+   "start": 22.543,
+   "end": 24.274
+  }
+ ]
+}
