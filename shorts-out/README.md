@@ -703,7 +703,7 @@ Subscribe to solo hype for a new weird fact every day.
 **Hook:** Why does spicy food feel like it is burning your mouth?
 **Length:** 33 s · Chatterbox 0.7 / 1.08 · bed music · sources in formats/spicy/script.json
 **Experiment:** question hook, new body-system topic (nerve sensors, not nose/eyes/ears) in the frozen inside-out format; milk-remedy claim left out on purpose (evidence mixed).
-**Status:** QUEUED (re-upload; first upload dZb-AXjh5lw was removed by YouTube): goes public 10 Dec 2026 16:00 IST (https://youtu.be/jmmAuqkCDrc)
+**Status:** PUBLIC 10 Dec 2026 16:00 IST (re-upload; first upload dZb-AXjh5lw was removed by YouTube) (https://youtu.be/jmmAuqkCDrc)
 
 ## 53 · `53-fever-chills.mp4` · inside-out (body-science kind; hook shape: question first; 31 s, 11 lines; match: inside-out frozen format, new dial / germ / vessel components)
 **Title:** Why Do You Shiver With a Fever
