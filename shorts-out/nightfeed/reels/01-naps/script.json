@@ -8,8 +8,8 @@
  "music": "bed",
  "sources": [
   "Lullaby Trust: sleeping position (back for every sleep, day or night; firm flat mattress, clear sleep space)",
-  "UK parenting guides citing NHS framing + patient.info: short newborn cycles (about 40-60 min), 20-45 min naps common, sleepy cues over the clock",
-  "Caveat: nap-length numbers come from secondary parenting sites, not an NHS/AAP page; phrased as \"common\", no promise"
+  "raisingchildren.net.au: newborn sleep cycles are short, short naps are common",
+  "BC Children's Hospital (Healthy Families BC): newborn sleep patterns, short cycles and short naps are normal"
  ],
  "lines": [
   {
@@ -31,11 +31,11 @@
    }
   },
   {
-   "text": "so a twenty to forty-five minute nap is common.",
+   "text": "so a short nap is very common.",
    "vis": {
     "k": "S",
-    "big": "20-45 MIN",
-    "label": "A COMMON NEWBORN NAP"
+    "big": "SHORT NAPS",
+    "label": "COMMON FOR NEWBORNS"
    }
   },
   {
