@@ -757,4 +757,4 @@ General information, not medical advice.
 **Hook:** Why do you blink fifteen to twenty times every minute?
 **Length:** 25 s · Chatterbox 0.8 / 1.12 · hype music · sources in formats/blink/script.json
 **Experiment:** number+question hook, new topic (eyes/attention) in myth-or-fact (WIN verdict); 21:00 night slot.
-**Status:** BUILT, uploading (goes public 10 Dec 2026 21:00 IST)
+**Status:** QUEUED: goes public 10 Dec 2026 21:00 IST (https://youtu.be/YIxb0sq0WAE)
