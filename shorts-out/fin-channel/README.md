@@ -269,4 +269,4 @@ For education only. Not financial advice.
 **Tags:** gym membership cost, unused subscriptions, how much does a gym cost in 10 years, save money, personal finance, money habits, compound interest, the real number, rich habits daily
 **Hook:** A thirty dollar gym membership you never use. What does it cost in ten years?
 **Experiment:** same frozen format as 01 / 14 / 15 / 16, new topic (unused membership), hook shape "you never use".
-**Status:** BUILT, uploading (publishAt 10 Dec 2026 16:00 IST)
+**Status:** SCHEDULED 10 Dec 2026 16:00 IST (https://youtu.be/06i1E8fuL44), publishAt 10:30Z read back; playlist Money Habits added
