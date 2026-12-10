@@ -703,4 +703,4 @@ Subscribe to solo hype for a new weird fact every day.
 **Hook:** Why does spicy food feel like it is burning your mouth?
 **Length:** 33 s · Chatterbox 0.7 / 1.08 · bed music · sources in formats/spicy/script.json
 **Experiment:** question hook, new body-system topic (nerve sensors, not nose/eyes/ears) in the frozen inside-out format; milk-remedy claim left out on purpose (evidence mixed).
-**Status:** BUILT, uploading
+**Status:** QUEUED: goes public 10 Dec 2026 12:00 IST (https://youtu.be/dZb-AXjh5lw)
