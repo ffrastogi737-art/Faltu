@@ -721,4 +721,4 @@ General information, not medical advice.
 **Hook:** Why do you shiver when you have a fever?
 **Length:** 31 s · Chatterbox 0.7 / 1.08 · bed music · sources in formats/fever/script.json
 **Experiment:** question hook, new body system (brain thermostat) in the frozen inside-out format; evening explore slot.
-**Status:** BUILT, uploading
+**Status:** QUEUED: goes public 10 Dec 2026 18:00 IST (https://youtu.be/2to9iabPIxA)
