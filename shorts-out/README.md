@@ -687,3 +687,20 @@ Subscribe to solo hype for a new weird fact every day.
 **Length:** 32 s · Chatterbox · bed music · sources in formats/smell-house/script.json
 **Experiment:** question hook, everyday-science topic in the frozen inside-out format; "about half within a minute" attributed to the Monell researcher.
 **Status:** PUBLIC 9 Dec 2026 21:25 IST (https://youtu.be/-Kf1aq65Op8)
+
+## 52 · `52-spicy-burn.mp4` · inside-out (body-science kind; hook shape: question first; 33 s, 11 lines; match: inside-out frozen format, new pepper / sensor-lock components)
+**Title:** Why Does Spicy Food Burn
+**Description:**
+```
+Why does spicy food feel like it is burning your mouth? There is no heat at all. Capsaicin in hot peppers fits the heat sensor (TRPV1) on your nerves, which normally fires above about 43 °C, so your brain reads "burning" even though nothing is hot.
+Water barely helps because capsaicin does not mix with water, and eating spicy food often makes the sensors less sensitive.
+Sources: Caterina et al., Nature 1997 (PubMed 9349813), "The capsaicin receptor: a heat-activated ion channel in the pain pathway"; PMC4738735 TRPV1 review; Britannica, "The science behind spicy foods"; The Conversation, "Why some like it hot: the science of spiciness"
+What is the spiciest thing you have eaten? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+#shorts #spicyfood #capsaicin #science #didyouknow #facts
+```
+**Tags:** why does spicy food burn, capsaicin, spicy food science, TRPV1, chili pepper, body facts, science facts, did you know
+**Hook:** Why does spicy food feel like it is burning your mouth?
+**Length:** 33 s · Chatterbox 0.7 / 1.08 · bed music · sources in formats/spicy/script.json
+**Experiment:** question hook, new body-system topic (nerve sensors, not nose/eyes/ears) in the frozen inside-out format; milk-remedy claim left out on purpose (evidence mixed).
+**Status:** BUILT, uploading

@@ -1,0 +1,71 @@
+{
+ "duration": 33.335,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why does spicy food feel like it is burning your mouth?",
+   "start": 0.3,
+   "end": 2.228
+  },
+  {
+   "i": 1,
+   "text": "Here is the weird part: there is no heat at all.",
+   "start": 2.448,
+   "end": 4.754
+  },
+  {
+   "i": 2,
+   "text": "Hot peppers contain a chemical called capsaicin.",
+   "start": 4.974,
+   "end": 6.988
+  },
+  {
+   "i": 3,
+   "text": "Your tongue has sensors that warn you about heat, above about forty three degrees Celsius.",
+   "start": 7.208,
+   "end": 11.117
+  },
+  {
+   "i": 4,
+   "text": "Capsaicin fits into that sensor like a key in a lock.",
+   "start": 11.337,
+   "end": 13.786
+  },
+  {
+   "i": 5,
+   "text": "The sensor fires, and your brain gets the message: burning!",
+   "start": 14.006,
+   "end": 16.736
+  },
+  {
+   "i": 6,
+   "text": "Your mouth is not actually damaged. Your brain was just tricked.",
+   "start": 16.956,
+   "end": 19.737
+  },
+  {
+   "i": 7,
+   "text": "So your face sweats and your nose runs, as if you were really overheating.",
+   "start": 19.957,
+   "end": 22.949
+  },
+  {
+   "i": 8,
+   "text": "And water barely helps, because capsaicin does not mix with water.",
+   "start": 23.169,
+   "end": 25.579
+  },
+  {
+   "i": 9,
+   "text": "Eat it often, and those sensors calm down, so the same pepper feels milder.",
+   "start": 25.799,
+   "end": 28.593
+  },
+  {
+   "i": 10,
+   "text": "It is a false alarm that people pay to feel. So, why does spicy food burn?",
+   "start": 28.813,
+   "end": 32.435
+  }
+ ]
+}

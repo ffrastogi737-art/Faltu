@@ -1,0 +1,27 @@
+{
+  "title": "Why Does Spicy Food Burn",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 0.9,
+  "gap": 0.22,
+  "music": "bed",
+  "sources": [
+    "Caterina et al., Nature 1997 (PubMed 9349813), 'The capsaicin receptor: a heat-activated ion channel in the pain pathway' (TRPV1 responds to capsaicin and to heat above about 43 C)",
+    "PMC4738735 / PMC10842799 reviews of TRPV1 (capsaicin binds the receptor and signals heat and pain without making heat; repeated exposure desensitizes it)",
+    "Britannica, 'The science behind spicy foods', and The Conversation, 'Why some like it hot: the science of spiciness' (same mechanism; capsaicin is non-polar, does not mix with water)"
+  ],
+  "lines": [
+    { "text": "Why does spicy food feel like it is burning your mouth?", "caps": "WHY DOES *SPICY FOOD | FEEL LIKE *BURNING?" },
+    { "text": "Here is the weird part: there is no heat at all.", "caps": "THE WEIRD PART | NO *HEAT | AT ALL" },
+    { "text": "Hot peppers contain a chemical called capsaicin.", "caps": "HOT PEPPERS | HAVE *CAPSAICIN" },
+    { "text": "Your tongue has sensors that warn you about heat, above about forty three degrees Celsius.", "caps": "HEAT *SENSORS | ABOVE *43 DEGREES" },
+    { "text": "Capsaicin fits into that sensor like a key in a lock.", "caps": "FITS LIKE A *KEY | IN A *LOCK" },
+    { "text": "The sensor fires, and your brain gets the message: burning!", "caps": "SENSOR *FIRES | BRAIN SAYS *BURNING" },
+    { "text": "Your mouth is not actually damaged. Your brain was just tricked.", "caps": "NOT *DAMAGED | BRAIN *TRICKED" },
+    { "text": "So your face sweats and your nose runs, as if you were really overheating.", "caps": "FACE *SWEATS | NOSE *RUNS" },
+    { "text": "And water barely helps, because capsaicin does not mix with water.", "caps": "*WATER | BARELY *HELPS" },
+    { "text": "Eat it often, and those sensors calm down, so the same pepper feels milder.", "caps": "EAT IT *OFTEN | FEELS *MILDER" },
+    { "text": "It is a false alarm that people pay to feel. So, why does spicy food burn?", "caps": "A *FALSE ALARM | WHY DOES SPICY FOOD *BURN?" }
+  ]
+}
