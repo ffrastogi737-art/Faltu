@@ -1,4 +1,5 @@
 # Posting a LittleNest reel (read-only research 9 Dec 2026, nothing posted)
+# TESTED 10 Dec 2026: Superprofile video CDN link works with Instagram REELS container; published OK (container FINISHED in ~22 s).
 1. Host the MP4: Superprofile `prepare_asset_upload` accepts kind "video" (kind enum image|video|audio|pdf). Limit: audio/video 25 MiB (size max 26214400 bytes), images/PDF 8 MiB. A 22 s reel is ~10 MB: fine.
 2. Flow is identical to the slides: prepare_asset_upload {kind:"video", name, size, sha256, idempotencyKey} -> PUT bytes with the returned headers (Content-Type: application/octet-stream, If-None-Match: *) -> get_operation until state ready -> `https://media-cdn.cosmofeed.com/...` URL (not yet test-played by Instagram for video: if the container goes ERROR, fall back to Composio `video_file` {name, mimetype video/mp4, s3key}).
 3. Composio account `instagram_elapse-ramous`, ig_user_id 29746155301647259 (always pass `account`, several are connected).
