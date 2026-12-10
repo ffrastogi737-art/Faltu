@@ -25,3 +25,4 @@ FIN median 46: only 5 videos are 48 h old (WIN 2, LOSE 0); provisional at 24 h: 
 (first rows come from the next 21:00 analytics run)
 2026-12-07 | WAITING UPLOAD: 46-dizzy-spin (solo), 14-coffee-number (fin): Composio + Windsor YouTube quota exhausted 08:40 IST; HMqcuuMdCGs (44-phosphenes) PENDING since 06 Dec 12:00 IST, live state unreadable; afternoon run: check it first.
 2026-12-10 | solo 52-spicy-burn: 12:00 IST public switch hit quotaExceeded (Composio exhausted; Windsor write was denied by auto mode). Stays private; retry timer 08:05Z after the 08:00Z reset.
+2026-12-10 | FIN POSTMORTEM 11-emergency-400 | 6 views = 0.16x | cause: topic/hook (lux-finance, generic 'could you pay it' question, no concrete result number, 11:00 IST) | change: real-number format with the dollar result in title and hook

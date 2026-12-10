@@ -40,3 +40,5 @@ lux-finance@fin OK 2026-12-06 auto: n=8 median 23 vs channel median 46
 lux-story@fin WIN 2026-12-06 auto: n=2 median 649 vs channel median 46
 inside-out@solo OK 2026-12-10 auto: n=10 median 124 vs channel median 308
 marker-board@solo WIN 2026-12-10 auto: n=2 median 520 vs channel median 308
+isotype@fin LOSE 2026-12-10 auto: n=4 median 0 vs channel median 37
+isotype@fin OK 2026-12-10 manual: auto-LOSE judged premature, the 3 videos of 7-9 Dec have 0 views only because no perf refresh has run since upload (21:00 run refreshes); re-judge after the next refresh

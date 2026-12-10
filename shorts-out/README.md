@@ -722,3 +722,21 @@ General information, not medical advice.
 **Length:** 31 s · Chatterbox 0.7 / 1.08 · bed music · sources in formats/fever/script.json
 **Experiment:** question hook, new body system (brain thermostat) in the frozen inside-out format; evening explore slot.
 **Status:** QUEUED: goes public 10 Dec 2026 18:00 IST (https://youtu.be/2to9iabPIxA)
+
+## 54 · `54-butterflies.mp4` · comic-pop (auto-vertical; body-science kind; hook shape: question first; 31 s, 11 lines; match #2 after the TALL-TALE turn was blocked: myth-or-fact 7 | comic-pop 6 | inside-out 4 (used twice in a row))
+**Title:** Why Do You Get Butterflies in Your Stomach
+**Description:**
+```
+Why do you get butterflies in your stomach when you are nervous? There are no butterflies: your brain sounds the alarm, adrenaline floods your blood, and blood is sent to your legs and heart instead of your gut.
+With less blood and twitchy gut muscles, nerves in your gut report back to your brain, which turns it into that fluttering feeling. The gut and brain talk to each other both ways.
+Sources: Discover Magazine, "What Causes a Butterflies in the Stomach Sensation?"; The Conversation, "Explainer: why do we get butterflies in our stomachs?"; Live Science, "What causes the feeling of butterflies in your stomach?"
+Do you get butterflies before a test? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #butterflies #nerves #bodyfacts #science #didyouknow #facts
+```
+**Tags:** why do you get butterflies in your stomach, butterflies in stomach, nervous stomach, gut brain connection, adrenaline, body facts, science facts, did you know
+**Hook:** Why do you get butterflies in your stomach when you are nervous?
+**Length:** 31 s · Chatterbox 0.7 / 1.08 · hype music · sources in formats/butterflies/script.json
+**Experiment:** question hook, new body system (gut-brain) in comic-pop (WIN verdict n=6) instead of a third inside-out in a row; evening slot.
+**Status:** BUILT, uploading (goes public 10 Dec 2026 17:00 IST)
