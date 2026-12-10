@@ -44,5 +44,5 @@
 2026-12-09T14:55:00Z  GAhM2TEF40I  4 Body Claims: Which One Is True?  DONE (public read-back 9 Dec 14:57Z, Composio, Windsor publishAt)
 2026-12-09T15:25:00Z  F1tyJH4o1Vc  Why Does a Bruise Change Colors  DONE (public, API response 9 Dec 15:25Z, Composio)
 2026-12-09T15:55:00Z  -Kf1aq65Op8  Why Can't You Smell Your Own House  DONE (public, API response 9 Dec 15:55Z, Composio)
-2026-12-10T06:30:00Z  dZb-AXjh5lw  Why Does Spicy Food Burn  PENDING (06:30Z switch hit Composio quotaExceeded; retry timer 08:05Z)
+2026-12-10T06:30:00Z  dZb-AXjh5lw  Why Does Spicy Food Burn  FAILED (YouTube shows it as "Deleted video" in the uploads playlist, 10 Dec 08:20Z; re-uploaded as a new id)
 2026-12-10T12:30:00Z  2to9iabPIxA  Why Do You Shiver With a Fever  PENDING
