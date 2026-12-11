@@ -776,3 +776,20 @@ General information, not medical advice.
 **Length:** 27 s · Chatterbox · hype music · sources in formats/knuckles/script.json
 **Experiment:** question hook, new body system (joints / hands) in inside-out (best median); morning slot (slot.py exploit).
 **Status:** QUEUED: goes public 11 Dec 2026 10:00 IST (https://youtu.be/caVuaMcu5vE)
+
+## 57 · `57-head-rush.mp4` · inside-out (body-science kind; hook shape: question first; 31 s, 10 lines; match #1 inside-out, SAMENESS RISK noted: new props (eye going dark, legs filling with blood, bottle, heart, stopwatch); tall-tale turn not runnable)
+**Title:** Why Does Your Vision Go Dark When You Stand Up
+**Description:**
+```
+Why does your vision go dark when you stand up too fast? When you stand, roughly 300 to 800 mL of blood pools in your legs, so less blood returns to the heart and blood pressure dips for a moment.
+Sensors in your neck and chest usually fix it within seconds by speeding up your heart and tightening blood vessels. If that response is a beat late, your brain briefly gets less blood and your vision can dim.
+Sources: StatPearls (NCBI NBK448192), Orthostatic hypotension; Harvard Health, "After standing, a fall in blood pressure"; Merck Manual, Dizziness or light-headedness when standing up
+Has this happened to you? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice. If it happens often or you faint, talk to a doctor.
+#shorts #bodyfacts #science #didyouknow #bloodpressure #facts
+```
+**Tags:** why do you get dizzy when you stand up, head rush, standing up too fast, vision goes dark, orthostatic hypotension, body facts, science facts, did you know
+**Hook:** Why does your vision go dark when you stand up too fast?
+**Length:** 31 s · Chatterbox · hype music · sources in formats/headrush/script.json
+**Experiment:** question hook, new body system (blood pressure / circulation) in inside-out; night slot explore (20:00 IST, slot.py).

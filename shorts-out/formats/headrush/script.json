@@ -1,0 +1,26 @@
+{
+  "title": "Why Does Your Vision Go Dark When You Stand Up Fast",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 0.9,
+  "gap": 0.22,
+  "music": "bed",
+  "sources": [
+    "StatPearls (NCBI NBK448192), Orthostatic hypotension: on standing, roughly 300 to 800 mL of blood pools in the lower body; baroreceptors in the aortic arch and carotid arteries trigger a faster, stronger heartbeat and narrower vessels; a delayed response gives dizziness, blurred vision or fainting",
+    "Harvard Health, 'After standing, a fall in blood pressure': standing pools blood in the legs, blood flow to the brain briefly dips, worse when dehydrated or overheated",
+    "Merck Manual (home version), Dizziness or light-headedness when standing up: the nervous system quickly raises heart rate and tightens vessels so pressure returns to normal before symptoms develop"
+  ],
+  "lines": [
+    { "text": "Why does your vision go dark when you stand up too fast?", "caps": "WHY DOES VISION *GO DARK?" },
+    { "text": "One second you are fine. The next, the room is fading.", "caps": "THE ROOM *FADES" },
+    { "text": "It starts with gravity. When you stand, blood drops into your legs.", "caps": "GRAVITY *PULLS BLOOD | INTO YOUR *LEGS" },
+    { "text": "Hundreds of milliliters of it, up to about eight hundred.", "caps": "UP TO *800 | MILLILITERS" },
+    { "text": "That leaves less blood returning to your heart, so your blood pressure dips.", "caps": "LESS BLOOD *BACK | PRESSURE *DIPS" },
+    { "text": "And for a moment, your brain gets a little less blood than it wants.", "caps": "BRAIN GETS *LESS" },
+    { "text": "Sensors in your neck and chest notice right away.", "caps": "SENSORS *NOTICE" },
+    { "text": "They tell your heart to beat faster, and your blood vessels to squeeze tighter.", "caps": "HEART *FASTER | VESSELS *TIGHTER" },
+    { "text": "Usually that fixes it before you feel anything. But if it is a second late, your vision dims.", "caps": "A SECOND *LATE | VISION *DIMS" },
+    { "text": "So, why does your vision go dark when you stand up fast? Your blood was a second late.", "caps": "BLOOD WAS *LATE" }
+  ]
+}

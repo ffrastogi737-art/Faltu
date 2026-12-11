@@ -81,3 +81,4 @@ The Smell That Made Parliament Run | 2026-12-04 17:00 IST | evening bin exploit 
 Emergency Fund: Could You Cover a $400 Surprise? | 2026-12-06 11:00 IST | Testing midday bin 11:00 IST, n=1 -> target >= 1.2x channel fair median (740) | | 
 Why Your Nose Runs When You Cry | 2026-12-06 16:00 IST | Testing afternoon bin 16:00 IST, n=1 -> target >= 1.2x channel fair median (591); marker-board body fact | |
 Why Do You Shiver With a Fever | 2026-12-10 18:00 IST | HYPOTHESIS: Testing evening bin 18:00 IST, n=0 -> target >= 1.2x channel fair median (604) | | 
+2026-12-11 | EXPERIMENT 57-head-rush | Testing night bin 20:00 IST, n=2 -> target >= 1.2x channel fair median (558)

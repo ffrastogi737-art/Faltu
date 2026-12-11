@@ -1,0 +1,65 @@
+{
+ "duration": 31.276,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why does your vision go dark when you stand up too fast?",
+   "start": 0.3,
+   "end": 2.355
+  },
+  {
+   "i": 1,
+   "text": "One second you are fine. The next, the room is fading.",
+   "start": 2.575,
+   "end": 5.228
+  },
+  {
+   "i": 2,
+   "text": "It starts with gravity. When you stand, blood drops into your legs.",
+   "start": 5.448,
+   "end": 8.881
+  },
+  {
+   "i": 3,
+   "text": "Hundreds of milliliters of it, up to about eight hundred.",
+   "start": 9.101,
+   "end": 11.339
+  },
+  {
+   "i": 4,
+   "text": "That leaves less blood returning to your heart, so your blood pressure dips.",
+   "start": 11.559,
+   "end": 14.44
+  },
+  {
+   "i": 5,
+   "text": "And for a moment, your brain gets a little less blood than it wants.",
+   "start": 14.66,
+   "end": 17.25
+  },
+  {
+   "i": 6,
+   "text": "Sensors in your neck and chest notice right away.",
+   "start": 17.47,
+   "end": 19.293
+  },
+  {
+   "i": 7,
+   "text": "They tell your heart to beat faster, and your blood vessels to squeeze tighter.",
+   "start": 19.513,
+   "end": 22.371
+  },
+  {
+   "i": 8,
+   "text": "Usually that fixes it before you feel anything. But if it is a second late, your vision dims.",
+   "start": 22.591,
+   "end": 26.631
+  },
+  {
+   "i": 9,
+   "text": "So, why does your vision go dark when you stand up fast? Your blood was a second late.",
+   "start": 26.851,
+   "end": 30.376
+  }
+ ]
+}
