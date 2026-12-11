@@ -775,7 +775,7 @@ General information, not medical advice.
 **Hook:** Why do your knuckles pop when you crack them?
 **Length:** 27 s · Chatterbox · hype music · sources in formats/knuckles/script.json
 **Experiment:** question hook, new body system (joints / hands) in inside-out (best median); morning slot (slot.py exploit).
-**Status:** QUEUED: goes public 11 Dec 2026 10:00 IST (https://youtu.be/caVuaMcu5vE)
+**Status:** PUBLIC 11 Dec 2026 10:00 IST (https://youtu.be/caVuaMcu5vE)
 
 ## 57 · `57-head-rush.mp4` · inside-out (body-science kind; hook shape: question first; 31 s, 10 lines; match #1 inside-out, SAMENESS RISK noted: new props (eye going dark, legs filling with blood, bottle, heart, stopwatch); tall-tale turn not runnable)
 **Title:** Why Does Your Vision Go Dark When You Stand Up
