@@ -288,4 +288,4 @@ For education only. Not financial advice.
 **Tags:** delivery fee cost, food delivery fees, how much do delivery fees cost in 10 years, save money, personal finance, money habits, compound interest, the real number, rich habits daily
 **Hook:** A ten dollar delivery fee, every week. What does it cost in ten years?
 **Experiment:** same frozen format as 01 / 14-17, new topic (delivery fees), hook shape "every week".
-**Status:** UPLOADING
+**Status:** SCHEDULED 11 Dec 2026 16:00 IST (https://youtu.be/XmNfEkJb_c4), publishAt 10:30Z read back; playlist Money Habits added
