@@ -758,3 +758,20 @@ General information, not medical advice.
 **Length:** 25 s · Chatterbox 0.8 / 1.12 · hype music · sources in formats/blink/script.json
 **Experiment:** number+question hook, new topic (eyes/attention) in myth-or-fact (WIN verdict); 21:00 night slot.
 **Status:** QUEUED: goes public 10 Dec 2026 21:00 IST (https://youtu.be/YIxb0sq0WAE)
+
+## 56 · `56-knuckles.mp4` · inside-out (body-science kind; hook shape: question first; 27 s, 9 lines; match #1 inside-out, SAMENESS RISK noted: new props (hand, joint in fluid bag, MRI, stopwatch), tall-tale turn not runnable)
+**Title:** Why Do Your Knuckles Pop
+**Description:**
+```
+Why do your knuckles pop when you crack them? A 2015 MRI study filmed it: as the joint is pulled apart, a gas-filled cavity suddenly forms in the joint fluid, in less than 310 milliseconds.
+It is not bones grinding, and studies comparing habitual knuckle crackers with non-crackers found no higher risk of hand arthritis.
+Sources: Kawchuk et al., PLOS ONE 2015 (PMC4398549); University of Alberta release on the study; Harvard Health, "Does cracking knuckles cause arthritis?"
+Do you crack your knuckles? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #knuckles #bodyfacts #science #didyouknow #facts
+```
+**Tags:** why do knuckles pop, knuckle cracking, cracking knuckles arthritis, knuckle crack MRI, body facts, science facts, did you know
+**Hook:** Why do your knuckles pop when you crack them?
+**Length:** 27 s · Chatterbox · hype music · sources in formats/knuckles/script.json
+**Experiment:** question hook, new body system (joints / hands) in inside-out (best median); morning slot (slot.py exploit).

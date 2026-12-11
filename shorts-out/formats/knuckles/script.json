@@ -1,71 +1,25 @@
 {
- "title": "A Doctor Cracked One Hand For 50 Years",
- "tempo": 1.03,
- "exaggeration": 0.75,
- "speed": 1.0,
- "lead": 0.15,
- "outro": 0.15,
- "gap": 0.3,
- "music": "suspense",
- "sources": [
-  "Unger D.L. (1998) letter 'Does knuckle cracking lead to arthritis of the fingers?', Arthritis & Rheumatism; 2009 Ig Nobel Prize in Medicine (Improbable Research; LiveScience)",
-  "Kawchuk et al. (2015) 'Real-time visualization of joint cavitation', PLOS ONE (University of Alberta; Science News)",
-  "DeWeber et al. (2011) J Am Board Fam Med, 215 people, no link between knuckle cracking and hand osteoarthritis (The Conversation; PopSci)"
- ],
- "lines": [
-  {
-   "text": "\"Stop cracking your knuckles, Donald, or you'll get arthritis!\"",
-   "emo": 0.92
-  },
-  {
-   "text": "His mother and aunts said it all through his childhood."
-  },
-  {
-   "text": "Donald grew up, became a doctor, and decided to settle it for good."
-  },
-  {
-   "text": "\"I'll crack my left hand, and leave my right hand alone.\"",
-   "emo": 0.85,
-   "pause": 0.5
-  },
-  {
-   "text": "Two hands. One experiment. At least twice a day, every single day."
-  },
-  {
-   "text": "He kept going for over fifty years, more than thirty six thousand cracks.",
-   "pause": 0.6
-  },
-  {
-   "text": "Then he finally held both hands up, side by side.",
-   "pause": 0.45
-  },
-  {
-   "text": "\"Well? Which one is wrecked?\"",
-   "emo": 0.9,
-   "pause": 0.5
-  },
-  {
-   "text": "Neither. No arthritis in either hand.",
-   "pause": 0.6
-  },
-  {
-   "text": "He mailed it to a medical journal, and years later won an Ig Nobel Prize."
-  },
-  {
-   "text": "So what is that pop? Scientists watched it live on an MRI.",
-   "pause": 0.5
-  },
-  {
-   "text": "The joint gets pulled apart, and a gas bubble suddenly forms in the fluid."
-  },
-  {
-   "text": "A study of two hundred fifteen people found no link either.",
-   "pause": 0.5
-  },
-  {
-   "text": "So when someone yells at you to stop cracking, remind them what Donald's mom always said:",
-   "emo": 0.8,
-   "pause": 0.5
-  }
- ]
+  "title": "Why Do Your Knuckles Pop",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 0.9,
+  "gap": 0.22,
+  "music": "bed",
+  "sources": [
+    "Kawchuk GN et al., PLOS ONE 2015 (PMC4398549): real-time cine MRI of knuckle cracking; the crack is linked to rapid formation of a gas-filled cavity in the synovial fluid, within less than 310 milliseconds",
+    "University of Alberta release (15 Apr 2015) and NPR / Science News coverage of the same study: as the joint surfaces separate there is no fluid left to fill the growing volume, so a cavity forms",
+    "Harvard Health, 'Does cracking knuckles cause arthritis?': several studies comparing habitual crackers with non-crackers found no higher risk of hand arthritis"
+  ],
+  "lines": [
+    { "text": "Why do your knuckles pop when you crack them?", "caps": "WHY DO KNUCKLES *POP?" },
+    { "text": "It is not bones grinding. And nothing is breaking.", "caps": "NOT *BONES | NOT *BREAKING" },
+    { "text": "Every knuckle is a joint, wrapped in a bag of slippery fluid.", "caps": "A *JOINT | IN *FLUID" },
+    { "text": "When you pull it, the bones move apart and the space gets bigger.", "caps": "BONES *PULL APART" },
+    { "text": "In twenty fifteen, scientists filmed it live with an MRI.", "caps": "MRI *FILMED IT | IN *2015" },
+    { "text": "The fluid cannot fill the gap fast enough, so a gas filled hole suddenly forms.", "caps": "FLUID *TOO SLOW | A *HOLE FORMS" },
+    { "text": "It happens in less than a third of a second, and that is the pop.", "caps": "UNDER *0.3 SECONDS | THAT'S THE *POP" },
+    { "text": "People worry it causes arthritis, but studies found no link.", "caps": "*ARTHRITIS? | NO *LINK FOUND" },
+    { "text": "So the pop is just a tiny hole opening inside your joint. So, why do your knuckles pop?", "caps": "A TINY *HOLE | WHY *POP?" }
+  ]
 }
