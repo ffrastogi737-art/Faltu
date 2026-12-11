@@ -270,3 +270,22 @@ For education only. Not financial advice.
 **Hook:** A thirty dollar gym membership you never use. What does it cost in ten years?
 **Experiment:** same frozen format as 01 / 14 / 15 / 16, new topic (unused membership), hook shape "you never use".
 **Status:** SCHEDULED 10 Dec 2026 16:00 IST (https://youtu.be/06i1E8fuL44), publishAt 10:30Z read back; playlist Money Habits added
+
+## 18 · `18-delivery-number.mp4` · isotype · "the real number" (kind fin-compound; frozen format i; 27.9 s; hook = concrete number + question; match: isotype only, Top-3: isotype 0)
+**Title:** A $10 Delivery Fee Every Week: The Real 10-Year Number
+**Description:**
+```
+A $10 delivery fee every week: what is the real 10-year number? $10 x 52 weeks = $520 a year, or $5,200 in ten years.
+If that same $520 a year were invested at an assumed 7 % a year, it could grow to about $7,180. An illustration, not a promise.
+The maths: $520 x 10 years = $5,200 at 0 %; about $7,184 at 7 % a year, compounded yearly (deposits at year end). Returns are never guaranteed and markets can fall. The $10 fee is an example.
+Series: Money Habits
+Sources: SEC Investor.gov Compound Interest Calculator; Investopedia: Compound Interest.
+How often do you pay a delivery fee? Comment below.
+Subscribe to Rich Habits Daily for one money habit every day.
+For education only. Not financial advice.
+#shorts #savemoney #moneyhabits #personalfinance #compoundinterest
+```
+**Tags:** delivery fee cost, food delivery fees, how much do delivery fees cost in 10 years, save money, personal finance, money habits, compound interest, the real number, rich habits daily
+**Hook:** A ten dollar delivery fee, every week. What does it cost in ten years?
+**Experiment:** same frozen format as 01 / 14-17, new topic (delivery fees), hook shape "every week".
+**Status:** UPLOADING

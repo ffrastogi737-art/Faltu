@@ -1,0 +1,53 @@
+{
+ "duration": 27.893,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A ten dollar delivery fee, every week. What does it cost in ten years?",
+   "start": 0.3,
+   "end": 3.451
+  },
+  {
+   "i": 1,
+   "text": "Ten dollars a week is five hundred twenty dollars a year.",
+   "start": 3.751,
+   "end": 5.883
+  },
+  {
+   "i": 2,
+   "text": "After ten years, that is fifty two hundred dollars.",
+   "start": 6.183,
+   "end": 8.903
+  },
+  {
+   "i": 3,
+   "text": "Now say you invested that same five hundred twenty dollars each year, growing at seven percent a year.",
+   "start": 9.203,
+   "end": 12.859
+  },
+  {
+   "i": 4,
+   "text": "It could be about seventy two hundred dollars instead. Wow!",
+   "start": 13.159,
+   "end": 16.055
+  },
+  {
+   "i": 5,
+   "text": "Returns are never guaranteed, and markets can fall, so this is maths, not a promise.",
+   "start": 16.355,
+   "end": 19.884
+  },
+  {
+   "i": 6,
+   "text": "Delivery can be worth it. Just choose it on purpose, not by habit.",
+   "start": 20.184,
+   "end": 22.911
+  },
+  {
+   "i": 7,
+   "text": "How often do you pay a delivery fee? Comment below, and subscribe for one money habit every day.",
+   "start": 23.211,
+   "end": 26.893
+  }
+ ]
+}
