@@ -1,0 +1,65 @@
+{
+ "duration": 30.579,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why do you get a stabbing pain in your side when you run?",
+   "start": 0.3,
+   "end": 2.37
+  },
+  {
+   "i": 1,
+   "text": "You were fine. Then, a few minutes in, it hits.",
+   "start": 2.67,
+   "end": 4.898
+  },
+  {
+   "i": 2,
+   "text": "Doctors call it a side stitch, and about seventy percent of runners get one every year.",
+   "start": 5.198,
+   "end": 8.81
+  },
+  {
+   "i": 3,
+   "text": "The honest answer? Nobody has fully proved the cause.",
+   "start": 9.11,
+   "end": 11.589
+  },
+  {
+   "i": 4,
+   "text": "But the best explanation is a thin sheet of tissue lining your belly.",
+   "start": 11.889,
+   "end": 14.351
+  },
+  {
+   "i": 5,
+   "text": "Every stride, your organs bounce and tug on it.",
+   "start": 14.651,
+   "end": 16.661
+  },
+  {
+   "i": 6,
+   "text": "A full stomach, or fast shallow breathing, can make the tugging worse.",
+   "start": 16.961,
+   "end": 20.008
+  },
+  {
+   "i": 7,
+   "text": "So the lining gets irritated, and your brain reads that as sharp pain.",
+   "start": 20.308,
+   "end": 23.34
+  },
+  {
+   "i": 8,
+   "text": "Slow down and breathe out deeply, and it often fades.",
+   "start": 23.64,
+   "end": 25.828
+  },
+  {
+   "i": 9,
+   "text": "So why do you get a side stitch? Your belly lining is being tugged. Do you get them too?",
+   "start": 26.128,
+   "end": 29.579
+  }
+ ]
+}

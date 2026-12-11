@@ -794,3 +794,20 @@ General information, not medical advice. If it happens often or you faint, talk 
 **Length:** 31 s · Chatterbox · hype music · sources in formats/headrush/script.json
 **Experiment:** question hook, new body system (blood pressure / circulation) in inside-out; night slot explore (20:00 IST, slot.py).
 **Status:** QUEUED: goes public 11 Dec 14:35 IST (https://www.youtube.com/watch?v=4o1shMSQHqM)
+
+## 58 · `58-side-stitch.mp4` · comic-pop (body-science kind; hook shape: question first; 31 s, 10 lines; match: comic-pop 4 | inside-out 4 (used 2 of last 2, -2) | myth-or-fact 4; tall-tale turn not runnable)
+**Title:** Why Do You Get a Side Stitch When You Run
+**Description:**
+```
+Why do you get a side stitch when you run? About 70% of runners report one in a year. The best-supported explanation is irritation of the parietal peritoneum, the thin lining of your belly, tugged with every stride, but the cause is not fully proven.
+Sources: Morton & Callister, Exercise-related transient abdominal pain, Sports Medicine 2015 (PubMed 25178498); Curr Sports Med Rep 2006, Stitch in the side: causes, workup, and solutions (PubMed 17067495); Outside Online, Solving the mystery of side stitches in runners
+Do you get a stitch when you run? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice. If pain is severe or does not go away, talk to a doctor.
+#shorts #bodyfacts #science #didyouknow #running #facts
+```
+**Tags:** why do you get a side stitch, side stitch when running, side cramp, running stitch, exercise related abdominal pain, body facts, science facts, did you know
+**Hook:** Why do you get a stabbing pain in your side when you run?
+**Length:** 31 s · Chatterbox · hype music · sources in formats/stitch/script.json
+**Experiment:** question hook, new body system (running / abdominal lining) in comic-pop; night slot explore (20:00 IST, slot.py).
+**Status:** UPLOADING
