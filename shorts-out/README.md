@@ -810,4 +810,4 @@ General information, not medical advice. If pain is severe or does not go away, 
 **Hook:** Why do you get a stabbing pain in your side when you run?
 **Length:** 31 s · Chatterbox · hype music · sources in formats/stitch/script.json
 **Experiment:** question hook, new body system (running / abdominal lining) in comic-pop; night slot explore (20:00 IST, slot.py).
-**Status:** UPLOADING
+**Status:** QUEUED: goes public 11 Dec 20:00 IST (https://www.youtube.com/watch?v=N7v1DxG26r4)
