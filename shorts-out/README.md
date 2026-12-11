@@ -793,7 +793,7 @@ General information, not medical advice. If it happens often or you faint, talk 
 **Hook:** Why does your vision go dark when you stand up too fast?
 **Length:** 31 s · Chatterbox · hype music · sources in formats/headrush/script.json
 **Experiment:** question hook, new body system (blood pressure / circulation) in inside-out; night slot explore (20:00 IST, slot.py).
-**Status:** QUEUED: goes public 11 Dec 14:35 IST (https://www.youtube.com/watch?v=4o1shMSQHqM)
+**Status:** PUBLIC 11 Dec 14:36 IST (https://www.youtube.com/watch?v=4o1shMSQHqM) read back
 
 ## 58 · `58-side-stitch.mp4` · comic-pop (body-science kind; hook shape: question first; 31 s, 10 lines; match: comic-pop 4 | inside-out 4 (used 2 of last 2, -2) | myth-or-fact 4; tall-tale turn not runnable)
 **Title:** Why Do You Get a Side Stitch When You Run
