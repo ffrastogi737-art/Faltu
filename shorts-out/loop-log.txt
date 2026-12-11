@@ -22,6 +22,14 @@ FIN median 46: only 5 videos are 48 h old (WIN 2, LOSE 0); provisional at 24 h: 
 2026-12-06 | FIN POSTMORTEM 03-same-paycheck | 52 views = 1.13x (not a LOSE) | cause: title (vague 'Money Habits: Same Paycheck, Two Paths') | change: put the real dollar result in the title
 2026-12-06 | FIN POSTMORTEM 02-blakely-spanx | 86 views = 1.87x (not a LOSE) | cause: hook (hook field is '000' = never stored; paper-atlas is banned) | change: store the real hook text in perf.csv
 ## RET (retention: avgViewSec / views / subs)
+2026-12-11 | RET | HMqcuuMdCGs | 24s (48%) | 1152 | 1 sub
+2026-12-11 | RET | zN-1eW22lng | 24s (68%) | 1136 | 0 subs
+2026-12-11 | RET | 6du5JDvLTZI | 18s (70%) | 1119 | 1 sub
+2026-12-11 | RET | CnU0uAZolhc | 26s (57%) | 1075 | 1 sub
+2026-12-11 | RET | 9CWlIvQo05s | 29s (61%) | 1045 | 0 subs
+2026-12-11 | RET | y4jFm0oaaTM | 17s (73%) | 1023 | 1 sub
+2026-12-11 | RET | fin l7sCclkPWrc | 37s (110%) | 987 | 0 subs; fin pIhVZURr_kQ 76s (347% loop) 177 views 1 sub
+2026-12-11 | RET note | solo 7 body/story videos 1,000+ views each gained 4 subs in total (about 0.5 per 1,000 views), same as 10 Dec: the subscribe reason is still the gap, not reach. Analytics API lags 2 days (9-11 Dec videos have no rows yet).
 2026-12-10 | RET | 13St_mM6rCE | 43s (80%) | 511 | 0 subs
 2026-12-10 | RET | HMqcuuMdCGs | 24s (48%) | 1151 | 1 sub
 2026-12-10 | RET | zN-1eW22lng | 24s (68%) | 1118 | 0 subs
@@ -42,3 +50,7 @@ FIN median 46: only 5 videos are 48 h old (WIN 2, LOSE 0); provisional at 24 h: 
 2026-12-10 | solo 54-butterflies (4ooRhTTmLyc): 17:00 IST public switch DENIED by auto-mode permission classifier (session run, not a quota issue). Stays private, publish-queue line stays PENDING. Needs: owner allows YOUTUBE_UPDATE_VIDEO public switches for scheduled slots (permission rule for the Composio executor), or a tick that is allowed to do it. Same risk for 55-blink 21:00 IST and 53-fever 18:00 IST.
 2026-12-10 | solo 55-blink (YIxb0sq0WAE): 21:00 IST timer fired, switch NOT attempted (same Composio public switch was denied by the auto-mode classifier for 54-butterflies at 17:00 IST). Stays private, line PENDING; the next tick (or the owner) must switch it.
 2026-12-11 | solo 54-butterflies (4ooRhTTmLyc): 12:30Z timer step P hit quotaExceeded on the live read (Composio, 12:29Z). Not switched; line stays PENDING. Next guard/factory tick: live-check first, then switch (do not retry in a loop); if still overdue by >10 min use slot.py solo --catchup.
+2026-12-11 | POSTMORTEM-NOTE: solo median now 718 (perf.csv, Windsor views merged 15:40Z); LOSE 14 / WIN 0 at the new median. Fin median 56.5.
+2026-12-11 | FIN POSTMORTEM 17-gym-number | 16 views = 0.28x | cause: topic (same 'monthly fee x 10 years' topic family as 15-sub-number and 06-subscription-trap, which lost) | change: stop fee/subscription numbers; keep the coffee/lunch/delivery numbers (42-842 views) and story format
+2026-12-11 | solo 21:00 analytics: Composio YouTube DATA quota exhausted (live read and comment reply 403). 54-butterflies (4ooRhTTmLyc) was still private after its 12:30Z slot, NOT flipped: rewrote line to 12 Dec 03:30Z (09:00 IST, slot.py --catchup) + send_later; perf row public_ist 2026-12-12 09:00, ig at 03:45Z. Views merged from Windsor (cached), retention from Composio Analytics API (works without Data quota). Instagram: posted 58-side-stitch (media 18148603660608817) and the 4-day-late 47-earworm (18115021184184161).
+2026-12-11 | comments: 2 new genuine solo comments (N7v1DxG26r4 'I thought I was doing something wrong', YIxb0sq0WAE a TV question); replies NOT sent (quota 403), next run first. Topic requests: none.

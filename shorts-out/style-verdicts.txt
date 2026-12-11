@@ -46,3 +46,5 @@ chalk-talk@solo OK 2026-12-10 auto: n=4 median 722 vs channel median 604
 inside-out@solo WIN 2026-12-10 auto: n=12 median 1123 vs channel median 604
 marker-board@solo OK 2026-12-10 auto: n=2 median 640 vs channel median 604
 myth-or-fact@solo OK 2026-12-10 auto: n=5 median 854 vs channel median 604
+comic-pop@solo OK 2026-12-11 auto: n=8 median 846 vs channel median 780
+inside-out@solo OK 2026-12-11 auto: n=14 median 1162 vs channel median 780
