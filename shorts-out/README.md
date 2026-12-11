@@ -793,3 +793,4 @@ General information, not medical advice. If it happens often or you faint, talk 
 **Hook:** Why does your vision go dark when you stand up too fast?
 **Length:** 31 s · Chatterbox · hype music · sources in formats/headrush/script.json
 **Experiment:** question hook, new body system (blood pressure / circulation) in inside-out; night slot explore (20:00 IST, slot.py).
+**Status:** WAITING UPLOAD (quota): Composio 429 video_insert daily quota; Windsor 'upload limit 1 a day'. Next run uploads it first with `slot.py solo --catchup`; file shorts-out/57-head-rush.mp4, metadata in this entry.
