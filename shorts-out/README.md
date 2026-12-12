@@ -828,3 +828,20 @@ General information, not medical advice. If symptoms last for days or you have a
 **Length:** 33 s · Chatterbox · hype music · sources in formats/nose-run/script.json
 **Experiment:** question hook, new body system (nose / cold air) in myth-or-fact; morning slot exploit (10:00 IST, slot.py).
 **Status:** QUEUED: goes public 12 Dec 10:00 IST (https://www.youtube.com/watch?v=hx4u_aWrQ_g)
+
+## 60 · `60-hiccups.mp4` · inside-out (body-science kind; hook shape: question first; 25 s, 9 lines; match: inside-out 4 (used 2 of last 2, -2) | myth-or-fact 3 | isotype 1; tall-tale turn not runnable)
+**Title:** Why Do You Get Hiccups
+**Description:**
+```
+Why do you get hiccups? Your diaphragm, the big breathing muscle under your lungs, suddenly spasms, air rushes in and your vocal cords snap shut: that snap is the "hic". Doctors still do not know exactly why we do it.
+Sources: Mayo Clinic (hiccups); Merck Manual home version (hiccups); Penn State Health, Medical Minute: causes and cures of hiccups remain elusive
+Did you just hiccup? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice. If hiccups last for days, talk to a doctor.
+#shorts #bodyfacts #science #didyouknow #hiccups #facts
+```
+**Tags:** why do you get hiccups, hiccups explained, what causes hiccups, diaphragm spasm, vocal cords hic, body facts, science facts, did you know
+**Hook:** Why do you get hiccups, even when you did nothing wrong?
+**Length:** 25 s · Chatterbox · hype music · sources in formats/hiccups/script.json
+**Experiment:** question hook, new body system (diaphragm / hiccup reflex) in inside-out; afternoon slot exploit (slot.py).
+**Status:** WAITING UPLOAD

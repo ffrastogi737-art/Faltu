@@ -1,111 +1,61 @@
 {
- "title": "A Man Hiccupped For 68 Years",
+ "title": "Why Do You Get Hiccups",
+ "voice": "am_michael",
+ "speed": 1.0,
  "lead": 0.3,
- "outro": 1.0,
- "gap": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
  "music": "hype",
  "sources": [
-  "Guinness World Records: Longest attack of hiccups (Charles Osborne, USA, 68 years, from 1922); Smithsonian Magazine, The Curious Case of Charles Osborne",
-  "Cleveland Clinic: Hiccups (involuntary diaphragm contraction, vocal cords close, causes: eating fast, carbonated drinks, excitement)",
-  "Mayo Clinic: Hiccups (typically stop within minutes; see a doctor if they last more than 48 hours)"
+  "Mayo Clinic: hiccups (diaphragm spasm, vocal cords close briefly, rarely last months)",
+  "Merck Manual home version: hiccups (glottis closes, common triggers)",
+  "Penn State Health, Medical Minute: causes and cures of hiccups remain elusive (phrenic and vagus nerves, cause not well understood)"
  ],
  "lines": [
   {
-   "text": "One man hiccupped for sixty eight years straight.",
-   "vis": {
-    "k": "Q",
-    "icon": "lungs",
-    "head": "68 YEARS?!"
-   },
+   "text": "Why do you get hiccups, even when you did nothing wrong?",
+   "caps": "WHY DO YOU *HICCUP?",
    "emo": 0.9
   },
   {
-   "text": "It started in nineteen twenty two, and the Guinness record says it never stopped.",
-   "vis": {
-    "k": "I",
-    "icon": "clock",
-    "head": "1922 TO 1990",
-    "sub": "THE LONGEST ATTACK EVER"
-   }
-  },
-  {
-   "text": "So what is a hiccup, anyway?",
-   "vis": {
-    "k": "Q",
-    "icon": "lungs",
-    "head": "WHAT IS IT?"
-   }
-  },
-  {
-   "text": "Under your lungs sits a big muscle called the diaphragm.",
-   "vis": {
-    "k": "I",
-    "icon": "lungs",
-    "head": "THE DIAPHRAGM",
-    "sub": "UNDER YOUR LUNGS"
-   }
-  },
-  {
-   "text": "A nerve misfires, and it suddenly jerks downward!",
-   "vis": {
-    "k": "I",
-    "icon": "nerve",
-    "head": "NERVE MISFIRE",
-    "fx": "hit"
-   }
-  },
-  {
-   "text": "Your air rushes in, and your vocal cords snap shut to block it.",
-   "vis": {
-    "k": "C",
-    "items": [
-     [
-      "lungs",
-      "AIR RUSHES IN"
-     ],
-     [
-      "person",
-      "CORDS SNAP SHUT"
-     ]
-    ]
-   }
-  },
-  {
-   "text": "That snap is the hic.",
-   "vis": {
-    "k": "S",
-    "big": "HIC!",
-    "label": "YOUR VOCAL CORDS",
-    "fx": "boom"
-   },
+   "text": "A hiccup is a reflex. Your diaphragm, the big breathing muscle under your lungs, suddenly spasms!",
+   "caps": "YOUR *DIAPHRAGM | SUDDENLY *SPASMS",
    "emo": 0.9
   },
   {
-   "text": "Eating too fast, fizzy drinks, or a sudden shock can set it off.",
-   "vis": {
-    "k": "I",
-    "icon": "cup",
-    "head": "COMMON TRIGGERS",
-    "sub": "FAST, FIZZY, SHOCK"
-   }
+   "text": "That yanks air in, and a split second later your vocal cords snap shut.",
+   "caps": "AIR GOES *IN | CORDS *SNAP SHUT",
+   "emo": 0.88
   },
   {
-   "text": "Most hiccups fade in minutes, and doctors only worry past two days.",
-   "vis": {
-    "k": "I",
-    "icon": "clock",
-    "head": "USUALLY MINUTES",
-    "sub": "PAST 2 DAYS, SEE A DOCTOR"
-   }
+   "text": "That snap is the hic!",
+   "caps": "THAT SNAP *IS THE | *HIC",
+   "emo": 0.95
   },
   {
-   "text": "So what is your own hiccup cure? Tell me in the comments!",
-   "vis": {
-    "k": "Q",
-    "icon": "cup",
-    "head": "YOUR CURE?"
-   },
-   "emo": 0.85
+   "text": "Two nerves run the show: the phrenic nerve and the vagus nerve.",
+   "caps": "TWO *NERVES | PHRENIC + *VAGUS",
+   "emo": 0.8
+  },
+  {
+   "text": "A big meal, a fizzy drink, or sudden excitement can set it off.",
+   "caps": "BIG *MEAL | FIZZY *DRINK | *EXCITEMENT",
+   "emo": 0.8
+  },
+  {
+   "text": "Does a hiccup have a purpose? Doctors say nobody knows for sure!",
+   "caps": "ANY *PURPOSE? | NOBODY *KNOWS",
+   "emo": 0.9
+  },
+  {
+   "text": "Most stop on their own within minutes, but rarely they can last for months.",
+   "caps": "STOPS IN *MINUTES | RARELY *MONTHS",
+   "emo": 0.8
+  },
+  {
+   "text": "So your diaphragm spasms, and nobody knows exactly why. Did you just hiccup?",
+   "caps": "NOBODY KNOWS *WHY | DID YOU *HICCUP?",
+   "emo": 0.9
   }
  ]
 }

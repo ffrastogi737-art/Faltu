@@ -1,65 +1,59 @@
 {
- "duration": 26.696,
+ "duration": 28.971,
  "lines": [
   {
    "i": 0,
-   "text": "One man hiccupped for sixty eight years straight.",
+   "text": "Why do you get hiccups, even when you did nothing wrong?",
    "start": 0.3,
-   "end": 2.004
+   "end": 2.297
   },
   {
    "i": 1,
-   "text": "It started in nineteen twenty two, and the Guinness record says it never stopped.",
-   "start": 2.304,
-   "end": 5.684
+   "text": "A hiccup is a reflex. Your diaphragm, the big breathing muscle under your lungs, suddenly spasms!",
+   "start": 2.517,
+   "end": 6.66
   },
   {
    "i": 2,
-   "text": "So what is a hiccup, anyway?",
-   "start": 5.984,
-   "end": 7.336
+   "text": "That yanks air in, and a split second later your vocal cords snap shut.",
+   "start": 6.88,
+   "end": 9.939
   },
   {
    "i": 3,
-   "text": "Under your lungs sits a big muscle called the diaphragm.",
-   "start": 7.636,
-   "end": 9.801
+   "text": "That snap is the hic!",
+   "start": 10.159,
+   "end": 11.292
   },
   {
    "i": 4,
-   "text": "A nerve misfires, and it suddenly jerks downward!",
-   "start": 10.101,
-   "end": 12.291
+   "text": "Two nerves run the show: the phrenic nerve and the vagus nerve.",
+   "start": 11.512,
+   "end": 14.362
   },
   {
    "i": 5,
-   "text": "Your air rushes in, and your vocal cords snap shut to block it.",
-   "start": 12.591,
-   "end": 15.47
+   "text": "A big meal, a fizzy drink, or sudden excitement can set it off.",
+   "start": 14.582,
+   "end": 17.404
   },
   {
    "i": 6,
-   "text": "That snap is the hic.",
-   "start": 15.77,
-   "end": 16.83
+   "text": "Does a hiccup have a purpose? Doctors say nobody knows for sure!",
+   "start": 17.624,
+   "end": 20.252
   },
   {
    "i": 7,
-   "text": "Eating too fast, fizzy drinks, or a sudden shock can set it off.",
-   "start": 17.13,
-   "end": 20.509
+   "text": "Most stop on their own within minutes, but rarely they can last for months.",
+   "start": 20.472,
+   "end": 23.28
   },
   {
    "i": 8,
-   "text": "Most hiccups fade in minutes, and doctors only worry past two days.",
-   "start": 20.809,
-   "end": 23.483
-  },
-  {
-   "i": 9,
-   "text": "So what is your own hiccup cure? Tell me in the comments!",
-   "start": 23.783,
-   "end": 25.696
+   "text": "So your diaphragm spasms, and nobody knows exactly why. Did you just hiccup?",
+   "start": 23.5,
+   "end": 28.071
   }
  ]
 }
