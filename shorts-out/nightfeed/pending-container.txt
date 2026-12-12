@@ -1,1 +1,1 @@
-17970541691998525 | 07-formula-guilt | READY 12 Dec 03:27Z (8 slides, account instagram_elapse-ramous); publish at 10:00 IST via send_later; expires within 24h
+17970541691998525 | 07-formula-guilt | FAILED 12 Dec: publish code 4 at 04:30Z, retry 04:33Z container ERROR. Not posted; two containers failed in a row for this carousel (look at slide 07/08 or Meta limits). Do not retry in a loop.
