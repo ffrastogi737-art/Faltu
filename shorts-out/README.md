@@ -844,7 +844,7 @@ General information, not medical advice. If hiccups last for days, talk to a doc
 **Hook:** Why do you get hiccups, even when you did nothing wrong?
 **Length:** 25 s · Chatterbox · hype music · sources in formats/hiccups/script.json
 **Experiment:** question hook, new body system (diaphragm / hiccup reflex) in inside-out; afternoon slot exploit (slot.py).
-**Status:** QUEUED: goes public 12 Dec 16:00 IST (publishAt set via Windsor) (https://www.youtube.com/watch?v=3MBoZydv9DE)
+**Status:** PUBLIC 12 Dec 16:00 IST (https://www.youtube.com/watch?v=3MBoZydv9DE) Windsor read
 
 ## 61 · `61-gray-hair.mp4` · inside-out (body-science kind; hook shape: question first; 29 s, 9 lines; match: myth-or-fact 4 | inside-out 3 | comic-pop 0; tall-tale turn not runnable (not in ranking))
 **Title:** Why Does Hair Turn Gray
