@@ -307,5 +307,5 @@ For education only. Not financial advice.
 **Tags:** vending machine snack cost, daily snack cost, how much does a daily snack cost in 10 years, save money, personal finance, money habits, compound interest, the real number, rich habits daily
 **Hook:** A three dollar vending machine snack, every workday. What does it cost in ten years?
 **Experiment:** same frozen format as 01 / 14-18, new topic (daily small snack), hook shape "every workday".
-**Status:** BUILT, upload pending (see perf.csv)
+**Status:** SCHEDULED 12 Dec 2026 16:00 IST (https://youtu.be/WaNi_ud9ZG4), publishAt 10:30Z read back
 
