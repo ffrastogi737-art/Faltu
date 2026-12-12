@@ -844,4 +844,4 @@ General information, not medical advice. If hiccups last for days, talk to a doc
 **Hook:** Why do you get hiccups, even when you did nothing wrong?
 **Length:** 25 s · Chatterbox · hype music · sources in formats/hiccups/script.json
 **Experiment:** question hook, new body system (diaphragm / hiccup reflex) in inside-out; afternoon slot exploit (slot.py).
-**Status:** WAITING UPLOAD
+**Status:** QUEUED: goes public 12 Dec 16:00 IST (publishAt set via Windsor) (https://www.youtube.com/watch?v=3MBoZydv9DE)
