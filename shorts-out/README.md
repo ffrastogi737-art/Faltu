@@ -845,3 +845,20 @@ General information, not medical advice. If hiccups last for days, talk to a doc
 **Length:** 25 s · Chatterbox · hype music · sources in formats/hiccups/script.json
 **Experiment:** question hook, new body system (diaphragm / hiccup reflex) in inside-out; afternoon slot exploit (slot.py).
 **Status:** QUEUED: goes public 12 Dec 16:00 IST (publishAt set via Windsor) (https://www.youtube.com/watch?v=3MBoZydv9DE)
+
+## 61 · `61-gray-hair.mp4` · inside-out (body-science kind; hook shape: question first; 29 s, 9 lines; match: myth-or-fact 4 | inside-out 3 | comic-pop 0; tall-tale turn not runnable (not in ranking))
+**Title:** Why Does Hair Turn Gray
+**Description:**
+```
+Why does hair turn gray? Every hair gets its color from melanocytes, tiny cells at its root that make a pigment called melanin. With age those cells slowly stop working, so new strands come in colorless, and a mix of colorless and colored hairs looks gray. Genes decide most of the timing; a Harvard study in mice found stress can deplete the stem cells behind those pigment cells, but that is not proven in humans.
+Sources: Cleveland Clinic (gray hair); MedlinePlus, NIH (hair color); Harvard Gazette on the 2020 Nature mouse study of stress and pigment stem cells
+Spotted any gray hairs yet? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #bodyfacts #science #didyouknow #grayhair #facts
+```
+**Tags:** why does hair turn gray, gray hair explained, melanin, melanocytes, why hair goes gray, body facts, science facts, did you know
+**Hook:** Why does your hair turn gray as you get older?
+**Length:** 29 s · Chatterbox · hype music · sources in formats/gray-hair/script.json
+**Experiment:** question hook, new body system (hair follicle / pigment) in inside-out; night slot (slot.py exploit).
+**Status:** BUILT, upload pending (see publish-queue.txt)

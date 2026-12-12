@@ -1,0 +1,59 @@
+{
+ "duration": 28.954,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why does your hair turn gray as you get older?",
+   "start": 0.3,
+   "end": 1.947
+  },
+  {
+   "i": 1,
+   "text": "Every hair gets its color from tiny cells at its root, called melanocytes.",
+   "start": 2.167,
+   "end": 5.109
+  },
+  {
+   "i": 2,
+   "text": "They make a pigment called melanin, and feed it into the growing hair.",
+   "start": 5.329,
+   "end": 7.855
+  },
+  {
+   "i": 3,
+   "text": "As the years pass, those cells slowly stop working.",
+   "start": 8.075,
+   "end": 10.331
+  },
+  {
+   "i": 4,
+   "text": "No pigment means a colorless strand, and a mix of colorless and colored hairs looks gray!",
+   "start": 10.551,
+   "end": 14.034
+  },
+  {
+   "i": 5,
+   "text": "When it happens depends mostly on your genes, so look at your parents.",
+   "start": 14.254,
+   "end": 16.609
+  },
+  {
+   "i": 6,
+   "text": "Stress? A Harvard study in mice found stress can wipe out the stem cells that make those pigment cells.",
+   "start": 16.829,
+   "end": 20.914
+  },
+  {
+   "i": 7,
+   "text": "But that has only been shown in mice, so scientists are not done yet.",
+   "start": 21.134,
+   "end": 24.31
+  },
+  {
+   "i": 8,
+   "text": "So your hair isn't really turning gray. It's losing its color, strand by strand. Spotted any yet?",
+   "start": 24.53,
+   "end": 28.054
+  }
+ ]
+}

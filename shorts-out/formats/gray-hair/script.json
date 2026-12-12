@@ -1,0 +1,61 @@
+{
+ "title": "Why Does Hair Turn Gray",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "Cleveland Clinic: Gray hair (melanocytes in the follicle make melanin, fewer pigment cells with age, genetics set the timing)",
+  "MedlinePlus (NIH): Hair color (melanin from melanocytes; gray hair has less melanin; age and genes)",
+  "Harvard Gazette on Nature 2020 (Hsu lab): stress depleted melanocyte stem cells in mice (mouse study, not shown in humans)"
+ ],
+ "lines": [
+  {
+   "text": "Why does your hair turn gray as you get older?",
+   "caps": "WHY HAIR TURNS *GRAY?",
+   "emo": 0.9
+  },
+  {
+   "text": "Every hair gets its color from tiny cells at its root, called melanocytes.",
+   "caps": "TINY CELLS | CALLED *MELANOCYTES",
+   "emo": 0.85
+  },
+  {
+   "text": "They make a pigment called melanin, and feed it into the growing hair.",
+   "caps": "THEY MAKE *MELANIN",
+   "emo": 0.85
+  },
+  {
+   "text": "As the years pass, those cells slowly stop working.",
+   "caps": "CELLS *STOP | *WORKING",
+   "emo": 0.85
+  },
+  {
+   "text": "No pigment means a colorless strand, and a mix of colorless and colored hairs looks gray!",
+   "caps": "NO PIGMENT = *COLORLESS | LOOKS *GRAY",
+   "emo": 0.9
+  },
+  {
+   "text": "When it happens depends mostly on your genes, so look at your parents.",
+   "caps": "IT'S IN YOUR *GENES",
+   "emo": 0.85
+  },
+  {
+   "text": "Stress? A Harvard study in mice found stress can wipe out the stem cells that make those pigment cells.",
+   "caps": "STRESS? *MICE | STUDY",
+   "emo": 0.85
+  },
+  {
+   "text": "But that has only been shown in mice, so scientists are not done yet.",
+   "caps": "ONLY IN *MICE",
+   "emo": 0.85
+  },
+  {
+   "text": "So your hair isn't really turning gray. It's losing its color, strand by strand. Spotted any yet?",
+   "caps": "LOSING *COLOR | SPOTTED *ANY?",
+   "emo": 0.9
+  }
+ ]
+}
