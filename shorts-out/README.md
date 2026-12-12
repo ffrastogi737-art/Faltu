@@ -827,7 +827,7 @@ General information, not medical advice. If symptoms last for days or you have a
 **Hook:** Why does your nose start running the second you step outside in the cold?
 **Length:** 33 s · Chatterbox · hype music · sources in formats/nose-run/script.json
 **Experiment:** question hook, new body system (nose / cold air) in myth-or-fact; morning slot exploit (10:00 IST, slot.py).
-**Status:** QUEUED: goes public 12 Dec 10:00 IST (https://www.youtube.com/watch?v=hx4u_aWrQ_g)
+**Status:** PUBLIC 12 Dec 14:30 IST (https://www.youtube.com/watch?v=hx4u_aWrQ_g)
 
 ## 60 · `60-hiccups.mp4` · inside-out (body-science kind; hook shape: question first; 25 s, 9 lines; match: inside-out 4 (used 2 of last 2, -2) | myth-or-fact 3 | isotype 1; tall-tale turn not runnable)
 **Title:** Why Do You Get Hiccups
