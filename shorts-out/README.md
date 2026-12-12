@@ -811,3 +811,20 @@ General information, not medical advice. If pain is severe or does not go away, 
 **Length:** 31 s · Chatterbox · hype music · sources in formats/stitch/script.json
 **Experiment:** question hook, new body system (running / abdominal lining) in comic-pop; night slot explore (20:00 IST, slot.py).
 **Status:** PUBLIC 11 Dec 20:01 IST (https://www.youtube.com/watch?v=N7v1DxG26r4) API response public
+
+## 59 · `59-nose-run.mp4` · myth-or-fact (body-science kind; hook shape: question first; 33 s, 10 lines; match: myth-or-fact 3 | inside-out 2 (used 2 of last 2, -2) | comic-pop 1; tall-tale turn not runnable)
+**Title:** Why Does Your Nose Run in the Cold
+**Description:**
+```
+Why does your nose run in the cold? Because it is warming and moistening the air before it reaches your lungs: cold air is dry, so the nose makes extra fluid, and your warm breath condenses on the cold nose tip.
+Sources: Harvard Health (runny nose in cold weather); NPR and CBS Minnesota (Dr. Andrew Lane, cold air and the nose); Smithsonian Magazine, Ask Smithsonian; Cleveland Clinic via Farmers' Almanac
+Is your nose running right now? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice. If symptoms last for days or you have a fever, talk to a doctor.
+#shorts #bodyfacts #science #didyouknow #coldweather #facts
+```
+**Tags:** why does your nose run in the cold, runny nose cold weather, cold air runny nose, cold induced rhinitis, why nose runs outside, body facts, science facts, did you know
+**Hook:** Why does your nose start running the second you step outside in the cold?
+**Length:** 33 s · Chatterbox · hype music · sources in formats/nose-run/script.json
+**Experiment:** question hook, new body system (nose / cold air) in myth-or-fact; morning slot exploit (10:00 IST, slot.py).
+**Status:** WAITING UPLOAD
