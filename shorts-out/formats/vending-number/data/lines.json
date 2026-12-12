@@ -1,0 +1,53 @@
+{
+ "duration": 29.404,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A three dollar vending machine snack, every workday. What does it cost in ten years?",
+   "start": 0.3,
+   "end": 3.659
+  },
+  {
+   "i": 1,
+   "text": "Three dollars, five days a week, is seven hundred eighty dollars a year.",
+   "start": 3.959,
+   "end": 7.206
+  },
+  {
+   "i": 2,
+   "text": "After ten years, that is seventy eight hundred dollars.",
+   "start": 7.506,
+   "end": 9.892
+  },
+  {
+   "i": 3,
+   "text": "Now say you invested that same seven hundred eighty dollars each year, growing at seven percent a year.",
+   "start": 10.192,
+   "end": 14.324
+  },
+  {
+   "i": 4,
+   "text": "It could be about ten thousand seven hundred eighty dollars instead. Wow!",
+   "start": 14.624,
+   "end": 17.717
+  },
+  {
+   "i": 5,
+   "text": "Returns are never guaranteed, and markets can fall, so this is maths, not a promise.",
+   "start": 18.017,
+   "end": 21.908
+  },
+  {
+   "i": 6,
+   "text": "A snack can be worth it. Just choose it on purpose, not by habit.",
+   "start": 22.208,
+   "end": 24.782
+  },
+  {
+   "i": 7,
+   "text": "What is your daily small spend? Comment below, and subscribe for one money habit every day.",
+   "start": 25.082,
+   "end": 28.404
+  }
+ ]
+}

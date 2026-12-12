@@ -54,3 +54,4 @@
 2026-12-11T14:30:00Z  N7v1DxG26r4  Why Do You Get a Side Stitch When You Run  DONE (public, API response 11 Dec 14:31Z, Composio)
 2026-12-12T09:00:00Z  hx4u_aWrQ_g  Why Does Your Nose Run in the Cold  PENDING (catch-up reschedule 12 Dec guard rule; send_later 09:00Z)
 2026-12-12T10:30:00Z  3MBoZydv9DE  Why Do You Get Hiccups  PENDING (uploaded via Windsor with publishAt 10:30Z; switch only if still private)
+2026-12-12T15:30:00Z  wCwzTyMUMfA  Why Does Hair Turn Gray  PENDING (private, publishAt set)

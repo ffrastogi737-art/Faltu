@@ -861,4 +861,4 @@ General information, not medical advice.
 **Hook:** Why does your hair turn gray as you get older?
 **Length:** 29 s · Chatterbox · hype music · sources in formats/gray-hair/script.json
 **Experiment:** question hook, new body system (hair follicle / pigment) in inside-out; night slot (slot.py exploit).
-**Status:** BUILT, upload pending (see publish-queue.txt)
+**Status:** QUEUED: goes public 12 Dec 21:00 IST (https://www.youtube.com/watch?v=wCwzTyMUMfA)

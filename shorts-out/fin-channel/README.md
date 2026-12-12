@@ -289,3 +289,23 @@ For education only. Not financial advice.
 **Hook:** A ten dollar delivery fee, every week. What does it cost in ten years?
 **Experiment:** same frozen format as 01 / 14-17, new topic (delivery fees), hook shape "every week".
 **Status:** SCHEDULED 11 Dec 2026 16:00 IST (https://youtu.be/XmNfEkJb_c4), publishAt 10:30Z read back; playlist Money Habits added
+
+## 19 · `19-vending-number.mp4` · isotype · "the real number" (kind fin-compound; frozen format i; 29.4 s; hook = concrete number + question; match: isotype only, Top-3: isotype 0)
+**Title:** A $3 Vending Machine Snack Every Workday: The Real 10-Year Number
+**Description:**
+```
+A $3 vending machine snack every workday: what is the real 10-year number? $3 x 5 days x 52 weeks = $780 a year, or $7,800 in ten years.
+If that same $780 a year were invested at an assumed 7 % a year, it could grow to about $10,780. An illustration, not a promise.
+The maths: $780 x 10 years = $7,800 at 0 %; about $10,777 at 7 % a year, compounded yearly (deposits at year end). Returns are never guaranteed and markets can fall. The $3 snack is an example.
+Series: Money Habits
+Sources: SEC Investor.gov Compound Interest Calculator; Investopedia: Compound Interest.
+What is your daily small spend? Comment below.
+Subscribe to Rich Habits Daily for one money habit every day.
+For education only. Not financial advice.
+#shorts #savemoney #moneyhabits #personalfinance #compoundinterest
+```
+**Tags:** vending machine snack cost, daily snack cost, how much does a daily snack cost in 10 years, save money, personal finance, money habits, compound interest, the real number, rich habits daily
+**Hook:** A three dollar vending machine snack, every workday. What does it cost in ten years?
+**Experiment:** same frozen format as 01 / 14-18, new topic (daily small snack), hook shape "every workday".
+**Status:** BUILT, upload pending (see perf.csv)
+
