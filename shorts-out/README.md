@@ -827,4 +827,4 @@ General information, not medical advice. If symptoms last for days or you have a
 **Hook:** Why does your nose start running the second you step outside in the cold?
 **Length:** 33 s · Chatterbox · hype music · sources in formats/nose-run/script.json
 **Experiment:** question hook, new body system (nose / cold air) in myth-or-fact; morning slot exploit (10:00 IST, slot.py).
-**Status:** WAITING UPLOAD
+**Status:** QUEUED: goes public 12 Dec 10:00 IST (https://www.youtube.com/watch?v=hx4u_aWrQ_g)
