@@ -1,1 +1,1 @@
-17970275567998525 | 07-formula-guilt | FAILED: publish code 4 at 04:31Z, then container ERROR at 05:17Z. Not posted today; rebuild a new container next run if wanted.
+17970541691998525 | 07-formula-guilt | READY 12 Dec 03:27Z (8 slides, account instagram_elapse-ramous); publish at 10:00 IST via send_later; expires within 24h
