@@ -1,0 +1,61 @@
+{
+ "title": "Why Do Your Ears Ring",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "NIDCD (via USA Today / news coverage): about 10% of US adults, nearly 25 million, had tinnitus lasting 5+ minutes in the past year; causes include earwax blockage, age-related hearing loss, some medicines, noise; scientists have not agreed what happens in the brain",
+  "PubMed 27441392 (Bhatt et al., JAMA Otolaryngol 2016): 9.6% of US adults had tinnitus in the past 12 months; occupational noise exposure linked to higher prevalence",
+  "University of Minnesota ENT / Medical News Today coverage of the same study"
+ ],
+ "lines": [
+  {
+   "text": "Why do your ears ring when nothing is making a sound?",
+   "caps": "EARS *RINGING?",
+   "emo": 0.9
+  },
+  {
+   "text": "That ringing is called tinnitus,",
+   "caps": "CALLED *TINNITUS",
+   "emo": 0.85
+  },
+  {
+   "text": "and about one in ten adults in the United States has had it.",
+   "caps": "1 IN *10 ADULTS",
+   "emo": 0.9
+  },
+  {
+   "text": "Sometimes the cause is as simple as a plug of earwax.",
+   "caps": "JUST *EARWAX?",
+   "emo": 0.85
+  },
+  {
+   "text": "Loud noise can trigger it too, like a concert or a power tool.",
+   "caps": "LOUD *NOISE",
+   "emo": 0.85
+  },
+  {
+   "text": "So can age-related hearing loss, and some medicines.",
+   "caps": "AGE & *MEDICINES",
+   "emo": 0.85
+  },
+  {
+   "text": "The strange part is, scientists still haven't agreed what the brain does to create a sound that isn't there.",
+   "caps": "BRAIN *INVENTS | A *SOUND?",
+   "emo": 0.9
+  },
+  {
+   "text": "If it keeps going, a doctor can check it out.",
+   "caps": "SEE A *DOCTOR",
+   "emo": 0.85
+  },
+  {
+   "text": "So protect your ears at loud events. Ever heard a ring after a concert?",
+   "caps": "PROTECT YOUR *EARS",
+   "emo": 0.9
+  }
+ ]
+}
