@@ -51,9 +51,9 @@ def music_section(t0, t1, bright=True, vol=1.0):
         n = int(SR * B * 2.3); tm = t_(n); pad = sum(np.sin(2 * np.pi * midi(m) * tm + i) + 0.5 * np.sin(2 * np.pi * midi(m) * 1.003 * tm) for i, m in enumerate(CH[b % 4])) * np.minimum(1, tm / 0.25) * np.minimum(1, (tm[-1] - tm) / 0.3)
         add(lp(pad, 1800 if bright else 700) * 0.05, tt, vol * (0.7 if bright else 0.5))
 S2 = TL['s2'][0]
-music_section(0, S2, False, 0.9)
-music_section(S2, TL['hero'], True, 1.0)
-music_section(TL['hero'], TL['dur'] + 0.8, True, 0.95)
+music_section(0, S2, False, 0.7)
+music_section(S2, TL['hero'], True, 0.8)
+music_section(TL['hero'], TL['dur'] + 0.8, True, 0.8)
 # ---------- sfx
 def whoosh(dur=0.9, f0=300, f1=5000, up=True):
     n = int(SR * dur); x = rng.standard_normal(n); out = np.zeros(n); seg = 24; sz = n // seg
@@ -64,8 +64,9 @@ def thump(f=60, d=0.5): n = int(SR * d); t = t_(n); return np.sin(2 * np.pi * (f
 def click(f=2200, d=0.03): n = int(SR * d); t = t_(n); return (np.sin(2 * np.pi * f * t) + 0.5 * hp(rng.standard_normal(n), 3000)) * np.exp(-t * 150)
 def pop(f=520): n = int(SR * 0.12); t = t_(n); return np.sin(2 * np.pi * f * (1 + 1.4 * np.exp(-t * 40)) * t) * np.exp(-t * 28)
 def chime(m, d=1.2): n = int(SR * d); t = t_(n); f = midi(m); return (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t * 6) + 0.2 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t * 12)) * np.exp(-t * 3.2) * np.minimum(1, t / 0.004)
+add(lp(rng.standard_normal(int(SR*0.5)),2500)*np.exp(-t_(int(SR*0.5))*7),0.12,0.9); add(thump(70,0.4),0.12,0.6)
 for tc in TL['swoosh']: add(whoosh(0.9, 250, 6000), tc - 0.5, 0.55)
-add(whoosh(0.5, 200, 3000, False), TL['reveal'] - 0.05, 0.3); add(thump(55, 0.7), TL['reveal'] + 1.5, 0.9); add(chime(88, 1.6), TL['reveal'] + 1.5, 0.35)
+add(whoosh(0.5, 200, 3000, False), TL['reveal'] - 0.05, 0.3); add(thump(55, 0.7), TL['reveal'] + TL['drop'], 0.9); add(chime(88, 1.6), TL['reveal'] + TL['drop'], 0.35)
 for k in (TL['pill1'], TL['pill2'], TL['pill3'], TL['pill4']): add(pop(700), k, 0.5)
 a, b = TL['capOff']; add(pop(300), a, 0.8); add(whoosh(0.6, 400, 2500), a + 0.05, 0.4); add(thump(80, 0.35), b, 0.7); add(click(900, 0.06), b + 0.12, 0.5); add(click(900, 0.06), b + 0.28, 0.3)
 a, b = TL['sealOff']; add(hp(rng.standard_normal(int(SR * 0.35)), 2500) * np.exp(-t_(int(SR * 0.35)) * 6) * 0.5 * (rng.random(int(SR * 0.35)) > 0.7), a - 0.05, 0.7); add(whoosh(0.7, 500, 3500), a + 0.1, 0.35); add(click(1600), b, 0.7); add(click(1300), b + 0.1, 0.35)

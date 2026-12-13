@@ -97,13 +97,14 @@ export function buildSkin() {
   cc.fillStyle = '#B88558'; cc.fillRect(0, 0, CW, CH); for (let i = 0; i < 9000; i++) { cc.fillStyle = rnd(i + 5) > 0.5 ? `rgba(110,76,46,${0.18 + rnd(i + 7) * 0.3})` : `rgba(245,220,185,${0.2 + rnd(i + 7) * 0.3})`; cc.beginPath(); cc.arc(rnd(i) * CW, rnd(i + 9000) * CH, 0.7 + rnd(i + 3000) * 2.2, 0, 7); cc.fill(); }
   const maskC = document.createElement('canvas'); maskC.width = CW; maskC.height = CH; const mc = maskC.getContext('2d');
   const outC = document.createElement('canvas'); outC.width = CW; outC.height = CH; const oc = outC.getContext('2d');
+  const roughC = document.createElement('canvas'); roughC.width = CW / 2; roughC.height = CH / 2; const rc = roughC.getContext('2d'); const rough = new THREE.CanvasTexture(roughC);
   const bumpC = document.createElement('canvas'); bumpC.width = CW / 2; bumpC.height = CH / 2; const bc = bumpC.getContext('2d');
   const map = new THREE.CanvasTexture(outC); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; const bump = new THREE.CanvasTexture(bumpC);
-  const mat = new THREE.MeshPhysicalMaterial({ map, bumpMap: bump, bumpScale: 2.4, roughness: 0.55, sheen: 0.6, sheenColor: new THREE.Color('#FFE9DA'), clearcoat: 0.15 });
+  const mat = new THREE.MeshPhysicalMaterial({ map, bumpMap: bump, bumpScale: 7, roughnessMap: rough, roughness: 1.0, sheen: 0.6, sheenColor: new THREE.Color('#FFE9DA'), clearcoat: 0.15 });
   const mesh = new THREE.Mesh(geo, mat); mesh.castShadow = false; mesh.receiveShadow = true;
   const toPx = (x, y) => [(x + PW / 2) * ppu, (PH / 2 - y) * ppu];
   /** strokes: [{ pts: [[x,y],...], upTo: 0..1 }] drawn as one clay band each (dome diameter wide) */
-  function paint(strokes, width) {
+  function paint(strokes, width, shadow = null) {
     mc.setTransform(1, 0, 0, 1, 0, 0); mc.clearRect(0, 0, CW, CH); mc.lineCap = 'round'; mc.lineJoin = 'round'; mc.strokeStyle = '#fff'; mc.lineWidth = width * ppu;
     for (const s of strokes) {
       if (s.upTo <= 0) continue; const n = Math.max(2, Math.round(s.pts.length * s.upTo)); mc.beginPath();
@@ -112,8 +113,13 @@ export function buildSkin() {
     oc.setTransform(1, 0, 0, 1, 0, 0); oc.globalCompositeOperation = 'source-over'; oc.drawImage(skinC, 0, 0);
     const tmp = paint.tmp || (paint.tmp = document.createElement('canvas')); tmp.width = CW; tmp.height = CH; const tc = tmp.getContext('2d');
     tc.drawImage(clayC, 0, 0); tc.globalCompositeOperation = 'destination-in'; tc.filter = 'blur(2px)'; tc.drawImage(maskC, 0, 0); tc.filter = 'none';
-    oc.drawImage(tmp, 0, 0); map.needsUpdate = true;
-    bc.setTransform(1, 0, 0, 1, 0, 0); bc.fillStyle = '#000'; bc.fillRect(0, 0, CW / 2, CH / 2); bc.filter = 'blur(3px)'; bc.drawImage(maskC, 0, 0, CW / 2, CH / 2); bc.filter = 'none'; bump.needsUpdate = true;
+    oc.drawImage(tmp, 0, 0);
+    // creamy highlight along the top edge of each band + tight contact shadow under the stick tip
+    oc.save(); oc.globalCompositeOperation = 'source-atop'; oc.globalAlpha = 0.0; oc.restore();
+    if (shadow && shadow.a > 0) { const [sx, sy] = toPx(shadow.x, shadow.y); const g2 = oc.createRadialGradient(sx, sy, 6, sx, sy, 150); g2.addColorStop(0, `rgba(60,30,20,${0.55 * shadow.a})`); g2.addColorStop(1, 'rgba(60,30,20,0)'); oc.fillStyle = g2; oc.fillRect(sx - 160, sy - 160, 320, 320); }
+    map.needsUpdate = true;
+    bc.setTransform(1, 0, 0, 1, 0, 0); bc.fillStyle = '#000'; bc.fillRect(0, 0, CW / 2, CH / 2); bc.filter = 'blur(9px)'; bc.drawImage(maskC, 0, 0, CW / 2, CH / 2); bc.filter = 'blur(2px)'; bc.globalAlpha = 0.5; bc.drawImage(maskC, 0, 0, CW / 2, CH / 2); bc.globalAlpha = 1; bc.filter = 'none'; bump.needsUpdate = true;
+    rc.setTransform(1, 0, 0, 1, 0, 0); rc.fillStyle = '#FFFFFF'; rc.fillRect(0, 0, CW / 2, CH / 2); rc.filter = 'blur(2px) brightness(0.32)'; rc.drawImage(maskC, 0, 0, CW / 2, CH / 2); rc.filter = 'none'; rough.needsUpdate = true;
   }
   paint([], 1.6);
   return { mesh, paint, zf, PW, PH, normalAt(x, y) { const e = 0.02; const dx = zf(x + e, y) - zf(x - e, y), dy = zf(x, y + e) - zf(x, y - e); return new THREE.Vector3(-dx / (2 * e), -dy / (2 * e), 1).normalize(); } };

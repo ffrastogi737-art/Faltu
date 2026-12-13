@@ -48,7 +48,7 @@ function buildA() {
 function buildB() {
   const scene = new THREE.Scene(); scene.environment = E.envMap; scene.environmentIntensity = 0.85;
   const bg = buildWaveBg(); scene.background = bg.tex;
-  const rig = lightRig(scene, { key: '#FFE8D2', keyI: 2.7, keyPos: [3.5, 7, 7], rimCol: '#E6D8FF', rimI: 2.4, sky: '#FFF3E4', ground: '#B79BE6', hemiI: 0.75, shadowBox: 7, target: [0, 2, 0] });
+  const rig = lightRig(scene, { key: '#FFE8D2', keyI: 2.7, keyPos: [3.5, 7, 7], rimCol: '#FFE9D6', rimI: 4.2, sky: '#FFF3E4', ground: '#B79BE6', hemiI: 0.75, shadowBox: 7, target: [0, 2, 0] });
   const fc = document.createElement('canvas'); fc.width = fc.height = 256; const fx = fc.getContext('2d'); const fg = fx.createRadialGradient(128, 128, 20, 128, 128, 128); fg.addColorStop(0, '#fff'); fg.addColorStop(0.72, '#fff'); fg.addColorStop(1, '#000'); fx.fillStyle = fg; fx.fillRect(0, 0, 256, 256);
   const fadeTex = new THREE.CanvasTexture(fc);
   const floor = new THREE.Mesh(new THREE.CircleGeometry(11, 128), new THREE.MeshPhysicalMaterial({ color: '#CDB9F3', roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.25, transparent: true, alphaMap: fadeTex, envMapIntensity: 0.9 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
@@ -144,17 +144,16 @@ const project = (cam, v) => { const q = v.clone().project(cam); return [(q.x * 0
 let shown = '';
 function renderA(t) {
   const { scene, cam, props, pts, dpts, rig } = A;
-  camSet(cam, kf([[0, [0.8, 5.2, 13.2], [-0.5, 1.7, 0], 32], [3.9, [0.4, 4.7, 12.0], [-0.5, 1.6, 0], 32]], t));
+  const sh = 0.16 * Math.exp(-2.2 * t); camSet(cam, kf([[0, [0.8, 5.2, 13.2], [-0.5, 1.7, 0], 32], [1.9, [0.3, 4.6, 11.2], [-0.5, 1.6, 0], 32]], t)); cam.position.x += sh * Math.sin(t * 47); cam.position.y += sh * Math.cos(t * 39);
   // spoon stirring: tip circles above the powder
-  const a = t * 3.2, sp = props.spoon, r = 0.38, hx = props.bowlC.x + Math.cos(a) * r, hz = Math.sin(a) * r;
+  const a = t * (t < 1.4 ? 5.5 : 8.5), sp = props.spoon, r = 0.38, hx = props.bowlC.x + Math.cos(a) * r, hz = Math.sin(a) * r;
   sp.position.set(hx, 0.78 + 0.05 * Math.sin(a * 2), hz); sp.rotation.set(0.0, 0, 0); sp.rotation.z = -0.55 + 0.1 * Math.sin(a); sp.rotation.x = 0.12 * Math.cos(a); sp.rotation.y = -a * 0.2;
   // powder cloud: puffs rise from the bowl in cycles
-  const pa = pts.geometry.attributes.position; const N = pa.count;
-  for (let i = 0; i < N; i++) { const ph = (t * 0.45 + rnd(i) * 3) % 3 / 3, ang = rnd(i + 11) * 6.28, rad = 0.4 + rnd(i + 5) * 1.1; const grow = Math.min(1, t / 0.8); pa.setXYZ(i, props.bowlC.x + Math.cos(ang) * rad * (0.6 + ph * 1.2), 0.85 + ph * (1.6 + rnd(i + 3) * 1.5) * grow, Math.sin(ang) * rad * (0.6 + ph * 1.2) + ph * 0.4); }
-  pa.needsUpdate = true; pts.material.opacity = 0.55 * seg(t, 0.2, 1.0);
-  const da = dpts.geometry.attributes.position; for (let i = 0; i < da.count; i++) da.setXYZ(i, (rnd(i) - 0.5) * 9 + Math.sin(t * 0.3 + i) * 0.4, 0.4 + ((rnd(i + 1) * 5 + t * 0.12) % 5), (rnd(i + 2) - 0.5) * 6);
-  da.needsUpdate = true;
-  props.splats.forEach((m) => { m.material.opacity = m.userData.o * seg(t, 0.8 + m.userData.i * 0.25, 1.4 + m.userData.i * 0.25); });
+  const pa = pts.geometry.attributes.position; const N = pa.count; const tb = Math.max(0, t - 0.12);
+  for (let i = 0; i < N; i++) { const ang = rnd(i + 11) * 6.28, sp2 = 1.2 + rnd(i + 5) * 3.8, up = 2.0 + rnd(i + 3) * 3.2; pa.setXYZ(i, props.bowlC.x + Math.cos(ang) * sp2 * tb * 0.9, 0.85 + up * tb - 3.2 * tb * tb + (t < 0.12 ? -10 : 0), Math.sin(ang) * sp2 * tb * 0.9 + tb * 0.6); }
+  pa.needsUpdate = true; pts.material.opacity = 0.75 * (1 - seg(t, 0.9, 1.9)) * (t > 0.1 ? 1 : 0); pts.material.size = 0.5 + tb * 0.6;
+  dpts.visible = false;
+  props.splats.forEach((m) => { m.material.opacity = m.userData.o * seg(t, 0.2 + m.userData.i * 0.08, 0.5 + m.userData.i * 0.08); });
   E.render(scene, cam, { bloom: 0.1, bloomThreshold: 1.0, focus: 6.2, aperture: 0.0012, maxblur: 0.006, exposure: 1.0, vignette: 0.3, grain: 0.012, sat: 0.72, warm: 0.04, t });
 }
 
@@ -173,15 +172,16 @@ function renderB(t) {
     // S2 reveal: drop in with a spin, bounce, then hold
     const r0 = TL.reveal;
     if (t < TL.s3[0]) {
-      const u = seg(t, r0, r0 + 1.5), fall = eo(u), bounce = u >= 1 ? 0.35 * Math.exp(-6 * (t - r0 - 1.5)) * Math.abs(Math.sin((t - r0 - 1.5) * 9)) : 0;
+      const u = seg(t, r0, r0 + TL.drop), fall = eo(u), bounce = u >= 1 ? 0.35 * Math.exp(-6 * (t - r0 - TL.drop)) * Math.abs(Math.sin((t - r0 - TL.drop) * 9)) : 0;
       g.position.y = t < r0 ? 6 : lerp(6.0, 0, Math.pow(fall, 2.2)) + bounce; g.rotation.y = lerp(Math.PI * 1.4, 0, eo(clamp(u * 1.05))); g.visible = t >= r0 - 0.05;
     }
-    k = kf([[3.9, [3.0, 3.6, 17.5], [0, 2.7, 0], 30], [5.8, [1.4, 3.3, 16.0], [0, 2.6, 0], 30], [8.5, [0.4, 3.2, 14.5], [0, 2.6, 0], 30], [9.6, [0.2, 3.6, 13.8], [-0.2, 2.4, 0.4], 30], [10.5, [-0.3, 4.4, 9.6], [0, 3.5, 0], 30], [11.9, [-0.5, 4.6, 8.4], [0, 3.5, 0], 30],
-      [12.5, [0.4, 1.3, 7.6], [0, 0.8, 0], 30], [13.5, [0.3, 1.4, 7.2], [0, 0.9, 0], 30], [14.5, [0.4, 3.9, 9.8], [0, 3.5, 0], 30]], t);
+    k = kf([[1.9, [3.0, 3.6, 18.6], [0, 2.8, 0], 30], [3.4, [1.4, 3.4, 17.2], [0, 2.8, 0], 30], [5.0, [0.6, 3.3, 16.2], [0, 2.8, 0], 30], [6.0, [0.2, 3.6, 14.8], [-0.2, 2.6, 0.4], 30], [7.0, [-0.3, 4.6, 11.2], [0, 3.7, 0], 30], [8.1, [-0.4, 4.7, 10.6], [0, 3.7, 0], 30],
+      [8.8, [3.6, 3.4, 11.6], [0, 2.5, 0], 30], [10.2, [3.1, 3.6, 11.2], [0, 2.5, 0], 30], [10.6, [3.0, 3.6, 11.0], [0, 2.5, 0], 30]], t);
+    if (t >= TL.s3[0]) { g.rotation.y += 0.07 * Math.sin((t - TL.s3[0]) * 1.5); g.position.y += 0.06 * Math.sin((t - TL.s3[0]) * 2.1); }
   } else if (mode === 'skin') {
     stick.set({ capP: capPose(1e9), sealP: sealPose(1e9), twist: 0, rise: 0.58 });
     const sk = swipeTip(t), x = sk.x, y = sk.y; const z = skin.zf(x, y);
-    skin.paint(SX.map((sx, i) => ({ pts: strokePts(sx), upTo: sk.pr[i] })), 1.75);
+    skin.paint(SX.map((sx, i) => ({ pts: strokePts(sx), upTo: sk.pr[i] })), 1.75, { x: sk.x, y: sk.y - 0.15, a: clamp(1 - sk.lift / 1.4) });
     const al = 1.05; const u = new THREE.Vector3(Math.sin(al) * 0.45, Math.sin(al) * 0.89, -Math.cos(al)).normalize();
     const lz = new THREE.Vector3(0, 0, 1).sub(u.clone().multiplyScalar(u.z)).normalize(); const lx = new THREE.Vector3().crossVectors(u, lz).normalize();
     g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(lx, u, lz));
@@ -192,13 +192,13 @@ function renderB(t) {
   } else if (mode === 'ben') {
     stick.set({ capP: capPose(1e9), sealP: sealPose(1e9), twist: eio(seg(t, TL.ben3, TL.ben3 + 1.4)) * Math.PI * 2, rise: 0.58 }); stick.cap.visible = false; stick.seal.visible = false;
     const s = t - TL.s4[0]; g.rotation.y = Math.sin(s * 0.9) * 0.55 - 0.1; g.position.y = 0.12 * Math.sin(s * 1.4) + 0.0; g.position.x = 0;
-    k = kf([[TL.s4[0], [0.6, 3.8, 16.5], [0, 3.3, 0], 30], [TL.s4[1], [-0.4, 3.6, 15.0], [0, 3.25, 0], 30]], t);
+    k = kf([[TL.s4[0], [0.8, 3.9, 17.6], [0, 3.5, 0], 30], [TL.s4[1], [-0.5, 3.7, 16.2], [0, 3.45, 0], 30]], t);
     look.focus = 12.5;
   } else {
     stick.set({}); stick.cap.visible = true; stick.seal.visible = true;
-    const s = t - TL.s5[0]; g.position.set(-1.55, 0.7, 0.2); g.rotation.y = 0.28; carton.position.set(1.45, 0.7, -0.1); carton.rotation.y = -0.36;
+    const s = t - TL.s5[0]; g.position.set(-1.55, 0.7, 0.2); g.rotation.y = 0.28 + 0.09 * Math.sin(s * 1.3); g.position.y += 0.05 * Math.sin(s * 2.0); carton.position.set(1.45, 0.7, -0.1); carton.rotation.y = -0.36 + 0.08 * Math.sin(s * 1.1 + 1);
     const orb = Math.sin(s * 0.5) * 0.12;
-    k = kf([[TL.s5[0], [2.4, 4.8, 23.0], [0, 3.3, 0], 30], [TL.s5[1], [-1.3, 4.5, 21.0], [0, 3.3, 0], 30]], t); k[1][0] += orb * 3;
+    k = kf([[TL.s5[0], [3.2, 5.6, 32.0], [0, 3.7, 0], 30], [TL.s5[1], [-1.8, 5.2, 30.0], [0, 3.7, 0], 30]], t); k[1][0] += orb * 3;
     keyCenter = [0, 3, 0];
   }
   if (mode !== 'skin') { stick.cap.visible = true; stick.seal.visible = true; }
@@ -207,10 +207,10 @@ function renderB(t) {
   const kr = rig.key; const off = [3.5, 7, 7]; kr.target.position.set(...keyCenter); kr.position.set(keyCenter[0] + off[0], keyCenter[1] + off[1], keyCenter[2] + off[2]); rig.rim.position.set(keyCenter[0] - 3, keyCenter[1] + 3, keyCenter[2] - 5);
   kr.shadow.camera.updateProjectionMatrix();
   // sparkles
-  const sa = spark.geometry.attributes.position; const sparkOn = mode === 'hero' || (t > TL.reveal && t < TL.reveal + 3.2);
-  for (let i = 0; i < sa.count; i++) { const cx = mode === 'skin' ? 40 : 0, cy = mode === 'skin' ? 100 : 0; const ph = (t * 0.12 + rnd(i) * 6) % 1; const burst = mode === 'demo' ? seg(t, TL.reveal + 1.25, TL.reveal + 1.9) : 1; sa.setXYZ(i, cx + (rnd(i + 3) - 0.5) * (mode === 'demo' ? 5 + 7 * burst : 11), cy + 0.5 + ph * 8 * (mode === 'demo' ? 0.45 : 1), (rnd(i + 7) - 0.5) * 5 + 0.5); }
-  sa.needsUpdate = true; spark.visible = sparkOn; spark.material.opacity = mode === 'hero' ? 0.75 : 0.85 * (1 - seg(t, TL.reveal + 2.2, TL.reveal + 3.2));
-  if (mode === 'demo' && t < TL.s3[0]) { const fl = Math.exp(-5 * Math.max(0, t - (TL.reveal + 1.5))) * (t > TL.reveal + 1.45 ? 1 : 0); look.bloom += fl * 0.22; }
+  const sa = spark.geometry.attributes.position; const sparkOn = mode === 'hero' || (t > TL.reveal && t < TL.reveal + 2.6);
+  for (let i = 0; i < sa.count; i++) { const cx = mode === 'skin' ? 40 : 0, cy = mode === 'skin' ? 100 : 0; const ph = (t * 0.12 + rnd(i) * 6) % 1; const burst = mode === 'demo' ? seg(t, TL.reveal + TL.drop - 0.2, TL.reveal + TL.drop + 0.4) : 1; sa.setXYZ(i, cx + (rnd(i + 3) - 0.5) * (mode === 'demo' ? 5 + 7 * burst : 11), cy + 0.5 + ph * 8 * (mode === 'demo' ? 0.45 : 1), (rnd(i + 7) - 0.5) * 5 + 0.5); }
+  sa.needsUpdate = true; spark.visible = sparkOn; spark.material.opacity = mode === 'hero' ? 0.75 : 0.85 * (1 - seg(t, TL.reveal + 1.8, TL.reveal + 2.6));
+  if (mode === 'demo' && t < TL.s3[0]) { const fl = Math.exp(-5 * Math.max(0, t - (TL.reveal + TL.drop))) * (t > TL.reveal + TL.drop - 0.05 ? 1 : 0); look.bloom += fl * 0.22; }
   look.focus = mode === 'skin' ? cam.position.distanceTo(new THREE.Vector3(40, 100, 0)) : mode === 'hero' ? cam.position.length() * 0.97 : cam.position.distanceTo(new THREE.Vector3(...k[2]));
   look.aperture = mode === 'skin' ? 0.0007 : 0.0009;
   E.render(scene, cam, look);
@@ -222,16 +222,16 @@ function draw(t) {
   const inA = t < TL.s2[0]; if (inA) renderA(t); else renderB(t);
   ctx.drawImage(GL, 0, 0, W, H);
   // ---- S1 text
-  if (inA || t < TL.s2[0] + 0.5) {
-    maskText('STILL MIXING', W / 2, 330, 116, t, 0.35, { color: '#3A2A20', shadow: 'rgba(58,42,32,0.12)' });
-    maskText('YOUR FACE MASK?', W / 2, 462, 116, t, 0.75, { color: '#3A2A20', shadow: 'rgba(58,42,32,0.12)' });
+  if (inA) {
+    maskText('STILL MIXING', W / 2, 400, 116, t, 0.05, { dur: 0.3, color: '#3A2A20', shadow: 'rgba(58,42,32,0.12)' });
+    maskText('YOUR FACE MASK?', W / 2, 532, 116, t, 0.3, { dur: 0.3, color: '#3A2A20', shadow: 'rgba(58,42,32,0.12)' });
   }
   // ---- S2 text
   if (t >= TL.s2[0] + 0.3 && t < TL.s3[0] + 0.2) {
     const fo = 1 - seg(t, TL.s3[0] - 0.2, TL.s3[0] + 0.2); ctx.globalAlpha = fo;
-    maskText('MEET THE', W / 2, 262, 72, t, TL.s2[0] + 0.9, { ls: 8 });
-    maskText('NEW-GEN', W / 2, 396, 150, t, TL.s2[0] + 1.15, { color: PAL.plum });
-    maskText('MULTANI MITTI.', W / 2, 520, 112, t, TL.s2[0] + 1.5, { color: '#E2560B', shadow: 'rgba(59,31,110,0.14)' }); ctx.globalAlpha = 1;
+    maskText('MEET THE', W / 2, 372, 72, t, TL.s2[0] + 0.9, { ls: 8 });
+    maskText('NEW-GEN', W / 2, 505, 150, t, TL.s2[0] + 1.15, { color: PAL.plum });
+    maskText('MULTANI MITTI.', W / 2, 625, 112, t, TL.s2[0] + 1.5, { color: '#E2560B', shadow: 'rgba(59,31,110,0.14)' }); ctx.globalAlpha = 1;
   }
   // ---- S3 pills
   const demoT = t >= TL.s3[0] && t < TL.s4[0] - 0.4;
@@ -239,26 +239,27 @@ function draw(t) {
     const fo = 1 - seg(t, TL.swoosh[1] - 0.45, TL.swoosh[1] - 0.2), fi = seg(t, TL.swoosh[1] + 0.2, TL.swoosh[1] + 0.3);
     let txt = null, n = 0, t0 = 0;
     if (t < TL.pill2) { txt = 'CAP OFF'; n = 1; t0 = TL.pill1; } else if (t < TL.pill3) { txt = 'SEAL OFF'; n = 2; t0 = TL.pill2; } else if (t < TL.pill4) { txt = 'TWIST'; n = 3; t0 = TL.pill3; } else { txt = 'SWIPE'; n = 4; t0 = TL.pill4; }
-    if (t >= TL.pill1) { ctx.globalAlpha = (t < TL.swoosh[1] ? fo : 1); pill(txt, n, W / 2, 230, t, t0); ctx.globalAlpha = 1; }
+    if (t >= TL.pill1) { ctx.globalAlpha = (t < TL.swoosh[1] ? fo : 1); pill(txt, n, W / 2, 350, t, t0); ctx.globalAlpha = 1; }
   }
   // ---- S4 benefits
   if (t >= TL.s4[0] + 0.2 && t < TL.s5[0] - 0.1) {
     const b = [['NO BOWL.', TL.ben1, TL.ben2], ['ZERO MESS.', TL.ben2, TL.ben3], ['TWIST. SWIPE. GO.', TL.ben3, TL.s5[0]]];
     for (const [txt, a, e] of b) { if (t < a || t >= e) continue; const out = 1 - seg(t, e - 0.22, e); ctx.globalAlpha = out;
-      if (txt === 'TWIST. SWIPE. GO.') { const parts = ['TWIST.', 'SWIPE.', 'GO.']; parts.forEach((p, i) => maskText(p, W / 2, 290 + i * 170, 170, t, a + i * 0.32, { color: i === 2 ? '#E2560B' : PAL.plum, maxW: 900 })); }
-      else maskText(txt, W / 2, 470, 176, t, a, { color: PAL.plum, maxW: 940 }); ctx.globalAlpha = 1; }
+      if (txt === 'TWIST. SWIPE. GO.') { const parts = ['TWIST.', 'SWIPE.', 'GO.']; parts.forEach((p, i) => maskText(p, W / 2, 440 + i * 150, 150, t, a + i * 0.32, { color: i === 2 ? '#E2560B' : PAL.plum, maxW: 900 })); }
+      else maskText(txt, W / 2, 520, 176, t, a, { color: PAL.plum, maxW: 940 }); ctx.globalAlpha = 1; }
   }
   // ---- S5 hero
   if (t >= TL.s5[0] + 0.25) {
-    const p = seg(t, TL.hero + 0.35, TL.hero + 1.15); ctx.save(); ctx.globalAlpha = clamp(p * 2); const sc = lerp(0.9, 1, eo(p)); ctx.translate(W / 2, 215); ctx.scale(sc, sc);
-    ctx.fillStyle = PAL.orange; ctx.shadowColor = 'rgba(59,31,110,0.28)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10; ctx.beginPath(); ctx.roundRect(-300, -120, 600, 240, 110); ctx.fill(); ctx.shadowColor = 'transparent';
-    const lw = 440, lh = lw * logoImg.height / logoImg.width; ctx.drawImage(logoImg, -lw / 2, -lh / 2 + 6, lw, lh); ctx.restore();
-    maskText('TRADITION, REIMAGINED.', W / 2, 420, 66, t, TL.tag1, { color: PAL.plum, ls: 1, maxW: 940 });
-    maskText('YOUR NEW GLOW RITUAL.', W / 2, 500, 56, t, TL.tag2, { color: '#5A3A9A', ls: 1, maxW: 940, w: 700 });
+    const p = seg(t, TL.hero + 0.35, TL.hero + 1.15); ctx.save(); ctx.globalAlpha = clamp(p * 2); const sc = lerp(0.9, 1, eo(p)); ctx.translate(W / 2, 395); ctx.scale(sc, sc);
+    ctx.fillStyle = PAL.orange; ctx.shadowColor = 'rgba(59,31,110,0.28)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10; ctx.beginPath(); ctx.roundRect(-260, -100, 520, 200, 100); ctx.fill(); ctx.shadowColor = 'transparent';
+    const lw = 380, lh = lw * logoImg.height / logoImg.width; ctx.drawImage(logoImg, -lw / 2, -lh / 2 + 6, lw, lh); ctx.restore();
+    maskText('TRADITION, REIMAGINED.', W / 2, 590, 62, t, TL.tag1, { color: PAL.plum, ls: 1, maxW: 940 });
+    maskText('YOUR NEW GLOW RITUAL.', W / 2, 655, 52, t, TL.tag2, { color: '#5A3A9A', ls: 1, maxW: 940, w: 700 });
     const sp = seg(t, TL.soon, TL.soon + 0.6);
-    if (sp > 0) { ctx.save(); ctx.translate(W / 2, 1610); const s2 = eob(sp); ctx.scale(s2, s2); ctx.globalAlpha = clamp(sp * 3); ctx.font = FONT(800, 66); ctx.letterSpacing = '6px'; const tw = ctx.measureText('COMING SOON.').width, w = tw + 110, h = 128;
+    if (sp > 0) { ctx.save(); ctx.translate(W / 2, 1395); const s2 = eob(sp); ctx.scale(s2, s2); ctx.globalAlpha = clamp(sp * 3); ctx.font = FONT(800, 66); ctx.letterSpacing = '6px'; const tw = ctx.measureText('COMING SOON.').width, w = tw + 110, h = 128;
       ctx.shadowColor = 'rgba(59,31,110,0.35)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12; ctx.fillStyle = PAL.plum; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h / 2); ctx.fill(); ctx.shadowColor = 'transparent';
-      ctx.fillStyle = PAL.cream; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('COMING SOON.', 3, 4); ctx.restore(); }
+      ctx.fillStyle = PAL.cream; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('COMING SOON.', 3, 4); ctx.restore();
+      const fp = seg(t, TL.soon + 0.35, TL.soon + 0.9); if (fp > 0) { ctx.save(); ctx.globalAlpha = fp; ctx.font = FONT(800, 56); ctx.letterSpacing = '4px'; ctx.textAlign = 'center'; ctx.fillStyle = PAL.plum; ctx.fillText('FOLLOW @tryklayo', W / 2, 1528 + (1 - eo(fp)) * 20); ctx.restore(); } }
   }
   // ---- swooshes (scene transitions)
   TL.swoosh.forEach((tc) => swoosh(t, tc));
