@@ -19,3 +19,17 @@ Held / never public: YouTube v1 `tMHNaTgA29Q` (private, never had a publishAt; i
 
 ## Default KLAYO grade (owner request 13 Dec 2026: richer, more contrast, less washed out)
 Final ffmpeg grade for EVERY KLAYO video (also in `project/tools/KLAYO_GRADE.txt`): `eq=contrast=1.15:saturation=1.2:gamma=0.92, curves all '0/0 0.2/0.16 0.5/0.49 0.8/0.83 1/1', vignette=PI/7, unsharp 5:5:1.0 (luma only)`, encode x264 crf 17 (about 21 MB for 24 s). Checked: logo, Rajasthani label, all text still crisp, pack orange stays orange (saturation 1.28 turned it red, so 1.2 was kept), no crushed blacks. v2 files: `klayo-v2-female.mp4` / `klayo-v2-male.mp4` are graded; the earlier versions are `klayo-v2-female-ungraded.mp4` / `klayo-v2-male-ungraded.mp4`.
+
+## Hook videos (owner order 13 Dec 2026; STYLE-AND-SCRIPTS.md; LOCAL ONLY, never uploaded or queued)
+Engine: `project/` with `?hook=N&card=teaser|prebook` (config: `project/src/hooks.json`; blocks A hook 0-1.8 s / B demo 1.8-9.9 s / C end-card 9.9-14 s; end-card text from variables). Audio: `project/tools/make_audio_hook.py N card` (English female af_heart, procedural SFX, music ducked, voice 9-20 dB over the bed). Render: `project/tools/render_hooks.sh`. Graded with the default KLAYO grade. Carton texture without the net weight (`tex/carton_front_nw.png`); the weight is not printed anywhere in these 8 videos.
+| file | script | end-card | status |
+|---|---|---|---|
+| klayo-s1-teaser.mp4 | #1 shattered bowl (hook: bowl + brush shatter, red X, "STOP.") | 5-MIN GLOW. ZERO MESS. / COMING SOON / FOLLOW @tryklayo | READY, local only |
+| klayo-s1-prebook.mp4 | #1 | EARLY BIRD ₹249 (MRP ₹299) / LINK IN BIO | READY, saved unused |
+| klayo-s2-teaser.mp4 | #2 5-minute countdown (timer 05:00, progress bar: TWIST & SWIPE / ALOE + GLYCERIN + KAOLIN / WASH OFF. 5-MIN GLOW.) | 5-MIN GLOW. TWIST. SWIPE. GO. / COMING SOON / FOLLOW @tryklayo | READY, local only |
+| klayo-s2-prebook.mp4 | #2 | EARLY BIRD ₹249 (MRP ₹299) / LINK IN BIO | READY, saved unused |
+| klayo-s4-teaser.mp4 | #4 speed race (split screen NORMAL FACE PACK vs KLAYO STICK, 3-2-1-GO) | UPGRADE YOUR SKINCARE ROUTINE. / COMING SOON / FOLLOW @tryklayo | READY, local only |
+| klayo-s4-prebook.mp4 | #4 | EARLY BIRD ₹249 (MRP ₹299) / LINK IN BIO | READY, saved unused |
+| klayo-s9-teaser.mp4 | #9 value anchor, owner version (CANCELLED salon bill, counter to 25+ GLOW SESSIONS IN ONE STICK, MADE IN INDIA / PARABEN-FREE) | SALON-STYLE 5-MIN GLOW AT HOME. 25+ SESSIONS IN ONE STICK. / COMING SOON / FOLLOW @tryklayo (no price) | READY, local only |
+| klayo-s9-prebook.mp4 | #9 | UNDER ₹10 PER SESSION. / EARLY BIRD ₹249 (MRP ₹299) / LINK IN BIO | READY, saved unused |
+Claim check applied: only pack claims; "Instant glow", "zero tightness", "dry and cracked", "8 per use", salon bill amount and net weight are NOT used; the comparison is only "NORMAL FACE PACK" (generic). Known small points: in #9 the first words "SALON-STYLE" overshoot the frame edge for ~0.1 s during the slam; in #4 the swipe chip is numbered 3.
