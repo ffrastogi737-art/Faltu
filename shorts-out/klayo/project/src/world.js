@@ -149,7 +149,7 @@ export function buildOldProps() {
   const splats = []; for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(0.18 + rnd(i) * 0.32, 24), new THREE.MeshStandardMaterial({ color: '#C9A67A', roughness: 1, transparent: true, opacity: 0.0 })); m.rotation.x = -Math.PI / 2; const a = rnd(i + 20) * 6.28, r = 1.5 + rnd(i + 40) * 1.5; m.position.set(0.3 + Math.cos(a) * r, 0.004 + i * 0.0003, Math.sin(a) * r * 0.7 + 0.3); m.userData.o = 0.55 + rnd(i) * 0.25; m.userData.i = i; g.add(m); splats.push(m); }
   const spill = new THREE.Mesh(new THREE.SphereGeometry(0.55, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ map: pow, roughness: 1 })); spill.scale.set(1.2, 0.18, 0.7); spill.position.set(1.7, 0, 1.05); g.add(spill);
   shadowAll(g); splats.forEach((m) => { m.castShadow = false; });
-  return { group: g, spoon, splats, bowlC: new THREE.Vector3(0.3, 0.7, 0), jar };
+  return { group: g, spoon, splats, bowlC: new THREE.Vector3(0.3, 0.7, 0), jar, bowl, powder };
 }
 
 // soft round sprite for particles

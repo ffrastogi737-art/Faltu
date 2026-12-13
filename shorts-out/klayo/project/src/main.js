@@ -14,7 +14,8 @@ const eio = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const eob = (t) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
 const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const V = (a) => new THREE.Vector3(...a);
-let TL, E, A, B, T, logoImg;
+let TL, E, A, B, T, logoImg, HC, HJ;
+const Q = new URLSearchParams(location.search), HOOK = Q.get('hook'), CARD = Q.get('card') || 'teaser';
 
 // ---------------------------------------------------------------- camera keyframes
 function kf(keys, t) {
@@ -41,8 +42,9 @@ function buildA() {
   const pts = new THREE.Points(pg, new THREE.PointsMaterial({ map: sprite, color: '#CDAA7C', size: 0.42, transparent: true, opacity: 0.55, depthWrite: false, sizeAttenuation: true })); pts.frustumCulled = false; scene.add(pts);
   const dust = new THREE.BufferGeometry(); dust.setAttribute('position', new THREE.BufferAttribute(new Float32Array(40 * 3), 3));
   const dpts = new THREE.Points(dust, new THREE.PointsMaterial({ map: sprite, color: '#FFF6E6', size: 0.07, transparent: true, opacity: 0.6, depthWrite: false })); dpts.frustumCulled = false; scene.add(dpts);
+  const shards = []; for (let i = 0; i < 30; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.22 + rnd(i) * 0.36, 0.05 + rnd(i + 3) * 0.06, 0.2 + rnd(i + 9) * 0.3), new THREE.MeshStandardMaterial({ color: i % 3 ? '#CDBFA9' : '#F3EBDD', roughness: 0.5 })); m.castShadow = true; m.visible = false; scene.add(m); shards.push(m); }
   const cam = new THREE.PerspectiveCamera(34, W / H, 0.1, 100);
-  return { scene, cam, props, pts, dpts, rig };
+  return { scene, cam, props, pts, dpts, rig, shards };
 }
 
 function buildB() {
@@ -158,6 +160,11 @@ function renderA(t) {
 }
 
 let lastWave = -1;
+function hookKeys() {
+  if (HOOK === '4') return [[1.8, [2.5, 4.5, 29], [0, 4.2, 0], 30], [5.9, [0.6, 4.6, 27.5], [0, 4.3, 0], 30]];
+  return [[1.8, [3.0, 3.6, 18.6], [0, 2.8, 0], 30], [2.7, [1.8, 3.4, 17.0], [0, 2.8, 0], 30], [3.0, [0.8, 3.3, 16.0], [0, 2.8, 0], 30], [3.7, [0.2, 3.6, 14.4], [-0.2, 2.6, 0.4], 30], [3.85, [-0.3, 4.4, 11.6], [0, 3.6, 0], 30], [4.4, [-0.3, 4.5, 11.0], [0, 3.6, 0], 30],
+    [4.7, [3.6, 3.4, 11.6], [0, 2.5, 0], 30], [5.9, [3.0, 3.6, 11.0], [0, 2.5, 0], 30]];
+}
 function renderB(t) {
   const { scene, cam, bg, rig, stick, carton, ped, skin, spark, floor } = B;
   const mode = t < TL.swoosh[1] ? 'demo' : t < TL.swoosh[2] ? 'skin' : t < TL.swoosh[3] ? 'ben' : 'hero';
@@ -175,9 +182,9 @@ function renderB(t) {
       const u = seg(t, r0, r0 + TL.drop), fall = eo(u), bounce = u >= 1 ? 0.35 * Math.exp(-6 * (t - r0 - TL.drop)) * Math.abs(Math.sin((t - r0 - TL.drop) * 9)) : 0;
       g.position.y = t < r0 ? 6 : lerp(6.0, 0, Math.pow(fall, 2.2)) + bounce; g.rotation.y = lerp(Math.PI * 1.4, 0, eo(clamp(u * 1.05))); g.visible = t >= r0 - 0.05;
     }
-    k = kf([[1.9, [3.0, 3.6, 18.6], [0, 2.8, 0], 30], [3.4, [1.4, 3.4, 17.2], [0, 2.8, 0], 30], [5.0, [0.6, 3.3, 16.2], [0, 2.8, 0], 30], [6.0, [0.2, 3.6, 14.8], [-0.2, 2.6, 0.4], 30], [7.0, [-0.3, 4.6, 11.2], [0, 3.7, 0], 30], [8.1, [-0.4, 4.7, 10.6], [0, 3.7, 0], 30],
+    k = kf(HOOK ? hookKeys() : [[1.9, [3.0, 3.6, 18.6], [0, 2.8, 0], 30], [3.4, [1.4, 3.4, 17.2], [0, 2.8, 0], 30], [5.0, [0.6, 3.3, 16.2], [0, 2.8, 0], 30], [6.0, [0.2, 3.6, 14.8], [-0.2, 2.6, 0.4], 30], [7.0, [-0.3, 4.6, 11.2], [0, 3.7, 0], 30], [8.1, [-0.4, 4.7, 10.6], [0, 3.7, 0], 30],
       [8.8, [3.6, 3.4, 11.6], [0, 2.5, 0], 30], [10.2, [3.1, 3.6, 11.2], [0, 2.5, 0], 30], [10.6, [3.0, 3.6, 11.0], [0, 2.5, 0], 30]], t);
-    if (t >= TL.s3[0]) { g.rotation.y += 0.07 * Math.sin((t - TL.s3[0]) * 1.5); g.position.y += 0.06 * Math.sin((t - TL.s3[0]) * 2.1); }
+    if (t >= (HOOK ? TL.reveal + TL.drop : TL.s3[0])) { g.rotation.y += 0.07 * Math.sin((t - TL.s3[0]) * 1.5); g.position.y += 0.06 * Math.sin((t - TL.s3[0]) * 2.1); }
   } else if (mode === 'skin') {
     stick.set({ capP: capPose(1e9), sealP: sealPose(1e9), twist: 0, rise: 0.58 });
     const sk = swipeTip(t), x = sk.x, y = sk.y; const z = skin.zf(x, y);
@@ -214,6 +221,118 @@ function renderB(t) {
   look.focus = mode === 'skin' ? cam.position.distanceTo(new THREE.Vector3(40, 100, 0)) : mode === 'hero' ? cam.position.length() * 0.97 : cam.position.distanceTo(new THREE.Vector3(...k[2]));
   look.aperture = mode === 'skin' ? 0.0007 : 0.0009;
   E.render(scene, cam, look);
+}
+
+// ================================================================ hook videos (v3): block A hook / block B demo / block C end-card
+const RED = '#E5382A', INK = '#3A2A20';
+function slam(text, cx, y, size, t, t0, { color = PAL.plum, maxW = 960, rot = 0, w = 800, ls = 2 } = {}) {
+  const p = seg(t, t0, t0 + 0.38); if (p <= 0) return; ctx.save(); ctx.font = FONT(w, size); ctx.letterSpacing = ls + 'px'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  let s = size; const mw = ctx.measureText(text).width; if (mw > maxW) s = size * maxW / mw; ctx.font = FONT(w, s);
+  const sc = lerp(1.7, 1, eob(p)); ctx.translate(cx, y); ctx.rotate(rot); ctx.scale(sc, sc); ctx.globalAlpha = clamp(p * 4);
+  ctx.fillStyle = 'rgba(59,31,110,0.18)'; ctx.fillText(text, 3, 6); ctx.fillStyle = color; ctx.fillText(text, 0, 0); ctx.restore();
+}
+function chip(text, cx, cy, bg, fg, size = 46, t = 9, t0 = 0) {
+  const p = seg(t, t0, t0 + 0.35); if (p <= 0) return; ctx.save(); ctx.translate(cx, cy); const sc = eob(p); ctx.scale(sc, sc); ctx.globalAlpha = clamp(p * 3);
+  ctx.font = FONT(800, size); ctx.letterSpacing = '3px'; const tw = ctx.measureText(text).width, w = tw + 70, h = size * 1.6; ctx.fillStyle = bg; ctx.shadowColor = 'rgba(59,31,110,0.22)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+  ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h / 2); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 2, 3); ctx.restore();
+}
+const mmss = (s) => { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+function waveBackdrop(t) { B.bg.draw(t, 0); ctx.drawImage(B.bg.tex.image, 0, 0, W, H); }
+
+function hook1(t) {
+  const { scene, cam, props, pts, shards, rig } = A; const IMP = 0.62;
+  camSet(cam, kf([[0, [0.8, 5.2, 13.2], [-0.5, 1.7, 0], 32], [1.8, [0.4, 4.9, 12.2], [-0.5, 1.6, 0], 32]], t));
+  const sh = t > IMP ? 0.35 * Math.exp(-7 * (t - IMP)) : 0; cam.position.x += sh * Math.sin(t * 61); cam.position.y += sh * Math.cos(t * 53);
+  const fall = (t0, t1, y0) => { const u = seg(t, t0, t1); return y0 * (1 - u * u); };
+  const bowl = props.bowl, pw = props.powder, sp = props.spoon, hitB = t >= IMP;
+  bowl.visible = pw.visible = !hitB; bowl.position.set(0.3, fall(0, IMP, 9), 0); pw.position.set(0.3, 0.58 + fall(0, IMP, 9), 0); bowl.rotation.set(0.3 * (1 - seg(t, 0, IMP)), t * 6, 0.35 * (1 - seg(t, 0, IMP))); pw.rotation.copy(bowl.rotation);
+  // brush falls beside the bowl and lands lying down
+  const u2 = seg(t, 0.05, 0.72); sp.position.set(1.7, 0.25 + 9 * (1 - u2 * u2) * 1.1, 0.9); sp.rotation.set(0, 0.3, lerp(0.4, Math.PI / 2 + 0.15, eo(u2)) + (1 - u2) * 3);
+  props.jar.visible = true;
+  const tb = Math.max(0, t - IMP); const pa = pts.geometry.attributes.position, N = pa.count;
+  for (let i = 0; i < N; i++) { const ang = rnd(i + 11) * 6.28, sp2 = 1.4 + rnd(i + 5) * 4.2, up = 2.2 + rnd(i + 3) * 3.4; pa.setXYZ(i, 0.3 + Math.cos(ang) * sp2 * tb * 0.9, 0.5 + up * tb - 3.6 * tb * tb + (t < IMP ? -10 : 0), Math.sin(ang) * sp2 * tb * 0.9 + tb * 0.5); }
+  pa.needsUpdate = true; pts.material.opacity = 0.8 * (1 - seg(t, 1.2, 1.8)) * (hitB ? 1 : 0); pts.material.size = 0.55 + tb * 0.7; A.dpts.visible = false;
+  shards.forEach((m, i) => { m.visible = hitB; const ang = rnd(i) * 6.28, spd = 1.6 + rnd(i + 1) * 5, up = 3 + rnd(i + 2) * 4.5; m.position.set(0.3 + Math.cos(ang) * spd * tb, Math.max(0.06, 0.5 + up * tb - 9 * tb * tb), Math.sin(ang) * spd * tb * 0.7); m.rotation.set(tb * (3 + rnd(i + 4) * 6), tb * (2 + rnd(i + 5) * 5), tb * 4); });
+  props.splats.forEach((m) => { m.material.opacity = m.userData.o * seg(t, IMP + 0.1, IMP + 0.5); });
+  E.render(scene, cam, { bloom: 0.1, bloomThreshold: 1.0, focus: 12, aperture: 0.0009, maxblur: 0.005, exposure: 1.0, vignette: 0.3, grain: 0.012, sat: 0.8, warm: 0.04, t });
+  ctx.drawImage(GL, 0, 0, W, H);
+  // red X marks pop where the bowl broke
+  [[0.3, 0.6, 0.2], [-0.9, 0.5, 0.4], [1.5, 0.5, 0.5], [0.2, 1.4, 0.0], [0.9, 0.2, 0.9]].forEach(([x, y, z], i) => { const p = seg(t, IMP + 0.08 + i * 0.05, IMP + 0.3 + i * 0.05); if (p <= 0) return; const [px, py] = project(cam, V([x, y, z])); ctx.save(); ctx.translate(px, py); ctx.scale(eob(p) * 1.2, eob(p) * 1.2); ctx.strokeStyle = RED; ctx.lineWidth = 22; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-34, -34); ctx.lineTo(34, 34); ctx.moveTo(34, -34); ctx.lineTo(-34, 34); ctx.stroke(); ctx.restore(); });
+  slam('STILL MIXING', W / 2, 400, 112, t, 0.1, { color: INK }); slam('MULTANI MITTI IN 2026?', W / 2, 520, 92, t, 0.3, { color: INK, maxW: 980 }); slam('STOP.', W / 2, 700, 190, t, IMP + 0.1, { color: RED });
+}
+function hook2(t) {
+  waveBackdrop(t); const rem = 300 * (1 - eio(seg(t, 0.1, 1.55)));
+  ctx.save(); ctx.translate(W / 2, 1010); const pop = eob(seg(t, 0, 0.3)); ctx.scale(pop, pop);
+  ctx.fillStyle = '#FFF0D2'; ctx.shadowColor = 'rgba(59,31,110,0.3)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14; ctx.beginPath(); ctx.roundRect(-440, -230, 880, 460, 70); ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.strokeStyle = PAL.orange; ctx.lineWidth = 16; ctx.beginPath(); ctx.arc(0, 0, 200, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (rem / 300)); ctx.stroke();
+  ctx.fillStyle = PAL.plum; ctx.font = FONT(800, 170); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.letterSpacing = '4px'; ctx.fillText(mmss(rem), 0, 8); ctx.restore();
+  slam('GOT 5 MINS', W / 2, 420, 120, t, 0.05); slam('BEFORE GOING OUT?', W / 2, 560, 92, t, 0.3, { color: '#E2560B', maxW: 980 });
+}
+function hook4(t) {
+  waveBackdrop(t); ctx.fillStyle = '#E9DCC7'; ctx.fillRect(0, 0, W, 930); ctx.fillStyle = 'rgba(59,31,110,0.9)'; ctx.fillRect(0, 927, W, 6);
+  chip('NORMAL FACE PACK', W / 2, 345, '#F5ECDC', INK, 46, t, 0.0); chip('KLAYO STICK', W / 2, 1010, PAL.orange, '#FFF', 46, t, 0.05);
+  const n = t < 0.45 ? '3' : t < 0.9 ? '2' : t < 1.3 ? '1' : 'GO!'; const t0 = t < 0.45 ? 0 : t < 0.9 ? 0.45 : t < 1.3 ? 0.9 : 1.3; const p = seg(t, t0, t0 + 0.3);
+  ctx.save(); ctx.translate(W / 2, 700); const sc = lerp(1.8, 1, eob(p)); ctx.scale(sc, sc); ctx.globalAlpha = n === 'GO!' ? 1 : clamp(p * 4); ctx.font = FONT(800, n === 'GO!' ? 300 : 380); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 26; ctx.strokeStyle = '#FFF0D2'; ctx.lineJoin = 'round'; ctx.strokeText(n, 0, 0); ctx.fillStyle = n === 'GO!' ? '#E2560B' : PAL.plum; ctx.fillText(n, 0, 0); ctx.restore();
+}
+function hook9(t) {
+  waveBackdrop(t); const IN = eo(seg(t, 0, 0.3)), OUT = eio(seg(t, 1.05, 1.5));
+  ctx.save(); ctx.translate(W / 2, 960 + lerp(500, 0, IN) - OUT * 900); ctx.rotate(-0.04 + OUT * 0.2); ctx.fillStyle = '#FFFDF8'; ctx.shadowColor = 'rgba(59,31,110,0.3)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 14;
+  ctx.beginPath(); ctx.moveTo(-300, -420); ctx.lineTo(300, -420); ctx.lineTo(300, 400); for (let i = 0; i < 12; i++) ctx.lineTo(300 - (i + 0.5) * 50, 400 + (i % 2 ? 0 : 26)); ctx.lineTo(-300, 400); ctx.closePath(); ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.fillStyle = INK; ctx.font = FONT(800, 58); ctx.textAlign = 'center'; ctx.letterSpacing = '4px'; ctx.fillText('SALON FACIAL', 0, -320); ctx.font = FONT(700, 34); ctx.fillText('BILL', 0, -270);
+  ctx.fillStyle = '#E4DACB'; for (let i = 0; i < 7; i++) { ctx.fillRect(-230, -190 + i * 62, 300 + (i % 3) * 40, 22); ctx.fillRect(150, -190 + i * 62, 80, 22); }
+  const sp = seg(t, 0.62, 0.8); if (sp > 0) { ctx.save(); ctx.translate(20, 90); ctx.rotate(-0.22); const s2 = lerp(2.2, 1, eob(sp)); ctx.scale(s2, s2); ctx.globalAlpha = clamp(sp * 4); ctx.strokeStyle = RED; ctx.lineWidth = 12; ctx.strokeRect(-250, -70, 500, 140); ctx.fillStyle = RED; ctx.font = FONT(800, 84); ctx.textBaseline = 'middle'; ctx.letterSpacing = '4px'; ctx.fillText('CANCELLED', 0, 4); ctx.restore(); }
+  ctx.restore();
+  slam('SALON-STYLE', W / 2, 520, 130, t, 1.15); slam('5-MIN GLOW.', W / 2, 670, 150, t, 1.3, { color: '#E2560B' }); slam('AT HOME.', W / 2, 810, 110, t, 1.45);
+}
+function racePanel(t) {
+  if (t >= TL.swoosh[1] - 0.2) return; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 930); ctx.clip();
+  let g = ctx.createLinearGradient(0, 0, 0, 930); g.addColorStop(0, '#D4C8B4'); g.addColorStop(1, '#EADFCB'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 930);
+  chip('NORMAL FACE PACK', W / 2, 345, '#F5ECDC', INK, 46, 9, 0);
+  const st = ['FINDING THE BOWL…', 'MIXING WITH ROSEWATER…', 'MESSY HANDS…', 'STILL MIXING…'], i = Math.min(3, Math.floor((t - 1.8) / 1.05)); ctx.fillStyle = INK; ctx.font = FONT(800, 54); ctx.textAlign = 'center'; ctx.letterSpacing = '2px'; ctx.fillText(st[Math.max(0, i)], W / 2, 560);
+  // bowl + slowly stirring spoon (slow motion)
+  ctx.fillStyle = '#CDBFA9'; ctx.beginPath(); ctx.ellipse(W / 2, 720, 190, 60, 0, 0, Math.PI); ctx.fill(); ctx.fillStyle = '#C9A67A'; ctx.beginPath(); ctx.ellipse(W / 2, 720, 190, 36, 0, 0, Math.PI * 2); ctx.fill();
+  const a = (t - 1.8) * 1.1; ctx.strokeStyle = '#8B6B4B'; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(W / 2 + Math.cos(a) * 60 + 150, 560 + 60); ctx.lineTo(W / 2 + Math.cos(a) * 60, 722 + Math.sin(a) * 10); ctx.stroke();
+  if (t > 3.3) { ctx.fillStyle = 'rgba(201,166,122,0.6)'; for (let k = 0; k < 10; k++) { ctx.beginPath(); ctx.arc(W / 2 + (rnd(k) - 0.5) * 520, 790 + rnd(k + 9) * 50, 8 + rnd(k + 3) * 16, 0, 7); ctx.fill(); } }
+  ctx.fillStyle = 'rgba(58,42,32,0.25)'; ctx.beginPath(); ctx.roundRect(160, 862, 760, 24, 12); ctx.fill(); ctx.fillStyle = '#8B6B4B'; ctx.beginPath(); ctx.roundRect(160, 862, 760 * (0.05 + 0.3 * seg(t, 1.8, 5.9)), 24, 12); ctx.fill(); ctx.restore();
+  ctx.fillStyle = 'rgba(59,31,110,0.9)'; ctx.fillRect(0, 927, W, 6);
+  chip(t > 5.35 ? 'DONE!' : 'KLAYO STICK', W / 2, 985, PAL.orange, '#FFF', 46, 9, 0);
+  ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.beginPath(); ctx.roundRect(160, 1032, 760, 24, 12); ctx.fill(); ctx.fillStyle = PAL.orange; ctx.beginPath(); ctx.roundRect(160, 1032, 760 * eio(seg(t, 1.9, 5.4)), 24, 12); ctx.fill();
+  for (let k = 0; k < 6; k++) { ctx.fillStyle = k % 2 ? '#fff' : PAL.plum; ctx.fillRect(900, 1028 + k * 6, 10, 6); ctx.fillStyle = k % 2 ? PAL.plum : '#fff'; ctx.fillRect(910, 1028 + k * 6, 10, 6); }
+}
+function endCard(t) {
+  const EC = HC.end[CARD]; const t0 = TL.hero; const p = seg(t, t0 + 0.2, t0 + 0.9); if (t < t0 + 0.2) return;
+  ctx.save(); ctx.globalAlpha = clamp(p * 2); const sc = lerp(0.9, 1, eo(p)); ctx.translate(W / 2, 395); ctx.scale(sc, sc); ctx.fillStyle = PAL.orange; ctx.shadowColor = 'rgba(59,31,110,0.28)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10; ctx.beginPath(); ctx.roundRect(-260, -100, 520, 200, 100); ctx.fill(); ctx.shadowColor = 'transparent';
+  const lw = 380, lh = lw * logoImg.height / logoImg.width; ctx.drawImage(logoImg, -lw / 2, -lh / 2 + 6, lw, lh); ctx.restore();
+  maskText(EC.l1, W / 2, EC.l2 ? 590 : 600, 62, t, t0 + 0.4, { color: PAL.plum, ls: 1, maxW: 940 }); if (EC.l2) maskText(EC.l2, W / 2, 660, 54, t, t0 + 1.0, { color: '#5A3A9A', ls: 1, maxW: 940, w: 700 });
+  const sp = seg(t, t0 + 1.6, t0 + 2.2); if (sp > 0) { ctx.save(); ctx.translate(W / 2, 1395); const s2 = eob(sp); ctx.scale(s2, s2); ctx.globalAlpha = clamp(sp * 3); let fs = 62; ctx.font = `800 ${fs}px Manrope, "Noto Sans", "DejaVu Sans", sans-serif`; ctx.letterSpacing = '4px'; let tw = ctx.measureText(EC.cta).width; if (tw > 780) { fs = fs * 780 / tw; ctx.font = `800 ${fs}px Manrope, "Noto Sans", "DejaVu Sans", sans-serif`; tw = 780; }
+    const w = tw + 100, h = 124; ctx.shadowColor = 'rgba(59,31,110,0.35)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12; ctx.fillStyle = PAL.plum; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h / 2); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.fillStyle = PAL.cream; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(EC.cta, 3, 4); ctx.restore();
+    const fp = seg(t, t0 + 2.0, t0 + 2.5); if (fp > 0) { ctx.save(); ctx.globalAlpha = fp; ctx.font = FONT(800, 54); ctx.letterSpacing = '4px'; ctx.textAlign = 'center'; ctx.fillStyle = PAL.plum; ctx.fillText(EC.sub, W / 2, 1528 + (1 - eo(fp)) * 20); ctx.restore(); } }
+}
+function pillAt(t, label, n, a, b) { if (t < a || t >= b) return; const fo = 1 - seg(t, b - 0.2, b); ctx.globalAlpha = fo; pill(label, n, W / 2, 350, t, a); ctx.globalAlpha = 1; }
+function hookOverlays(t) {
+  const h = HOOK, T0 = TL;
+  if (t >= TL.hero) { endCard(t); return; }
+  if (h === '4') { racePanel(t); if (t >= TL.swoosh[1]) pillAt(t, 'SWIPE', 3, TL.swoosh[1] + 0.2, TL.hero - 0.1); return; }
+  if (h === '2') {
+    const clock = 300 * eio(seg(t, 1.9, 8.9)); chip(mmss(clock), W / 2, 350, PAL.cream, PAL.plum, 54, t, 1.9);
+    const lab = clock >= 299 ? 'WASH OFF. 5-MIN GLOW.' : clock >= 180 ? 'ALOE + GLYCERIN + KAOLIN' : clock >= 30 ? 'TWIST & SWIPE' : ''; if (lab) maskText(lab, W / 2, 478, 70, t, 0, { color: PAL.plum, maxW: 960, dur: 0.01 });
+    const bx = 120, bw = 840; ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.beginPath(); ctx.roundRect(bx, 1470, bw, 22, 11); ctx.fill(); ctx.fillStyle = PAL.orange; ctx.beginPath(); ctx.roundRect(bx, 1470, Math.max(22, bw * clock / 300), 22, 11); ctx.fill();
+    [30, 180, 300].forEach((m) => { ctx.fillStyle = clock >= m - 1 ? PAL.plum : 'rgba(59,31,110,0.35)'; ctx.beginPath(); ctx.arc(bx + bw * m / 300, 1481, 14, 0, 7); ctx.fill(); });
+    return;
+  }
+  const lab = t < TL.pill2 ? 'CAP POP' : t < TL.pill3 ? 'SEAL OFF' : t < TL.pill4 ? 'TWIST UP' : 'SWIPE', num = t < TL.pill2 ? 1 : t < TL.pill3 ? 2 : t < TL.pill4 ? 3 : 4, st = t < TL.pill2 ? TL.pill1 : t < TL.pill3 ? TL.pill2 : t < TL.pill4 ? TL.pill3 : TL.pill4;
+  if (t >= TL.pill1) pillAt(t, lab, num, st, t < TL.pill4 ? (num === 1 ? TL.pill2 : num === 2 ? TL.pill3 : TL.pill4) : TL.hero - 0.15);
+  if (h === '1') { [['NO BOWL.', 6.4, 7.2], ['NO BRUSH.', 7.25, 8.05], ['ZERO MESS.', 8.1, 9.5]].forEach(([tx, a, b]) => { if (t >= a && t < b) { ctx.globalAlpha = 1 - seg(t, b - 0.15, b); slam(tx, W / 2, 600, 140, t, a); ctx.globalAlpha = 1; } }); }
+  if (h === '9') {
+    const n = Math.round(lerp(1, 25, eio(seg(t, 2.9, 7.4)))); if (t > 2.9 && t < TL.hero - 0.1) { ctx.globalAlpha = 1 - seg(t, TL.hero - 0.35, TL.hero - 0.1); chip((n >= 25 ? '25+' : String(n)) + ' GLOW SESSIONS IN ONE STICK', W / 2, 470, PAL.plum, PAL.cream, 36, t, 2.9); ctx.globalAlpha = 1; }
+    if (t >= TL.swoosh[1] + 0.3 && t < TL.hero - 0.1) { chip('MADE IN INDIA', W / 2 - 250, 1330, PAL.cream, PAL.plum, 38, t, TL.swoosh[1] + 0.3); chip('PARABEN-FREE', W / 2 + 270, 1330, PAL.cream, PAL.plum, 38, t, TL.swoosh[1] + 0.5); }
+  }
+}
+function drawHookFrame(t) {
+  t = clamp(t, 0, TL.dur - 1e-4); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
+  if (t < TL.s1[1]) { ({ 1: hook1, 2: hook2, 4: hook4, 9: hook9 })[HOOK](t); }
+  else { renderB(t); ctx.drawImage(GL, 0, 0, W, H); hookOverlays(t); }
+  [TL.swoosh[0], TL.swoosh[1], TL.swoosh[2]].forEach((tc) => swoosh(t, tc));
 }
 
 function draw(t) {
@@ -270,17 +389,18 @@ function draw(t) {
     for (const f of ['800 80px Manrope', '700 40px Manrope', '500 40px Manrope']) await document.fonts.load(f);
     await document.fonts.ready;
     TL = await (await fetch('src/timeline.json', { cache: 'no-store' })).json();
-    T = { body: await tex('tex/body_wrap.png'), neck: await tex('tex/neck_wrap.png'), capTop: await tex('tex/cap_top.png'), capBump: await tex('tex/cap_bump.png', { srgb: false }), cartonFront: await tex('tex/carton_front.png') };
+    if (HOOK) { HJ = await (await fetch('src/hooks.json', { cache: 'no-store' })).json(); TL = HJ.tl; HC = HJ['h' + HOOK]; }
+    T = { body: await tex('tex/body_wrap.png'), neck: await tex('tex/neck_wrap.png'), capTop: await tex('tex/cap_top.png'), capBump: await tex('tex/cap_bump.png', { srgb: false }), cartonFront: await tex(HOOK ? 'tex/carton_front_nw.png' : 'tex/carton_front.png') };
     logoImg = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = 'tex/logo.png'; });
     GL.width = Math.round(W * RES); GL.height = Math.round(H * RES);
     E = makeEngine(GL, { w: GL.width, h: GL.height, samples: AA });
     A = buildA(); B = buildB();
-    OP.duration = () => TL.dur; OP.draw = draw;
-    OP.frame = (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); };
+    OP.duration = () => TL.dur; OP.draw = HOOK ? drawHookFrame : draw;
+    OP.frame = (t, q = 0.92) => { OP.draw(t); return cv.toDataURL('image/jpeg', q); };
     OP.shots = () => [['s1 old routine', ...TL.s1], ['s2 new format', ...TL.s2], ['s3 demo', ...TL.s3], ['s4 benefits', ...TL.s4], ['s5 hero', ...TL.s5]].map(([n, a, b]) => ({ id: n.split(' ')[0], at: a, end: b, note: n }));
     OP.captions = () => []; OP.cues = () => [];
     OP.ready = true;
-    const q = new URLSearchParams(location.search);
-    if (!q.has('capture')) { if (q.has('t')) draw(+q.get('t')); else { const t0 = performance.now(); const loop = (now) => { draw(((now - t0) / 1000) % TL.dur); requestAnimationFrame(loop); }; requestAnimationFrame(loop); } }
+    const q = Q;
+    if (!q.has('capture')) { if (q.has('t')) OP.draw(+q.get('t')); else { const t0 = performance.now(); const loop = (now) => { OP.draw(((now - t0) / 1000) % TL.dur); requestAnimationFrame(loop); }; requestAnimationFrame(loop); } }
   } catch (e) { OP.bootError = String(e && e.stack || e); console.error(e); }
 })();
