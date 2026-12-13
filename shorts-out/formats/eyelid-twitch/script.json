@@ -1,0 +1,61 @@
+{
+ "title": "Why Does Your Eyelid Twitch",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "Cleveland Clinic: Eyelid twitching / myokymia (usually harmless; triggers stress, fatigue, caffeine; see a doctor if it lasts weeks, closes the eyelid fully or spreads)",
+  "Mayo Clinic: Eye twitching (causes: stress, fatigue, caffeine; when to see a doctor)",
+  "NCBI StatPearls: Eyelid myokymia (benign, precipitated by fatigue, anxiety, stress, caffeine; exact mechanism not fully understood)"
+ ],
+ "lines": [
+  {
+   "text": "Why does your eyelid twitch for no reason?",
+   "caps": "WHY EYELIDS *TWITCH?",
+   "emo": 0.9
+  },
+  {
+   "text": "That tiny flutter has a name: myokymia. It's just a few muscle fibers firing on their own.",
+   "caps": "IT'S CALLED *MYOKYMIA | FIBERS FIRE *ALONE",
+   "emo": 0.85
+  },
+  {
+   "text": "The muscle that closes your eyelid takes orders from a nerve, and sometimes that nerve sends extra signals.",
+   "caps": "A NERVE SENDS *EXTRA | SIGNALS",
+   "emo": 0.85
+  },
+  {
+   "text": "Doctors don't know the exact reason, but the usual triggers are stress, tiredness, and caffeine.",
+   "caps": "*STRESS | *TIRED | *CAFFEINE",
+   "emo": 0.85
+  },
+  {
+   "text": "Caffeine revs up your nerves, so that little eyelid muscle gets extra stimulation.",
+   "caps": "CAFFEINE REVS *NERVES",
+   "emo": 0.85
+  },
+  {
+   "text": "The good news: most twitches fade by themselves within days or weeks.",
+   "caps": "FADES IN *DAYS",
+   "emo": 0.85
+  },
+  {
+   "text": "Sleep more, cut back on coffee, and it usually calms down.",
+   "caps": "SLEEP *MORE | LESS *COFFEE",
+   "emo": 0.85
+  },
+  {
+   "text": "But if it lasts for weeks, your whole eyelid closes, or it spreads across your face, see a doctor.",
+   "caps": "WEEKS? SEE A *DOCTOR",
+   "emo": 0.85
+  },
+  {
+   "text": "So that twitch is usually just your body asking for rest. Did yours twitch today?",
+   "caps": "BODY WANTS *REST | TWITCHED *TODAY?",
+   "emo": 0.9
+  }
+ ]
+}

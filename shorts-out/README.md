@@ -862,3 +862,20 @@ General information, not medical advice.
 **Length:** 29 s · Chatterbox · hype music · sources in formats/gray-hair/script.json
 **Experiment:** question hook, new body system (hair follicle / pigment) in inside-out; night slot (slot.py exploit).
 **Status:** QUEUED: goes public 12 Dec 21:00 IST (https://www.youtube.com/watch?v=wCwzTyMUMfA)
+
+## 62 · `62-eyelid-twitch.mp4` · inside-out (body-science kind; hook shape: question first; 32 s, 9 lines; match: inside-out 5 | myth-or-fact 3 | comic-pop 0; tall-tale turn not runnable (not in ranking))
+**Title:** Why Does Your Eyelid Twitch
+**Description:**
+```
+Why does your eyelid twitch for no reason? That flutter is called myokymia: a few muscle fibers in the eyelid firing on their own, when the nerve that controls them sends extra signals. Doctors do not know the exact cause, but stress, tiredness and caffeine are the usual triggers, and most twitches fade within days or weeks. See a doctor if it lasts for weeks, the whole eyelid closes, or it spreads across your face.
+Sources: Cleveland Clinic (eyelid twitching, myokymia); Mayo Clinic (eye twitching); NCBI StatPearls (eyelid myokymia)
+Did your eyelid twitch today? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #bodyfacts #science #didyouknow #eyetwitch #facts
+```
+**Tags:** why does your eyelid twitch, eye twitching causes, myokymia, eyelid twitch stress, eyelid twitch caffeine, body facts, science facts, did you know
+**Hook:** Why does your eyelid twitch for no reason?
+**Length:** 32 s · Chatterbox · hype music · sources in formats/eyelid-twitch/script.json
+**Experiment:** question hook, new body part (eye / nerve) in inside-out; slot.py explore evening bin 18:00 IST.
+**Status:** QUEUED: goes public 13 Dec 18:00 IST
