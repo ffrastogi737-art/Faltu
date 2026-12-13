@@ -896,3 +896,20 @@ General information, not medical advice.
 **Length:** 26 s · Chatterbox · hype music · sources in formats/sleepy-meal/script.json
 **Experiment:** question hook, myth-bust structure (popular blood-flow claim debunked) in inside-out; morning slot (slot.py exploit).
 **Status:** PUBLIC 13 Dec 10:00 IST (https://www.youtube.com/watch?v=u1waUZFszD0) (switch via Windsor, read-back pending)
+
+## 64 · `64-forget-dreams.mp4` · inside-out (body-science kind; hook shape: question first; 25 s, 9 lines; match: inside-out 3 | myth-or-fact 3 | isotype 0; night-sky palette variation, new dream/clock/stopwatch visuals)
+**Title:** Why Do You Forget Your Dreams
+**Description:**
+```
+Why do you forget your dreams, even the wild ones? During dream sleep, norepinephrine, a brain chemical, stays low and the parts that build long-term memories are mostly dormant. When you wake, your memory center may need about two minutes to switch on, so grabbing your phone right away can make the dream vanish. Scientists say that is not the whole story, since ordinary thoughts fade unless you repeat them too.
+Sources: Live Science (why can't we remember our dreams); Scientific American (why do we forget so many of our dreams)
+Do you remember any dream right now? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #bodyfacts #science #didyouknow #dreams #facts
+```
+**Tags:** why do you forget your dreams, forgetting dreams, norepinephrine, REM sleep, dream memory, body facts, science facts, did you know
+**Hook:** Why do you forget your dreams, even the wild ones?
+**Length:** 25 s · Chatterbox · hype music · sources in formats/forget-dreams/script.json
+**Experiment:** question hook, "myth/not whole story" structure; afternoon slot (slot.py exploit).
+**Status:** QUEUED: goes public 13 Dec 16:00 IST (https://www.youtube.com/watch?v=yyCdl4cJlZk)
