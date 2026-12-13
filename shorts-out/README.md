@@ -912,7 +912,7 @@ General information, not medical advice.
 **Hook:** Why do you forget your dreams, even the wild ones?
 **Length:** 25 s · Chatterbox · hype music · sources in formats/forget-dreams/script.json
 **Experiment:** question hook, "myth/not whole story" structure; afternoon slot (slot.py exploit).
-**Status:** QUEUED: goes public 13 Dec 16:00 IST (https://www.youtube.com/watch?v=yyCdl4cJlZk)
+**Status:** PUBLIC 13 Dec 16:00 IST (https://www.youtube.com/watch?v=yyCdl4cJlZk), read-back public
 
 ## 65 · `65-ears-ring.mp4` · inside-out (body-science kind; hook shape: question first; 25 s, 9 lines; match: inside-out 4 | myth-or-fact 3 | comic-pop 0)
 **Title:** Why Do Your Ears Ring
