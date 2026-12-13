@@ -58,5 +58,5 @@
 2026-12-13T12:30:00Z  l8VCLbTmaAU  Why Does Your Eyelid Twitch  DONE (public via Windsor update_video_details 13 Dec 12:31Z; Composio quota 403 so read-back pending)
 2026-12-13T04:30:00Z  u1waUZFszD0  Why Do You Get Sleepy After Eating  DONE (public via Windsor update_video_details 13 Dec 04:3xZ; Composio quota 403 so live read-back not possible, Windsor read pending)
 2026-12-13T10:30:00Z  yyCdl4cJlZk  Why Do You Forget Your Dreams  DONE (public read-back 13 Dec 10:31Z, Composio)
-2026-12-13T13:30:00Z  1HXHBvW5kUs  Why Do Your Ears Ring  PENDING (13 Dec 13:31Z Composio switch failed quotaExceeded; Windsor route denied by auto mode; still private, guard run 9:30 IST 14 Dec: --catchup after quota reset 08:00Z)
+2026-12-13T13:30:00Z  1HXHBvW5kUs  Why Do Your Ears Ring  DONE (public 13 Dec 15:33Z, Windsor read-back public)
 2026-12-14T03:30:00Z  tMHNaTgA29Q  KLAYO | Multani Mitti, but make it a stick  HELD (SUPERSEDED by KLAYO v2, v1 stays private, never public)
