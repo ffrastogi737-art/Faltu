@@ -878,4 +878,4 @@ General information, not medical advice.
 **Hook:** Why does your eyelid twitch for no reason?
 **Length:** 32 s · Chatterbox · hype music · sources in formats/eyelid-twitch/script.json
 **Experiment:** question hook, new body part (eye / nerve) in inside-out; slot.py explore evening bin 18:00 IST.
-**Status:** QUEUED: goes public 13 Dec 18:00 IST
+**Status:** QUEUED: goes public 13 Dec 18:00 IST (https://www.youtube.com/watch?v=l8VCLbTmaAU)
