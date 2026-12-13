@@ -6,3 +6,8 @@ Rebuild: `cd project; python3 tools/make_textures.py; python3 tools/make_audio.p
 Status: v1 HELD (private, superseded by final-v2.mp4, never goes public). See v2 section below.
 
 See FIXES-v2.md for the owner's list of fixes (13 Dec): apply to the NEXT version only, do not re-render v1.
+
+## v2 (owner order 13 Dec 2026, FIXES-v2.md applied)
+final-v2.mp4: 1080x1920, 30 fps, 24 s, 12 MB. Same engine (`project/`, timeline in `project/src/timeline.json`; end-card text is in `main.js` draw(): COMING SOON + FOLLOW @tryklayo, pre-launch phase, NO price/offer).
+Blocks: A hook 0-1.9 s (powder-puff burst, camera shake, fast stir) / reveal + B demo (CAP OFF, SEAL OFF, TWIST in 3/4 view with the dome rising, SWIPE with beveled glossy swatches + contact shadow) / benefits / C end-card 18.2-24 s. Badge sits at y 350 (below the top 15%), never covers the label; all text inside top 15% / bottom 20% safe zones; rim light + sway/float/push-in so nothing is static; SFX layer (puff, whoosh, pop, foil peel, ratchet clicks, creamy glide, impacts) synthesised in `project/tools/make_audio.py`. The 2 s real-skin PiP slot is left empty (owner's own footage only).
+QA: frames every 0.4 s checked (spelling, logo, caps rest on the floor, label never covered, no price).
