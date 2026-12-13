@@ -879,3 +879,20 @@ General information, not medical advice.
 **Length:** 32 s · Chatterbox · hype music · sources in formats/eyelid-twitch/script.json
 **Experiment:** question hook, new body part (eye / nerve) in inside-out; slot.py explore evening bin 18:00 IST.
 **Status:** QUEUED: goes public 13 Dec 18:00 IST (https://www.youtube.com/watch?v=l8VCLbTmaAU)
+
+## 63 · `63-sleepy-meal.mp4` · inside-out (body-science kind; hook shape: question first; 26 s, 9 lines; match: inside-out 4 | myth-or-fact 2 | comic-pop -1; tall-tale turn not runnable (not in ranking))
+**Title:** Why Do You Get Sleepy After Eating
+**Description:**
+```
+Why do you feel sleepy after a big meal? The popular idea that blood rushes away from your brain to your stomach is now considered inaccurate, and tryptophan in turkey is not the only reason either. Bigger, higher-energy meals make the effect stronger; blood sugar, insulin and chemical signals called cytokines may play a part, and your body clock dips in the early afternoon. Researchers still are not sure exactly why it happens.
+Sources: Cleveland Clinic (food coma / postprandial somnolence); Sleep Foundation (why do I get sleepy after eating); Medical News Today (food coma)
+Do you crash after lunch? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #bodyfacts #science #didyouknow #foodcoma #facts
+```
+**Tags:** why do you get sleepy after eating, food coma, postprandial somnolence, sleepy after lunch, tryptophan myth, body facts, science facts, did you know
+**Hook:** Why do you feel so sleepy after a big meal?
+**Length:** 26 s · Chatterbox · hype music · sources in formats/sleepy-meal/script.json
+**Experiment:** question hook, myth-bust structure (popular blood-flow claim debunked) in inside-out; morning slot (slot.py exploit).
+**Status:** QUEUED: goes public 13 Dec 10:00 IST

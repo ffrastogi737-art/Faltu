@@ -1,0 +1,61 @@
+{
+ "title": "Why Do You Get Sleepy After Eating",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "Cleveland Clinic: Food coma / postprandial somnolence (stronger after larger higher-energy meals; blood-leaving-the-brain explanation inaccurate; early afternoon body-clock dip; cause not clear)",
+  "Sleep Foundation: Why do I get sleepy after eating (blood diversion idea debunked; possible factors: cytokines, meal size and carbohydrates, insulin/blood sugar)",
+  "Medical News Today: Food coma (tryptophan not solely responsible)"
+ ],
+ "lines": [
+  {
+   "text": "Why do you feel so sleepy after a big meal?",
+   "caps": "SLEEPY AFTER *EATING?",
+   "emo": 0.9
+  },
+  {
+   "text": "You've probably heard it's because blood rushes from your brain to your stomach.",
+   "caps": "BLOOD LEAVES YOUR *BRAIN?",
+   "emo": 0.85
+  },
+  {
+   "text": "But doctors now say that explanation is inaccurate.",
+   "caps": "DOCTORS SAY *INACCURATE",
+   "emo": 0.9
+  },
+  {
+   "text": "And turkey? Its tryptophan isn't the only reason for it either.",
+   "caps": "TURKEY ISN'T THE *ONLY | REASON",
+   "emo": 0.85
+  },
+  {
+   "text": "What we do know is that bigger, higher-energy meals make the effect stronger.",
+   "caps": "BIGGER MEAL = *SLEEPIER",
+   "emo": 0.85
+  },
+  {
+   "text": "Blood sugar, insulin, and chemical signals called cytokines may all play a part.",
+   "caps": "BLOOD *SUGAR | *CYTOKINES",
+   "emo": 0.85
+  },
+  {
+   "text": "Your body clock also dips in the early afternoon, so lunch takes the blame.",
+   "caps": "BODY CLOCK *DIP",
+   "emo": 0.85
+  },
+  {
+   "text": "Researchers still aren't sure exactly why it happens.",
+   "caps": "STILL NOT *SURE",
+   "emo": 0.85
+  },
+  {
+   "text": "So a smaller meal usually means a smaller crash. Do you feel it after lunch?",
+   "caps": "SMALLER MEAL, SMALLER *CRASH | AFTER *LUNCH?",
+   "emo": 0.9
+  }
+ ]
+}
