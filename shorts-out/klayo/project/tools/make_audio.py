@@ -54,6 +54,7 @@ S2 = TL['s2'][0]
 music_section(0, S2, False, 0.7)
 music_section(S2, TL['hero'], True, 0.8)
 music_section(TL['hero'], TL['dur'] + 0.8, True, 0.8)
+ML, MR = L.copy(), R.copy(); L[:] = 0; R[:] = 0
 # ---------- sfx
 def whoosh(dur=0.9, f0=300, f1=5000, up=True):
     n = int(SR * dur); x = rng.standard_normal(n); out = np.zeros(n); seg = 24; sz = n // seg
@@ -81,8 +82,17 @@ add(whoosh(0.9, 200, 7000), TL['hero'] - 1.0, 0.5); add(thump(45, 1.2), TL['hero
 for k in (TL['tag1'], TL['tag2']): add(pop(900), k, 0.35)
 for i, m in enumerate((84, 88, 91, 96)): add(chime(m, 1.8), TL['soon'] + i * 0.11, 0.38)
 add(thump(50, 0.8), TL['soon'], 0.8)
-# ---------- master: reverb, fade out, loudness
-L, R = reverb(L), reverb(R); fo = np.minimum(1, (DUR - t_(N)) / 1.0) * np.minimum(1, t_(N) / 0.05); L *= fo; R *= fo
+# ---------- master: duck music + sfx under the two-voice duo, add the voice, reverb on music/sfx only
+from scipy.ndimage import uniform_filter1d
+vw = json.load(open(os.path.join(HERE, '..', 'data', 'voice.json'))); act = np.zeros(N)
+for s0, s1 in vw: act[int(max(0, s0 - 0.05) * SR):int((s1 + 0.15) * SR)] = 1
+act = uniform_filter1d(act, int(0.12 * SR))
+L, R = reverb(L), reverb(R); ML, MR = reverb(ML), reverb(MR)
+L = L * (1 - 0.35 * act) + ML * (1 - 0.6 * act); R = R * (1 - 0.35 * act) + MR * (1 - 0.6 * act)
+from scipy.io import wavfile as _wf
+_sr, vo = _wf.read(os.path.join(HERE, '..', 'data', 'voice.wav')); vo = vo.astype(np.float64) / 32768; vo = np.pad(vo, (0, max(0, N - len(vo))))[:N]
+L = L + vo * 1.6; R = R + vo * 1.6
+fo = np.minimum(1, (DUR - t_(N)) / 1.0) * np.minimum(1, t_(N) / 0.05); L *= fo; R *= fo
 sig = np.stack([L, R], 1); sig /= np.abs(sig).max() * 1.05
 raw = os.path.join(HERE, '..', 'data', 'raw.wav'); os.makedirs(os.path.dirname(raw), exist_ok=True)
 with wave.open(raw, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((sig * 32767).astype('<i2').tobytes())
