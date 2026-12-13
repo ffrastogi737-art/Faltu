@@ -1,0 +1,61 @@
+{
+ "title": "Why Do You Forget Your Dreams",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "Live Science: Why can't we remember our dreams? (norepinephrine stays low in REM; hippocampus may need about two minutes to start encoding)",
+  "Scientific American: Why do we forget so many of our dreams? (memory-forming processes largely dormant in sleep; you generally must wake from REM to recall a dream)",
+  "Scientific American: lack of norepinephrine does not completely explain it; waking thoughts are also lost unless rehearsed"
+ ],
+ "lines": [
+  {
+   "text": "Why do you forget your dreams, even the wild ones?",
+   "caps": "FORGOT YOUR *DREAM?",
+   "emo": 0.9
+  },
+  {
+   "text": "You wake up sure it was unforgettable,",
+   "caps": "SURE IT WAS *WILD",
+   "emo": 0.85
+  },
+  {
+   "text": "and ten minutes later, it's gone.",
+   "caps": "TEN MINUTES *LATER?",
+   "emo": 0.85
+  },
+  {
+   "text": "During dream sleep, a brain chemical called norepinephrine stays low,",
+   "caps": "*NOREPINEPHRINE | STAYS *LOW",
+   "emo": 0.85
+  },
+  {
+   "text": "and the parts that build long-term memories are mostly dormant.",
+   "caps": "MEMORY *BUILDERS | *DORMANT",
+   "emo": 0.85
+  },
+  {
+   "text": "When you wake, your memory center may need about two minutes to switch on.",
+   "caps": "MEMORY NEEDS *2 MINUTES",
+   "emo": 0.9
+  },
+  {
+   "text": "So if you grab your phone right away, the dream can vanish.",
+   "caps": "PHONE *FIRST? | DREAM *GONE",
+   "emo": 0.9
+  },
+  {
+   "text": "Scientists say that's not the whole story, though. Even ordinary thoughts fade unless you repeat them.",
+   "caps": "NOT THE *WHOLE STORY",
+   "emo": 0.85
+  },
+  {
+   "text": "So next time, lie still and replay it. Do you remember any dream right now?",
+   "caps": "LIE *STILL | REPLAY *IT",
+   "emo": 0.9
+  }
+ ]
+}
