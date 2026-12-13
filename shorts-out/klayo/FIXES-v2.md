@@ -4,6 +4,8 @@ Source: an outside review (Gemini) of the v1 video, forwarded by the owner. **Do
 
 **Owner decision (13 Dec, later): he accepts Gemini's advice. So apply A and B in full for v2 and new templates. Still gated until the owner states it in plain words: (1) any price/offer (249/299 or other), (2) the handle @tryklayo, (3) "Instant Tan Removal" style claims (platform/legal risk, use "5-Min Glow" wording instead).**
 
+**CONFIRMED by the owner ("Ha", 13 Dec) after the question above: (1) the pre-booking end-card may use EARLY BIRD 249 (MRP 299) from the review, ONLY in the pre-booking phase and never in the v1 / coming-soon video (note: the original brief said MRP 349; the owner's latest word is 299), (2) handle @tryklayo is fine to use in the pre-launch end-card, (3) a tan-removal hook is allowed, keep the wording soft ("helps", "tan-free look"), never "instant" or a cure promise.**
+
 ## A. Fixes for v2 of this video
 1. **Layout collision (0:12-0:13, scene 3 TWIST):** when the camera zooms on the bottom twist wheel, the top "3 TWIST" pill badge overlaps the bottle's "Rajasthani" text. Give the badge a safe-zone / z-index rule: lock it to the top margin during close-up zooms so the product label is never covered.
 2. **Hook speed (0:00-0:03, bowl scene):** the bowl + stick intro runs about 3.5 s, too slow for Reels/ads. Cut it to 1.5-1.8 s. Replace the uniform brown dots with a quick clay-powder puff / splash burst plus a light camera shake; speed up the stick stirring in the last 0.5 s and go straight into the wave transition and product reveal.
