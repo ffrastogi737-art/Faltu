@@ -86,3 +86,4 @@ Testing night bin 20:00 IST, n=2 -> target >= 1.2x channel fair median (558) | W
 Why Does Your Eyelid Twitch | 2026-12-13 18:00 IST | HYPOTHESIS: Testing evening bin 18:00 IST, n=1 -> target >= 1.2x channel fair median (558) | | 
 Why Do You Get Sleepy After Eating | 2026-12-13 10:00 IST | exploit morning bin (median 840 >= 1.5x ref 558) -> target >= 1.2x channel fair median | | 
 2026-12-13 14:00 IST run: Testing evening bin 19:00 IST, n=1 -> target >= 1.2x channel fair median (558) (video 65-ears-ring)
+2026-12-13 | klayo-promo (extra solo slot) | 14 Dec 09:00 IST | owner brand promo, not a timing sample
