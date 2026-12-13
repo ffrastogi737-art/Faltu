@@ -895,4 +895,4 @@ General information, not medical advice.
 **Hook:** Why do you feel so sleepy after a big meal?
 **Length:** 26 s · Chatterbox · hype music · sources in formats/sleepy-meal/script.json
 **Experiment:** question hook, myth-bust structure (popular blood-flow claim debunked) in inside-out; morning slot (slot.py exploit).
-**Status:** QUEUED: goes public 13 Dec 10:00 IST (https://www.youtube.com/watch?v=u1waUZFszD0)
+**Status:** PUBLIC 13 Dec 10:00 IST (https://www.youtube.com/watch?v=u1waUZFszD0) (switch via Windsor, read-back pending)

@@ -56,4 +56,4 @@
 2026-12-12T10:30:00Z  3MBoZydv9DE  Why Do You Get Hiccups  DONE (public 12 Dec 10:30:15Z, YouTube publishAt, Windsor read)
 2026-12-12T15:30:00Z  wCwzTyMUMfA  Why Does Hair Turn Gray  DONE (public 12 Dec 15:30:32Z, Windsor read)
 2026-12-13T12:30:00Z  l8VCLbTmaAU  Why Does Your Eyelid Twitch  PENDING
-2026-12-13T04:30:00Z  u1waUZFszD0  Why Do You Get Sleepy After Eating  PENDING
+2026-12-13T04:30:00Z  u1waUZFszD0  Why Do You Get Sleepy After Eating  DONE (public via Windsor update_video_details 13 Dec 04:3xZ; Composio quota 403 so live read-back not possible, Windsor read pending)

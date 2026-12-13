@@ -1,2 +1,3 @@
 17970541691998525 | 07-formula-guilt | FAILED 12 Dec: publish code 4 at 04:30Z, retry 04:33Z container ERROR. Not posted; two containers failed in a row for this carousel (look at slide 07/08 or Meta limits). Do not retry in a loop.
 17970804974998525 | 08-split-night-shift | PENDING container created 13 Dec 03:28Z, publish at 04:30Z (10:00 IST) via INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH account instagram_elapse-ramous ig_user_id 29746155301647259; on code 4 retry once after 5 min, then rebuild once; never loop
+17970804974998525 | 08-split-night-shift | 13 Dec 04:31Z first publish: code 4 (app request limit), same as 07. One retry scheduled 04:40Z.
