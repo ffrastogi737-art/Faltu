@@ -878,7 +878,7 @@ General information, not medical advice.
 **Hook:** Why does your eyelid twitch for no reason?
 **Length:** 32 s · Chatterbox · hype music · sources in formats/eyelid-twitch/script.json
 **Experiment:** question hook, new body part (eye / nerve) in inside-out; slot.py explore evening bin 18:00 IST.
-**Status:** QUEUED: goes public 13 Dec 18:00 IST (https://www.youtube.com/watch?v=l8VCLbTmaAU)
+**Status:** PUBLIC 13 Dec 18:00 IST (https://www.youtube.com/watch?v=l8VCLbTmaAU) (Windsor switch, read-back pending)
 
 ## 63 · `63-sleepy-meal.mp4` · inside-out (body-science kind; hook shape: question first; 26 s, 9 lines; match: inside-out 4 | myth-or-fact 2 | comic-pop -1; tall-tale turn not runnable (not in ranking))
 **Title:** Why Do You Get Sleepy After Eating
