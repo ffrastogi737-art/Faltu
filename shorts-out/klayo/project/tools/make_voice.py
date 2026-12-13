@@ -7,12 +7,16 @@ from scipy.io import wavfile
 from scipy.signal import resample_poly
 HERE = os.path.dirname(os.path.abspath(__file__)); TL = json.load(open(os.path.join(HERE, '..', 'src', 'timeline.json')))
 K = Kokoro(str(Path.home() / '.faceless-shorts/kokoro/kokoro-v1.0.onnx'), str(Path.home() / '.faceless-shorts/kokoro/voices-v1.0.bin'))
+import sys
+MODE = sys.argv[1] if len(sys.argv) > 1 else 'duo'   # duo | female | male
 F, M = 'af_heart', 'am_michael'
 # (voice, text, start, max seconds)
 LINES = [(F, 'Still mixing your face mask?', 0.10, 1.65), (M, 'Meet the new-gen Multani Mitti.', 2.75, 2.1),
          (F, 'No bowl.', TL['ben1'] + 0.05, 1.0), (M, 'Zero mess.', TL['ben2'] + 0.05, 1.0),
          (F, 'Twist.', TL['ben3'] + 0.0, 0.38), (M, 'Swipe.', TL['ben3'] + 0.32, 0.38), (F, 'Go.', TL['ben3'] + 0.64, 0.7),
          (M, 'Klayo.', TL['hero'] + 0.55, 0.7), (M, 'Tradition, reimagined.', TL['tag1'] + 0.15, 1.4), (F, 'Coming soon.', TL['soon'] + 0.05, 1.3)]
+if MODE != 'duo':
+    LINES = [((F if MODE == 'female' else M), t, s, m) for _, t, s, m in LINES]
 SR = 48000; out = np.zeros(int(SR * (TL['dur'] + 1))); win = []
 def synth(v, text, speed):
     x, sr = K.create(text, voice=v, speed=speed, lang='en-us'); x = np.asarray(x, np.float32)

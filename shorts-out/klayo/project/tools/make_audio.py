@@ -88,10 +88,10 @@ vw = json.load(open(os.path.join(HERE, '..', 'data', 'voice.json'))); act = np.z
 for s0, s1 in vw: act[int(max(0, s0 - 0.05) * SR):int((s1 + 0.15) * SR)] = 1
 act = uniform_filter1d(act, int(0.12 * SR))
 L, R = reverb(L), reverb(R); ML, MR = reverb(ML), reverb(MR)
-L = L * (1 - 0.35 * act) + ML * (1 - 0.6 * act); R = R * (1 - 0.35 * act) + MR * (1 - 0.6 * act)
+L = L * (1 - 0.82 * act) + 0.5 * ML * (1 - 0.88 * act); R = R * (1 - 0.82 * act) + 0.5 * MR * (1 - 0.88 * act)
 from scipy.io import wavfile as _wf
 _sr, vo = _wf.read(os.path.join(HERE, '..', 'data', 'voice.wav')); vo = vo.astype(np.float64) / 32768; vo = np.pad(vo, (0, max(0, N - len(vo))))[:N]
-L = L + vo * 1.6; R = R + vo * 1.6
+vo = np.tanh(vo * 2.2) / np.tanh(2.2); L = L + vo * 4.6; R = R + vo * 4.6
 fo = np.minimum(1, (DUR - t_(N)) / 1.0) * np.minimum(1, t_(N) / 0.05); L *= fo; R *= fo
 sig = np.stack([L, R], 1); sig /= np.abs(sig).max() * 1.05
 raw = os.path.join(HERE, '..', 'data', 'raw.wav'); os.makedirs(os.path.dirname(raw), exist_ok=True)
