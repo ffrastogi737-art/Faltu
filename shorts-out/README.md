@@ -913,3 +913,20 @@ General information, not medical advice.
 **Length:** 25 s · Chatterbox · hype music · sources in formats/forget-dreams/script.json
 **Experiment:** question hook, "myth/not whole story" structure; afternoon slot (slot.py exploit).
 **Status:** QUEUED: goes public 13 Dec 16:00 IST (https://www.youtube.com/watch?v=yyCdl4cJlZk)
+
+## 65 · `65-ears-ring.mp4` · inside-out (body-science kind; hook shape: question first; 25 s, 9 lines; match: inside-out 4 | myth-or-fact 3 | comic-pop 0)
+**Title:** Why Do Your Ears Ring
+**Description:**
+```
+Why do your ears ring when nothing is making a sound? That ringing is called tinnitus, and about one in ten adults in the United States has had it. Causes can be as simple as earwax, or loud noise, age-related hearing loss and some medicines. Scientists still have not agreed on what the brain does to create a sound that is not there. If it keeps going, a doctor can check it out.
+Sources: NIDCD (tinnitus, as reported by USA Today); Bhatt et al., JAMA Otolaryngology 2016 (PubMed 27441392)
+Ever heard a ring after a concert? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #bodyfacts #science #didyouknow #tinnitus #facts
+```
+**Tags:** why do your ears ring, ringing in ears, tinnitus, tinnitus causes, earwax, loud noise hearing, body facts, science facts, did you know
+**Hook:** Why do your ears ring when nothing is making a sound?
+**Length:** 25 s · Chatterbox · hype music · sources in formats/ears-ring/script.json
+**Experiment:** question hook + "1 in 10" number; evening bin 19:00 IST explore test (slot.py explore).
+**Status:** QUEUED: goes public 13 Dec 19:00 IST (https://www.youtube.com/watch?v=1HXHBvW5kUs)
