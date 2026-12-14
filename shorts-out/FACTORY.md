@@ -191,7 +191,7 @@ Load Composio tools with ToolSearch "+composio", start with COMPOSIO_SEARCH_TOOL
 
 ## PRE-PUBLISH GUARD (22 Nov 2026; the 09:30 and 15:30 IST "Shorts publish guard" runs; replaces the old publisher)
 
-> **KLAYO (owner order 13 Dec 2026): NEVER publish, schedule, catch-up-schedule or post any KLAYO video on our channels. Private uploads on solo hype with a title starting "KLAYO" (known ids tMHNaTgA29Q, 1yt2ODyYdFw, and possibly one more voiced-v2 upload) stay PRIVATE with no publishAt, whatever perf.csv or the queue says; never delete them. Report in the guard line if one is found with a publishAt or public.**
+> **KLAYO (owner order 13 Dec 2026): NEVER publish, schedule, catch-up-schedule or post any KLAYO video on our channels. Private uploads on solo hype with a title starting "KLAYO" (known ids tMHNaTgA29Q, 1yt2ODyYdFw, H9QabyiA0qw) stay PRIVATE with no publishAt, whatever perf.csv or the queue says; never delete them. Report in the guard line if one is found with a publishAt or public.**
 Purpose: no slot is ever missed or doubled. Hard rules: never delete anything; never switch a video to public unless step P's own checks below
 pass; a private video this repo has no record of (no perf.csv row, no queue line) is an unverified draft or a build in progress: report its id
 and leave it alone. slot.py stays the only source of any new time.
