@@ -60,5 +60,5 @@
 2026-12-13T10:30:00Z  yyCdl4cJlZk  Why Do You Forget Your Dreams  DONE (public read-back 13 Dec 10:31Z, Composio)
 2026-12-13T13:30:00Z  1HXHBvW5kUs  Why Do Your Ears Ring  DONE (public 13 Dec 15:33Z, Windsor read-back public)
 2026-12-14T03:30:00Z  tMHNaTgA29Q  KLAYO | Multani Mitti, but make it a stick  HELD (SUPERSEDED by KLAYO v2, v1 stays private, never public)
-2026-12-14T04:30:00Z  Va3H3o4rCqQ  Why Do Scabs Itch  PENDING
+2026-12-14T04:30:00Z  Va3H3o4rCqQ  Why Do Scabs Itch  DONE (public, Windsor read-back 14 Dec 04:23Z)
 2026-12-14T05:30:00Z  Z23sK6dSHJI  Why Do You Snore  PENDING
