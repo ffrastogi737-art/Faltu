@@ -13,3 +13,6 @@ Folder names match the owner's guide (WORKFLOW.md) so its prompts work as writte
 | tools | installer + toolchain (`bash tools/setup.sh`) |
 | editor | the edit pipeline (see editor/README.md; `python editor/edit.py all --project 1`) |
 | WORKFLOW.md | owner's step-by-step guide + the 4 prompts |
+
+## References stays open (owner, 14 Dec 2026)
+Accepts any time, any number: video files, YouTube/Instagram links (`References/links.md` or pasted in chat; downloaded with yt-dlp for study only), screenshots (`References/Screenshots/`, font/card/layout looks). After new ones arrive the owner says "update the style from the new references" and `Brand Kit/brand-kit.md` is extended; old references are never removed.
