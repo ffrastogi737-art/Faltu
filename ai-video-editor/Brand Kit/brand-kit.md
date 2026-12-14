@@ -54,6 +54,14 @@ Learned 14 Dec 2026 from ref-05. Use it when the owner asks for a "typography re
 - Pace about 3.2 words/s, 3 pauses over 0.35 s in 52 s, -14 LUFS: same targets as the default.
 Status: written down, not yet built into the Remotion composition; the first project that asks for this look gets it built (word-card + boxed-subtitle components) and shown in the storyboard first.
 
+## 9. ref-06 (owner's Claude video-editing tutorial, Hindi): style hints from its transcript only
+Source youtu.be/2f7qW3ICqIY, 14 Dec 2026. Only the spoken words were available (video not downloadable), so these are what the speaker SAYS the Claude-made edit looks like, not measured. Use as soft guidance; confirm when the real file is in References/.
+- **Captions in English** even when the speech is Hindi (he asked for "Hindi but English captions"); important word (e.g. "Claude") **bigger**, the rest smaller beneath it. Colour tone chosen from references, "warm gold" was his pick.
+- **Liquid-glass cards** with animation (checklist card placed where the caption sits, bigger on request), "new elements" added in a second pass when he pasted reference screenshots.
+- **Sound effects + music + transitions** all added by Claude; animated 3D logo / "Claude Edit" button intro behind the head.
+- **Cuts:** retakes and wrong lines removed automatically (shown red in the storyboard); music file dropped in `Assets/`.
+- Not built yet: English captions for Hindi speech (translate), key-word-big + rest-small layout, animated intro. Built because of this video: SFX, red cut marks on the dashboard.
+
 ## 7. Universal rules (every project, every style)
 1. **Never post, upload or schedule anything.** Final files go to `Exports/` only; the owner posts himself.
 2. **No final render before the owner approves the storyboard** ("Scenes are approved, create the final video.").
