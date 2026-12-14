@@ -963,4 +963,4 @@ General information, not medical advice.
 **Hook:** Why do you snore when you sleep, but never when you are awake?
 **Length:** 26 s · Chatterbox · hype music · sources in formats/67-snoring/script.json
 **Experiment:** question hook; midday 11:00 IST explore test.
-**Status:** QUEUED: goes public 14 Dec 11:00 IST (https://www.youtube.com/watch?v=Z23sK6dSHJI)
+**Status:** PUBLIC 14 Dec 10:53 IST (https://www.youtube.com/watch?v=Z23sK6dSHJI)
