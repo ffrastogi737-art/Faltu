@@ -1,0 +1,25 @@
+{
+ "title": "Why Do You Get Deja Vu",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "Frontiers for Young Minds / Scientific American blog 'What is Deja Vu?': prevalence estimates range widely; strongest evidence links it to the temporal lobe; people with temporal lobe epilepsy often report it just before a seizure",
+  "Psychology Today 'Why do some people get deja vu more often than others': about 60-70% of people experience it; it is more common in young people and reports fall after about age 25; stress and fatigue linked to more episodes",
+  "EBSCO Research Starters, Deja vu: approximately 60 to 90 percent of people experience it at least once; memory-glitch explanation is one hypothesis, cause not settled"
+ ],
+ "lines": [
+  {"text": "Why do you get deja vu, that weird feeling you've already lived this exact moment?", "caps": "DEJA *VU?", "emo": 0.9},
+  {"text": "Nobody knows for sure, but scientists have a few strong ideas.", "caps": "NOBODY *KNOWS | BUT *IDEAS", "emo": 0.85},
+  {"text": "One idea is a memory glitch, where your brain files a brand new moment as an old one.", "caps": "MEMORY *GLITCH", "emo": 0.85},
+  {"text": "Another points to the temporal lobe, the part of your brain that handles memory.", "caps": "TEMPORAL *LOBE", "emo": 0.85},
+  {"text": "People with temporal lobe epilepsy often feel deja vu right before a seizure.", "caps": "A *LINK", "emo": 0.85},
+  {"text": "Most people have felt it. Estimates say roughly sixty to seventy percent.", "caps": "MOST *PEOPLE | 60-70%", "emo": 0.9},
+  {"text": "It's most common when you're young, and it fades after about twenty five.", "caps": "COMMON *YOUNG", "emo": 0.85},
+  {"text": "Being tired or stressed seems to make it happen more.", "caps": "TIRED, *STRESSED", "emo": 0.85},
+  {"text": "So when did you last feel it? Tell us below.", "caps": "LAST *TIME?", "emo": 0.9}
+ ]
+}

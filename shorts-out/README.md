@@ -964,3 +964,20 @@ General information, not medical advice.
 **Length:** 26 s · Chatterbox · hype music · sources in formats/67-snoring/script.json
 **Experiment:** question hook; midday 11:00 IST explore test.
 **Status:** PUBLIC 14 Dec 10:53 IST (https://www.youtube.com/watch?v=Z23sK6dSHJI)
+
+## 68 · `68-deja-vu.mp4` · inside-out (body-science kind; hook shape: question first; 28 s, 9 lines; match: inside-out 3 | myth-or-fact 3 | isotype 1)
+**Title:** Why Do You Get Deja Vu
+**Description:**
+```
+Why do you get deja vu, that weird feeling you have already lived this exact moment? Nobody knows for sure, but scientists have a few strong ideas. One is a memory glitch, where the brain files a new moment as an old one. Another points to the temporal lobe, the memory area of the brain: people with temporal lobe epilepsy often feel deja vu right before a seizure. Estimates say roughly 60 to 70 percent of people have felt it, most often when young, and it fades after about 25. Being tired or stressed seems to make it happen more.
+Sources: Frontiers for Young Minds / Scientific American blog (What is Deja Vu?); Psychology Today (why some people get deja vu more often); EBSCO Research Starters (Deja vu)
+When did you last feel it? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #dejavu #bodyfacts #science #didyouknow #psychology #facts
+```
+**Tags:** why do you get deja vu, deja vu explained, what causes deja vu, temporal lobe, memory glitch, brain facts, science facts, did you know
+**Hook:** Why do you get deja vu, that weird feeling you've already lived this exact moment?
+**Length:** 28 s · Chatterbox · hype music · sources in formats/68-deja-vu/script.json
+**Experiment:** question hook; evening 18:00 IST exploit slot.
+**Status:** BUILT, upload pending
