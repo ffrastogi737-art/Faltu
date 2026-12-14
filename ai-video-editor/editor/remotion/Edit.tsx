@@ -58,15 +58,20 @@ const Phrases: React.FC<{plan: any}> = ({plan}) => {
   const cur = ph.words.filter((w: any) => t >= w.os - 0.02).length - 1;
   const est = ph.words.reduce((a: number, w: any) => a + w.t.length + 1, 0) * c.size_px * 0.56;
   const fit = Math.min(1, (W * c.max_width_pct / 100) / est);
+  const wf = cur >= 0 ? f - t2f(ph.words[cur].os, fps) : 0;
+  const pop = spring({frame: wf, fps, config: {damping: 12, stiffness: 300, mass: 0.5}, durationInFrames: 6});
   return (
     <AbsoluteFill>
       <div style={{position: "absolute", left: 0, right: 0, top: `${c.center_y_pct}%`, display: "flex", justifyContent: "center",
-        transform: `translateY(${interpolate(inn, [0, 1], [24, 0])}px) scale(${fit})`, opacity: inn}}>
-        <div style={{display: "flex", gap: c.size_px * 0.22, fontFamily: capFont(c), fontWeight: 600, fontSize: c.size_px, lineHeight: 1.15, color: c.color,
-          textShadow: c.shadow, whiteSpace: "nowrap"}}>
+        transform: `translateY(calc(-50% + ${interpolate(inn, [0, 1], [24, 0])}px)) scale(${fit})`, opacity: inn}}>
+        <div style={{display: "flex", gap: c.size_px * 0.12, fontFamily: capFont(c), fontWeight: 600, fontSize: c.size_px, lineHeight: 1.12, color: c.color,
+          whiteSpace: "nowrap", background: c.pill_bg || "transparent", padding: `${c.size_px * 0.2}px ${c.size_px * 0.28}px`, borderRadius: c.size_px * 0.42,
+          backdropFilter: c.pill_bg ? "blur(10px)" : undefined}}>
           {ph.words.map((w: any, i: number) => (
-            <span key={i} style={{padding: `${c.size_px * 0.06}px ${c.size_px * 0.16}px`, borderRadius: c.size_px * 0.18,
-              background: i === cur ? c.box_color : "transparent", textShadow: i === cur ? "none" : c.shadow}}>{w.t}</span>))}
+            <span key={i} style={{padding: `${c.size_px * 0.05}px ${c.size_px * 0.16}px`, borderRadius: c.size_px * 0.2,
+              background: i === cur ? c.box_color : "transparent", textShadow: i === cur ? "none" : c.shadow,
+              opacity: i > cur ? (c.upcoming_opacity ?? 1) : 1, display: "inline-block",
+              transform: i === cur ? `scale(${interpolate(pop, [0, 1], [c.active_pop ?? 1, 1])})` : "none"}}>{w.t}</span>))}
         </div>
       </div>
     </AbsoluteFill>

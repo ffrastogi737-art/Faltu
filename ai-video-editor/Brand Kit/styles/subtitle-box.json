@@ -1,8 +1,35 @@
 {
  "name": "subtitle-box",
- "from_refs": ["ref-04", "ref-05"],
- "fits": "finished clips / ads / clips with their own graphics or product in the middle, and longer sentences: a calm lower-third line that does not cover the picture; the spoken word is boxed",
- "captions": {"mode": "phrase", "font": "Inter", "size_px": 56, "uppercase": false, "color": "#FFFFFF", "highlight_color": "#FFFFFF",
-              "box_color": "#D9432B", "stroke_px": 0, "shadow": "0 3px 12px rgba(0,0,0,.75)", "center_y_pct": 82, "phrase_max_words": 5,
-              "phrase_max_chars": 30, "max_width_pct": 86}
+ "from_refs": [
+  "ref-04",
+  "ref-05"
+ ],
+ "fits": "finished clips / ads / clips with their own graphics or product in the middle, and longer sentences: a calm lower-third line that does not cover the picture; the spoken word is boxed. Owner rated v1 50-50 (14 Dec): keep improving, prefer word-pop on raw talking heads",
+ "captions": {
+  "mode": "phrase",
+  "font": "Archivo Black",
+  "size_px": 60,
+  "uppercase": false,
+  "color": "#FFFFFF",
+  "highlight_color": "#FFFFFF",
+  "box_color": "#E8452C",
+  "stroke_px": 0,
+  "shadow": "0 2px 8px rgba(0,0,0,.6)",
+  "center_y_pct": 63,
+  "phrase_max_words": 4,
+  "phrase_max_chars": 24,
+  "max_width_pct": 86,
+  "pill_bg": "rgba(10,8,14,0.55)",
+  "upcoming_opacity": 0.5,
+  "active_pop": 1.08
+ },
+ "owner_feedback": [
+  {
+   "date": "2026-12-14",
+   "project": "Project 1",
+   "version": "v1 (Inter 56px, no backing)",
+   "verdict": "50-50: not liked much, not a fail",
+   "change": "v2: heavier Archivo Black 60px, dark pill behind the line, spoken word pops in a red box, upcoming words dimmed, line at 63% so it sits above the product label (77% covered the Rajasthani Multani Mitti label)"
+  }
+ ]
 }
