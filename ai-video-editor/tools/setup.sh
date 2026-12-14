@@ -7,6 +7,7 @@ echo "== 1 FFmpeg (system) =="; ffmpeg -version | head -1 || { apt-get install -
 echo "== 3 yt-dlp (venv) =="
 [ -d .venv ] || python3 -m venv .venv
 .venv/bin/pip install -q -U yt-dlp && ln -sf "$T/.venv/bin/yt-dlp" .bin/yt-dlp && .bin/yt-dlp --version
+pip install -q faster-whisper || true   # word aligner (medium model downloads on first use)
 echo "== 2 whisper.cpp (build + multilingual model) =="
 [ -d whisper.cpp ] || git clone -q --depth 1 https://github.com/ggml-org/whisper.cpp whisper.cpp
 if [ ! -x whisper.cpp/build/bin/whisper-cli ]; then (cd whisper.cpp && cmake -B build -DCMAKE_BUILD_TYPE=Release >/dev/null && cmake --build build -j"$(nproc)" --config Release --target whisper-cli >/dev/null); fi

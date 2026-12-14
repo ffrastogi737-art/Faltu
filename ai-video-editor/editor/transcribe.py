@@ -28,13 +28,37 @@ def speech_spans(sil, dur, merge_gap=0.5, min_len=0.2):
 def whisper_words(wav, lang):
     base = Path(str(wav) + ".out")
     run(["whisper-cli", "-m", WHISPER_MODEL, "-f", wav, "-l", lang, "-ml", 1, "-sow", "-mc", 0, "-ojf", "-of", base])
-    raw = json.loads(Path(f"{base}.json").read_text()); out = []
+    raw = json.loads(Path(f"{base}.json").read_text()); out = []; depth = 0
     for x in raw["transcription"]:
         t = x["text"].strip()
-        if not t or (t[0] in "[(" and t[-1] in "])"): continue
+        # non-speech tags ([MUSIC PLAYING], (chimes), *sigh*) can be split over several tokens: skip everything inside the brackets
+        opened = t.count("[") + t.count("(") + t.count("*") % 2 * (depth == 0); closed = t.count("]") + t.count(")") + t.count("*") % 2 * (depth > 0)
+        inside = depth > 0 or opened > 0
+        depth = max(0, depth + opened - closed)
+        if not t or inside: continue
         if not norm(t) and out: out[-1]["w"] += t; continue      # bare punctuation token -> glue to previous word
         if norm(t): out.append({"w": t, "s": x["offsets"]["from"] / 1000, "e": x["offsets"]["to"] / 1000})
     return out, raw["result"].get("language")
+
+
+def fw_words(wav, lang):
+    """faster-whisper medium (if installed by setup.sh) for the whole file: on Project 1 its word times matched the audio
+    (checked by transcribing short slices), whisper.cpp small was 0.3-0.9 s off and heard the intro music as speech time.
+    It may skip a lone interjection ('Hmm'): the caller adds whisper.cpp words that fall where it heard nothing."""
+    try:
+        import numpy as np, wave
+        from faster_whisper import WhisperModel
+    except Exception:
+        return None, None
+    with wave.open(str(wav)) as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768   # array: avoids the av file-open bug
+    m = WhisperModel(os.environ.get("FW_MODEL", "medium"), device="cpu", compute_type="int8")
+    segs, info = m.transcribe(x, word_timestamps=True, language=None if lang == "auto" else lang, vad_filter=False)
+    out = []
+    for sg in segs:
+        for w in sg.words or []:
+            t = w.word.strip()
+            if norm(t) and not re.fullmatch(r"[\[(*].*", t): out.append({"w": t, "s": round(float(w.start), 3), "e": round(float(w.end), 3), "src": "faster-whisper"})
+    return out, info.language
 
 
 def refine_times(words, wav, max_shift=0.35):
@@ -95,8 +119,20 @@ def transcribe(p, lang="auto", force=False):
     # inside a chunk whisper times are fine but may overlap: enforce monotonic order
     for x, y in zip(words, words[1:]):
         if y["s"] < x["e"] and y["chunk"] == x["chunk"]: x["e"] = max(x["s"] + 0.04, y["s"])
-    refine_times(words, wav)
-    res = {"language": max(set(langs), key=langs.count) if langs else None, "duration": dur, "words": words, "speech_spans": spans, "refined": True}
+    fw, fl = fw_words(wav, lang)
+    if fw:                                         # faster-whisper words lead; keep a whisper.cpp word only where faster-whisper heard nothing
+        extra = [w for w in words if not any(f["s"] - 1.5 < w["e"] and w["s"] < f["e"] + 1.5 for f in fw)]   # same word mistimed by whisper.cpp is NOT extra
+        for w in extra: w["src"] = "whisper.cpp"
+        words = sorted(fw + extra, key=lambda w: w["s"]); langs = [fl]
+        ck = 0
+        for i, w in enumerate(words):              # chunk id = new chunk after a pause > 0.5 s (retake logic uses it)
+            if i and w["s"] - words[i-1]["e"] > 0.5: ck += 1
+            w["chunk"] = ck
+        aligner = "faster-whisper " + os.environ.get("FW_MODEL", "medium") + " (+ whisper.cpp for missed words)"
+    else:
+        refine_times(words, wav); aligner = "whisper.cpp + onset snap"
+    res = {"language": max(set(langs), key=langs.count) if langs else None, "duration": dur, "words": words, "speech_spans": spans,
+           "refined": True, "aligner": aligner}
     out.write_text(json.dumps(res, ensure_ascii=False, indent=1))
     return res
 
