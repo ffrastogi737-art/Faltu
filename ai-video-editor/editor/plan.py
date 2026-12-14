@@ -42,23 +42,12 @@ STYLES = KITS / "styles"
 
 
 def pick_style(p, cj, assets, ov):
-    """Caption look chosen per video from the style catalogue (Brand Kit/styles/*.json, each learned from a reference).
-    Order: owner override (overrides.json / project.json "caption_style") -> footage type -> speech pace -> visual load."""
+    """No automatic choice (owner 14 Dec: auto-select removed). Default = word-pop (the default Brand Kit look).
+    Another preset from Brand Kit/styles/ only when the owner asks for it: overrides.json / project.json {"caption_style": "..."}."""
     cat = {f.stem: json.loads(f.read_text()) for f in sorted(STYLES.glob("*.json"))}
     forced = ov.get("caption_style") or p.cfg.get("caption_style")
     if forced in cat: return cat[forced], f"chosen by owner ({forced})"
-    D = max(0.1, cj["out_duration"]); n = len(cj["words"]); wps = n / max(0.1, sum(w["oe"] - w["os"] for w in cj["words"]) + 0.001)
-    talk = n / D
-    visual = sum(1 for a in assets if a["kind"] != "coming_soon") * 2.2 / D        # rough share of time covered by B-roll / product cards
-    if cj.get("mode") == "finished":
-        k, why = "subtitle-box", "finished clip (its own picture story, product and graphics): calm lower-third line, does not cover the product"
-    elif visual > 0.5:
-        k, why = "headline-slam", f"B-roll / product cards cover about {visual:.0%} of the video: giant words read over changing pictures"
-    elif talk < 2.6:
-        k, why = "serif-accent", f"calm talking head ({talk:.1f} words/s): elegant serif word"
-    else:
-        k, why = "word-pop", f"talking head, fast speech ({talk:.1f} words/s): one heavy word at a time"
-    return cat.get(k) or cat.get("word-pop") or {"name": "default", "captions": {}}, why
+    return cat.get("word-pop") or {"name": "word-pop", "captions": {}}, "default style (word-pop)"
 
 
 def phrases(words, cap, upper):

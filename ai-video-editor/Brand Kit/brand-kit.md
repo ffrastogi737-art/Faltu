@@ -3,7 +3,7 @@
 > **This is the default for every project.** It is a pure video editor: it edits exactly what the owner's footage and instructions say (cuts, captions, zooms, assets he supplied, audio) in the pacing and caption look learned from the References. **No brand, colour scheme, CTA text or price rule is added on its own.** A brand/topic style (e.g. `klayo.md`) is used only when the owner names it, or sets `"style"` in `Raw Footage/Project N/project.json`. An end CTA or any brand element appears only when the owner asks for it in that project (`"cta": "text"` in project.json, or a named style that has one). Numbers: `brand-kit.json` (same values, machine-readable).
 
 ## Summary
-- **Caption style is chosen per video automatically** from `styles/` (one small preset per reference: word-pop, subtitle-box, headline-slam, serif-accent); the rules below are the word-pop default. The owner does not name styles.
+- Captions: always the word-pop default below. Other presets in `styles/` (subtitle-box, headline-slam, serif-accent) are used only when the owner asks (auto-select removed by the owner, 14 Dec 2026).
 - **Captions:** one word at a time, white heavy sans (Archivo Black 88 px, UPPERCASE, dark outline), highlight word in neutral yellow `#FFD60A` (numbers, words that match an asset name, the hook word; max 28% of words), at 72% of the height, inside the safe zone.
 - **Cuts:** pauses over 0.35 s, fillers, stutters and retakes removed (last clean take kept); every cut is listed with a reason and can be vetoed in the storyboard.
 - **Zoom:** punch-in 1.00 to 1.12 (5 frames, easeOutCubic) on highlight words, max 4 per 10 s; alternate 1.00/1.08 framing between scenes; slow 1.00 to 1.04 push so there is no static frame.
