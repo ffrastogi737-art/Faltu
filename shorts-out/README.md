@@ -930,3 +930,20 @@ General information, not medical advice.
 **Length:** 25 s · Chatterbox · hype music · sources in formats/ears-ring/script.json
 **Experiment:** question hook + "1 in 10" number; evening bin 19:00 IST explore test (slot.py explore).
 **Status:** QUEUED: goes public 13 Dec 19:00 IST (https://www.youtube.com/watch?v=1HXHBvW5kUs)
+
+## 66 · `66-scab-itch.mp4` · inside-out (body-science kind; hook shape: question first; 27 s, 9 lines; match: inside-out 5 | myth-or-fact 3 | comic-pop 0)
+**Title:** Why Do Scabs Itch
+**Description:**
+```
+Why does a scab itch right when it starts to heal? When you get a cut, your body floods the spot with repair signals, including histamine, and the nerves under the skin pick them up as itch. New nerve endings growing back and dry skin around the wound may add to it. Scientists still do not agree on the full cause. Scratching can reopen the wound, so try a cool cloth instead.
+Sources: Healthline (why do scabs itch); Wounds / HMP Global Learning Network (why do wounds itch)
+Ever had a scab you could not leave alone? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #bodyfacts #science #didyouknow #woundhealing #facts
+```
+**Tags:** why do scabs itch, itchy scab, wound healing, histamine, itching, body facts, science facts, did you know
+**Hook:** Why does a scab itch right when it starts to heal?
+**Length:** 27 s · Chatterbox · hype music · sources in formats/66-scab-itch/script.json
+**Experiment:** question hook; morning 10:00 IST exploit slot.
+**Status:** QUEUED: goes public 14 Dec 10:00 IST (https://www.youtube.com/watch?v=Va3H3o4rCqQ)
