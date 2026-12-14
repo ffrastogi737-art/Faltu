@@ -346,4 +346,4 @@ For education only. Not financial advice.
 **Tags:** ride cost per year, how much does a ride cost in 10 years, save money, personal finance, money habits, compound interest, the real number, rich habits daily
 **Hook:** A fifteen dollar ride, twice a week. What does it cost in ten years?
 **Experiment:** same frozen format as 01 / 14-20, new topic (weekly ride), new numbers.
-**Status:** BUILT, upload pending
+**Status:** SCHEDULED 14 Dec 2026 16:00 IST (https://youtu.be/gglJwPK1Mq8), publishAt 10:30Z read back, playlist Money Habits
