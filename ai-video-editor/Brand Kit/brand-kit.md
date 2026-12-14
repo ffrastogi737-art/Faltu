@@ -1,4 +1,4 @@
-# Default editing style (neutral), v2, 14 Dec 2026
+# Default editing style (neutral), v3, 14 Dec 2026 (v3: + ref-05 typography reel)
 
 > **This is the default for every project.** It is a pure video editor: it edits exactly what the owner's footage and instructions say (cuts, captions, zooms, assets he supplied, audio) in the pacing and caption look learned from the References. **No brand, colour scheme, CTA text or price rule is added on its own.** A brand/topic style (e.g. `klayo.md`) is used only when the owner names it, or sets `"style"` in `Raw Footage/Project N/project.json`. An end CTA or any brand element appears only when the owner asks for it in that project (`"cta": "text"` in project.json, or a named style that has one). Numbers: `brand-kit.json` (same values, machine-readable).
 
@@ -10,13 +10,14 @@
 - **Audio:** voice -14 LUFS; `Music.mp3` ducked -18 dB under speech (about -32 LUFS), music -14 LUFS in gaps; final mix -14 LUFS.
 - **Not added on its own:** end CTA, brand colours, taglines, price banners.
 
-## 1. What the four references show (measured 14 Dec 2026)
+## 1. What the references show (measured 14 Dec 2026)
 | Ref | Format | Cuts (scene-detect 0.25) | Cut rate | Words/s (whisper) | Loudness (EBU R128) | What to borrow |
 |---|---|---|---|---|---|---|
 | ref-01 | 720x1280, 54.6 s, 2D animated character on paper background | 4 hard cuts, but a new sticker/overlay about every 2 s | 1 visual change / 2 s | 3.04 | I -14.4 LUFS, LRA 4.4, peak -0.1 dBFS | serif + hand-written blue **highlight word** on top of every line; stickers pop beside the speaker; zero dead air |
 | ref-02 | 720x1280, 49.7 s, talking head + screen/B-roll cutaways | 26 cuts | 0.52 cuts/s (one per 1.9 s) | **4.05** (fastest) | I -14.1, LRA 3.0, peak -2.0 | **one-word captions, white heavy grotesk UPPERCASE, lower-middle (about 75% of height)**, a pinned POV title line at about 31% height, B-roll cutaway every 2-4 s that fills the frame while the word caption stays on it |
 | ref-03 | 720x1280, 9.5 s, recruitment promo | 5 cuts | 0.52 cuts/s | 3.4 | I -14.0, LRA 2.4, peak -0.9 | **giant 3D-ish bold headline words** (red on white) slammed in, photo cards in rounded rectangles with pill tags, glass phone frame; text above the speaker, never over the face |
 | ref-04 | 1276x718 (16:9), 56.8 s | 15 cuts | 0.26 cuts/s, plus constant on-screen text changes | 3.45 | I -14.1, LRA 1.8, peak +1.4 (clipped, do not copy) | burst captions, 2-4 words, white with **one coloured highlight word in a red box**; white "card" inserts with a small caption label under them; punch-in jump cuts on the talking head |
+| ref-05 | 540x960, 52.7 s, Hinglish voice-over over pure motion graphics (no face): app promo | 19 cuts | 0.36 cuts/s, but every 1-2 s a new word card or UI step | 3.2 (faster-whisper medium, Hindi) | I -14.2 | **kinetic typography cards**: small italic serif line + one giant condensed bold word ("woh bhi bas / ONE CLICK", "toh ab / EDITING KI / TENSION"); **lower-third subtitle with the current word in a red box**; phone UI mock-ups with numbered step badges (01, 02) and yellow pointer tags; flat brick-red and dark-brown grounds, one sunburst poster scene; crossed-out "NAHI." reveal; logo end card with a "Link neeche" pill |
 
 Findings that drive the numbers:
 - **All four sit at -14 LUFS integrated** (LRA 1.8-4.4): target -14 LUFS, true peak -1.5 dBFS.
@@ -41,6 +42,16 @@ Glass card: `rgba(255,255,255,0.22)`, blur 22 px, 2 px white border, radius 44 p
 
 ## 6. Audio
 Voice: high-pass 80 Hz, light de-noise, 3:1 compressor, two-pass loudnorm I=-14, TP=-1.5. Music: -14 LUFS in gaps, -18 dB duck under speech (envelope from exact word times, attack 40 ms, release 350 ms), 1 s fade-out.
+
+## 8. Typography / motion-graphics look (from ref-05, available on request)
+Learned 14 Dec 2026 from ref-05. Use it when the owner asks for a "typography reel" / "motion graphics" look, or names ref-05; it does not replace the default captions above on talking-head videos.
+- **Word cards** (no face on screen, or between talking-head shots): 2-3 lines centred; a small *italic serif* lead-in (about 56 px, e.g. Playfair Display Italic) over **one giant condensed bold word** (about 200-260 px, Anton / Bebas Neue style, UPPERCASE), sometimes split over two colours. One card per 1-2 s, hard cut or 6-frame scale-in; the key word slams in at 1.15 to 1.0.
+- **Subtitles** in the lower third (about 88% of height), sentence case, white 34-40 px, **current word in a filled red box** (karaoke style), 4-6 words visible.
+- **Palette (est. from frames):** brick red `#C8432B`, dark brown ground `#2A1A16` with a soft vignette, cream `#F3EEE6`, tag yellow `#F5B731`; one purple sunburst scene for a "wow" moment.
+- **Explainer devices:** numbered step badges (red circle 01, 02 + small label at the top left), phone UI mock-up centre frame, yellow pointer tags ("Send", "Kuch bhi likho"), a red diagonal strike across the "old way" before a big "NAHI." reveal.
+- **End:** logo card on cream with a pill button ("Link neeche"), only if the owner asks for an end CTA (rule above: no CTA on its own).
+- Pace about 3.2 words/s, 3 pauses over 0.35 s in 52 s, -14 LUFS: same targets as the default.
+Status: written down, not yet built into the Remotion composition; the first project that asks for this look gets it built (word-card + boxed-subtitle components) and shown in the storyboard first.
 
 ## 7. Universal rules (every project, every style)
 1. **Never post, upload or schedule anything.** Final files go to `Exports/` only; the owner posts himself.
