@@ -5,3 +5,6 @@
 2026-12-07 | 05-day-night | 18435754690150704 | carousel | 14 | 0
 2026-12-09 | 06-bottle-refusal | 18190205347426501 | carousel | 22 | 0
 2026-12-10 | reel-01-naps | 18059232146592511 | reel | 17 | 105
+2026-12-11 | 07-formula-guilt | 18368616466216054 | carousel | 10 | 
+2026-12-12 | 07-formula-guilt | 18131840353850563 | carousel | 10 | (DUPLICATE of 07; record said FAILED but Instagram had posted it)
+2026-12-13 | 08-split-night-shift | 17906351259680107 | carousel | 10 | (record said FAILED, was live)
