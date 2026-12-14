@@ -5,3 +5,7 @@ Never re-uploaded as our video. One link per line:
 https://www.instagram.com/share/BADMS3DXU3  -> ref-05.mp4 (saved 14 Dec 2026; post Df6uT4cg5SN, 540x960, 52.7 s, -14.2 LUFS, ~19 hard cuts)
   First look: Hinglish kinetic-typography / motion-graphics promo for an app ("Hyv"): big serif + condensed display words ("YEH TYPOGRAPHY REEL maine"), lower-third captions with one word in a red/orange box, phone UI mock-ups with numbered steps (01, 02) and yellow pointer tags, dark warm-brown ground, a burst/poster scene ("DIWALI SALE"), a crossed-out timeline ("EDITING? NAHI."). Not yet merged into Brand Kit: say "update the style from the new references" for that.
 https://youtu.be/2f7qW3ICqIY  -> ref-06 (owner, 14 Dec 2026): Hindi tutorial "how to edit videos inside Claude". NOT downloadable (YouTube bot-check), so only the transcript was studied (no frames, no measured numbers). If the owner sends the mp4 into References/, it is analysed for real (fonts, cuts, zooms, loudness).
+https://www.instagram.com/reel/DfG6rPDNwq5/  -> ref-07.mp4 (14 Dec 2026): 29.6 s, Hindi+English creator reel, 4.8 words/s, -14.1 LUFS
+https://www.instagram.com/reel/Df4YwP4sI9V/  -> ref-08.mp4: 56.7 s, English "5 ways" productivity list, 3.56 w/s, -14.2 LUFS
+https://www.instagram.com/reel/Deg3CWyRy4C/  -> ref-09.mp4: 46.3 s, English luxury real-estate agent, 3.79 w/s, -14.1 LUFS
+https://www.instagram.com/reel/Dg5KeIoqPZL/  -> ref-10.mp4: 19.8 s, English creator goal update, 3.55 w/s, -14.1 LUFS

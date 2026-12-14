@@ -62,6 +62,22 @@ Source youtu.be/2f7qW3ICqIY, 14 Dec 2026. Only the spoken words were available (
 - **Cuts:** retakes and wrong lines removed automatically (shown red in the storyboard); music file dropped in `Assets/`.
 - Not built yet: English captions for Hindi speech (translate), key-word-big + rest-small layout, animated intro. Built because of this video: SFX, red cut marks on the dashboard.
 
+## 10. Four more reels (ref-07 to ref-10, measured/seen 14 Dec 2026)
+| Ref | Format / length | Loudness | Pace | What it does (seen in 24 frames each + transcript) |
+|---|---|---|---|---|
+| ref-07 | 1440x1080 file, 29.6 s, Hindi+English | -14.1 LUFS, peak -1.5 | 4.8 w/s, 0 pauses > 0.35 s, ~29 hard cuts | talking head with tiny word-by-word subtitle low in frame; **giant lime-yellow key words alone on a pale cream screen** ("to", "12k", "friends."); photo / analytics-stat / profile **cards on cream** as cutaways; orange flash transition |
+| ref-08 | 720x1280, 56.7 s, English list "5 ways" | -14.2, peak +0.4 (clipped, do not copy) | 3.56 w/s, 3 pauses | **serif pale-yellow key phrase** at the top ("Scrolling intentionally", "Pomodoro timer") + a small **real-object sticker** (to-do pad, hourglass, clock, calendar); big number "3."; small sans subtitle at ~73%; **full-screen phone screen recordings** with purple/orange gradient border and a **blue gingham backdrop**; whip-blur transitions |
+| ref-09 | 540x960, 46.3 s, English, luxury real estate | -14.1, peak -0.7 | 3.79 w/s, 1 pause | **three different locations** as jump-cut variety; **mixed serif + sans key words** in one phrase ("Views" red serif, "don't sell homes." grey serif); **neon magenta glowing stat numbers** (74%, 73%) on the speaker; screenshot collage; white flash transition; thin small subtitles; Instagram logo sticker |
+| ref-10 | 1916x1078 file, 19.8 s, English | -14.1, peak -1.2 | 3.55 w/s, 0 pauses | **dark maroon collage background**: speaker cut-out with sticky notes, retro phone, TV frame, calendar card with trophy, magazine covers; red bold sans key words ("multiple", "brand", "three", "expected", "guys"), white thin subtitles; big red "100K"; blur whips |
+
+What all four share, and what the default may borrow (not built unless the owner names the look):
+- **Loudness -14 LUFS in 4 of 4** (now 9 of 9 references): the target stays.
+- **Two text layers:** a small calm subtitle line (about 70-75% height) plus **one key word/phrase set big, in another font or colour** (yellow, red, neon pink) and often with a **real-object sticker or UI/screenshot card** for the thing being named.
+- **Visual change every 1-2 s** (cut, card, new location, or a whip-blur / flash transition); 0-3 pauses over 0.35 s in 20-57 s; pace 3.5-4.8 words/s.
+- **Backdrops for cutaway cards:** pale cream, blue gingham, dark maroon, tinted gradient border around screen recordings.
+- **Stats as glowing neon numbers** (ref-09), and stats / profiles shown as cards (ref-07, ref-10).
+Status: noted for the style library; no new preset built yet (owner: references are the source of style, he sends more first).
+
 ## 7. Universal rules (every project, every style)
 1. **Never post, upload or schedule anything.** Final files go to `Exports/` only; the owner posts himself.
 2. **No final render before the owner approves the storyboard** ("Scenes are approved, create the final video.").
