@@ -981,3 +981,20 @@ General information, not medical advice.
 **Length:** 28 s · Chatterbox · hype music · sources in formats/68-deja-vu/script.json
 **Experiment:** question hook; evening 18:00 IST exploit slot.
 **Status:** QUEUED: goes public 14 Dec 18:00 IST (https://www.youtube.com/watch?v=MgAwIkE0e0k)
+
+## 69 · `69-happy-tears.mp4` · inside-out (body-science kind; hook shape: question first; 29 s, 9 lines; match: inside-out | myth-or-fact | isotype)
+**Title:** Why Do You Cry When You're Happy
+**Description:**
+```
+Why do you cry when you are happy? Researchers at Yale studied how people react to huge positive feelings. They call crying at happy moments a "dimorphous expression", a reaction that looks like the opposite feeling. Their idea is that the tears help you calm down after a giant wave of emotion. In their studies, the same people who wanted to squeeze cute babies were also more likely to cry at happy moments. It is still a hypothesis, backed by surveys and small experiments, not a settled fact.
+Sources: Yale News (Why I'm so happy I could cry makes sense, 2014); Scientific American (Why do we cry when we're happy?); TIME (Why happy things make you cry)
+When did happy tears get you last? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #happytears #bodyfacts #psychology #science #didyouknow #facts
+```
+**Tags:** why do you cry when you are happy, happy tears, tears of joy, why we cry, dimorphous expressions, brain facts, science facts, did you know
+**Hook:** Why do you cry when you're happy?
+**Length:** 29 s · Chatterbox · hype music · sources in formats/69-happy-tears/script.json
+**Experiment:** question hook; afternoon 16:00 IST exploit slot.
+**Status:** BUILT, upload pending

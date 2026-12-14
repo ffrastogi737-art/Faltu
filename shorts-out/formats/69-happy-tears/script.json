@@ -1,0 +1,25 @@
+{
+ "title": "Why Do You Cry When You're Happy",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "Yale News, 'Why I'm so happy I could cry makes sense' (Nov 2014): Aragon, Clark, Dyer and Bargh, Psychological Science; crying at happy moments is a 'dimorphous expression' that may help restore emotional balance",
+  "Scientific American, 'Why do we cry when we're happy?': study of 143 adults; people who wanted to playfully squeeze cute babies calmed down faster afterwards",
+  "TIME, 'Why happy things make you cry': the same people who wanted to pinch cute babies were more likely to cry at happy events such as reunions; evidence comes from surveys and small experiments, the balance idea is a hypothesis"
+ ],
+ "lines": [
+  {"text": "Why do you cry when you're happy?", "caps": "HAPPY *TEARS?", "emo": 0.9},
+  {"text": "Weddings, reunions, a big surprise. Your eyes still start leaking.", "caps": "WEDDINGS, *REUNIONS", "emo": 0.85},
+  {"text": "Researchers at Yale studied how people react to huge positive feelings.", "caps": "A YALE *STUDY", "emo": 0.85},
+  {"text": "They call it a dimorphous expression, a reaction that looks like the opposite feeling.", "caps": "OPPOSITE *REACTION", "emo": 0.85},
+  {"text": "Their idea is that the tears help you calm down after a giant wave of emotion.", "caps": "TEARS *CALM YOU", "emo": 0.85},
+  {"text": "The same people who wanted to squeeze cute babies were also more likely to cry at happy moments.", "caps": "CUTE *BABIES", "emo": 0.9},
+  {"text": "It's still a hypothesis, backed by surveys and small experiments, not a settled fact.", "caps": "STILL A *HYPOTHESIS", "emo": 0.85},
+  {"text": "So happy tears may be your brain balancing things out.", "caps": "BALANCING *OUT", "emo": 0.85},
+  {"text": "When did happy tears get you last? Tell us below.", "caps": "LAST *TIME?", "emo": 0.9}
+ ]
+}
