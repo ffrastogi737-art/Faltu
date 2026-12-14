@@ -328,3 +328,22 @@ For education only. Not financial advice.
 **Hook:** A twenty dollar takeout order, twice a week. What does it cost in ten years?
 **Experiment:** same frozen format as 01 / 14-19, new topic (weekly takeout), hook shape "twice a week".
 **Status:** SCHEDULED 13 Dec 2026 16:00 IST (https://youtu.be/4XuN4sk15eM), publishAt 10:30Z read back, playlist Money Habits
+
+## 21 · `21-ride-number.mp4` · isotype · "the real number" (kind fin-compound; frozen format i; 30 s; hook = concrete number + question; match: isotype only, Top-3: isotype 1)
+**Title:** A $15 Ride Twice a Week: The Real 10-Year Number
+**Description:**
+```
+A $15 ride twice a week: what is the real 10-year number? $15 x 2 x 52 weeks = $1,560 a year, or $15,600 in ten years.
+If that same $1,560 a year were invested at an assumed 7 % a year, it could grow to about $21,500. An illustration, not a promise.
+The maths: $1,560 x 10 years = $15,600 at 0 %; about $21,554 at 7 % a year, compounded yearly (deposits at year end). Returns are never guaranteed and markets can fall. The $15 ride is an example.
+Series: Money Habits
+Sources: SEC Investor.gov Compound Interest Calculator; Investopedia: Compound Interest.
+What is your weekly small spend? Comment below.
+Subscribe to Rich Habits Daily for one money habit every day.
+For education only. Not financial advice.
+#shorts #savemoney #moneyhabits #personalfinance #compoundinterest
+```
+**Tags:** ride cost per year, how much does a ride cost in 10 years, save money, personal finance, money habits, compound interest, the real number, rich habits daily
+**Hook:** A fifteen dollar ride, twice a week. What does it cost in ten years?
+**Experiment:** same frozen format as 01 / 14-20, new topic (weekly ride), new numbers.
+**Status:** BUILT, upload pending
