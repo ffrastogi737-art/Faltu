@@ -1,0 +1,8 @@
+# regenerable / heavy outputs (the pipeline rebuilds them)
+Storyboards/*/work/
+Storyboards/*/media/
+Storyboards/*/index.html
+Exports/*.mp4
+Exports/*.json
+Raw Footage/_selftest/
+editor/__pycache__/

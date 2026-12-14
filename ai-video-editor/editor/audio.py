@@ -1,0 +1,90 @@
+"""Audio + base video for a project:
+ - cut_aroll.mp4 : A-roll cut to the kept segments, cover-cropped to 1080x1920, 30 fps, silent (Remotion draws on it)
+ - voice.wav     : voice cut the same way, cleaned, two-pass loudnorm to -14 LUFS
+ - mix.m4a       : voice + Music.mp3 (normalised to -14 LUFS, ducked -18 dB under speech by an envelope built from the exact word times), final -14 LUFS
+"""
+import argparse, struct
+from common import *
+
+
+def build_video(p):
+    cj = p.j("cuts.json"); W, H, fps = BRAND["canvas"]["w"], BRAND["canvas"]["h"], BRAND["canvas"]["fps"]
+    n = len(cj["segments"]); sel = []
+    parts = [f"[0:v]fps={fps},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}:(iw-{W})/2:(ih-{H})*0.4,setsar=1,split={n}" + "".join(f"[s{i}]" for i in range(n))]
+    for i, s in enumerate(cj["segments"]):
+        parts.append(f"[s{i}]trim=start={s['src_s']}:end={s['src_e']},setpts=PTS-STARTPTS[v{i}]"); sel.append(f"[v{i}]")
+    parts.append("".join(sel) + f"concat=n={n}:v=1:a=0[out]")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", p.aroll, "-filter_complex", ";".join(parts), "-map", "[out]", "-c:v", "libx264", "-preset", "veryfast",
+         "-crf", 16, "-g", 15, "-bf", 0, "-pix_fmt", "yuv420p", "-an", p.work / "cut_aroll.mp4"])
+
+
+def two_pass_loudnorm(src, dst, I, tp, lra, pre=""):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(src), "-af", f"{pre}loudnorm=I={I}:TP={tp}:LRA={lra}:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
+    m = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.S).group(0))
+    f = (f"{pre}loudnorm=I={I}:TP={tp}:LRA={lra}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+         f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", f, "-ar", 48000, "-ac", 2, dst])
+
+
+def build_voice(p):
+    cj = p.j("cuts.json"); a = BRAND["audio"]
+    n = len(cj["segments"]); sel = []
+    parts = [f"[0:a]asplit={n}" + "".join(f"[x{i}]" for i in range(n))]
+    for i, s in enumerate(cj["segments"]):
+        d = s["src_e"] - s["src_s"]
+        parts.append(f"[x{i}]atrim=start={s['src_s']}:end={s['src_e']},asetpts=PTS-STARTPTS,afade=t=in:d=0.008,afade=t=out:st={max(0, d-0.012):.3f}:d=0.012[a{i}]"); sel.append(f"[a{i}]")
+    parts.append("".join(sel) + f"concat=n={len(sel)}:v=0:a=1,aresample=48000[o]")
+    raw = p.work / "voice_raw.wav"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", p.aroll, "-filter_complex", ";".join(parts), "-map", "[o]", "-ac", 1, raw])
+    two_pass_loudnorm(raw, p.work / "voice.wav", a["voice_lufs"], a["true_peak_db"], a["lra"],
+                      pre="highpass=f=80,afftdn=nf=-25,acompressor=threshold=-21dB:ratio=3:attack=15:release=180,")
+
+
+def envelope(plan, D, a, sr=1000):
+    """music gain per ms: 0 dB when nobody speaks, -duck dB under speech (words padded 0.12 s, gaps < 0.35 s bridged), smoothed (attack/release)."""
+    n = int(D * sr) + 1; speech = [0.0] * n
+    spans = []
+    for w in plan["words"]:
+        s0, e0 = w["os"] - 0.12, w["oe"] + 0.12
+        if spans and s0 - spans[-1][1] < 0.35: spans[-1][1] = max(spans[-1][1], e0)
+        else: spans.append([s0, e0])
+    for s0, e0 in spans:
+        for k in range(max(0, int(s0 * sr)), min(n, int(e0 * sr))): speech[k] = 1.0
+    ga, gr = 1 - pow(0.37, 1000 / sr / a["duck_attack_ms"]), 1 - pow(0.37, 1000 / sr / a["duck_release_ms"])
+    lo = 10 ** (a["music_duck_db"] / 20); y, out = 0.0, []
+    for k in range(n):
+        y += (speech[k] - y) * (ga if speech[k] > y else gr)
+        g = 1 - y * (1 - lo)
+        fade = min(1.0, max(0.0, (D - k / sr) / a["music_fade_out_s"]))
+        out.append(g * fade)
+    return out
+
+
+def build_mix(p):
+    plan = p.j("plan.json"); a = BRAND["audio"]; D = plan["duration"]
+    voice = p.work / "voice.wav"; mix = p.work / "mix.m4a"
+    if not plan["music"]:
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-t", D, "-c:a", "aac", "-b:a", "192k", mix]); return
+    mus = p.assets_dir / plan["music"]
+    mraw = p.work / "music_raw.wav"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", -1, "-i", mus, "-t", D + 0.5, "-ar", 48000, "-ac", 2, mraw])
+    two_pass_loudnorm(mraw, p.work / "music_norm.wav", a["music_open_lufs"], a["true_peak_db"], a["lra"])
+    env = envelope(plan, D, a)
+    (p.work / "env.f32").write_bytes(struct.pack(f"<{len(env)}f", *env))
+    fc = (f"[1:a]aresample=48000:filter_size=64:phase_shift=10,pan=stereo|c0=c0|c1=c0,atrim=0:{D}[env];"
+          f"[2:a]atrim=0:{D},asetpts=PTS-STARTPTS[mus];[mus][env]amultiply[duck];"
+          f"[0:a]apad=whole_dur={D}[v];[v][duck]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89[m]")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-f", "f32le", "-ar", 1000, "-ac", 1, "-i", p.work / "env.f32", "-i", p.work / "music_norm.wav",
+         "-filter_complex", fc, "-map", "[m]", "-t", D, "-ar", 48000, p.work / "mix_raw.wav"])
+    two_pass_loudnorm(p.work / "mix_raw.wav", p.work / "mix.wav", a["voice_lufs"], a["true_peak_db"], a["lra"])
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", p.work / "mix.wav", "-c:a", "aac", "-b:a", "192k", mix])
+
+
+def build(p):
+    build_video(p); build_voice(p); build_mix(p)
+    m = measure_lufs(p.work / "mix.m4a"); print("mix loudness:", m); return m
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--project", default="1"); ap.add_argument("--raw"); ap.add_argument("--out")
+    a = ap.parse_args(); build(Project(a.project, a.raw, a.out))

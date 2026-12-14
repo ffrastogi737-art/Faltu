@@ -11,5 +11,5 @@ Folder names match the owner's guide (WORKFLOW.md) so its prompts work as writte
 | Storyboards | per-project interactive review dashboard (HTML) |
 | Exports | final 1080x1920 mp4, only after owner approval |
 | tools | installer + toolchain (`bash tools/setup.sh`) |
-| editor | the edit pipeline scripts |
+| editor | the edit pipeline (see editor/README.md; `python editor/edit.py all --project 1`) |
 | WORKFLOW.md | owner's step-by-step guide + the 4 prompts |
