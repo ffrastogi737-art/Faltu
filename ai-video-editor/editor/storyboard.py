@@ -31,7 +31,7 @@ main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;padding-blo
 .full video,.sc video{width:100%;border-radius:16px;background:#000;aspect-ratio:9/16;max-height:520px;object-fit:contain}
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
 .box h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
-.tl{display:flex;height:14px;border-radius:8px;overflow:hidden;gap:2px}.tl div{background:var(--line);cursor:pointer}.tl div.a{background:var(--ok)}.tl div.c{background:var(--bad)}
+.cutbar{margin-top:4px}.cutbar i{position:absolute;top:0;width:4px;height:10px;margin-left:-2px;border-radius:2px;background:var(--bad)}.tl{display:flex;height:14px;border-radius:8px;overflow:hidden;gap:2px}.tl div{background:var(--line);cursor:pointer}.tl div.a{background:var(--ok)}.tl div.c{background:var(--bad)}
 .scenes{display:flex;flex-direction:column;gap:16px}
 .sc{display:grid;grid-template-columns:200px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
 @media(max-width:560px){.sc{grid-template-columns:1fr}.sc video{max-height:420px}}
@@ -86,7 +86,8 @@ function render(){const n=D.scenes.length;let a=0,c=0;
  <textarea data-n="${s.id}" placeholder="Notes for ${s.id} (e.g. change product image, caption wrong, zoom too strong)...">${esc(x.note)}</textarea>
  <div class="row"><button class="ok ${x.status=="approved"?"on":""}" data-a="${s.id}">${x.status=="approved"?"Approved ✓":"Approve"}</button><button class="chg ${x.status=="changes"?"on":""}" data-r="${s.id}">Request changes</button></div></div></section>`}).join("");
  $("#prog").textContent=`${a}/${n} approved${c?` · ${c} need changes`:""}`;
- $("#tl").innerHTML=D.scenes.map(s=>`<div title="${s.id}" class="${st(s.id).status=="approved"?"a":st(s.id).status=="changes"?"c":""}" style="flex:${s.oe-s.os}" onclick="document.getElementById('${s.id}').scrollIntoView({behavior:'smooth'})"></div>`).join("");
+ $("#tl").innerHTML=D.scenes.map(s=>`<div title="${s.id}" class="${st(s.id).status=="approved"?"a":st(s.id).status=="changes"?"c":""}" style="flex:${s.oe-s.os}" onclick="document.getElementById('${s.id}').scrollIntoView({behavior:'smooth'})"></div>`).join("")
+ document.querySelectorAll(".cutbar").forEach(e=>e.remove());$("#tl").insertAdjacentHTML("afterend",D.cuts.length?`<div class="cutbar" title="red marks = where something was cut out"><span style="width:100%;position:relative;display:block;height:10px">${D.cuts.map(c=>`<i title="${c.id}: ${esc(c.reason)}" style="left:${(c.at/D.duration*100).toFixed(1)}%"></i>`).join("")}</span></div>`:"");
  document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{st(b.dataset.a).status=st(b.dataset.a).status=="approved"?"":"approved";save();render()});
  document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{st(b.dataset.r).status=st(b.dataset.r).status=="changes"?"":"changes";save();render()});
  document.querySelectorAll("[data-n]").forEach(t=>t.oninput=()=>{const x=st(t.dataset.n);x.note=t.value;if(t.value.trim()&&x.status!="approved")x.status="changes";save();$("#prog").textContent=document.querySelectorAll(".sc.approved").length+"/"+n+" approved"});
@@ -122,7 +123,7 @@ def build(p, port=None):
     hl = {s["id"]: [w["text"] for w in plan["words"] if w["hl"] and s["w0"] <= w["i"] <= s["w1"]] for s in plan["scenes"]}
     ov = {o["id"]: o for o in plan["overlays"]}
     data = {"project": p.n, "duration": plan["duration"], "src_duration": cj["src_duration"], "removed": cj["stats"]["removed_s"], "language": p.j("words.json")["language"],
-            "cta": plan["cta"]["text"] if plan["cta"] else None, "style": plan.get("style", "neutral"), "caption_style": plan.get("caption_style"), "style_why": plan.get("style_why", ""), "price_rule": bool(p.kit["forbidden"]["price_words"]), "warnings": plan["warnings"], "cuts": cj["cuts"], "kept": cj.get("kept_gaps", []), "mode": cj.get("mode", "talking"), "transcript": transcript(p.j("words.json")["words"]),
+            "cta": plan["cta"]["text"] if plan["cta"] else None, "style": plan.get("style", "neutral"), "caption_style": plan.get("caption_style"), "style_why": plan.get("style_why", ""), "price_rule": bool(p.kit["forbidden"]["price_words"]), "warnings": plan["warnings"], "cuts": [{**c, "at": next((g["out_s"] for g in cj["segments"] if g["src_s"] >= c["end"] - 0.1), cj["out_duration"])} for c in cj["cuts"]], "kept": cj.get("kept_gaps", []), "mode": cj.get("mode", "talking"), "transcript": transcript(p.j("words.json")["words"]),
             "scenes": [{**{k: s[k] for k in ("id", "os", "oe", "text", "cuts", "warnings")}, "overlays": [ov[i] for i in s["overlays"]], "hl": hl[s["id"]],
                         "zooms": [plan["zooms"][i] for i in s["zooms"]]} for s in plan["scenes"]]}
     html = PAGE.replace("__N__", p.n).replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))

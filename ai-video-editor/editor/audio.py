@@ -62,9 +62,56 @@ def envelope(plan, D, a, sr=1000):
     return out
 
 
+def whoosh(sr, dur=0.38, seed=1):
+    """synthetic whoosh (no copyright): pink-ish noise through a low-pass whose cut-off sweeps up, swelling envelope"""
+    import numpy as np
+    rng = np.random.default_rng(seed); n = int(sr * dur); x = rng.standard_normal(n)
+    out = np.zeros(n); y = 0.0
+    for i in range(n):
+        a = 0.04 + 0.5 * (i / n) ** 2                     # one-pole low-pass, cut-off rises over the sweep
+        y += a * (x[i] - y); out[i] = y
+    t = np.linspace(0, 1, n); env = np.sin(np.pi * t ** 0.7) ** 2
+    out = out * env; return out / (np.abs(out).max() + 1e-9)
+
+
+def pop(sr, dur=0.09):
+    import numpy as np
+    n = int(sr * dur); t = np.arange(n) / sr
+    return np.sin(2 * np.pi * (700 + 500 * np.exp(-t * 60)) * t) * np.exp(-t * 55)
+
+
+def build_sfx(p):
+    """work/sfx.wav: whoosh on every jump cut and on every card / B-roll entrance, pop on the end CTA. Subtle (level_db under the voice).
+    Learned from the owner's reference tutorial (14 Dec 2026): Claude adds music AND sound effects AND transitions. Off for a
+    finished clip (it has its own SFX) or with project.json {"sfx": false}; level with {"sfx_db": -24}."""
+    import numpy as np, wave
+    plan = p.j("plan.json"); cj = p.j("cuts.json"); D = plan["duration"]
+    f = p.work / "sfx.wav"; f.unlink(missing_ok=True)
+    if cj.get("mode") == "finished" or p.cfg.get("sfx") is False: return None
+    sr = 48000; buf = np.zeros(int(D * sr) + sr); ev = []
+    ev += [(s["out_s"] - 0.12, "w") for s in cj["segments"][1:]]                       # jump cuts
+    ev += [(o["os"] - 0.05, "w") for o in plan["overlays"] if o.get("kind") != "coming_soon"]   # cards / B-roll in
+    if plan.get("cta"): ev.append((plan["cta"]["os"], "p"))
+    ev = sorted({round(max(0, t), 2): k for t, k in ev}.items())
+    last = -9
+    for k, (t, kind) in enumerate(ev):
+        if t - last < 0.6: continue                                                    # never a machine-gun of whooshes
+        snd = (whoosh(sr, seed=k + 1) if kind == "w" else pop(sr)) * (0.6 if kind == "w" else 0.8)
+        i = int(t * sr); buf[i:i + len(snd)] += snd[:len(buf) - i]; last = t
+    if not ev: return None
+    db = float(p.cfg.get("sfx_db", -22)); buf = buf[:int(D * sr)] * (10 ** (db / 20)) * 0.9
+    with wave.open(str(f), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(buf, -1, 1) * 32767).astype("<i2").tobytes())
+    return f
+
+
 def build_mix(p):
     plan = p.j("plan.json"); a = p.kit["audio"]; D = plan["duration"]
     voice = p.work / "voice.wav"; mix = p.work / "mix.m4a"
+    sfx = build_sfx(p)
+    if sfx:                                                    # voice + SFX bed, so ducking and loudness treat them as one track
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-i", sfx, "-filter_complex", "[0:a][1:a]amix=inputs=2:normalize=0:duration=first",
+             "-ar", 48000, p.work / "voice_sfx.wav"]); voice = p.work / "voice_sfx.wav"
     if not plan["music"]:
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-t", D, "-c:a", "aac", "-b:a", "192k", mix]); return
     mus = p.assets_dir / plan["music"]
