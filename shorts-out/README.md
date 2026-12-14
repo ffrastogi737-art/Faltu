@@ -946,7 +946,7 @@ General information, not medical advice.
 **Hook:** Why does a scab itch right when it starts to heal?
 **Length:** 27 s · Chatterbox · hype music · sources in formats/66-scab-itch/script.json
 **Experiment:** question hook; morning 10:00 IST exploit slot.
-**Status:** QUEUED: goes public 14 Dec 10:00 IST (https://www.youtube.com/watch?v=Va3H3o4rCqQ)
+**Status:** PUBLIC 14 Dec 10:01 IST (Windsor switch ok, read-back pending) (https://www.youtube.com/watch?v=Va3H3o4rCqQ)
 
 ## 67 · `67-snoring.mp4` · inside-out (body-science kind; hook shape: question first; 26 s, 9 lines; match: inside-out 5 | myth-or-fact 3 | comic-pop 0)
 **Title:** Why Do You Snore
