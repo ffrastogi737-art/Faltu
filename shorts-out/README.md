@@ -947,3 +947,20 @@ General information, not medical advice.
 **Length:** 27 s · Chatterbox · hype music · sources in formats/66-scab-itch/script.json
 **Experiment:** question hook; morning 10:00 IST exploit slot.
 **Status:** QUEUED: goes public 14 Dec 10:00 IST (https://www.youtube.com/watch?v=Va3H3o4rCqQ)
+
+## 67 · `67-snoring.mp4` · inside-out (body-science kind; hook shape: question first; 26 s, 9 lines; match: inside-out 5 | myth-or-fact 3 | comic-pop 0)
+**Title:** Why Do You Snore
+**Description:**
+```
+Why do you snore when you sleep, but never when you are awake? When you fall asleep, the muscles in your throat relax, the soft palate and tongue sag, and the airway narrows. Air squeezing through the gap makes the soft tissue vibrate, and that is the sound. Sleeping on your back, a stuffy nose or alcohol can make it worse. Surveys suggest somewhere between a quarter and nearly half of adults snore. Loud snoring every night can point to a sleep problem, so a doctor can check it out.
+Sources: Scientific American (why do people snore); Alberta MyHealth / Kaiser Permanente health encyclopedia (snoring); US and UK snoring surveys
+Who in your house snores? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #bodyfacts #science #didyouknow #sleep #facts
+```
+**Tags:** why do you snore, snoring causes, snoring, soft palate, sleep facts, body facts, science facts, did you know
+**Hook:** Why do you snore when you sleep, but never when you are awake?
+**Length:** 26 s · Chatterbox · hype music · sources in formats/67-snoring/script.json
+**Experiment:** question hook; midday 11:00 IST explore test.
+**Status:** QUEUED: goes public 14 Dec 11:00 IST (https://www.youtube.com/watch?v=Z23sK6dSHJI)
