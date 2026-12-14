@@ -980,7 +980,7 @@ General information, not medical advice.
 **Hook:** Why do you get deja vu, that weird feeling you've already lived this exact moment?
 **Length:** 28 s · Chatterbox · hype music · sources in formats/68-deja-vu/script.json
 **Experiment:** question hook; evening 18:00 IST exploit slot.
-**Status:** QUEUED: goes public 14 Dec 18:00 IST (https://www.youtube.com/watch?v=MgAwIkE0e0k)
+**Status:** PUBLIC 14 Dec 18:00 IST (https://www.youtube.com/watch?v=MgAwIkE0e0k)
 
 ## 69 · `69-happy-tears.mp4` · inside-out (body-science kind; hook shape: question first; 29 s, 9 lines; match: inside-out | myth-or-fact | isotype)
 **Title:** Why Do You Cry When You're Happy
