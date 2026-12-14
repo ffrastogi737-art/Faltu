@@ -1,0 +1,24 @@
+{
+ "title": "Why Do Scabs Itch",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "Healthline, 'Why do scabs itch': nerves under the skin are sensitive to histamine, which the body releases after an injury and which supports skin cell regrowth; new nerve connections joining old ones and dry skin around the wound may add to the itch; scratching can reopen the wound",
+  "Wounds journal / HMP Global Learning Network, 'Why do wounds itch': histamine's contribution to clinical itch is at best modest, other inflammatory signals such as cytokines and nerve growth factor are involved; the full cause is not settled"
+ ],
+ "lines": [
+  {"text": "Why does a scab itch right when it starts to heal?", "caps": "SCAB *ITCHES?", "emo": 0.9},
+  {"text": "When you get a cut, your body floods the spot with repair signals.", "caps": "REPAIR *SIGNALS", "emo": 0.85},
+  {"text": "One of them is histamine, the same chemical linked to allergy itch.", "caps": "*HISTAMINE", "emo": 0.85},
+  {"text": "Nerves under the skin pick those signals up, and your brain reads them as itch.", "caps": "NERVES SEND *ITCH", "emo": 0.85},
+  {"text": "Some researchers think new nerve endings growing back may add to it too.", "caps": "NERVES *REGROW", "emo": 0.85},
+  {"text": "And dry skin around the wound can make it feel even worse.", "caps": "DRY SKIN *WORSE", "emo": 0.85},
+  {"text": "The strange part is, scientists still don't agree on the full cause.", "caps": "NOT *SURE YET", "emo": 0.9},
+  {"text": "Scratching can reopen the wound, so try a cool cloth instead.", "caps": "DON'T *SCRATCH", "emo": 0.85},
+  {"text": "So when a scab itches, that's your body healing. Ever had one you couldn't leave alone?", "caps": "THAT'S *HEALING", "emo": 0.9}
+ ]
+}
