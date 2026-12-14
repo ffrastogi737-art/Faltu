@@ -997,4 +997,4 @@ General information, not medical advice.
 **Hook:** Why do you cry when you're happy?
 **Length:** 29 s · Chatterbox · hype music · sources in formats/69-happy-tears/script.json
 **Experiment:** question hook; afternoon 16:00 IST exploit slot.
-**Status:** BUILT, upload pending
+**Status:** QUEUED: goes public 14 Dec 16:00 IST (https://www.youtube.com/watch?v=cp32ZcuZWjo)
