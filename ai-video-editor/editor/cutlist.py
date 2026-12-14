@@ -96,53 +96,133 @@ def retakes(words, kit):
             i += 1
 
 
+def activity(p, dur):
+    """Per 0.1 s window: audio level (dBFS), picture change (YDIF on a 96 px proxy) -> work/activity.json (cached).
+    Used to tell real dead air (silent AND nothing happening) from sound effects, music and on-screen action."""
+    a = p.j("activity.json")
+    if a and a.get("src") == str(p.aroll) and abs(a.get("dur", 0) - dur) < 0.01: return a
+    import numpy as np, wave
+    wav = p.work / "aroll16k.wav"
+    if not wav.exists(): run(["ffmpeg", "-y", "-loglevel", "error", "-i", p.aroll, "-vn", "-ar", 16000, "-ac", 1, wav])
+    with wave.open(str(wav)) as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768
+    n = 1600; k = len(x) // n
+    db = (20 * np.log10(np.sqrt((x[:k*n].reshape(k, n) ** 2).mean(1)) + 1e-9)).round(1).tolist()
+    mf = p.work / "ydif.txt"
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(p.aroll), "-an", "-vf",
+                    f"scale=96:-2,fps=10,signalstats,metadata=print:key=lavfi.signalstats.YDIF:file={mf}", "-f", "null", "-"])
+    t = mf.read_text() if mf.exists() else ""
+    ts = [float(v) for v in re.findall(r"pts_time:([\d.]+)", t)]; yd = [float(v) for v in re.findall(r"YDIF=([\d.]+)", t)]
+    motion = [0.0] * len(db)
+    for tt, v in zip(ts, yd):
+        i = int(round(tt * 10))
+        if 0 <= i < len(motion): motion[i] = v
+    a = {"src": str(p.aroll), "dur": dur, "step": 0.1, "db": db, "motion": motion}
+    p.save("activity.json", a); mf.unlink(missing_ok=True); return a
+
+
+def classify(act, c):
+    """sound[i]: an SFX / music / voice event above the clip's own noise floor; scene[i]: near a scene change / dissolve."""
+    import numpy as np
+    db = np.array(act["db"]); mo = np.array(act["motion"] or [0.0])
+    live = db[db > -120]
+    floor = float(np.percentile(live, 20)) if len(live) else -90
+    thr = max(c.get("sound_min_db", -45), floor + c.get("sound_above_floor_db", 12))
+    sound = db > thr
+    med = float(np.median(mo)) if len(mo) else 0
+    spike = mo > max(c.get("scene_ydif_min", 15), 3 * med)
+    scene = np.zeros(len(db), bool)
+    for i in np.nonzero(spike)[0]: scene[max(0, i - 5): i + 6] = True       # +-0.5 s around a scene change
+    return sound, scene, mo, {"noise_floor_db": round(floor, 1), "sound_thr_db": round(thr, 1), "motion_median": round(med, 2)}
+
+
 def build(p, restore=()):
+    """Timeline at 10 ms. A span is CUT when it is a dropped word (filler / repeat / retake / price) or DEAD AIR.
+    Dead air = no kept word AND no sound event (SFX, music) AND no scene change, longer than dead_air_s.
+    'finished' clips (an AI ad / already edited video: speech covers < 50 % of it, or project.json {"mode": "finished"}) keep
+    every non-speech stretch that carries sound, a scene change or on-screen action WHOLE: cutting inside it would chop the
+    picture story (product reveal, end card). 'talking' (raw talking-head A-roll) cuts every pause between words (coughs, clicks and room noise included)."""
     kit = p.kit; c = kit["cuts"]
     wj = p.j("words.json"); words = wj["words"]; dur = wj["duration"]
+    speech = sum(w["e"] - w["s"] for w in words)
+    mode = p.cfg.get("mode") or ("finished" if speech < 0.5 * dur else "talking")
+    act = activity(p, dur); sound, scene, motion, levels = classify(act, c)
     mark_words(words, kit); retakes(words, kit)
-    kept = [w for w in words if not w["drop"]]
-    # kept runs -> segments
-    runs, cur = [], []
-    for w in kept:
-        if cur and (w["s"] - cur[-1]["e"] > c["dead_air_s"] or any(words[x]["drop"] for x in range(cur[-1]["i"] + 1, w["i"]))):
-            runs.append(cur); cur = []
-        cur.append(w)
-    if cur: runs.append(cur)
-    segs = [[max(0, r[0]["s"] - c["pad_before_s"]), min(dur, r[-1]["e"] + c["pad_after_s"]), r[0]["i"], r[-1]["i"]] for r in runs]
-    for k in range(1, len(segs)):                 # padded neighbours must not overlap
-        if segs[k][0] < segs[k-1][1]:
-            mid = (segs[k][0] + segs[k-1][1]) / 2; segs[k][0] = segs[k-1][1] = mid
-    # cuts = complement, with reasons
-    cuts, prev_end, prev_i = [], 0.0, -1
-    bounds = [(s[0], s[1], s[2], s[3]) for s in segs] + [(dur, dur, len(words), len(words))]
-    for s0, s1, fi, li in bounds:
-        if s0 - prev_end > 0.02:
-            dropped = [w for w in words[prev_i + 1:fi] if w["drop"]]
-            gap = s0 - prev_end
-            if dropped:
-                reasons = sorted({w["drop"].split(" (kept")[0] for w in dropped})
-                reason = "; ".join(reasons) + (f" + {gap:.2f}s total removed" if gap > 1 else "")
-                text = " ".join(w["w"] for w in dropped)
-            else:
-                reason = ("leading silence" if prev_i < 0 else "trailing silence" if fi >= len(words) else "dead air") + f" {gap:.2f}s"
-                text = ""
-            cuts.append({"id": f"C{len(cuts)+1}", "start": round(prev_end, 3), "end": round(s0, 3), "reason": reason, "text": text,
-                         "restored": False, "kind": "words" if dropped else "silence"})
-        prev_end, prev_i = s1, li
-    # owner vetoes: restore the cut span (kept as it was spoken)
+    R = 100; N = int(math.ceil(dur * R)) + 1
+    def W(t): return min(N, max(0, int(round(t * R))))
+    def win(t): return min(len(sound) - 1, max(0, int(t * 10)))
+    # isolated interjection ('Hmm' as a reaction between actions) in a finished clip is a sound of the scene, not a filler
+    if mode == "finished":
+        for i, w in enumerate(words):
+            if w["drop"] and w["drop"].startswith("filler"):
+                pv = words[i-1]["e"] if i else -9; nx = words[i+1]["s"] if i + 1 < len(words) else 9e9
+                if w["s"] - pv > 0.6 and nx - w["e"] > 0.6: w["drop"] = None; w["note"] = "kept: isolated reaction sound in a finished clip"
+    drop = [False] * N; prot = [False] * N; inword = [False] * N
+    for i, w in enumerate(words):
+        pb, pa = (0, 0) if w["drop"] else (c["pad_before_s"], c["pad_after_s"])
+        for k in range(W(w["s"] - pb), W(w["e"] + pa)): inword[k] = True
+        if w["drop"]:
+            e = w["e"]
+            if i + 1 < len(words) and words[i+1]["drop"] and words[i+1]["s"] - e < 1.5: e = words[i+1]["s"]   # a dropped run is cut whole
+            for k in range(W(w["s"]), W(e)): drop[k] = True
+        else:
+            for k in range(W(w["s"] - c["pad_before_s"]), W(w["e"] + c["pad_after_s"])): prot[k] = True
+    dead = [False] * N; kept_gaps = []
+    k = 0
+    while k < N:                                   # every stretch without words
+        if inword[k]: k += 1; continue
+        j = k
+        while j < N and not inword[j]: j += 1
+        a, b = k / R, j / R
+        ws = range(win(a), win(max(a, b - 0.001)) + 1)
+        has_sound = any(sound[i] for i in ws); has_scene = any(scene[i] for i in ws)
+        mot = sum(motion[i] for i in ws) / max(1, len(ws))
+        if mode == "finished" and (has_sound or has_scene or mot >= c.get("action_ydif", 3.0)):
+            why = ", ".join(x for x in ("sound effect / music" if has_sound else "", "scene change" if has_scene else "",
+                                         f"on-screen action (motion {mot:.1f})" if mot >= c.get("action_ydif", 3.0) else "") if x)
+            if b - a > c["dead_air_s"]: kept_gaps.append({"start": round(a, 2), "end": round(b, 2), "reason": f"not cut: {why}"})
+        else:
+            for kk in range(k, j): dead[kk] = True  # raw talking-head A-roll: every pause between words is dead air (as before)
+        k = j
+    cutm = [(drop[k] or dead[k]) and not prot[k] for k in range(N)]
+    # cut runs; pure dead-air runs must be longer than the allowed pause (pads already left a breath)
+    runs, k = [], 0
+    while k < N:
+        if not cutm[k]: k += 1; continue
+        j = k
+        while j < N and cutm[j]: j += 1
+        has_drop = any(drop[x] for x in range(k, j))
+        if has_drop or (j - k) / R > c["dead_air_s"] - c["pad_before_s"] - c["pad_after_s"]: runs.append((k / R, min(dur, j / R)))
+        k = j
+    cuts = []
+    for s0, s1 in runs:
+        dropped = [w for w in words if w["drop"] and w["s"] < s1 and w["e"] > s0]
+        gap = s1 - s0
+        if dropped:
+            reasons = sorted({w["drop"].split(" (kept")[0] for w in dropped})
+            reason = "; ".join(reasons) + (f" + {gap:.2f}s total removed" if gap > 1 else "")
+            text = " ".join(w["w"] for w in dropped)
+        else:
+            reason = ("leading silence" if s0 < 0.02 else "trailing silence" if s1 >= dur - 0.02 else "dead air") + f" {gap:.2f}s"
+            text = ""
+        cuts.append({"id": f"C{len(cuts)+1}", "start": round(s0, 3), "end": round(s1, 3), "reason": reason, "text": text,
+                     "restored": False, "kind": "words" if dropped else "silence"})
     rest = [x for x in cuts if x["id"] in set(restore)]
-    for x in rest:
-        x["restored"] = True; segs.append([x["start"], x["end"], -1, -1])
-    fps = kit['canvas']['fps']                    # snap to the output frame grid so audio and video stay frame-exact
+    for x in rest: x["restored"] = True
+    # kept segments = complement of the active cuts, snapped to the frame grid so audio and video stay frame-exact
+    fps = kit['canvas']['fps']; segs, t = [], 0.0
+    for x in [x for x in cuts if not x["restored"]]:
+        if x["start"] > t: segs.append([t, x["start"]])
+        t = x["end"]
+    if t < dur: segs.append([t, dur])
     for s in segs: s[0] = math.floor(s[0] * fps + 1e-6) / fps; s[1] = min(dur, math.ceil(s[1] * fps - 1e-6) / fps)
-    segs.sort(); merged = []
-    for s in segs:
-        if merged and s[0] <= merged[-1][1] + 0.001: merged[-1][1] = max(merged[-1][1], s[1]); merged[-1][3] = max(merged[-1][3], s[3])
+    segs = [s for s in segs if s[1] - s[0] > 0.5 / fps]
+    merged = []
+    for s in sorted(segs):
+        if merged and s[0] <= merged[-1][1] + 0.001: merged[-1][1] = max(merged[-1][1], s[1])
         else: merged.append(s)
     out_t, S = 0.0, []
-    for s0, s1, fi, li in merged:
+    for s0, s1 in merged:
         S.append({"src_s": round(s0, 3), "src_e": round(s1, 3), "out_s": round(out_t, 3), "out_e": round(out_t + s1 - s0, 3)}); out_t += s1 - s0
-    # kept words with output times
     restored_spans = [(x["start"], x["end"]) for x in rest]
     KW = []
     for w in words:
@@ -152,8 +232,20 @@ def build(p, restore=()):
         if not seg: continue
         os_ = seg["out_s"] + max(0, w["s"] - seg["src_s"]); oe = seg["out_s"] + min(seg["src_e"], w["e"]) - seg["src_s"]
         KW.append({"i": w["i"], "w": w["w"], "s": w["s"], "e": w["e"], "os": round(os_, 3), "oe": round(max(oe, os_ + 0.05), 3), "flag": w["flag"]})
-    res = {"segments": S, "cuts": cuts, "words": KW, "out_duration": round(out_t, 3), "src_duration": dur,
-           "stats": {"removed_s": round(dur - out_t, 2), "n_cuts": len(cuts), "kept_words": len(KW), "src_words": len(words)}}
+    shots, i = [], 0                               # picture shot changes (dissolve / cut) in OUTPUT time, for scene splitting
+    spike = [mo > max(c.get("scene_ydif_min", 15), 3 * levels["motion_median"]) for mo in motion]
+    while i < len(spike):
+        if not spike[i]: i += 1; continue
+        j = i
+        while j < len(spike) and spike[j]: j += 1
+        t = (i + j) / 2 / 10
+        seg = next((s for s in S if s["src_s"] <= t < s["src_e"]), None)
+        if seg: shots.append(round(seg["out_s"] + t - seg["src_s"], 2))
+        i = j
+    notes = kept_gaps + [{"start": w["s"], "end": w["e"], "reason": w["note"] + f" '{w['w']}'"} for w in words if w.get("note")]
+    res = {"segments": S, "cuts": cuts, "kept_gaps": sorted(notes, key=lambda x: x["start"]), "words": KW, "out_duration": round(out_t, 3),
+           "src_duration": dur, "mode": mode, "levels": levels, "shots": shots,
+           "stats": {"removed_s": round(dur - out_t, 2), "n_cuts": len(cuts), "kept_words": len(KW), "src_words": len(words), "mode": mode}}
     p.save("cuts.json", res); return res
 
 
@@ -163,3 +255,4 @@ if __name__ == "__main__":
     r = build(p, p.overrides().get("restore_cuts", []))
     print(r["stats"], f"out {r['out_duration']}s")
     for x in r["cuts"]: print(x["id"], f"{x['start']:.2f}-{x['end']:.2f}", x["reason"], "|", x["text"][:50])
+    for x in r["kept_gaps"]: print("KEPT", f"{x['start']:.2f}-{x['end']:.2f}", x["reason"])

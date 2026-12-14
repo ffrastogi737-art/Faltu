@@ -36,8 +36,10 @@ def build_voice(p):
     parts.append("".join(sel) + f"concat=n={len(sel)}:v=0:a=1,aresample=48000[o]")
     raw = p.work / "voice_raw.wav"
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", p.aroll, "-filter_complex", ";".join(parts), "-map", "[o]", "-ac", 1, raw])
-    two_pass_loudnorm(raw, p.work / "voice.wav", a["voice_lufs"], a["true_peak_db"], a["lra"],
-                      pre="highpass=f=80,afftdn=nf=-25,acompressor=threshold=-21dB:ratio=3:attack=15:release=180,")
+    # a finished clip (AI ad / edited video) already has a mixed track with SFX + music: no de-noise / compressor (they smear the
+    # music and swallow quiet SFX), only a rumble filter + loudness. Raw talking-head A-roll gets the full voice chain.
+    pre = "highpass=f=40," if cj.get("mode") == "finished" else "highpass=f=80,afftdn=nf=-25,acompressor=threshold=-21dB:ratio=3:attack=15:release=180,"
+    two_pass_loudnorm(raw, p.work / "voice.wav", a["voice_lufs"], a["true_peak_db"], a["lra"], pre=pre)
 
 
 def envelope(plan, D, a, sr=1000):

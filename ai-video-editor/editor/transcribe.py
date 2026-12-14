@@ -37,12 +37,46 @@ def whisper_words(wav, lang):
     return out, raw["result"].get("language")
 
 
+def refine_times(words, wav, max_shift=0.35):
+    """whisper.cpp (small) word times drift by 0.2-0.3 s around pauses (seen on Project 1: 'Oh' late, "what's"/"this" early).
+    Snap a word START to the nearest voice onset (10 ms RMS rising above loud-speech level - 18 dB and staying there 60 ms) within
+    +-max_shift, keeping the order; then end every word at the next word's start or where its voice drops (whichever first).
+    Words with no clear onset nearby (inside continuous speech) keep whisper's time. Original times stay in ws/we."""
+    import numpy as np, wave
+    with wave.open(str(wav)) as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768
+    n = 160; k = len(x) // n
+    db = 20 * np.log10(np.sqrt((x[:k*n].reshape(k, n) ** 2).mean(1)) + 1e-9)
+    sp = np.concatenate([db[int(w["s"] * 100):int(w["e"] * 100) + 1] for w in words]) if words else db
+    thr = float(np.percentile(sp, 95)) - 18 if len(sp) else -30
+    on = db > thr; onsets = []
+    for i in range(6, len(on) - 6):
+        if on[i] and not on[i-1] and on[i:i+6].all() and not on[i-6:i].any(): onsets.append(i / 100)
+    for w in words: w.setdefault("ws", w["s"]); w.setdefault("we", w["e"])
+    prev_s = -1
+    for i, w in enumerate(words):
+        cand = [o for o in onsets if abs(o - w["ws"]) <= max_shift and o > prev_s + 0.05
+                and (i + 1 >= len(words) or o < words[i+1]["ws"] + 0.1)]
+        if cand: w["s"] = round(min(cand, key=lambda o: abs(o - w["ws"])) - 0.02, 3)
+        prev_s = w["s"]
+    for i, w in enumerate(words):
+        nxt = words[i+1]["s"] if i + 1 < len(words) else 9e9
+        e = max(w["we"], w["s"] + 0.08)
+        j = int(w["s"] * 100) + 8                      # voice end: first 80 ms run below threshold after the start
+        while j + 8 < len(on) and on[j:j+8].any() and j / 100 < e + 0.3: j += 1
+        e = min(e, j / 100 + 0.05) if j / 100 > w["s"] + 0.08 else e
+        w["e"] = round(max(w["s"] + 0.08, min(e, nxt)), 3)
+    return words
+
+
 def transcribe(p, lang="auto", force=False):
     """Whisper is run PER SPEECH CHUNK (split at real pauses). Reason: whisper silently drops a repeated sentence when it sees
     a retake in one pass, and its word times smear over pauses. Per-chunk runs keep every take and give tight times."""
     out = p.work / "words.json"
     if out.exists() and not force:
-        return json.loads(out.read_text())
+        res = json.loads(out.read_text())
+        if not res.get("refined") and (p.work / "aroll16k.wav").exists():
+            refine_times(res["words"], p.work / "aroll16k.wav"); res["refined"] = True; out.write_text(json.dumps(res, ensure_ascii=False, indent=1))
+        return res
     dur = probe(p.aroll)["duration"]
     wav = p.work / "aroll16k.wav"
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", p.aroll, "-vn", "-ar", 16000, "-ac", 1, wav])
@@ -61,7 +95,8 @@ def transcribe(p, lang="auto", force=False):
     # inside a chunk whisper times are fine but may overlap: enforce monotonic order
     for x, y in zip(words, words[1:]):
         if y["s"] < x["e"] and y["chunk"] == x["chunk"]: x["e"] = max(x["s"] + 0.04, y["s"])
-    res = {"language": max(set(langs), key=langs.count) if langs else None, "duration": dur, "words": words, "speech_spans": spans}
+    refine_times(words, wav)
+    res = {"language": max(set(langs), key=langs.count) if langs else None, "duration": dur, "words": words, "speech_spans": spans, "refined": True}
     out.write_text(json.dumps(res, ensure_ascii=False, indent=1))
     return res
 

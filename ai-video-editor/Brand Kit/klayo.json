@@ -61,7 +61,11 @@
   "retake_gap_s": 0.5,
   "retake_lookahead_s": 12,
   "retake_similarity": 0.72,
-  "visual_change_every_s": 2.0
+  "visual_change_every_s": 2.0,
+  "sound_min_db": -45,
+  "sound_above_floor_db": 12,
+  "scene_ydif_min": 15,
+  "action_ydif": 3.0
  },
  "audio": {
   "voice_lufs": -14,

@@ -4,20 +4,28 @@ import argparse, socket, webbrowser
 from common import *
 
 PAGE = r'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Storyboard review</title>
+<title>Project __N__ storyboard</title>
+<meta name="claude:search" content="Scene-by-scene storyboard review dashboard for a vertical 9:16 video edit. Each scene has a proxy preview clip, its captions, zooms, cuts and a notes box with Approve and Request changes buttons. A copy button turns the notes into change requests for the editor.">
+<meta name="claude:viewport-fit-sides" content="cover">
 <style>
-:root{--bg:#FFF8F2;--ink:#1A1423;--mut:#6d6378;--card:#fff;--line:#eadff2;--lilac:#C8A2E8;--lilac2:#efe3fa;--orange:#FF6B2B;--ok:#1f9d55;--bad:#d6336c}
-@media (prefers-color-scheme:dark){:root{--bg:#15101c;--ink:#f6efff;--mut:#a99bb8;--card:#201829;--line:#352a44;--lilac2:#2c2139}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:20px 20px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+/* VOICE work: an editor's review sheet
+   IDEA a film storyboard: numbered scene panels, each with its clip, script line and notes
+   PICTURE the full proxy video on the left, scene panels to the right
+   COLOUR warm paper ground, ink, one orange accent, green approve, red change
+   TYPE system sans (Inter if present)
+   LAYOUT laptop: sticky full-video column + scene list; phone: video, then scenes stacked */
+:root{color-scheme:light dark;--bg:light-dark(#FFF8F2,#15101c);--ink:light-dark(#1A1423,#f6efff);--mut:light-dark(#6d6378,#a99bb8);--card:light-dark(#fff,#201829);--line:light-dark(#eadff2,#352a44);--lilac:#C8A2E8;--lilac2:light-dark(#efe3fa,#2c2139);--orange:#E8561A;--ok:#1f9d55;--bad:#d6336c;--wbg:light-dark(#fff0e8,#3a2314);--wink:light-dark(#a63d00,#ffb48a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+header{padding:20px max(5vw,16px,env(safe-area-inset-right,0px)) 12px max(5vw,16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
 h1{margin:0;font-size:22px;letter-spacing:-.3px}h1 b{color:var(--orange)}
 .sub{color:var(--mut);font-size:13px;margin-top:2px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:12px;cursor:pointer;font-weight:600}
 button:hover{border-color:var(--lilac)}button.pri{background:var(--orange);border-color:var(--orange);color:#fff}button.ok.on{background:var(--ok);color:#fff;border-color:var(--ok)}
 button.chg.on{background:var(--bad);color:#fff;border-color:var(--bad)}
-.pill{padding:3px 10px;border-radius:99px;background:var(--lilac2);font-size:12px;font-weight:600}.pill.warn{background:#ffe2d3;color:#a63d00}.pill.good{background:#d9f5e4;color:#0f6b36}
-main{display:grid;grid-template-columns:340px 1fr;gap:20px;padding:20px;max-width:1280px;margin:0 auto}
+.pill{padding:3px 10px;border-radius:99px;background:var(--lilac2);font-size:12px;font-weight:600}.pill.warn{background:var(--wbg);color:var(--wink)}.pill.good{background:light-dark(#d9f5e4,#14361f);color:light-dark(#0f6b36,#8fe0ad)}
+main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;padding-block:20px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1280px;margin:0 auto}
 @media(max-width:860px){main{grid-template-columns:1fr}}
 .side{position:sticky;top:130px;align-self:start;display:flex;flex-direction:column;gap:12px}@media(max-width:860px){.side{position:static}}
 .full video,.sc video{width:100%;border-radius:16px;background:#000;aspect-ratio:9/16;max-height:520px;object-fit:contain}
@@ -30,21 +38,26 @@ main{display:grid;grid-template-columns:340px 1fr;gap:20px;padding:20px;max-widt
 .sc.approved{border-color:var(--ok)}.sc.changes{border-color:var(--bad)}
 .sc h2{margin:0;font-size:18px}.sc h2 span{font-weight:500;color:var(--mut);font-size:13px;margin-left:6px}
 .txt{margin:6px 0 8px;font-size:16px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--lilac2)}.chip.o{background:#ffe2d3;color:#a63d00}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--lilac2)}.chip.o{background:var(--wbg);color:var(--wink)}
 .asset{display:flex;gap:10px;align-items:center;font-size:13px;margin:4px 0}.asset img{width:44px;height:44px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .cut{font-size:13px;display:flex;gap:8px;align-items:flex-start;margin:3px 0;color:var(--mut)}.cut b{color:var(--ink)}
 textarea{width:100%;min-height:58px;margin-top:8px;border-radius:12px;border:1px solid var(--line);padding:9px;font:inherit;background:var(--bg);color:var(--ink);resize:vertical}
-.warn{background:#fff0e8;color:#a63d00;border-radius:12px;padding:8px 10px;font-size:13px;margin:6px 0}@media(prefers-color-scheme:dark){.warn{background:#3a2314;color:#ffb48a}}
+.warn{background:var(--wbg);color:var(--wink);border-radius:12px;padding:8px 10px;font-size:13px;margin:6px 0}
+.kept{font-size:13px;color:var(--mut);margin:3px 0}.kept b{color:var(--ok)}#out{display:none;min-height:80px}#out.show{display:block}
+.tx{font-size:14px}.tx p{margin:4px 0}.tx b{font-variant-numeric:tabular-nums;color:var(--mut);font-weight:600;margin-right:6px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:9}.toast.show{opacity:1}
 small{color:var(--mut)}
 </style></head><body>
 <header><h1><b>Storyboard</b> review <small id="pname"></small></h1>
 <div class="sub" id="stats"></div>
-<div class="bar"><button class="pri" id="copy">Copy feedback for Claude</button><button id="all">Approve All Remaining</button><button id="reset">Reset</button><span id="prog" class="pill"></span><span class="pill good">Preview only - final render waits for your approval</span></div></header>
+<div class="bar"><button class="pri" id="copy">Copy feedback for Claude</button><button id="all">Approve All Remaining</button><button id="reset">Reset</button><span id="prog" class="pill"></span><span class="pill good">Preview only - final render waits for your approval</span></div>
+<textarea id="out" readonly aria-label="Feedback text to paste in the chat"></textarea></header>
 <main><div class="side"><div class="full box"><h3>Full video (proxy)</h3><video id="fv" controls playsinline preload="metadata" src="media/full.mp4"></video></div>
 <div class="box"><h3>Timeline</h3><div class="tl" id="tl"></div></div>
+<div class="box"><h3>Transcript (what Whisper heard)</h3><div class="tx" id="tx"></div></div>
 <div class="box"><h3>Brand check</h3><div id="brand"></div></div>
-<div class="box"><h3>All cuts (tick = bring it back)</h3><div id="cuts"></div></div></div>
+<div class="box"><h3>All cuts (tick = bring it back)</h3><div id="cuts"></div></div>
+<div class="box"><h3>Pauses NOT cut, and why</h3><div id="kept"></div></div></div>
 <div class="scenes" id="scenes"></div></main><div class="toast" id="toast"></div>
 <script>
 const D=__DATA__;const KEY="klayo-sb-"+D.project;
@@ -54,9 +67,11 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const st=id=>(S.sc[id]=S.sc[id]||{status:"",note:""});
 $("#pname").textContent="· Project "+D.project;
-$("#stats").textContent=`${D.duration.toFixed(1)} s final · ${D.scenes.length} scenes · ${D.cuts.length} cuts removed ${D.removed.toFixed(1)} s of ${D.src_duration.toFixed(1)} s · language ${D.language||"auto"}`;
+$("#stats").textContent=`${D.duration.toFixed(1)} s final · ${D.scenes.length} scenes · ${D.cuts.length} cuts removed ${D.removed.toFixed(1)} s of ${D.src_duration.toFixed(1)} s · language ${D.language||"auto"} · ${D.mode=="finished"?"finished clip mode (SFX, music and picture action kept)":"talking-head mode"}`;
 function brand(){const b=[`<span class="pill">Style: ${esc(D.style)}</span>`];if(D.price_rule)b.push(`<span class="pill good">No price words in captions/cards</span>`);b.push(D.cta?`<span class="pill good">End CTA: ${esc(D.cta)}</span>`:`<span class="pill">No end CTA (not requested)</span>`);b.push(`<span class="pill good">Captions inside safe zone (72%)</span>`);
  const w=D.warnings.length?D.warnings.map(x=>`<div class="warn">${esc(x.msg)}</div>`).join(""):"<small>No claim/price warnings.</small>";$("#brand").innerHTML=b.join(" ")+w}
+function keptBox(){$("#kept").innerHTML=(D.kept||[]).map(k=>`<div class="kept"><b>${k.start.toFixed(2)}-${k.end.toFixed(2)} s</b> ${esc(k.reason)}</div>`).join("")||"<small>none</small>";
+ $("#tx").innerHTML=(D.transcript||[]).map(l=>`<p><b>${l.s.toFixed(1)}s</b>${esc(l.t)}</p>`).join("")||"<small>no speech</small>"}
 function cutsBox(){$("#cuts").innerHTML=D.cuts.map(c=>`<label class="cut"><input type="checkbox" data-c="${c.id}" ${S.restore[c.id]?"checked":""}><span><b>${c.id}</b> ${c.start.toFixed(2)}-${c.end.toFixed(2)} s · ${esc(c.reason)}${c.text?` · <i>${esc(c.text.slice(0,50))}</i>`:""}</span></label>`).join("")||"<small>none</small>";
  document.querySelectorAll("[data-c]").forEach(i=>i.onchange=()=>{S.restore[i.dataset.c]=i.checked;save();render()})}
 function render(){const n=D.scenes.length;let a=0,c=0;
@@ -78,15 +93,28 @@ function render(){const n=D.scenes.length;let a=0,c=0;
  document.querySelectorAll("[data-n]").forEach(t=>t.onblur=render)}
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
 $("#all").onclick=()=>{D.scenes.forEach(s=>{const x=st(s.id);if(x.status!="changes")x.status="approved"});save();render();toast("All remaining scenes approved")};
-$("#reset").onclick=()=>{if(confirm("Clear all approvals and notes?")){S={sc:{},restore:{}};save();render();cutsBox()}};
+let armed=0;$("#reset").onclick=()=>{if(!armed){armed=1;$("#reset").textContent="Tap again to clear all";setTimeout(()=>{armed=0;$("#reset").textContent="Reset"},3000);return}
+ armed=0;$("#reset").textContent="Reset";S={sc:{},restore:{}};save();render();cutsBox();toast("Cleared")};
 $("#copy").onclick=async()=>{const L=[];D.scenes.forEach(s=>{const x=st(s.id);if(x.status=="changes"||(x.note&&x.note.trim()))L.push(`We need changes in ${s.id}: ${x.note.trim()||"(see preview)"}`)});
  Object.keys(S.restore).filter(k=>S.restore[k]).forEach(k=>L.push(`Restore cut ${k} (bring that part back)`));
  const all=D.scenes.every(s=>st(s.id).status=="approved");
  const txt=L.length?L.join("\n"):(all?"Scenes are approved, create the final video.":"Nothing to change yet - approve every scene first (or press Approve All Remaining).");
- try{await navigator.clipboard.writeText(txt)}catch(e){const t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}
+ const o=$("#out");o.value=txt;o.classList.add("show");let ok=true;try{await navigator.clipboard.writeText(txt)}catch(e){try{o.select();ok=document.execCommand("copy")}catch(e2){ok=false}}
+ if(!ok){toast("Copy blocked: select the text in the box and copy it");return}
  toast(L.length?"Copied "+L.length+" change line(s) - paste in the chat":all?"Copied approval - paste in the chat":"Copied (not all approved)");window.__copied=txt};
-brand();cutsBox();render();
+brand();cutsBox();keptBox();render();
 </script></body></html>'''
+
+
+def transcript(words):
+    """source-time transcript lines (split at sentence ends / pauses > 0.6 s), every word incl. the ones that were cut"""
+    L, cur = [], []
+    for w in words:
+        if cur and (w["s"] - cur[-1]["e"] > 0.6 or re.search(r"[.?!।]$", cur[-1]["w"])):
+            L.append({"s": cur[0]["s"], "t": " ".join(x["w"] for x in cur)}); cur = []
+        cur.append(w)
+    if cur: L.append({"s": cur[0]["s"], "t": " ".join(x["w"] for x in cur)})
+    return L
 
 
 def build(p, port=None):
@@ -94,10 +122,10 @@ def build(p, port=None):
     hl = {s["id"]: [w["text"] for w in plan["words"] if w["hl"] and s["w0"] <= w["i"] <= s["w1"]] for s in plan["scenes"]}
     ov = {o["id"]: o for o in plan["overlays"]}
     data = {"project": p.n, "duration": plan["duration"], "src_duration": cj["src_duration"], "removed": cj["stats"]["removed_s"], "language": p.j("words.json")["language"],
-            "cta": plan["cta"]["text"] if plan["cta"] else None, "style": plan.get("style", "neutral"), "price_rule": bool(p.kit["forbidden"]["price_words"]), "warnings": plan["warnings"], "cuts": cj["cuts"],
+            "cta": plan["cta"]["text"] if plan["cta"] else None, "style": plan.get("style", "neutral"), "price_rule": bool(p.kit["forbidden"]["price_words"]), "warnings": plan["warnings"], "cuts": cj["cuts"], "kept": cj.get("kept_gaps", []), "mode": cj.get("mode", "talking"), "transcript": transcript(p.j("words.json")["words"]),
             "scenes": [{**{k: s[k] for k in ("id", "os", "oe", "text", "cuts", "warnings")}, "overlays": [ov[i] for i in s["overlays"]], "hl": hl[s["id"]],
                         "zooms": [plan["zooms"][i] for i in s["zooms"]]} for s in plan["scenes"]]}
-    html = PAGE.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+    html = PAGE.replace("__N__", p.n).replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     (p.story / "index.html").write_text(html)
     return p.story / "index.html"
 

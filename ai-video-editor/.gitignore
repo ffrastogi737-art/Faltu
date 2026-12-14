@@ -1,7 +1,7 @@
 # regenerable / heavy outputs (the pipeline rebuilds them)
 Storyboards/*/work/
 Storyboards/*/media/
-Storyboards/*/index.html
+# Storyboards/*/index.html is small (data inlined, media referenced): kept in git so the review survives the container
 Exports/*.mp4
 Exports/*.json
 Raw Footage/_selftest/

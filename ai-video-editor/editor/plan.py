@@ -34,6 +34,10 @@ def score(kws, word):
     return best
 
 
+HOOK_SKIP = {"this", "that", "what", "whats", "what's", "with", "have", "from", "your", "they", "there", "then", "just", "aapko", "hamne", "mujhe", "kyunki",
+             "yeh", "woh", "agar", "lekin", "aur", "about", "when", "will", "would", "could", "should", "these", "those", "here", "were", "been"}
+
+
 def is_hl(nw, kit, asset_kws, digits=True):
     if nw in kit["highlight_words"] or nw.replace("-", "") in [h.replace("-", "") for h in kit["highlight_words"]]: return True
     if nw in asset_kws: return True
@@ -54,7 +58,7 @@ def build(p):
         w["sentence_end"] = bool(re.search(r"[.?!।]$", w["w"]))
         nw = norm(w["text"])
         w["hl"] = (is_hl(nw, kit, akws) or nw in hl_add or f"w{w['i']}" in hl_add) and nw not in hl_rm and f"w{w['i']}" not in hl_rm
-    first = next((w for w in words if w["os"] < 2.5 and len(norm(w["text"])) >= 4), None)
+    first = next((w for w in words if w["os"] < 2.5 and len(norm(w["text"])) >= 4 and norm(w["text"]) not in HOOK_SKIP), None)   # hook = first CONTENT word
     if first and not any(w["hl"] for w in words if w["os"] < 2.5): first["hl"] = True           # hook word
     cap_n = max(1, int(len(words) * cap["highlight_density_max"]))
     hls = [w for w in words if w["hl"]]
@@ -85,11 +89,26 @@ def build(p):
                 scenes.append(cur); cur = []
         cur.append(w)
     if cur: scenes.append(cur)
-    if len(scenes) > 1 and scenes[-1][-1]["oe"] - scenes[-1][0]["os"] < 1.5: scenes[-2] += scenes.pop()
+    if len(scenes) > 1 and scenes[-1][-1]["oe"] - scenes[-1][0]["os"] < 1.5:
+        last = scenes.pop(); scenes[-1] += last        # (was scenes[-2] += scenes.pop(): Python wrote the merge over the WRONG scene)
     bounds = [0.0] + [round((a[-1]["oe"] + b[0]["os"]) / 2, 3) for a, b in zip(scenes, scenes[1:])] + [D]
-    S = [{"id": f"B{i+1}", "os": bounds[i], "oe": bounds[i+1], "text": " ".join(w["text"] for w in sc), "w0": sc[0]["i"], "w1": sc[-1]["i"],
-          "overlays": [], "zooms": [], "cuts": [], "warnings": [], "framing": zc["alternate_jump_cut_scale"] if i % 2 else 1.0}
-         for i, sc in enumerate(scenes)]
+    # picture shot changes also start a scene when they fall in a pause (finished clips: product reveal, packshot, end card)
+    for t in cj.get("shots", []):
+        hit = next((w for w in words if w["os"] - 0.1 < t < w["oe"] + 0.1), None)
+        if hit:                                    # never split a word: snap to its nearer edge (if close), else skip
+            edge = min((hit["os"] - 0.05, hit["oe"] + 0.05), key=lambda e: abs(e - t))
+            if abs(edge - t) > 0.35: continue
+            t = round(edge, 3)
+        if all(abs(t - b) >= 1.2 for b in bounds): bounds.append(t)
+    bounds = sorted(bounds)
+    while len(bounds) > 2 and bounds[-1] - bounds[-2] < 1.2: bounds.pop(-2)
+    finished = cj.get("mode") == "finished"
+    S = []
+    for i in range(len(bounds) - 1):
+        sc = [w for w in words if bounds[i] <= w["os"] < bounds[i+1]]
+        S.append({"id": f"B{i+1}", "os": bounds[i], "oe": bounds[i+1], "text": " ".join(w["text"] for w in sc) or "(no speech: picture / sound only)",
+                  "w0": sc[0]["i"] if sc else -1, "w1": sc[-1]["i"] if sc else -2, "overlays": [], "zooms": [], "cuts": [], "warnings": [],
+                  "framing": 1.0 if finished else (zc["alternate_jump_cut_scale"] if i % 2 else 1.0)})   # no fake jump-zoom inside a finished shot
     scene_at = lambda t: next((s for s in S if s["os"] <= t < s["oe"]), S[-1])
     for c in cj["cuts"]:
         seg = next((x for x in cj["segments"] if x["src_s"] >= c["end"] - 0.01), None)
