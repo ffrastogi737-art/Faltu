@@ -1,0 +1,6 @@
+{
+ "name": "word-pop",
+ "from_refs": ["ref-02"],
+ "fits": "raw talking-head A-roll, fast speech (>= 3 words/s): one heavy word at a time keeps up with the pace",
+ "captions": {"mode": "word"}
+}

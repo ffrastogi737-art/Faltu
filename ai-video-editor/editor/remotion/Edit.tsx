@@ -10,6 +10,8 @@ const useFonts = () => {
     Promise.all([
       new FontFace("Archivo Black", `url(${staticFile("fonts/archivo-black-latin-400-normal.woff2")})`).load(),
       new FontFace("Inter", `url(${staticFile("fonts/inter-latin-600-normal.woff2")})`, {weight: "600"}).load(),
+      new FontFace("Anton", `url(${staticFile("fonts/anton-latin-400-normal.woff2")})`).load(),
+      new FontFace("Playfair Display", `url(${staticFile("fonts/playfair-display-latin-700-italic.woff2")})`, {style: "italic", weight: "700"}).load(),
     ]).then((fs) => { fs.forEach((f) => (document as any).fonts.add(f)); continueRender(h); }).catch(() => continueRender(h));
   }, [h]);
 };
@@ -43,20 +45,49 @@ const Base: React.FC<{plan: any}> = ({plan}) => {
   );
 };
 
-// ---- one word at a time ----
+const capFont = (c: any) => c.font === "Anton" ? "'Anton','Archivo Black',sans-serif" : c.font === "Playfair Display" ? "'Playfair Display',Georgia,serif"
+  : c.font === "Inter" ? "'Inter',system-ui,sans-serif" : FONT;
+
+// ---- lower-third line, the spoken word in a filled box (style subtitle-box, from ref-04 / ref-05) ----
+const Phrases: React.FC<{plan: any}> = ({plan}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps; const c = plan.kit.captions; const W = plan.kit.canvas.w;
+  const ph = plan.phrases.find((x: any) => t >= x.os && t < x.oe);
+  if (!ph) return null;
+  const lf = f - t2f(ph.os, fps);
+  const inn = spring({frame: lf, fps, config: {damping: 14, stiffness: 220}, durationInFrames: 8});
+  const cur = ph.words.filter((w: any) => t >= w.os - 0.02).length - 1;
+  const est = ph.words.reduce((a: number, w: any) => a + w.t.length + 1, 0) * c.size_px * 0.56;
+  const fit = Math.min(1, (W * c.max_width_pct / 100) / est);
+  return (
+    <AbsoluteFill>
+      <div style={{position: "absolute", left: 0, right: 0, top: `${c.center_y_pct}%`, display: "flex", justifyContent: "center",
+        transform: `translateY(${interpolate(inn, [0, 1], [24, 0])}px) scale(${fit})`, opacity: inn}}>
+        <div style={{display: "flex", gap: c.size_px * 0.22, fontFamily: capFont(c), fontWeight: 600, fontSize: c.size_px, lineHeight: 1.15, color: c.color,
+          textShadow: c.shadow, whiteSpace: "nowrap"}}>
+          {ph.words.map((w: any, i: number) => (
+            <span key={i} style={{padding: `${c.size_px * 0.06}px ${c.size_px * 0.16}px`, borderRadius: c.size_px * 0.18,
+              background: i === cur ? c.box_color : "transparent", textShadow: i === cur ? "none" : c.shadow}}>{w.t}</span>))}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ---- one word at a time (word-pop / headline-slam / serif-accent) ----
 const Captions: React.FC<{plan: any}> = ({plan}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps; const c = plan.kit.captions; const W = plan.kit.canvas.w;
+  if (c.mode === "phrase") return <Phrases plan={plan} />;
   const cap = plan.captions.find((x: any) => t >= x.os && t < x.oe);
   if (!cap) return null;
   const lf = f - t2f(cap.os, fps);
   const pop = spring({frame: lf, fps, config: {damping: 11, stiffness: 260, mass: 0.6}, durationInFrames: c.pop_frames + 6});
   const base = interpolate(pop, [0, 1], [c.pop_scale[0], c.pop_scale[1]]);
   const s = cap.hl ? base * (1 + (c.highlight_pop_scale - 1) * Math.min(1, pop)) : base;
-  const maxW = W * (c.max_width_pct / 100); const est = cap.text.length * c.size_px * 0.66;
+  const maxW = W * (c.max_width_pct / 100); const est = cap.text.length * c.size_px * (c.font === "Anton" ? 0.5 : c.font === "Playfair Display" ? 0.55 : 0.66);
   const fit = est > maxW ? maxW / est : 1;
   return (
     <AbsoluteFill style={{justifyContent: "flex-start", alignItems: "center"}}>
-      <div style={{position: "absolute", top: `${c.center_y_pct}%`, transform: `translateY(-50%) scale(${s * fit})`, fontFamily: FONT, fontSize: c.size_px, lineHeight: 1,
+      <div style={{position: "absolute", top: `${c.center_y_pct}%`, transform: `translateY(-50%) scale(${s * fit})`, fontFamily: capFont(c), fontStyle: c.font === "Playfair Display" ? "italic" : "normal", fontSize: c.size_px, lineHeight: 1,
         color: cap.hl ? c.highlight_color : c.color, WebkitTextStroke: `${c.stroke_px}px ${c.stroke_color}`, paintOrder: "stroke fill", textShadow: c.shadow,
         whiteSpace: "nowrap", textAlign: "center", letterSpacing: 0}}>{cap.text}</div>
     </AbsoluteFill>

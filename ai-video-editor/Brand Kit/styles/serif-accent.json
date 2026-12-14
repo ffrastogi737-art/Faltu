@@ -1,0 +1,7 @@
+{
+ "name": "serif-accent",
+ "from_refs": ["ref-01"],
+ "fits": "calm talking-head storytelling / explainers, slower speech (< 2.6 words/s): elegant italic serif word, one accent colour",
+ "captions": {"mode": "word", "font": "Playfair Display", "size_px": 92, "uppercase": false, "color": "#FFFFFF", "highlight_color": "#7FB2FF",
+              "stroke_px": 0, "shadow": "0 4px 16px rgba(0,0,0,.7), 0 0 2px rgba(0,0,0,.9)", "center_y_pct": 72}
+}

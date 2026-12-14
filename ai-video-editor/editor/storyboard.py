@@ -68,7 +68,7 @@ const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&"
 const st=id=>(S.sc[id]=S.sc[id]||{status:"",note:""});
 $("#pname").textContent="· Project "+D.project;
 $("#stats").textContent=`${D.duration.toFixed(1)} s final · ${D.scenes.length} scenes · ${D.cuts.length} cuts removed ${D.removed.toFixed(1)} s of ${D.src_duration.toFixed(1)} s · language ${D.language||"auto"} · ${D.mode=="finished"?"finished clip mode (SFX, music and picture action kept)":"talking-head mode"}`;
-function brand(){const b=[`<span class="pill">Style: ${esc(D.style)}</span>`];if(D.price_rule)b.push(`<span class="pill good">No price words in captions/cards</span>`);b.push(D.cta?`<span class="pill good">End CTA: ${esc(D.cta)}</span>`:`<span class="pill">No end CTA (not requested)</span>`);b.push(`<span class="pill good">Captions inside safe zone (72%)</span>`);
+function brand(){const b=[`<span class="pill">Style: ${esc(D.style)}</span>`];if(D.caption_style)b.push(`<span class="pill">Captions: ${esc(D.caption_style)}</span><div><small>${esc(D.style_why)}</small></div>`);if(D.price_rule)b.push(`<span class="pill good">No price words in captions/cards</span>`);b.push(D.cta?`<span class="pill good">End CTA: ${esc(D.cta)}</span>`:`<span class="pill">No end CTA (not requested)</span>`);b.push(`<span class="pill good">Captions inside safe zone (72%)</span>`);
  const w=D.warnings.length?D.warnings.map(x=>`<div class="warn">${esc(x.msg)}</div>`).join(""):"<small>No claim/price warnings.</small>";$("#brand").innerHTML=b.join(" ")+w}
 function keptBox(){$("#kept").innerHTML=(D.kept||[]).map(k=>`<div class="kept"><b>${k.start.toFixed(2)}-${k.end.toFixed(2)} s</b> ${esc(k.reason)}</div>`).join("")||"<small>none</small>";
  $("#tx").innerHTML=(D.transcript||[]).map(l=>`<p><b>${l.s.toFixed(1)}s</b>${esc(l.t)}</p>`).join("")||"<small>no speech</small>"}
@@ -122,7 +122,7 @@ def build(p, port=None):
     hl = {s["id"]: [w["text"] for w in plan["words"] if w["hl"] and s["w0"] <= w["i"] <= s["w1"]] for s in plan["scenes"]}
     ov = {o["id"]: o for o in plan["overlays"]}
     data = {"project": p.n, "duration": plan["duration"], "src_duration": cj["src_duration"], "removed": cj["stats"]["removed_s"], "language": p.j("words.json")["language"],
-            "cta": plan["cta"]["text"] if plan["cta"] else None, "style": plan.get("style", "neutral"), "price_rule": bool(p.kit["forbidden"]["price_words"]), "warnings": plan["warnings"], "cuts": cj["cuts"], "kept": cj.get("kept_gaps", []), "mode": cj.get("mode", "talking"), "transcript": transcript(p.j("words.json")["words"]),
+            "cta": plan["cta"]["text"] if plan["cta"] else None, "style": plan.get("style", "neutral"), "caption_style": plan.get("caption_style"), "style_why": plan.get("style_why", ""), "price_rule": bool(p.kit["forbidden"]["price_words"]), "warnings": plan["warnings"], "cuts": cj["cuts"], "kept": cj.get("kept_gaps", []), "mode": cj.get("mode", "talking"), "transcript": transcript(p.j("words.json")["words"]),
             "scenes": [{**{k: s[k] for k in ("id", "os", "oe", "text", "cuts", "warnings")}, "overlays": [ov[i] for i in s["overlays"]], "hl": hl[s["id"]],
                         "zooms": [plan["zooms"][i] for i in s["zooms"]]} for s in plan["scenes"]]}
     html = PAGE.replace("__N__", p.n).replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))

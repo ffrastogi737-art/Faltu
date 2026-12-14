@@ -1,0 +1,8 @@
+{
+ "name": "subtitle-box",
+ "from_refs": ["ref-04", "ref-05"],
+ "fits": "finished clips / ads / clips with their own graphics or product in the middle, and longer sentences: a calm lower-third line that does not cover the picture; the spoken word is boxed",
+ "captions": {"mode": "phrase", "font": "Inter", "size_px": 56, "uppercase": false, "color": "#FFFFFF", "highlight_color": "#FFFFFF",
+              "box_color": "#D9432B", "stroke_px": 0, "shadow": "0 3px 12px rgba(0,0,0,.75)", "center_y_pct": 82, "phrase_max_words": 5,
+              "phrase_max_chars": 30, "max_width_pct": 86}
+}

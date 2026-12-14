@@ -38,6 +38,46 @@ HOOK_SKIP = {"this", "that", "what", "whats", "what's", "with", "have", "from", 
              "yeh", "woh", "agar", "lekin", "aur", "about", "when", "will", "would", "could", "should", "these", "those", "here", "were", "been"}
 
 
+STYLES = KITS / "styles"
+
+
+def pick_style(p, cj, assets, ov):
+    """Caption look chosen per video from the style catalogue (Brand Kit/styles/*.json, each learned from a reference).
+    Order: owner override (overrides.json / project.json "caption_style") -> footage type -> speech pace -> visual load."""
+    cat = {f.stem: json.loads(f.read_text()) for f in sorted(STYLES.glob("*.json"))}
+    forced = ov.get("caption_style") or p.cfg.get("caption_style")
+    if forced in cat: return cat[forced], f"chosen by owner ({forced})"
+    D = max(0.1, cj["out_duration"]); n = len(cj["words"]); wps = n / max(0.1, sum(w["oe"] - w["os"] for w in cj["words"]) + 0.001)
+    talk = n / D
+    visual = sum(1 for a in assets if a["kind"] != "coming_soon") * 2.2 / D        # rough share of time covered by B-roll / product cards
+    if cj.get("mode") == "finished":
+        k, why = "subtitle-box", "finished clip (its own picture story, product and graphics): calm lower-third line, does not cover the product"
+    elif visual > 0.5:
+        k, why = "headline-slam", f"B-roll / product cards cover about {visual:.0%} of the video: giant words read over changing pictures"
+    elif talk < 2.6:
+        k, why = "serif-accent", f"calm talking head ({talk:.1f} words/s): elegant serif word"
+    else:
+        k, why = "word-pop", f"talking head, fast speech ({talk:.1f} words/s): one heavy word at a time"
+    return cat.get(k) or cat.get("word-pop") or {"name": "default", "captions": {}}, why
+
+
+def phrases(words, cap, upper):
+    """lower-third lines of up to phrase_max_words / phrase_max_chars, split at sentence ends and pauses > 0.35 s"""
+    out, cur = [], []
+    for w in words:
+        if cur and (len(cur) >= cap.get("phrase_max_words", 5) or len(" ".join(x["text"] for x in cur + [w])) > cap.get("phrase_max_chars", 30)
+                    or cur[-1]["sentence_end"] or w["os"] - cur[-1]["oe"] > 0.35):
+            out.append(cur); cur = []
+        cur.append(w)
+    if cur: out.append(cur)
+    res = []
+    for k, g in enumerate(out):
+        nxt = out[k+1][0]["os"] if k + 1 < len(out) else 9e9
+        res.append({"os": g[0]["os"], "oe": round(min(nxt, g[-1]["oe"] + 0.4), 3),
+                    "words": [{"t": (x["text"].upper() if upper else x["text"]), "os": x["os"], "oe": x["oe"], "hl": x["hl"]} for x in g]})
+    return res
+
+
 def is_hl(nw, kit, asset_kws, digits=True):
     if nw in kit["highlight_words"] or nw.replace("-", "") in [h.replace("-", "") for h in kit["highlight_words"]]: return True
     if nw in asset_kws: return True
@@ -45,9 +85,11 @@ def is_hl(nw, kit, asset_kws, digits=True):
 
 
 def build(p):
-    kit = p.kit; cap = kit["captions"]; zc = kit["zoom"]; ac = kit["assets"]; ov = p.overrides()
-    cj = p.j("cuts.json"); words = cj["words"]; D = cj["out_duration"]
+    ov = p.overrides(); cj = p.j("cuts.json"); words = cj["words"]; D = cj["out_duration"]
     assets, music = scan_assets(p)
+    style, style_why = pick_style(p, cj, assets, ov)
+    kit = json.loads(json.dumps(p.kit)); kit["captions"].update(style["captions"]); kit["caption_style"] = style["name"]
+    cap = kit["captions"]; zc = kit["zoom"]; ac = kit["assets"]
     akws = {k for a in assets for k in a["keywords"]}
     fix = ov.get("text_fix", {}); hl_add = {norm(x) for x in ov.get("highlight_add", [])}; hl_rm = {norm(x) for x in ov.get("highlight_remove", [])}
     warn = []
@@ -166,7 +208,8 @@ def build(p):
         if w["os"] - last < 2.4 or w["os"] > cta_os - 0.5: continue
         Z.append({"os": round(max(0, w["os"] - 0.05), 3), "oe": round(w["os"] + zc["hold_s"], 3), "scale": zc["punch_scale"], "word": w["text"]})
         sc["zooms"].append(len(Z) - 1); last = w["os"]
-    plan = {"fps": kit["canvas"]["fps"], "duration": D, "words": words, "captions": caps, "scenes": S, "overlays": ovl, "zooms": Z, "cta": cta, "style": kit.get("style", "neutral"),
+    plan = {"fps": kit["canvas"]["fps"], "duration": D, "words": words, "captions": caps, "caption_style": kit["caption_style"], "style_why": style_why,
+            "phrases": phrases(words, cap, cap["uppercase"]) if cap.get("mode") == "phrase" else [], "scenes": S, "overlays": ovl, "zooms": Z, "cta": cta, "style": kit.get("style", "neutral"),
             "assets": assets, "music": music, "warnings": warn, "aroll_src": p.aroll.name, "kit": {k: kit[k] for k in ("captions", "zoom", "glass_card", "colors", "cta", "canvas", "safe_zone")}}
     p.save("plan.json", plan); return plan
 

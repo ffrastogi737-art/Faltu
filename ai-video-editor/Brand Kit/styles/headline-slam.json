@@ -1,0 +1,7 @@
+{
+ "name": "headline-slam",
+ "from_refs": ["ref-03", "ref-05"],
+ "fits": "B-roll / screen / product-heavy videos with little face time, short hype promos: giant condensed words slammed in the middle",
+ "captions": {"mode": "word", "font": "Anton", "size_px": 150, "uppercase": true, "color": "#FFFFFF", "highlight_color": "#FF5A3C",
+              "stroke_px": 0, "shadow": "0 8px 26px rgba(0,0,0,.6)", "center_y_pct": 60, "pop_scale": [1.25, 1.0], "highlight_pop_scale": 1.1}
+}
