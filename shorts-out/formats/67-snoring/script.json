@@ -1,0 +1,25 @@
+{
+ "title": "Why Do You Snore",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "Scientific American, 'Why do people snore?': during sleep the muscles of the soft palate, tongue and throat relax and narrow the airway; turbulent airflow makes the soft tissue vibrate",
+  "Alberta MyHealth / Kaiser Permanente health encyclopedia (ug2414): relaxed throat muscles narrow the airway, soft palate and uvula vibrate; alcohol, sleeping on the back and nasal blockage raise the risk; people do not snore awake because throat muscles keep the airway open",
+  "Prevalence: surveys vary, e.g. habitual snoring in 24% of men and 13.8% of women in a US survey, 45% of British adults admit to snoring in a YouGov poll"
+ ],
+ "lines": [
+  {"text": "Why do you snore when you sleep, but never when you're awake?", "caps": "SNORING *ASLEEP?", "emo": 0.9},
+  {"text": "When you fall asleep, the muscles in your throat relax.", "caps": "THROAT *RELAXES", "emo": 0.85},
+  {"text": "Your soft palate and tongue sag, and the airway gets narrow.", "caps": "AIRWAY *NARROWS", "emo": 0.85},
+  {"text": "Air squeezing through that gap makes the soft tissue flutter.", "caps": "TISSUE *FLUTTERS", "emo": 0.85},
+  {"text": "That vibration is the sound. Awake, your muscles hold the airway open, so it stays quiet.", "caps": "THE *VIBRATION | AWAKE: *QUIET", "emo": 0.85},
+  {"text": "Sleeping on your back, a stuffy nose, or alcohol can make it worse.", "caps": "BACK, NOSE, *ALCOHOL", "emo": 0.85},
+  {"text": "Surveys suggest somewhere between a quarter and nearly half of adults snore.", "caps": "UP TO *HALF OF ADULTS", "emo": 0.9},
+  {"text": "Loud snoring every night can point to a sleep problem, so a doctor can check it out.", "caps": "ASK A *DOCTOR", "emo": 0.85},
+  {"text": "So who in your house snores? Tell us below.", "caps": "WHO *SNORES?", "emo": 0.9}
+ ]
+}
