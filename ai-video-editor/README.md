@@ -1,12 +1,15 @@
 # AI Video Editor
 
-Separate workspace for the owner's AI video editing projects (set up 14 Dec 2026). Not part of the solo hype / Rich Habits factory.
-Own chat to be created later.
+Separate workspace for the owner's own content (not the solo hype / Rich Habits factory). Set up 14 Dec 2026. First brand: KLAYO.
+Folder names match the owner's guide (WORKFLOW.md) so its prompts work as written.
 
-| Folder | Hindi | Use |
-|---|---|---|
-| 01-reference | रेफरेंस | reference videos, style examples, inspiration |
-| 02-raw-footage | रॉ फुटेज | original clips and photos to edit |
-| 03-brand-kit | ब्रांड किट | logo, colours, fonts, voice and music choices |
-| 04-storyboard | स्टोरी बोर्ड | scripts, scene plans, shot lists |
-| 05-exports | एक्सपोर्ट्स | finished videos |
+| Folder | Use |
+|---|---|
+| References | style references (ref-01..04 sent by owner) |
+| Raw Footage | `Project N/ARoll.mp4`, `Project N/Assets/` (product PNGs, B-roll, Music.mp3) |
+| Brand Kit | `brand-kit.md` (editing style + KLAYO rules) |
+| Storyboards | per-project interactive review dashboard (HTML) |
+| Exports | final 1080x1920 mp4, only after owner approval |
+| tools | installer + toolchain (`bash tools/setup.sh`) |
+| editor | the edit pipeline scripts |
+| WORKFLOW.md | owner's step-by-step guide + the 4 prompts |

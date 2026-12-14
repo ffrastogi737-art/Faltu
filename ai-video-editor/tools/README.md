@@ -16,11 +16,11 @@ Binaries, venv, node_modules and models are git-ignored; this script is the sour
 ## Commands
 - Word timestamps (Hindi/Hinglish): `ffmpeg -i in.mp4 -ar 16000 -ac 1 a.wav && whisper-cli -m whisper.cpp/models/ggml-small.bin -f a.wav -l auto -ml 1 -sow -ojf -of out` (json has per-word offsets in ms; use `-l hi` to force Hindi).
 - Cut pauses: `ffmpeg -i in.mp4 -af silenceremove=...` or cut by the whisper word gaps. Audio level: `-af loudnorm=I=-14:TP=-1.5:LRA=11`.
-- Reference download: `yt-dlp -f "bv*[height<=1080]+ba/b" -o "../01-reference/%(title)s.%(ext)s" URL`.
+- Reference download: `yt-dlp -f "bv*[height<=1080]+ba/b" -o "../References/%(title)s.%(ext)s" URL`.
 - Remotion captions: `cd remotion-kit && npx remotion render src/index.tsx <CompId> out.mp4 --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --chromium-options=no-sandbox`.
 - HyperFrames: `cd hyperframes-kit && PUPPETEER_EXECUTABLE_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome npx hyperframes init <name> && npx hyperframes render <name> -o out.mp4` (init also installs its own agent skills; "liquid glass" cards = build as an HTML/CSS composition with `backdrop-filter`, or check `hyperframes catalog`).
 
 ## Rules
 - yt-dlp only for reference/study or videos the owner owns; never re-upload someone else's video as ours (CLAUDE.md hard limit).
-- Nothing here posts anywhere. Finished videos go to `../05-exports/`, the owner reviews first.
+- Nothing here posts anywhere. Finished videos go to `../Exports/`, the owner reviews first.
 - Browser paths above are for this cloud image; on another machine drop the browser flags.
