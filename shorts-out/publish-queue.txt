@@ -62,3 +62,4 @@
 2026-12-14T03:30:00Z  tMHNaTgA29Q  KLAYO | Multani Mitti, but make it a stick  HELD (SUPERSEDED by KLAYO v2, v1 stays private, never public)
 2026-12-14T04:30:00Z  Va3H3o4rCqQ  Why Do Scabs Itch  DONE (public, Windsor read-back 14 Dec 04:23Z)
 2026-12-14T05:30:00Z  Z23sK6dSHJI  Why Do You Snore  DONE (public, Windsor read-back 14 Dec 05:23Z)
+2026-12-14T12:30:00Z  MgAwIkE0e0k  Why Do You Get Deja Vu  PENDING

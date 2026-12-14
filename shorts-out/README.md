@@ -980,4 +980,4 @@ General information, not medical advice.
 **Hook:** Why do you get deja vu, that weird feeling you've already lived this exact moment?
 **Length:** 28 s · Chatterbox · hype music · sources in formats/68-deja-vu/script.json
 **Experiment:** question hook; evening 18:00 IST exploit slot.
-**Status:** BUILT, upload pending
+**Status:** QUEUED: goes public 14 Dec 18:00 IST (https://www.youtube.com/watch?v=MgAwIkE0e0k)
