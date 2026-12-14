@@ -1,5 +1,6 @@
 """Unit checks for the cut logic (no media needed):  python editor/selftest_logic.py"""
 from common import *
+KIT = load_kit("klayo")   # KLAYO kit: has the price words
 import cutlist
 
 def mk(text, t0, step=0.3):
@@ -12,7 +13,7 @@ def run_case(parts):
     words, t = [], 0.0
     for txt, gap in parts:
         ws, t = mk(txt, t + gap); words += ws
-    cutlist.mark_words(words, BRAND); cutlist.retakes(words, BRAND)
+    cutlist.mark_words(words, KIT); cutlist.retakes(words, KIT)
     return " ".join(w["w"] for w in words if not w["drop"]), [w["w"] for w in words if w["drop"]]
 
 cases = [

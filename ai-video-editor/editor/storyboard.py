@@ -4,7 +4,7 @@ import argparse, socket, webbrowser
 from common import *
 
 PAGE = r'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KLAYO storyboard review</title>
+<title>Storyboard review</title>
 <style>
 :root{--bg:#FFF8F2;--ink:#1A1423;--mut:#6d6378;--card:#fff;--line:#eadff2;--lilac:#C8A2E8;--lilac2:#efe3fa;--orange:#FF6B2B;--ok:#1f9d55;--bad:#d6336c}
 @media (prefers-color-scheme:dark){:root{--bg:#15101c;--ink:#f6efff;--mut:#a99bb8;--card:#201829;--line:#352a44;--lilac2:#2c2139}}
@@ -38,7 +38,7 @@ textarea{width:100%;min-height:58px;margin-top:8px;border-radius:12px;border:1px
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:9}.toast.show{opacity:1}
 small{color:var(--mut)}
 </style></head><body>
-<header><h1><b>KLAYO</b> storyboard review <small id="pname"></small></h1>
+<header><h1><b>Storyboard</b> review <small id="pname"></small></h1>
 <div class="sub" id="stats"></div>
 <div class="bar"><button class="pri" id="copy">Copy feedback for Claude</button><button id="all">Approve All Remaining</button><button id="reset">Reset</button><span id="prog" class="pill"></span><span class="pill good">Preview only - final render waits for your approval</span></div></header>
 <main><div class="side"><div class="full box"><h3>Full video (proxy)</h3><video id="fv" controls playsinline preload="metadata" src="media/full.mp4"></video></div>
@@ -55,7 +55,7 @@ const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&"
 const st=id=>(S.sc[id]=S.sc[id]||{status:"",note:""});
 $("#pname").textContent="· Project "+D.project;
 $("#stats").textContent=`${D.duration.toFixed(1)} s final · ${D.scenes.length} scenes · ${D.cuts.length} cuts removed ${D.removed.toFixed(1)} s of ${D.src_duration.toFixed(1)} s · language ${D.language||"auto"}`;
-function brand(){const b=[];b.push(`<span class="pill good">No price words in captions/cards</span>`);b.push(`<span class="pill good">CTA: ${esc(D.cta)}</span>`);b.push(`<span class="pill good">Captions inside safe zone (72%)</span>`);
+function brand(){const b=[`<span class="pill">Style: ${esc(D.style)}</span>`];if(D.price_rule)b.push(`<span class="pill good">No price words in captions/cards</span>`);b.push(D.cta?`<span class="pill good">End CTA: ${esc(D.cta)}</span>`:`<span class="pill">No end CTA (not requested)</span>`);b.push(`<span class="pill good">Captions inside safe zone (72%)</span>`);
  const w=D.warnings.length?D.warnings.map(x=>`<div class="warn">${esc(x.msg)}</div>`).join(""):"<small>No claim/price warnings.</small>";$("#brand").innerHTML=b.join(" ")+w}
 function cutsBox(){$("#cuts").innerHTML=D.cuts.map(c=>`<label class="cut"><input type="checkbox" data-c="${c.id}" ${S.restore[c.id]?"checked":""}><span><b>${c.id}</b> ${c.start.toFixed(2)}-${c.end.toFixed(2)} s · ${esc(c.reason)}${c.text?` · <i>${esc(c.text.slice(0,50))}</i>`:""}</span></label>`).join("")||"<small>none</small>";
  document.querySelectorAll("[data-c]").forEach(i=>i.onchange=()=>{S.restore[i.dataset.c]=i.checked;save();render()})}
@@ -94,7 +94,7 @@ def build(p, port=None):
     hl = {s["id"]: [w["text"] for w in plan["words"] if w["hl"] and s["w0"] <= w["i"] <= s["w1"]] for s in plan["scenes"]}
     ov = {o["id"]: o for o in plan["overlays"]}
     data = {"project": p.n, "duration": plan["duration"], "src_duration": cj["src_duration"], "removed": cj["stats"]["removed_s"], "language": p.j("words.json")["language"],
-            "cta": plan["cta"]["text"], "warnings": plan["warnings"], "cuts": cj["cuts"],
+            "cta": plan["cta"]["text"] if plan["cta"] else None, "style": plan.get("style", "neutral"), "price_rule": bool(p.kit["forbidden"]["price_words"]), "warnings": plan["warnings"], "cuts": cj["cuts"],
             "scenes": [{**{k: s[k] for k in ("id", "os", "oe", "text", "cuts", "warnings")}, "overlays": [ov[i] for i in s["overlays"]], "hl": hl[s["id"]],
                         "zooms": [plan["zooms"][i] for i in s["zooms"]]} for s in plan["scenes"]]}
     html = PAGE.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))

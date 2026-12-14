@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from "react";
 import {AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 
-// KLAYO edit composition. All numbers come from plan.kit (= Brand Kit/brand-kit.json). 1080x1920, 30 fps.
+// Edit composition (style-neutral; style = plan.kit). All numbers come from plan.kit (= Brand Kit/brand-kit.json). 1080x1920, 30 fps.
 const FONT = "'Archivo Black','Inter',sans-serif";
 
 const useFonts = () => {
@@ -88,14 +88,14 @@ const Card: React.FC<{o: any; plan: any}> = ({o, plan}) => {
 
 // ---- end CTA (exact brand text) ----
 const Cta: React.FC<{plan: any}> = ({plan}) => {
-  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const k = plan.kit.cta; const g = plan.kit.glass_card; const W = plan.kit.canvas.w; const col = plan.kit.colors;
+  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const k = plan.kit.cta; const g = plan.kit.glass_card; const W = plan.kit.canvas.w; 
   const pop = spring({frame: f, fps, config: {damping: 15, stiffness: 190}});
-  const parts = k.text.split(/(DROP)/);
+  const hw = k.highlight; const parts = hw ? k.text.split(new RegExp("(" + hw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")")) : [k.text];
   return (
     <AbsoluteFill>
       <div style={{position: "absolute", left: W * 0.07, width: W * 0.86, top: `${k.y_pct}%`, transform: `translateY(calc(-50% + ${(1 - pop) * 40}px))`, opacity: Math.min(1, pop * 1.5),
-        padding: "34px 40px", textAlign: "center", fontFamily: FONT, fontSize: k.size_px, lineHeight: 1.18, color: "#fff", textWrap: "balance" as any, boxSizing: "border-box", ...glass({...g, fill: "rgba(200,162,232,0.42)"})}}>
-        {parts.map((p: string, i: number) => p === "DROP" ? <span key={i} style={{color: col.orange}}>DROP</span> : <span key={i}>{p}</span>)}
+        padding: "34px 40px", textAlign: "center", fontFamily: FONT, fontSize: k.size_px, lineHeight: 1.18, color: "#fff", textWrap: "balance" as any, boxSizing: "border-box", ...glass({...g, fill: k.fill})}}>
+        {parts.map((p: string, i: number) => hw && p === hw ? <span key={i} style={{color: k.highlight_color}}>{hw}</span> : <span key={i}>{p}</span>)}
       </div>
     </AbsoluteFill>
   );
@@ -118,7 +118,7 @@ export const Edit: React.FC<{plan: any; showSafeZone?: boolean}> = ({plan, showS
         <Sequence key={o.id} from={t2f(o.os, fps)} durationInFrames={Math.max(1, t2f(o.oe, fps) - t2f(o.os, fps))}><Card o={o} plan={plan} /></Sequence>
       ))}
       <Captions plan={plan} />
-      <Sequence from={t2f(plan.cta.os, fps)} durationInFrames={Math.max(1, t2f(plan.duration, fps) - t2f(plan.cta.os, fps))}><Cta plan={plan} /></Sequence>
+      {plan.cta ? <Sequence from={t2f(plan.cta.os, fps)} durationInFrames={Math.max(1, t2f(plan.duration, fps) - t2f(plan.cta.os, fps))}><Cta plan={plan} /></Sequence> : null}
       {showSafeZone ? <Guide plan={plan} /> : null}
     </AbsoluteFill>
   );

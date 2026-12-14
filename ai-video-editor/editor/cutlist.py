@@ -97,7 +97,7 @@ def retakes(words, kit):
 
 
 def build(p, restore=()):
-    kit = BRAND; c = kit["cuts"]
+    kit = p.kit; c = kit["cuts"]
     wj = p.j("words.json"); words = wj["words"]; dur = wj["duration"]
     mark_words(words, kit); retakes(words, kit)
     kept = [w for w in words if not w["drop"]]

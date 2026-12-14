@@ -1,0 +1,120 @@
+{
+ "brand": "YOUR BRAND / TOPIC",
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "safe_zone": {
+  "top_pct": 15,
+  "bottom_pct": 20,
+  "side_px": 60,
+  "top_px": 288,
+  "bottom_px": 384,
+  "note": "no text/CTA in y<288 or y>1536"
+ },
+ "colors": {
+  "accent": "#FFD60A",
+  "white": "#FFFFFF",
+  "ink": "#111111"
+ },
+ "captions": {
+  "font": "Archivo Black",
+  "size_px": 88,
+  "uppercase": true,
+  "color": "#FFFFFF",
+  "highlight_color": "#FFD60A",
+  "stroke_px": 7,
+  "stroke_color": "#111111",
+  "shadow": "0 6px 18px rgba(0,0,0,.45)",
+  "center_y_pct": 72,
+  "max_words": 2,
+  "merge_short_words_len": 2,
+  "max_width_pct": 86,
+  "pop_scale": [
+   0.82,
+   1.0
+  ],
+  "pop_frames": 4,
+  "highlight_pop_scale": 1.14,
+  "highlight_density_max": 0.28
+ },
+ "zoom": {
+  "punch_scale": 1.12,
+  "ramp_frames": 5,
+  "hold_s": 0.9,
+  "ease": "easeOutCubic",
+  "alternate_jump_cut_scale": 1.08,
+  "max_per_10s": 4,
+  "slow_push": [
+   1.0,
+   1.04
+  ]
+ },
+ "cuts": {
+  "dead_air_s": 0.35,
+  "keep_breath_s": 0.08,
+  "pad_before_s": 0.03,
+  "pad_after_s": 0.05,
+  "retake_gap_s": 0.5,
+  "retake_lookahead_s": 12,
+  "retake_similarity": 0.72,
+  "visual_change_every_s": 2.0
+ },
+ "audio": {
+  "voice_lufs": -14,
+  "true_peak_db": -1.5,
+  "lra": 11,
+  "music_duck_db": -18,
+  "duck_attack_ms": 40,
+  "duck_release_ms": 350,
+  "music_fade_out_s": 1.0,
+  "music_open_lufs": -14,
+  "music_under_speech_lufs": -32
+ },
+ "glass_card": {
+  "fill": "rgba(255,255,255,0.22)",
+  "backdrop_blur_px": 22,
+  "border": "2px solid rgba(255,255,255,0.5)",
+  "radius_px": 44,
+  "shadow": "0 18px 60px rgba(26,20,35,0.35)",
+  "inner_highlight": "inset 0 2px 0 rgba(255,255,255,0.6)",
+  "product_w_pct": 48,
+  "broll_card_w_pct": 86,
+  "in_frames": 8,
+  "out_frames": 6,
+  "product_cx_pct": 70,
+  "product_cy_pct": 34
+ },
+ "assets": {
+  "image_show_s": 1.9,
+  "broll_max_s": 3.0,
+  "coming_soon_show_s": 2.0,
+  "cta_s": 3.0
+ },
+ "cta": null,
+ "transitions": {
+  "between_scenes": "hard cut or 6-frame whip/slide",
+  "broll_in": "scale 0.92->1 + fade 8f",
+  "broll_out": "fade 6f",
+  "max_transition_s": 0.25
+ },
+ "highlight_words": [],
+ "forbidden": {
+  "price_words": [],
+  "claim_words": [
+   "acne",
+   "pimple",
+   "pimples",
+   "cure",
+   "cures",
+   "treat",
+   "treats",
+   "detox",
+   "medical",
+   "dermatologist"
+  ]
+ },
+ "style": "YOUR-STYLE-NAME",
+ "_how": "Copy this file + _template.md to '<name>.json' / '<name>.md', change the values, then set {\"style\": \"<name>\"} in Raw Footage/Project N/project.json. Set cta to {\"text\":...,\"highlight\":null,\"highlight_color\":\"#FFD60A\",\"fill\":\"rgba(255,255,255,0.3)\",\"size_px\":64,\"y_pct\":58} only if the owner wants an end CTA."
+}

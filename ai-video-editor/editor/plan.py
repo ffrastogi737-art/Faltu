@@ -41,7 +41,7 @@ def is_hl(nw, kit, asset_kws, digits=True):
 
 
 def build(p):
-    kit = BRAND; cap = kit["captions"]; zc = kit["zoom"]; ac = kit["assets"]; ov = p.overrides()
+    kit = p.kit; cap = kit["captions"]; zc = kit["zoom"]; ac = kit["assets"]; ov = p.overrides()
     cj = p.j("cuts.json"); words = cj["words"]; D = cj["out_duration"]
     assets, music = scan_assets(p)
     akws = {k for a in assets for k in a["keywords"]}
@@ -97,13 +97,15 @@ def build(p):
         scene_at(min(t, D - 0.01))["cuts"].append(c["id"])
     for x in warn: scene_at(x["t"])["warnings"].append(x["msg"])
     # ---- overlays ----
-    cta_s = min(ac["cta_s"], D * 0.4); cta = {"os": round(D - cta_s, 3), "oe": D, "text": kit["cta"]["text"]}
+    cta_s = min(ac["cta_s"], D * 0.4) if kit.get("cta") else 0.0
+    cta = {"os": round(D - cta_s, 3), "oe": D, "text": kit["cta"]["text"]} if kit.get("cta") else None
+    cta_os = cta["os"] if cta else D
     ovl = []
     def free(a, b): return all(b <= o["os"] - 0.15 or a >= o["oe"] + 0.15 for o in ovl)
     def place(a, kind_dur, file, kind, why, word=None, quiet=False):
         dur = kind_dur
         for shift in sorted([x * 0.3 for x in range(-4, 14)], key=lambda x: (abs(x), x)):
-            s0 = max(0.2, a + shift); e0 = min(s0 + dur, cta["os"] if kind != "coming_soon" else D)
+            s0 = max(0.2, a + shift); e0 = min(s0 + dur, cta_os if kind != "coming_soon" else D)
             if e0 - s0 >= min(1.0, dur) and free(s0, e0):
                 ovl.append({"id": f"O{len(ovl)+1}", "file": file, "kind": kind, "os": round(s0, 3), "oe": round(e0, 3), "why": why, "word": word}); return True
         if not quiet: warn.append({"t": a, "msg": f"could not place {file}: no free slot in this short video (it is NOT in the edit)"})
@@ -123,7 +125,7 @@ def build(p):
         target = D * (0.15 + 0.6 * (k + 0.5) / m); t0 = min(sent_starts, key=lambda x: abs(x - target))
         place(t0, dur, a["file"], a["kind"], "no keyword match: spread over the video (add Assets/keywords.json to pin it)")
     cs = next((a for a in assets if a["kind"] == "coming_soon"), None)
-    if cs: place(max(0.2, D - cta_s - ac["coming_soon_show_s"]), ac["coming_soon_show_s"], cs["file"], "coming_soon", "Coming Soon card before the CTA")
+    if cs: place(max(0.2, D - cta_s - ac["coming_soon_show_s"]), ac["coming_soon_show_s"], cs["file"], "coming_soon", "end card asset (placed before the CTA / at the end)")
     # owner overrides per scene
     for sid, o in ov.get("scenes", {}).items():
         sc = next((s for s in S if s["id"] == sid), None)
@@ -142,10 +144,10 @@ def build(p):
     for w in cand:
         sc = scene_at(w["os"])
         if ov.get("scenes", {}).get(sc["id"], {}).get("no_zoom"): continue
-        if w["os"] - last < 2.4 or w["os"] > cta["os"] - 0.5: continue
+        if w["os"] - last < 2.4 or w["os"] > cta_os - 0.5: continue
         Z.append({"os": round(max(0, w["os"] - 0.05), 3), "oe": round(w["os"] + zc["hold_s"], 3), "scale": zc["punch_scale"], "word": w["text"]})
         sc["zooms"].append(len(Z) - 1); last = w["os"]
-    plan = {"fps": kit["canvas"]["fps"], "duration": D, "words": words, "captions": caps, "scenes": S, "overlays": ovl, "zooms": Z, "cta": cta,
+    plan = {"fps": kit["canvas"]["fps"], "duration": D, "words": words, "captions": caps, "scenes": S, "overlays": ovl, "zooms": Z, "cta": cta, "style": kit.get("style", "neutral"),
             "assets": assets, "music": music, "warnings": warn, "aroll_src": p.aroll.name, "kit": {k: kit[k] for k in ("captions", "zoom", "glass_card", "colors", "cta", "canvas", "safe_zone")}}
     p.save("plan.json", plan); return plan
 

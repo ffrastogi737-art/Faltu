@@ -1,5 +1,5 @@
 {
- "brand": "KLAYO",
+ "brand": "(none)",
  "canvas": {
   "w": 1080,
   "h": 1920,
@@ -14,20 +14,18 @@
   "note": "no text/CTA in y<288 or y>1536"
  },
  "colors": {
-  "orange": "#FF6B2B",
-  "lilac": "#C8A2E8",
+  "accent": "#FFD60A",
   "white": "#FFFFFF",
-  "ink": "#1A1423",
-  "offwhite": "#FFF8F2"
+  "ink": "#111111"
  },
  "captions": {
   "font": "Archivo Black",
   "size_px": 88,
   "uppercase": true,
   "color": "#FFFFFF",
-  "highlight_color": "#FF6B2B",
+  "highlight_color": "#FFD60A",
   "stroke_px": 7,
-  "stroke_color": "#1A1423",
+  "stroke_color": "#111111",
   "shadow": "0 6px 18px rgba(0,0,0,.45)",
   "center_y_pct": 72,
   "max_words": 2,
@@ -75,9 +73,9 @@
   "music_under_speech_lufs": -32
  },
  "glass_card": {
-  "fill": "rgba(200,162,232,0.28)",
+  "fill": "rgba(255,255,255,0.22)",
   "backdrop_blur_px": 22,
-  "border": "2px solid rgba(255,255,255,0.55)",
+  "border": "2px solid rgba(255,255,255,0.5)",
   "radius_px": 44,
   "shadow": "0 18px 60px rgba(26,20,35,0.35)",
   "inner_highlight": "inset 0 2px 0 rgba(255,255,255,0.6)",
@@ -94,76 +92,17 @@
   "coming_soon_show_s": 2.0,
   "cta_s": 3.0
  },
- "cta": {
-  "text": "Batch #01 Dropping Soon • Comment 'DROP' for Early Access",
-  "font": "Archivo Black",
-  "size_px": 64,
-  "bar": "lilac glass",
-  "y_pct": 58
- },
+ "cta": null,
  "transitions": {
   "between_scenes": "hard cut or 6-frame whip/slide",
   "broll_in": "scale 0.92->1 + fade 8f",
   "broll_out": "fade 6f",
   "max_transition_s": 0.25
  },
- "highlight_words": [
-  "klayo",
-  "multani",
-  "mitti",
-  "clay",
-  "stick",
-  "zero",
-  "mess",
-  "glow",
-  "5-min",
-  "non-drying",
-  "batch",
-  "drop",
-  "pre-launch",
-  "new",
-  "no",
-  "bowl",
-  "twist",
-  "swipe",
-  "india",
-  "paraben-free",
-  "aloe",
-  "glycerin",
-  "kaolin",
-  "niacinamide"
- ],
+ "highlight_words": [],
  "forbidden": {
-  "price_words": [
-   "price",
-   "prices",
-   "rs",
-   "rs.",
-   "inr",
-   "rupee",
-   "rupees",
-   "rupaye",
-   "rupay",
-   "kimat",
-   "keemat",
-   "daam",
-   "dam",
-   "₹",
-   "रुपये",
-   "कीमत",
-   "दाम",
-   "dollars",
-   "dollar",
-   "hazaar",
-   "hazar",
-   "paise",
-   "rupya",
-   "rupaiye",
-   "bucks"
-  ],
+  "price_words": [],
   "claim_words": [
-   "instant",
-   "instantly",
    "acne",
    "pimple",
    "pimples",
@@ -171,19 +110,10 @@
    "cures",
    "treat",
    "treats",
-   "tan removal",
    "detox",
-   "pore",
-   "pores",
    "medical",
-   "dermatologist",
-   "net weight",
-   "grams",
-   "gm",
-   "mrp",
-   "offer",
-   "discount",
-   "sasta"
+   "dermatologist"
   ]
- }
+ },
+ "style": "neutral"
 }

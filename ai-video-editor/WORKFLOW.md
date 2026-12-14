@@ -21,3 +21,6 @@ Brand Kit prompt (already given, Claude executes once): analyse References (paci
 - Never post or upload anything automatically; never on solo hype / @solohype_1 / any factory channel. Final mp4 only into Exports/, owner posts on his own @tryklayo.
 - No price, no offer numbers, no medical/acne/"instant" claims, no net weight; ingredient names only as in shorts-out/klayo/INGREDIENTS.md.
 - Never final-render before the owner approves the storyboard.
+
+## Update 14 Dec (owner): pure editor
+Default style is neutral (`Brand Kit/brand-kit.md`): no CTA / brand colours / no-price banner unless asked. The KLAYO rules above apply only when the owner says "KLAYO style" (`Raw Footage/Project N/project.json` `{"style": "klayo"}`). Any topic: new style from `Brand Kit/_template.md`.

@@ -1,4 +1,4 @@
-"""Shared helpers for the KLAYO edit pipeline: paths, brand kit, ffmpeg/ffprobe wrappers."""
+"""Shared helpers for the edit pipeline: paths, style kit (neutral by default), ffmpeg/ffprobe wrappers."""
 import json, os, re, shutil, subprocess, sys, unicodedata
 from pathlib import Path
 
@@ -6,7 +6,19 @@ ROOT = Path(__file__).resolve().parent.parent            # ai-video-editor/
 TOOLS = ROOT / "tools"
 os.environ["PATH"] = f"{TOOLS/'.bin'}:{os.environ['PATH']}"
 WHISPER_MODEL = TOOLS / "whisper.cpp/models" / f"ggml-{os.environ.get('WHISPER_MODEL','small')}.bin"
-BRAND = json.loads((ROOT / "Brand Kit/brand-kit.json").read_text())
+KITS = ROOT / "Brand Kit"
+
+
+def load_kit(style=None, cta=None):
+    """Style kit: Brand Kit/<style>.json ('neutral'/None = brand-kit.json, the default). cta (text) switches an end CTA on in any style."""
+    name = "brand-kit" if style in (None, "", "neutral", "brand-kit") else str(style).lower()
+    f = KITS / f"{name}.json"
+    if not f.exists(): sys.exit(f"style '{style}' not found: create Brand Kit/{name}.json (copy _template.json)")
+    kit = json.loads(f.read_text())
+    if cta:
+        kit["cta"] = {**{"highlight": None, "highlight_color": "#FFD60A", "fill": "rgba(255,255,255,0.3)", "size_px": 64, "y_pct": 58, "font": "Archivo Black"}, **(kit.get("cta") or {}), "text": cta}
+    return kit
+
 CHROME = next((str(p) for p in sorted(Path("/opt/pw-browsers").glob("chromium_headless_shell-*/*/chrome-headless-shell"))), None)
 VIDEO_EXT = {".mp4", ".mov", ".m4v", ".webm", ".mkv"}
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp"}
@@ -25,6 +37,9 @@ class Project:
         self.aroll = next((p for p in sorted(self.raw.glob("ARoll.*")) if p.suffix.lower() in VIDEO_EXT), self.raw / "ARoll.mp4")
         self.assets_dir = self.raw / "Assets"
         self.overrides_path = self.story / "overrides.json"
+        pj = self.raw / "project.json"                      # {"style": "klayo", "cta": "optional end CTA text"}; absent = neutral style, no CTA
+        self.cfg = json.loads(pj.read_text()) if pj.exists() else {}
+        self.kit = load_kit(self.cfg.get("style"), self.cfg.get("cta"))
 
     def j(self, name, default=None):
         p = self.work / name

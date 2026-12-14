@@ -8,7 +8,7 @@ from common import *
 
 
 def build_video(p):
-    cj = p.j("cuts.json"); W, H, fps = BRAND["canvas"]["w"], BRAND["canvas"]["h"], BRAND["canvas"]["fps"]
+    cj = p.j("cuts.json"); W, H, fps = p.kit["canvas"]["w"], p.kit["canvas"]["h"], p.kit["canvas"]["fps"]
     n = len(cj["segments"]); sel = []
     parts = [f"[0:v]fps={fps},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}:(iw-{W})/2:(ih-{H})*0.4,setsar=1,split={n}" + "".join(f"[s{i}]" for i in range(n))]
     for i, s in enumerate(cj["segments"]):
@@ -27,7 +27,7 @@ def two_pass_loudnorm(src, dst, I, tp, lra, pre=""):
 
 
 def build_voice(p):
-    cj = p.j("cuts.json"); a = BRAND["audio"]
+    cj = p.j("cuts.json"); a = p.kit["audio"]
     n = len(cj["segments"]); sel = []
     parts = [f"[0:a]asplit={n}" + "".join(f"[x{i}]" for i in range(n))]
     for i, s in enumerate(cj["segments"]):
@@ -61,7 +61,7 @@ def envelope(plan, D, a, sr=1000):
 
 
 def build_mix(p):
-    plan = p.j("plan.json"); a = BRAND["audio"]; D = plan["duration"]
+    plan = p.j("plan.json"); a = p.kit["audio"]; D = plan["duration"]
     voice = p.work / "voice.wav"; mix = p.work / "mix.m4a"
     if not plan["music"]:
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-t", D, "-c:a", "aac", "-b:a", "192k", mix]); return

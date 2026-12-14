@@ -7,9 +7,10 @@ import audio, cutlist, plan as planner, remotion_render
 
 def final(p, version="v1"):
     cutlist.build(p, p.overrides().get("restore_cuts", [])); pl = planner.build(p)     # re-apply the latest feedback
-    bad = [c["text"] for c in pl["captions"] if re.search(r"\d{3,}|₹|\brs\b|\bprice\b|\bmrp\b", c["text"], re.I)]
-    if bad: sys.exit(f"STOP: price-like caption text {bad}: fix before rendering (brand rule: never any price)")
-    if pl["cta"]["text"] != BRAND["cta"]["text"]: sys.exit("STOP: CTA text differs from the brand kit")
+    if p.kit["forbidden"]["price_words"]:      # only styles with a no-price rule (KLAYO)
+        bad = [c["text"] for c in pl["captions"] if re.search(r"\d{3,}|\u20b9|\brs\b|\bprice\b|\bmrp\b", c["text"], re.I)]
+        if bad: sys.exit(f"STOP: price-like caption text {bad}: fix before rendering (style rule: never any price)")
+    if p.kit.get("cta") and (not pl["cta"] or pl["cta"]["text"] != p.kit["cta"]["text"]): sys.exit("STOP: CTA text differs from the style kit")
     audio.build(p)
     p.exports.mkdir(parents=True, exist_ok=True)
     silent = p.work / "final_silent.mp4"; out = p.exports / f"Project {p.n}_{version}.mp4"

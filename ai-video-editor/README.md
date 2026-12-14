@@ -7,7 +7,7 @@ Folder names match the owner's guide (WORKFLOW.md) so its prompts work as writte
 |---|---|
 | References | style references (ref-01..04 sent by owner) |
 | Raw Footage | `Project N/ARoll.mp4`, `Project N/Assets/` (product PNGs, B-roll, Music.mp3) |
-| Brand Kit | `brand-kit.md` (editing style + KLAYO rules) |
+| Brand Kit | `brand-kit.md` = neutral default editing style; `klayo.md` = optional KLAYO style (only when named); `_template.md` = start a new topic style |
 | Storyboards | per-project interactive review dashboard (HTML) |
 | Exports | final 1080x1920 mp4, only after owner approval |
 | tools | installer + toolchain (`bash tools/setup.sh`) |
