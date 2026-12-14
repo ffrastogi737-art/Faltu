@@ -1,3 +1,7 @@
+2026-12-14 | POSTMORTEM 17-gym-number | 16 views vs median 67 | cause: slot | evidence (isotype 16:00 IST; sibling 18-delivery same format and hour got 847, so format/hour are fine; $30 gym hook is the weak part: no weekly pain point) | fix: keep weekly-spend hooks (ride, takeout), skip membership topics
+2026-12-14 | POSTMORTEM 15-sub-number | 24 views vs median 67 | cause: topic | evidence (subscription trap was already covered by lux 06-subscription-trap, 0.12x; same topic twice) | fix: do not repeat subscription topics
+2026-12-14 | POSTMORTEM 11-emergency-400 | 7 views vs median 67 | cause: hook | evidence (lux-finance, 11:00 IST, hook is a question without a number the viewer can picture; template outside the frozen isotype) | fix: stay on isotype 'the real number' hooks
+2026-12-14 | AFTERNOON RUN: solo 68 deja-vu (slot 18:00 IST) + 69 happy-tears (16:00 IST) + fin 21 ride-number (16:00 IST), all private/queued. fin 21 first built as water-number but it duplicated 19-vending ($3 workday, same $780/$10,800); rebuilt as $15 ride x2/week. Same variable this week: topic family body 'Why' questions.
 # LOOP LOG (see LOOP.md). Newest first inside each section.
 ## WEEK 1 (6-12 Dec 2026): ONE change per channel
 SOLO: hook shape. Every hook is a 'Why ...?' question (topic family stays body / psychology / everyday science; styles inside-out, myth-or-fact, comic-pop, isotype; slot unchanged = slot.py).
