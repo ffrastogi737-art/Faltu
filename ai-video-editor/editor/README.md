@@ -13,10 +13,8 @@ Setup once per fresh container: `bash ai-video-editor/tools/setup.sh`. **This is
 
 11. Learned from the owner's tutorial video (youtu.be/2f7qW3ICqIY, Hindi, 14 Dec 2026): his flow = 5 folders -> install plugins (FFmpeg, Whisper, Remotion, HyperFrames) -> brand kit from references -> storyboard dashboard with scene-by-scene notes, red marks for removed retakes, 'Copy feedback for Claude', 'We need changes in B2: ...' -> approve -> final in Exports. Ours matches; added from it: SFX, red cut marks on the dashboard timeline. His Claude asked 4-5 style questions (caption colour, language, logo); ours decides itself (owner's rule). Open ideas, not built: English captions for Hindi speech (translate), key word big + rest small under it, animated intro/logo, request-changes with pasted reference images (works today by pasting images in chat).
 
-## Start-of-project questions (owner 14 Dec 2026: "sawal puchna hai, jaise video me hai waise hi")
-Overrides the earlier "decide yourself, no questions" for ONE moment only: at the start of a NEW project (before the first `edit.py all`), ask the owner the short question set below with AskUserQuestion (Hindi, options with a recommended first choice, he may skip any: a skipped question = the default in brackets, say which default was assumed). After that, no more questions: decide the rest yourself.
-1. Caption style: word-pop [default] / subtitle-box / headline-slam / serif-accent (`project.json` `{"caption_style": "..."}`; no auto-select).
-2. Highlight colour: yellow [default] / warm gold / orange-red / none.
-3. Caption script: Roman Hinglish [default] / Hindi Devanagari.
-4. Logo / brand name: none [default] / small logo in a corner (`Assets/logo.png`).
-Colour, Devanagari and logo are not built yet: build the one(s) the owner picks (small changes in `plan.py` / `Edit.tsx`) before the first run. The owner said (14 Dec): nothing is being made now, the first project with this flow starts "kal se" (15 Dec) with a new video.
+## Start-of-project questions (owner 14 Dec 2026: ask like the tutorial video, but NOT about style)
+The look (caption style, colours, zoom, pace, fonts) comes ONLY from `References/` -> `Brand Kit/` (owner: "reference video ka kaam style sikhana hai"); never ask the owner to pick it. At the start of a NEW project, before the first `edit.py all`, ask once with AskUserQuestion (Hindi, recommended option first, skippable; a skipped question = the default in brackets, say which was assumed) only what references cannot tell:
+1. Caption script: Roman Hinglish [default] / Hindi Devanagari.
+2. Logo / brand name: none [default] / small logo in a corner (`Assets/logo.png`).
+Then no more questions. Devanagari and logo are not built yet: build the one the owner picks before the first run. First use: the new video from 15 Dec. Caption presets in `Brand Kit/styles/` stay available when the owner names one; new references add or refine presets.

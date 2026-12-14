@@ -25,10 +25,8 @@ Brand Kit prompt (already given, Claude executes once): analyse References (paci
 ## Update 14 Dec (owner): pure editor
 Default style is neutral (`Brand Kit/brand-kit.md`): no CTA / brand colours / no-price banner unless asked. The KLAYO rules above apply only when the owner says "KLAYO style" (`Raw Footage/Project N/project.json` `{"style": "klayo"}`). Any topic: new style from `Brand Kit/_template.md`.
 
-## Start-of-project questions (owner 14 Dec 2026: "sawal puchna hai, jaise video me hai waise hi")
-Overrides the earlier "decide yourself, no questions" for ONE moment only: at the start of a NEW project (before the first `edit.py all`), ask the owner the short question set below with AskUserQuestion (Hindi, options with a recommended first choice, he may skip any: a skipped question = the default in brackets, say which default was assumed). After that, no more questions: decide the rest yourself.
-1. Caption style: word-pop [default] / subtitle-box / headline-slam / serif-accent (`project.json` `{"caption_style": "..."}`; no auto-select).
-2. Highlight colour: yellow [default] / warm gold / orange-red / none.
-3. Caption script: Roman Hinglish [default] / Hindi Devanagari.
-4. Logo / brand name: none [default] / small logo in a corner (`Assets/logo.png`).
-Colour, Devanagari and logo are not built yet: build the one(s) the owner picks (small changes in `plan.py` / `Edit.tsx`) before the first run. The owner said (14 Dec): nothing is being made now, the first project with this flow starts "kal se" (15 Dec) with a new video.
+## Start-of-project questions (owner 14 Dec 2026: ask like the tutorial video, but NOT about style)
+The look (caption style, colours, zoom, pace, fonts) comes ONLY from `References/` -> `Brand Kit/` (owner: "reference video ka kaam style sikhana hai"); never ask the owner to pick it. At the start of a NEW project, before the first `edit.py all`, ask once with AskUserQuestion (Hindi, recommended option first, skippable; a skipped question = the default in brackets, say which was assumed) only what references cannot tell:
+1. Caption script: Roman Hinglish [default] / Hindi Devanagari.
+2. Logo / brand name: none [default] / small logo in a corner (`Assets/logo.png`).
+Then no more questions. Devanagari and logo are not built yet: build the one the owner picks before the first run. First use: the new video from 15 Dec. Caption presets in `Brand Kit/styles/` stay available when the owner names one; new references add or refine presets.
