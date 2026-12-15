@@ -1014,4 +1014,4 @@ General information, not medical advice.
 **Hook:** Why do your muscles hurt two days after a workout, not right away?
 **Length:** 27 s · Chatterbox · hype music · sources in formats/70-doms/script.json
 **Experiment:** question hook; midday 12:00 IST explore slot.
-**Status:** UPLOADING
+**Status:** QUEUED: goes public 15 Dec 12:00 IST (https://www.youtube.com/watch?v=7JiaZl2lFeQ)
