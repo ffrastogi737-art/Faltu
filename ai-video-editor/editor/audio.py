@@ -10,7 +10,9 @@ from common import *
 def build_video(p):
     cj = p.j("cuts.json"); W, H, fps = p.kit["canvas"]["w"], p.kit["canvas"]["h"], p.kit["canvas"]["fps"]
     n = len(cj["segments"]); sel = []
-    parts = [f"[0:v]fps={fps},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}:(iw-{W})/2:(ih-{H})*0.4,setsar=1,split={n}" + "".join(f"[s{i}]" for i in range(n))]
+    lb = (p.j("plan.json") or {}).get("layout") == "letterbox"      # ref-12: keep the source shape, black bars, title above
+    fit = f"scale={W}:-2,pad={W}:{H}:0:(oh-ih)/2:black" if lb else f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}:(iw-{W})/2:(ih-{H})*0.4"
+    parts = [f"[0:v]fps={fps},{fit},setsar=1,split={n}" + "".join(f"[s{i}]" for i in range(n))]
     for i, s in enumerate(cj["segments"]):
         parts.append(f"[s{i}]trim=start={s['src_s']}:end={s['src_e']},setpts=PTS-STARTPTS[v{i}]"); sel.append(f"[v{i}]")
     parts.append("".join(sel) + f"concat=n={n}:v=1:a=0[out]")

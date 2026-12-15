@@ -247,6 +247,7 @@ def build(p):
         sc["zooms"].append(len(Z) - 1); last = w["os"]
     plan = {"fps": kit["canvas"]["fps"], "duration": D, "words": words, "captions": caps, "caption_style": kit["caption_style"], "style_why": style_why,
             "phrases": phrases(words, cap, cap["uppercase"]) if cap.get("mode") in ("phrase", "layered") else [],
+            "layout": cfgv("layout"), "title": cfgv("title"), "src_aspect": (lambda d: (d["h"] / d["w"]) if d.get("w") else 16 / 9)(probe(p.aroll)),
             "extras": resolve_extras(cfgv("extras", []), words, D), "broll_mode": cfgv("broll", "glass"), "grade": cfgv("grade"),
             "behind": bool(cap.get("mode") == "layered" and cfgv("behind", cap.get("behind", False)) and cap.get("kind") not in ("card", "red") or cap.get("kind") == "collage"),
             "keys": keys_for(words, cap) if cap.get("mode") == "layered" else [],

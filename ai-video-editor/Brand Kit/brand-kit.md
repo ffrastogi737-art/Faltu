@@ -87,6 +87,10 @@ Status: the four looks are built (15 Dec) as `styles/keyword-card|serif-sticker|
 - **Words on screen change every 1-2 s**; the voice never pauses (0 gaps), so the tight feel comes from cutting every pause.
 - Maps onto existing pieces: key word + lead-in = `keyword`-style layered text; B-roll from `Assets/` = `broll` glass frame (or full-frame, a possible option); UI inserts = owner's screenshots as cards. Nothing new to build; a **full-frame B-roll option** (no glass card, key word beside it) is the one gap, noted for when a project needs it.
 
+## 12. ref-12 (15 Dec 2026): letterbox + pinned title + iOS glass widgets
+52.5 s English, -14.1 LUFS, 2.89 words/s, **one take, 0 hard cuts** (the variety comes only from graphics). The 16:9 video sits in the middle of the 9:16 frame on black, a **two-line bold title is pinned above it for the whole video** ("Don't start an agency if you are a freelancer"), a small logo top-right of the band. Every sentence gets an **iOS-style dark glass widget** on the right side of the band: toggle switches turning green, notification cards with a red app icon ("headache", "overhead expenses"), a segmented control (Freelancer / Founder), a search bar typing the phrase, a Yes/No card with a red accent word, a slider, and full-screen beats: a grid of person icons with one red ("A lot of people / don't understand"), a big blurred-in word on a dark red glow ("glamorous"), a red pill button with an arrow ("until you're / ready for that"). No word-by-word captions.
+Built (15 Dec): `"layout": "letterbox"` + `"title": "..."` in project.json, and extras `toggle`, `notify`, `segment`, `search`, `yesno`, `slider`, `people`, `bigword`, `button` (see editor/README.md).
+
 ## 7. Universal rules (every project, every style)
 1. **Never post, upload or schedule anything.** Final files go to `Exports/` only; the owner posts himself.
 2. **No final render before the owner approves the storyboard** ("Scenes are approved, create the final video.").

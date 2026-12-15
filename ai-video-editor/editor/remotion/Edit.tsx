@@ -36,6 +36,7 @@ const useBaseScale = (plan: any) => {
     const down = interpolate(f, [b, b + 6], [1, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
     if (f >= a && f <= b + 6) punch = Math.max(punch, 1 + (up - 1) * (f > b ? down : 1));
   }
+  if (plan.layout === "letterbox") return 1;      // bars and title stay still
   return sc.framing * push * punch;
 };
 
@@ -253,7 +254,53 @@ const Extra: React.FC<{e: any; plan: any}> = ({e, plan}) => {
       {lines.map((l: any, i: number) => { const a = interpolate(f, [10 + i * per, 18 + i * per], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
         return <div key={i} style={{alignSelf: l.side === "me" ? "flex-end" : "flex-start", maxWidth: "82%", opacity: a, transform: `translateY(${(1 - a) * 20}px)`, background: l.side === "me" ? "#1F9D55" : "#26262E", color: "#fff", fontFamily: fam("Inter"), fontWeight: 600, fontSize: 31, lineHeight: 1.25, padding: "16px 22px", borderRadius: 26}}>{l.text}</div>; })}</div></AbsoluteFill>);
   }
+  // ---- iOS-style glass widgets (ref-12) ----
+  const lb = plan.layout === "letterbox"; const bandTop = lb ? (H - W * plan.src_aspect) / 2 : H * 0.3; const bandH = lb ? W * plan.src_aspect : H * 0.4;
+  const gx = e.x != null ? W * e.x / 100 : W * 0.56, gy = e.y != null ? H * e.y / 100 : bandTop + bandH * 0.12, gw = W * (e.w ?? 0.38);
+  const glassBox = (child: any, extra: any = {}) => (<AbsoluteFill style={{opacity: op}}><div style={{position: "absolute", left: gx, top: gy, width: gw, padding: 26, boxSizing: "border-box", borderRadius: 34,
+    background: "rgba(38,38,44,0.78)", backdropFilter: "blur(18px)", WebkitBackdropFilter: "blur(18px)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 20px 50px rgba(0,0,0,.45)",
+    fontFamily: fam("Inter"), color: "#fff", transform: `translateY(${interpolate(inn, [0, 1], [30, 0])}px) scale(${interpolate(inn, [0, 1], [0.94, 1])})`, ...extra}}>{child}</div></AbsoluteFill>);
+  const lead = e.lead ? <div style={{fontSize: 24, color: "rgba(255,255,255,.6)", marginBottom: 6}}>{e.lead}</div> : null;
+  const step = (i: number) => interpolate(f, [8 + i * 10, 14 + i * 10], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
+  if (e.type === "toggle") return glassBox(<div>{lead}<div style={{fontSize: 40, fontWeight: 800, marginBottom: 14}}>{e.title}</div>
+    {(e.rows || []).map((r: string, i: number) => { const on = step(i); return <div key={i} style={{display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 26, padding: "10px 0", borderTop: "1px solid rgba(255,255,255,.1)"}}>
+      <span>{r}</span><span style={{width: 64, height: 36, borderRadius: 18, background: on > 0.5 ? "#34C759" : "rgba(255,255,255,.25)", position: "relative", flex: "none"}}>
+      <span style={{position: "absolute", top: 3, left: 3 + 28 * on, width: 30, height: 30, borderRadius: 15, background: "#fff"}} /></span></div>; })}</div>);
+  if (e.type === "notify") return glassBox(<div style={{display: "flex", flexDirection: "column", gap: 14}}>{(e.items || []).map((t: string, i: number) => { const a = step(i);
+    return <div key={i} style={{display: "flex", gap: 16, alignItems: "center", opacity: a, transform: `translateY(${(1 - a) * 20}px)`, background: "rgba(255,255,255,.08)", borderRadius: 22, padding: 14}}>
+      <div style={{width: 54, height: 54, borderRadius: 14, background: "#E5342B", flex: "none", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30}}>{e.icon || "!"}</div>
+      <div style={{fontSize: 30, fontWeight: 700}}>{t}</div></div>; })}</div>, {background: "transparent", border: "none", boxShadow: "none", backdropFilter: "none", padding: 0});
+  if (e.type === "segment") { const pk = e.pick ?? 1; const a = step(0);
+    return glassBox(<div>{lead}<div style={{display: "flex", background: "rgba(255,255,255,.12)", borderRadius: 22, padding: 5}}>{(e.options || []).map((o: string, i: number) =>
+      <div key={i} style={{flex: 1, textAlign: "center", fontSize: 28, fontWeight: 700, padding: "12px 0", borderRadius: 18, background: i === pk && a > 0.5 ? "#fff" : "transparent", color: i === pk && a > 0.5 ? "#111" : "#fff"}}>{o}</div>)}</div></div>); }
+  if (e.type === "search") { const n = Math.floor(interpolate(f, [8, 8 + (e.text || "").length * 2], [0, (e.text || "").length], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}));
+    return glassBox(<div>{lead}<div style={{display: "flex", gap: 12, alignItems: "center", background: "rgba(255,255,255,.12)", borderRadius: 20, padding: "14px 18px", fontSize: 28}}>
+      <span style={{opacity: .7}}>&#9906;</span><span>{(e.text || "").slice(0, n)}<span style={{opacity: f % 16 < 8 ? 1 : 0}}>|</span></span></div></div>); }
+  if (e.type === "yesno") { const a = step(1); const yes = (e.pick ?? "yes") === "yes";
+    return glassBox(<div>{lead}<div style={{fontSize: 38, fontWeight: 800, marginBottom: 6}}>{e.text}</div>{e.accent ? <div style={{fontSize: 34, fontWeight: 800, color: "#FF5A4E", marginBottom: 14}}>{e.accent}</div> : null}
+      <div style={{display: "flex", gap: 14}}>{["No", "Yes"].map((o, i) => { const sel = a > 0.5 && (i === 1) === yes;
+        return <div key={o} style={{flex: 1, textAlign: "center", fontSize: 28, fontWeight: 700, padding: "12px 0", borderRadius: 20, background: sel ? "#fff" : "rgba(255,255,255,.14)", color: sel ? "#111" : "#fff", transform: `scale(${sel ? 1.04 : 1})`}}>{o}</div>; })}</div></div>); }
+  if (e.type === "slider") { const v = interpolate(f, [8, 30], [0.1, e.value ?? 0.85], {extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic)});
+    return glassBox(<div>{lead}<div style={{fontSize: 38, fontWeight: 800, marginBottom: 16}}>{e.text}</div><div style={{height: 14, borderRadius: 7, background: "rgba(255,255,255,.2)", position: "relative"}}>
+      <div style={{width: `${v * 100}%`, height: "100%", borderRadius: 7, background: "#fff"}} /><div style={{position: "absolute", left: `calc(${v * 100}% - 20px)`, top: -13, width: 40, height: 40, borderRadius: 20, background: "#fff", boxShadow: "0 4px 12px rgba(0,0,0,.4)"}} /></div></div>); }
+  if (e.type === "people") { const N = e.count ?? 28, red = e.red ?? 10; const a = interpolate(f, [6, 26], [0, N], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
+    return (<AbsoluteFill style={{opacity: op, background: "radial-gradient(circle at 50% 45%, #2A2A30, #0B0B0E 75%)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 40, fontFamily: fam("Inter")}}>
+      <div style={{display: "grid", gridTemplateColumns: "repeat(7, 70px)", gap: 26}}>{Array.from({length: N}).map((_, i) => <div key={i} style={{opacity: i < a ? 1 : 0.15, display: "flex", flexDirection: "column", alignItems: "center", gap: 4}}>
+        <div style={{width: 26, height: 26, borderRadius: 13, background: i === red ? "#E5342B" : "#E8E8EC"}} /><div style={{width: 46, height: 26, borderRadius: "23px 23px 6px 6px", background: i === red ? "#E5342B" : "#E8E8EC"}} /></div>)}</div>
+      <div style={{textAlign: "center", color: "#fff"}}>{e.lead ? <div style={{fontSize: 34, opacity: .7}}>{e.lead}</div> : null}<div style={{fontSize: 64, fontWeight: 800}}>{e.text}</div></div></AbsoluteFill>); }
+  if (e.type === "button") return (<AbsoluteFill style={{opacity: op, background: "radial-gradient(circle at 50% 50%, #5A0D10, #0B0606 75%)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 30, fontFamily: fam("Inter")}}>
+    <div style={{fontSize: 70, fontWeight: 800, color: "#fff"}}>{e.lead}</div><div style={{display: "flex", alignItems: "center", gap: 22, background: "#E5342B", borderRadius: 60, padding: "18px 18px 18px 44px", fontSize: 40, fontWeight: 700, color: "#fff",
+      transform: `scale(${interpolate(spring({frame: f - 10, fps, config: {damping: 10, stiffness: 220}}), [0, 1], [0.7, 1])})`, boxShadow: "0 0 60px rgba(229,52,43,.6)"}}>{e.text}<span style={{width: 70, height: 70, borderRadius: 35, background: "#fff", color: "#E5342B", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 40}}>&#8594;</span></div></AbsoluteFill>);
+  if (e.type === "bigword") return (<AbsoluteFill style={{opacity: op, background: `radial-gradient(circle at 50% 50%, ${e.glow || "#4A0C10"}, #0A0606 70%)`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: fam("Inter"), color: "#fff"}}>
+    {e.lead ? <div style={{fontSize: 36, opacity: .7, marginBottom: 10}}>{e.lead}</div> : null}<div style={{fontSize: 150, fontWeight: 800, letterSpacing: -4, transform: `scale(${interpolate(inn, [0, 1], [1.2, 1])})`, filter: `blur(${interpolate(inn, [0, 1], [12, 0])}px)`}}>{e.text}</div></AbsoluteFill>);
   return null;
+};
+
+// ---- pinned title above a letterboxed video (ref-12) ----
+const Title: React.FC<{plan: any}> = ({plan}) => {
+  const W = plan.kit.canvas.w, H = plan.kit.canvas.h; const top = plan.layout === "letterbox" ? (H - W * plan.src_aspect) / 2 : plan.kit.safe_zone.top_px;
+  return <div style={{position: "absolute", left: 60, right: 60, top: top - 150, height: 130, display: "flex", alignItems: "flex-end", justifyContent: "center", textAlign: "center",
+    fontFamily: fam("Inter"), fontWeight: 800, fontSize: 50, lineHeight: 1.15, color: "#fff", textWrap: "balance" as any}}>{plan.title}</div>;
 };
 
 // ---- cut transitions (style option): colour flash or a quick whip-blur at every jump cut ----
@@ -293,6 +340,7 @@ export const Edit: React.FC<{plan: any; showSafeZone?: boolean}> = ({plan, showS
       {plan.cut_times && plan.cut_times.length ? <Flash plan={plan} /> : null}
       {plan.behind ? <Layered plan={plan} part="line" /> : <Captions plan={plan} />}
       {plan.logo ? <Logo plan={plan} /> : null}
+      {plan.title ? <Title plan={plan} /> : null}
       {plan.cta ? <Sequence from={t2f(plan.cta.os, fps)} durationInFrames={Math.max(1, t2f(plan.duration, fps) - t2f(plan.cta.os, fps))}><Cta plan={plan} /></Sequence> : null}
       {showSafeZone ? <Guide plan={plan} /> : null}
     </AbsoluteFill>
