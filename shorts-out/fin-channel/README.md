@@ -347,3 +347,22 @@ For education only. Not financial advice.
 **Hook:** A fifteen dollar ride, twice a week. What does it cost in ten years?
 **Experiment:** same frozen format as 01 / 14-20, new topic (weekly ride), new numbers.
 **Status:** SCHEDULED 14 Dec 2026 16:00 IST (https://youtu.be/gglJwPK1Mq8), publishAt 10:30Z read back, playlist Money Habits
+
+## 22 · `22-drink-number.mp4` · isotype · "the real number" (kind fin-compound; frozen format i; 29.6 s; hook = concrete number + question; match: isotype only)
+**Title:** A $7 Energy Drink Every Workday: The Real 10-Year Number
+**Description:**
+```
+A $7 energy drink every workday: what is the real 10-year number? $7 x 5 x 52 weeks = $1,820 a year, or $18,200 in ten years.
+If that same $1,820 a year were invested at an assumed 7 % a year, it could grow to about $25,100. An illustration, not a promise.
+The maths: $1,820 x 10 years = $18,200 at 0 %; about $25,146 at 7 % a year, compounded yearly (deposits at year end). Returns are never guaranteed and markets can fall. The $7 drink is an example.
+Series: Money Habits
+Sources: SEC Investor.gov Compound Interest Calculator; Investopedia: Compound Interest.
+How many drinks do you buy a week? Comment below.
+Subscribe to Rich Habits Daily for one money habit every day.
+For education only. Not financial advice.
+#shorts #savemoney #moneyhabits #personalfinance #compoundinterest
+```
+**Tags:** energy drink cost per year, how much does a daily drink cost in 10 years, save money, personal finance, money habits, compound interest, the real number, rich habits daily
+**Hook:** A seven dollar energy drink every workday. What does it cost in ten years?
+**Experiment:** same frozen format as 01 / 14-21, new topic (weekday energy drink), new numbers.
+**Status:** WAITING UPLOAD
