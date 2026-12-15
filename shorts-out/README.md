@@ -1065,4 +1065,4 @@ General information, not medical advice.
 **Hook:** Why does a song give you chills down your spine?
 **Length:** 26 s · Chatterbox · hype music · sources in formats/73-music-chills/script.json
 **Experiment:** question hook; afternoon 16:00 IST exploit slot.
-**Status:** QUEUED: goes public 15 Dec 16:00 IST (https://www.youtube.com/watch?v=QAqPC7-7QAI)
+**Status:** PUBLIC 15 Dec 16:00 IST (https://www.youtube.com/watch?v=QAqPC7-7QAI)
