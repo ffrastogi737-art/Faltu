@@ -1,0 +1,18 @@
+{
+ "name": "keyword-card",
+ "status": "SPEC ONLY: not built in Remotion yet, no render made",
+ "captions": {
+  "mode": "word"
+ },
+ "from_refs": [
+  "ref-07",
+  "ref-10"
+ ],
+ "fits": "talking head where one number or word deserves a full-screen beat: the key word alone, giant, on a plain colour screen for about 0.5-0.8 s, then back to the speaker",
+ "spec": {
+  "layer_small": "thin sans subtitle at ~73% height, 1 word at a time",
+  "layer_key": "giant condensed/bold word, 260-340 px, lime-yellow #E4F23A or red #D7263D on pale cream #F7F3C9 or maroon #6B0F1A",
+  "cutaway_cards": "screenshot / profile / stat card centred on the colour screen",
+  "transition": "orange flash or blur whip, 4-6 frames"
+ }
+}

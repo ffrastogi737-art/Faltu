@@ -1,0 +1,19 @@
+{
+ "name": "serif-sticker",
+ "status": "SPEC ONLY: not built in Remotion yet, no render made",
+ "captions": {
+  "mode": "word"
+ },
+ "from_refs": [
+  "ref-08",
+  "ref-09"
+ ],
+ "fits": "list / how-to / tips videos ('5 ways ...'): a serif key phrase near the top with a small real-object sticker for the thing named, number badge for list steps",
+ "spec": {
+  "layer_small": "small sans subtitle at ~73% height, pale yellow #FFF3B0",
+  "layer_key": "serif (Playfair Display) 70-90 px pale yellow, top 15-30%; mixed serif+sans inside one phrase allowed",
+  "sticker": "3D/real object image next to the phrase (from Assets/, never invented), 160-220 px, soft drop shadow",
+  "screen_recordings": "full-screen with gradient border, optional gingham or cream backdrop",
+  "transition": "whip blur or white flash"
+ }
+}

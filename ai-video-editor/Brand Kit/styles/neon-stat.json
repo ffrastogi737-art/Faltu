@@ -1,0 +1,16 @@
+{
+ "name": "neon-stat",
+ "status": "SPEC ONLY: not built in Remotion yet, no render made",
+ "captions": {
+  "mode": "word"
+ },
+ "from_refs": [
+  "ref-09"
+ ],
+ "fits": "videos with statistics: the number glows neon magenta on the speaker",
+ "spec": {
+  "number": "Anton/Archivo Black 220 px, #FF2FB3 with 0 0 24px glow, 0.9 s pop",
+  "small_subtitle": "thin white sans at ~73%",
+  "note": "only numbers the speaker says; never an invented stat"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "name": "collage-red",
+ "status": "SPEC ONLY: not built in Remotion yet, no render made",
+ "captions": {
+  "mode": "word"
+ },
+ "from_refs": [
+  "ref-10"
+ ],
+ "fits": "personal update / goals / story reels with the speaker shown cut-out among objects on a dark maroon backdrop",
+ "spec": {
+  "backdrop": "maroon #5E0B15 with soft paper collage cards (calendar, phone, TV frame) made from the owner's Assets",
+  "key_words": "red bold sans #E1252E, 1-2 per sentence",
+  "subtitle": "thin white sans at ~73%",
+  "note": "speaker cut-out needs background removal: not available yet"
+ }
+}
