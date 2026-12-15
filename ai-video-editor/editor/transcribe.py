@@ -42,7 +42,13 @@ def whisper_words(wav, lang):
     return out, raw["result"].get("language")
 
 
-def fw_words(wav, lang):
+def junk(t):
+    """whisper hallucination: a 'word' of 25+ letters or a short syllable repeated many times"""
+    n = norm(t)
+    return len(n) > 25 or any(n.count(n[i:i+2]) >= 5 for i in range(0, max(0, len(n) - 1)))
+
+
+def fw_words(wav, lang, prompt=None, spans=None):
     """faster-whisper medium (if installed by setup.sh) for the whole file: on Project 1 its word times matched the audio
     (checked by transcribing short slices), whisper.cpp small was 0.3-0.9 s off and heard the intro music as speech time.
     It may skip a lone interjection ('Hmm'): the caller adds whisper.cpp words that fall where it heard nothing."""
@@ -53,13 +59,29 @@ def fw_words(wav, lang):
         return None, None
     with wave.open(str(wav)) as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768   # array: avoids the av file-open bug
     m = WhisperModel(os.environ.get("FW_MODEL", "medium"), device="cpu", compute_type="int8")
-    segs, info = m.transcribe(x, word_timestamps=True, language=None if lang == "auto" else lang, vad_filter=False)
-    out = []
-    for sg in segs:
-        for w in sg.words or []:
-            t = w.word.strip()
-            if norm(t) and not re.fullmatch(r"[\[(*].*", t): out.append({"w": t, "s": round(float(w.start), 3), "e": round(float(w.end), 3), "src": "faster-whisper"})
-    return out, info.language
+    forced = lang != "auto"
+    # A forced language (hi) on the whole 115 s voice-over of Project 2 dropped 20-30 s of speech: then run it per chunk (<= 25 s, cut at pauses)
+    chunks = [(0.0, len(x) / 16000)]
+    if forced and spans:
+        chunks, cur = [], None
+        for a, b in spans:
+            if cur and b - cur[0] <= 25: cur[1] = b
+            else:
+                if cur: chunks.append(tuple(cur))
+                cur = [a, b]
+        if cur: chunks.append(tuple(cur))
+    out, lang_out = [], None
+    for a, b in chunks:
+        a0, b0 = max(0, a - 0.2), b + 0.2
+        segs, info = m.transcribe(x[int(a0 * 16000):int(b0 * 16000)], word_timestamps=True, language=None if not forced else lang,
+                                  vad_filter=False, condition_on_previous_text=False, initial_prompt=prompt)
+        lang_out = lang_out or info.language
+        for sg in segs:
+            for w in sg.words or []:
+                t = w.word.strip()
+                if norm(t) and not junk(t) and not re.fullmatch(r"[\[(*].*", t):
+                    out.append({"w": t, "s": round(a0 + float(w.start), 3), "e": round(a0 + float(w.end), 3), "src": "faster-whisper"})
+    return out, lang_out
 
 
 def refine_times(words, wav, max_shift=0.35):
@@ -102,9 +124,9 @@ def transcribe(p, lang="auto", force=False):
         if not res.get("refined") and (p.work / "aroll16k.wav").exists():
             refine_times(res["words"], p.work / "aroll16k.wav"); res["refined"] = True; out.write_text(json.dumps(res, ensure_ascii=False, indent=1))
         return res
-    dur = probe(p.aroll)["duration"]
+    dur = probe(p.speech)["duration"]
     wav = p.work / "aroll16k.wav"
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", p.aroll, "-vn", "-ar", 16000, "-ac", 1, wav])
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", p.speech, "-vn", "-ar", 16000, "-ac", 1, wav])
     sil = silences(wav); spans = speech_spans(sil, dur)
     words, langs = [], []
     for k, (a, b) in enumerate(spans):
@@ -120,8 +142,9 @@ def transcribe(p, lang="auto", force=False):
     # inside a chunk whisper times are fine but may overlap: enforce monotonic order
     for x, y in zip(words, words[1:]):
         if y["s"] < x["e"] and y["chunk"] == x["chunk"]: x["e"] = max(x["s"] + 0.04, y["s"])
-    fw, fl = fw_words(wav, lang)
+    fw, fl = fw_words(wav, lang, p.cfg.get("prompt"), spans)
     if fw:                                         # faster-whisper words lead; keep a whisper.cpp word only where faster-whisper heard nothing
+        words = [w for w in words if not junk(w["w"])]
         extra = [w for w in words if not any(f["s"] - 1.5 < w["e"] and w["s"] < f["e"] + 1.5 for f in fw)]   # same word mistimed by whisper.cpp is NOT extra
         for w in extra: w["src"] = "whisper.cpp"
         words = sorted(fw + extra, key=lambda w: w["s"]); langs = [fl]

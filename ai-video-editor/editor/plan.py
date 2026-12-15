@@ -15,9 +15,11 @@ def scan_assets(p):
     for f in sorted(p.assets_dir.glob("*")):
         ext = f.suffix.lower()
         if f.stem.lower().startswith("music") and ext in AUDIO_EXT: music = f.name; continue
-        if ext in AUDIO_EXT: music = music or f.name; continue
+        if ext in AUDIO_EXT:
+            if not f.stem.lower().startswith("voiceover"): music = music or f.name
+            continue
         if ext not in IMAGE_EXT | VIDEO_EXT: continue
-        if f.stem.lower() == "logo": continue                      # the owner's logo is drawn in a corner, not placed as a card
+        if f.stem.lower() == "logo" or f.stem.lower().startswith("voiceover"): continue                      # the owner's logo is drawn in a corner, not placed as a card
         toks = [t for t in re.split(r"[^a-z0-9]+", f.stem.lower()) if t and t not in GENERIC and not t.isdigit()]
         kind = "coming_soon" if "coming" in f.stem.lower() or "soon" in f.stem.lower() else ("screen" if f.stem.lower().startswith("screen") else ("broll" if ext in VIDEO_EXT else "product"))   # screen* = phone / screen recording, shown in a gradient-border frame (ref-08)
         dur = probe(f)["duration"] if ext in VIDEO_EXT else None
@@ -121,6 +123,7 @@ def build(p):
     ov = p.overrides(); cj = p.j("cuts.json"); words = cj["words"]; D = cj["out_duration"]
     assets, music = scan_assets(p)
     style, style_why = pick_style(p, cj, assets, ov)
+    if p.cfg.get("voiceover"): assets = []          # B-roll and photos are part of the picture track (visuals.py), not cards
     kit = json.loads(json.dumps(p.kit)); kit["captions"].update(style["captions"]); kit["caption_style"] = style["name"]
     cfgv = lambda k, d=None: ov.get(k, p.cfg.get(k, d))               # owner options: project.json or overrides.json
     if cfgv("highlight_color"): kit["captions"]["highlight_color"] = cfgv("highlight_color"); kit["captions"]["box_color"] = cfgv("highlight_color")
@@ -132,11 +135,14 @@ def build(p):
     warn = []
     # ---- captions ----
     for w in words:
-        t = fix.get(f"w{w['i']}") or fix.get(norm(w["w"])) or (w["w"] if cfgv("caption_script") == "devanagari" else roman(w["w"]))
+        k1, k2 = f"w{w['i']}", norm(w["w"])
+        t = fix[k1] if k1 in fix else fix[k2] if k2 in fix else (w["w"] if cfgv("caption_script") == "devanagari" else roman(w["w"]))
+        if t == "": w["text"] = ""; continue                       # text_fix "" = no caption for this word (its sound stays)
         w["text"] = re.sub(r"[.,?!;:।]+$", "", t).strip() or t
         w["sentence_end"] = bool(re.search(r"[.?!।]$", w["w"]))
         nw = norm(w["text"])
         w["hl"] = (is_hl(nw, kit, akws) or nw in hl_add or f"w{w['i']}" in hl_add) and nw not in hl_rm and f"w{w['i']}" not in hl_rm
+    words = [w for w in words if w["text"]]
     first = next((w for w in words if w["os"] < 2.5 and len(norm(w["text"])) >= 4 and norm(w["text"]) not in HOOK_SKIP), None)   # hook = first CONTENT word
     if first and not any(w["hl"] for w in words if w["os"] < 2.5): first["hl"] = True           # hook word
     cap_n = max(1, int(len(words) * cap["highlight_density_max"]))

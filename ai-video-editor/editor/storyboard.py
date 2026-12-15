@@ -57,7 +57,8 @@ small{color:var(--mut)}
 <div class="box"><h3>Transcript (what Whisper heard)</h3><div class="tx" id="tx"></div></div>
 <div class="box"><h3>Brand check</h3><div id="brand"></div></div>
 <div class="box"><h3>All cuts (tick = bring it back)</h3><div id="cuts"></div></div>
-<div class="box"><h3>Pauses NOT cut, and why</h3><div id="kept"></div></div></div>
+<div class="box"><h3>Pauses NOT cut, and why</h3><div id="kept"></div></div>
+<div class="box" id="shotbox" hidden><h3>Picture track (voice-over project)</h3><div id="shots"></div></div></div>
 <div class="scenes" id="scenes"></div></main><div class="toast" id="toast"></div>
 <script>
 const D=__DATA__;const KEY="klayo-sb-"+D.project;
@@ -70,6 +71,8 @@ $("#pname").textContent="· Project "+D.project;
 $("#stats").textContent=`${D.duration.toFixed(1)} s final · ${D.scenes.length} scenes · ${D.cuts.length} cuts removed ${D.removed.toFixed(1)} s of ${D.src_duration.toFixed(1)} s · language ${D.language||"auto"} · ${D.mode=="finished"?"finished clip mode (SFX, music and picture action kept)":"talking-head mode"}`;
 function brand(){const b=[`<span class="pill">Style: ${esc(D.style)}</span>`];if(D.caption_style)b.push(`<span class="pill">Captions: ${esc(D.caption_style)}</span><div><small>${esc(D.style_why)}</small></div>`);if(D.price_rule)b.push(`<span class="pill good">No price words in captions/cards</span>`);b.push(D.cta?`<span class="pill good">End CTA: ${esc(D.cta)}</span>`:`<span class="pill">No end CTA (not requested)</span>`);b.push(`<span class="pill good">Captions inside safe zone (72%)</span>`);
  const w=D.warnings.length?D.warnings.map(x=>`<div class="warn">${esc(x.msg)}</div>`).join(""):"<small>No claim/price warnings.</small>";$("#brand").innerHTML=b.join(" ")+w}
+function shotsBox(){if(!(D.shots||[]).length)return;$("#shotbox").hidden=false;
+ $("#shots").innerHTML=D.shots.map(s=>`<div class="kept"><b>${s.os.toFixed(1)}-${s.oe.toFixed(1)} s</b> ${s.kind=="main"?"main shot":s.kind=="broll"?"B-roll":"photo"} · ${esc(s.src)}${s.pinned?" · pinned":""}</div>`).join("")}
 function keptBox(){$("#kept").innerHTML=(D.kept||[]).map(k=>`<div class="kept"><b>${k.start.toFixed(2)}-${k.end.toFixed(2)} s</b> ${esc(k.reason)}</div>`).join("")||"<small>none</small>";
  $("#tx").innerHTML=(D.transcript||[]).map(l=>`<p><b>${l.s.toFixed(1)}s</b>${esc(l.t)}</p>`).join("")||"<small>no speech</small>"}
 function cutsBox(){$("#cuts").innerHTML=D.cuts.map(c=>`<label class="cut"><input type="checkbox" data-c="${c.id}" ${S.restore[c.id]?"checked":""}><span><b>${c.id}</b> ${c.start.toFixed(2)}-${c.end.toFixed(2)} s · ${esc(c.reason)}${c.text?` · <i>${esc(c.text.slice(0,50))}</i>`:""}</span></label>`).join("")||"<small>none</small>";
@@ -103,7 +106,7 @@ $("#copy").onclick=async()=>{const L=[];D.scenes.forEach(s=>{const x=st(s.id);if
  const o=$("#out");o.value=txt;o.classList.add("show");let ok=true;try{await navigator.clipboard.writeText(txt)}catch(e){try{o.select();ok=document.execCommand("copy")}catch(e2){ok=false}}
  if(!ok){toast("Copy blocked: select the text in the box and copy it");return}
  toast(L.length?"Copied "+L.length+" change line(s) - paste in the chat":all?"Copied approval - paste in the chat":"Copied (not all approved)");window.__copied=txt};
-brand();cutsBox();keptBox();render();
+brand();cutsBox();keptBox();shotsBox();render();
 </script></body></html>'''
 
 
@@ -123,7 +126,7 @@ def build(p, port=None):
     hl = {s["id"]: [w["text"] for w in plan["words"] if w["hl"] and s["w0"] <= w["i"] <= s["w1"]] for s in plan["scenes"]}
     ov = {o["id"]: o for o in plan["overlays"]}
     data = {"project": p.n, "duration": plan["duration"], "src_duration": cj["src_duration"], "removed": cj["stats"]["removed_s"], "language": p.j("words.json")["language"],
-            "cta": plan["cta"]["text"] if plan["cta"] else None, "style": plan.get("style", "neutral"), "caption_style": plan.get("caption_style"), "style_why": plan.get("style_why", ""), "price_rule": bool(p.kit["forbidden"]["price_words"]), "warnings": plan["warnings"], "cuts": [{**c, "at": next((g["out_s"] for g in cj["segments"] if g["src_s"] >= c["end"] - 0.1), cj["out_duration"])} for c in cj["cuts"]], "kept": cj.get("kept_gaps", []), "mode": cj.get("mode", "talking"), "transcript": transcript(p.j("words.json")["words"]),
+            "cta": plan["cta"]["text"] if plan["cta"] else None, "style": plan.get("style", "neutral"), "caption_style": plan.get("caption_style"), "style_why": plan.get("style_why", ""), "price_rule": bool(p.kit["forbidden"]["price_words"]), "warnings": plan["warnings"], "cuts": [{**c, "at": next((g["out_s"] for g in cj["segments"] if g["src_s"] >= c["end"] - 0.1), cj["out_duration"])} for c in cj["cuts"]], "kept": cj.get("kept_gaps", []), "mode": cj.get("mode", "talking"), "transcript": transcript(p.j("words.json")["words"]), "shots": p.j("visuals.json") or [],
             "scenes": [{**{k: s[k] for k in ("id", "os", "oe", "text", "cuts", "warnings")}, "overlays": [ov[i] for i in s["overlays"]], "hl": hl[s["id"]],
                         "zooms": [plan["zooms"][i] for i in s["zooms"]]} for s in plan["scenes"]]}
     html = PAGE.replace("__N__", p.n).replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))

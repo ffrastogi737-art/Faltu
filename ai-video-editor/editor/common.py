@@ -40,6 +40,8 @@ class Project:
         pj = self.raw / "project.json"                      # {"style": "klayo", "cta": "optional end CTA text"}; absent = neutral style, no CTA
         self.cfg = json.loads(pj.read_text()) if pj.exists() else {}
         self.kit = load_kit(self.cfg.get("style"), self.cfg.get("cta"))
+        # voice-over projects: the speech comes from Assets/<voiceover> (A-roll sound broken / recorded apart); the picture is built by visuals.py
+        self.speech = self.assets_dir / self.cfg["voiceover"] if self.cfg.get("voiceover") else self.aroll
 
     def j(self, name, default=None):
         p = self.work / name

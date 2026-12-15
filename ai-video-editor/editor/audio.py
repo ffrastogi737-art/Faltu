@@ -8,6 +8,8 @@ from common import *
 
 
 def build_video(p):
+    if p.cfg.get("voiceover"):                      # picture built from main shot + B-roll + photos to fit the cut voice-over
+        import visuals; return visuals.build(p)
     cj = p.j("cuts.json"); W, H, fps = p.kit["canvas"]["w"], p.kit["canvas"]["h"], p.kit["canvas"]["fps"]
     n = len(cj["segments"]); sel = []
     lb = (p.j("plan.json") or {}).get("layout") == "letterbox"      # ref-12: keep the source shape, black bars, title above
@@ -43,7 +45,7 @@ def build_voice(p):
         parts.append(f"[x{i}]atrim=start={s['src_s']}:end={s['src_e']},asetpts=PTS-STARTPTS,afade=t=in:d=0.008,afade=t=out:st={max(0, d-0.012):.3f}:d=0.012[a{i}]"); sel.append(f"[a{i}]")
     parts.append("".join(sel) + f"concat=n={len(sel)}:v=0:a=1,aresample=48000[o]")
     raw = p.work / "voice_raw.wav"
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", p.aroll, "-filter_complex", ";".join(parts), "-map", "[o]", "-ac", 1, raw])
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", p.speech, "-filter_complex", ";".join(parts), "-map", "[o]", "-ac", 1, raw])
     # a finished clip (AI ad / edited video) already has a mixed track with SFX + music: no de-noise / compressor (they smear the
     # music and swallow quiet SFX), only a rumble filter + loudness. Raw talking-head A-roll gets the full voice chain.
     pre = "highpass=f=40," if cj.get("mode") == "finished" else "highpass=f=80,afftdn=nf=-25,acompressor=threshold=-21dB:ratio=3:attack=15:release=180,"

@@ -12,6 +12,7 @@ SOFT_FILLERS = {"matlab", "mtlb", "basically", "मतलब"}      # only a fil
 
 
 def is_price(w, kit):
+    if not kit["forbidden"].get("price_words"): return False      # neutral style: prices are the owner's words, kept (bug: 250 was cut on Project 2)
     n = norm(w)
     return n in kit["forbidden"]["price_words"] or bool(re.fullmatch(r"\d{3,}", n)) or "₹" in w
 
@@ -72,6 +73,35 @@ def lcs_ratio(a, b):
     return 2 * L[-1][-1] / (len(a) + len(b))
 
 
+RETAKE_CUES = {"dobara", "dubara", "dobaara", "दोबारा", "दुबारा", "दबारा", "दूबारा", "दबार"}
+
+
+def cue_retakes(words, gap=0.5):
+    """the owner says 'dobara' (again) before a retake: drop that cue word and the sentence chunk spoken just before it"""
+    for i, w in enumerate(words):
+        n = norm(w["w"])
+        if (n in RETAKE_CUES or (n[:1] == "द" and "बार" in n and len(n) <= 7)) and not w["drop"]:
+            w["drop"] = "retake cue 'dobara'"
+            j = i - 1
+            while j >= 0 and words[j]["drop"]: j -= 1
+            k = j
+            while k >= 0 and not words[k]["drop"] and (k == j or words[k + 1]["s"] - words[k]["e"] <= gap): k -= 1
+            for x in words[k + 1:j + 1]: x["drop"] = "retake before 'dobara' (kept the take after it)"
+
+
+def false_starts(words, kit, look=12, maxw=4):
+    """a short broken start ('aur hamari aapko ...') followed by a fuller sentence that reuses its words: drop the short one"""
+    ch = chunks_of(words, kit["cuts"]["retake_gap_s"])
+    for i, a in enumerate(ch):
+        if len(a) > maxw: continue
+        b = next((c for c in ch[i+1:i+4] if len(c) > maxw), None)          # the next full sentence (skip other short scraps)
+        if not b or b[0]["s"] - a[-1]["e"] > look: continue
+        A = [norm(x["w"]) for x in a]; B = [norm(x["w"]) for x in b[:6]]
+        scrap = len(A) == 1 and len(A[0]) <= 2 and b[0]["s"] - a[-1]["e"] < 3          # a lone half-word ('ar') just before a sentence
+        if scrap or sum(1 for t in A if any(weq(t, u) or (len(t) <= 2 and u.startswith(t[:1])) for u in B)) * 2 >= len(A):
+            for x in a: x["drop"] = f"false start (said fully at {b[0]['s']:.1f}s)"
+
+
 def retakes(words, kit):
     """A chunk whose words are said again by a LATER chunk (same opening, same words in order) is a false start / earlier take: drop it, keep the last.
     Compared at word level over the length of the earlier chunk, so two different sentences that merely start alike ("this is Hina." / "this is the jar") are kept."""
@@ -103,7 +133,7 @@ def activity(p, dur):
     if a and a.get("src") == str(p.aroll) and abs(a.get("dur", 0) - dur) < 0.01: return a
     import numpy as np, wave
     wav = p.work / "aroll16k.wav"
-    if not wav.exists(): run(["ffmpeg", "-y", "-loglevel", "error", "-i", p.aroll, "-vn", "-ar", 16000, "-ac", 1, wav])
+    if not wav.exists(): run(["ffmpeg", "-y", "-loglevel", "error", "-i", p.speech, "-vn", "-ar", 16000, "-ac", 1, wav])
     with wave.open(str(wav)) as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768
     n = 1600; k = len(x) // n
     db = (20 * np.log10(np.sqrt((x[:k*n].reshape(k, n) ** 2).mean(1)) + 1e-9)).round(1).tolist()
@@ -144,9 +174,11 @@ def build(p, restore=()):
     kit = p.kit; c = kit["cuts"]
     wj = p.j("words.json"); words = wj["words"]; dur = wj["duration"]
     speech = sum(w["e"] - w["s"] for w in words)
-    mode = p.cfg.get("mode") or ("finished" if speech < 0.5 * dur else "talking")
+    mode = p.cfg.get("mode") or ("talking" if p.cfg.get("voiceover") else ("finished" if speech < 0.5 * dur else "talking"))
     act = activity(p, dur); sound, scene, motion, levels = classify(act, c)
-    mark_words(words, kit); retakes(words, kit)
+    mark_words(words, kit); cue_retakes(words); retakes(words, kit); false_starts(words, kit)
+    for cw in p.overrides().get("cut_words", []):   # editor / owner decision on a span of words: {"from": i, "to": j, "reason": "..."}
+        for w in words[cw["from"]:cw["to"] + 1]: w["drop"] = cw.get("reason", "cut on request")
     R = 100; N = int(math.ceil(dur * R)) + 1
     def W(t): return min(N, max(0, int(round(t * R))))
     def win(t): return min(len(sound) - 1, max(0, int(t * 10)))

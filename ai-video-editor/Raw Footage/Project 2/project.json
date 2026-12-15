@@ -1,0 +1,15 @@
+{
+ "voiceover": "voiceover.m4a",
+ "pins": [
+  {
+   "word": "w172",
+   "each": 1.5,
+   "files": [
+    "earrings-blue-studs.png",
+    "earrings-charmi-daily-dark.png",
+    "earrings-gold-octagon.png",
+    "earrings-charmi-daily-red.jpg"
+   ]
+  }
+ ]
+}
