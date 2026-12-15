@@ -52,7 +52,8 @@ def build_voice(p):
     # FFT clean-up. On Project 2's voice-over the noise floor dropped from -49 to -76 dB with the speech level unchanged. project.json {"denoise": false} = off.
     rn = TOOLS / "models" / "rnnoise-sh.rnnn"
     dn = (f"arnndn=m='{rn}':mix=1,afftdn=nf=-30:nr=8," if rn.exists() else "afftdn=nf=-25,") if p.cfg.get("denoise", True) else ""
-    pre = "highpass=f=40," if cj.get("mode") == "finished" else f"highpass=f=80,{dn}acompressor=threshold=-21dB:ratio=3:attack=15:release=180,"
+    eq = "equalizer=f=220:t=q:w=1.0:g=-2.5,equalizer=f=3800:t=q:w=1.3:g=3.5,equalizer=f=9000:t=h:w=2000:g=1.5," if p.cfg.get("voice_eq") else ""   # crisp, upfront voice
+    pre = "highpass=f=40," if cj.get("mode") == "finished" else f"highpass=f=90,{dn}{eq}acompressor=threshold=-21dB:ratio=3:attack=15:release=180,"
     two_pass_loudnorm(raw, p.work / "voice.wav", a["voice_lufs"], a["true_peak_db"], a["lra"], pre=pre)
 
 

@@ -1,0 +1,32 @@
+{
+ "name": "pill-gold",
+ "from_refs": [
+  "ref-04",
+  "ref-05",
+  "owner brief Project 2"
+ ],
+ "status": "built",
+ "fits": "product promos that need captions readable over bright gold: phrase on a dark semi-transparent pill in the lower-centre safe zone, white text, the spoken word in gold and popping",
+ "captions": {
+  "mode": "phrase",
+  "font": "Archivo Black",
+  "size_px": 52,
+  "uppercase": false,
+  "color": "#FFFFFF",
+  "highlight_color": "#F5C542",
+  "active_color": "#F5C542",
+  "box_color": "transparent",
+  "stroke_px": 0,
+  "shadow": "0 2px 8px rgba(0,0,0,.7)",
+  "center_y_pct": 70,
+  "pill_bg": "rgba(0,0,0,0.58)",
+  "upcoming_opacity": 0.6,
+  "active_pop": 1.08,
+  "phrase_max_words": 4,
+  "phrase_max_chars": 24,
+  "max_width_pct": 88,
+  "logo_px": 150,
+  "logo_main_px": 108,
+  "logo_main_top": 180
+ }
+}

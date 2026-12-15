@@ -96,10 +96,54 @@ def render_piece(p, s, out, W, H, fps):
              "-c:v", "libx264", "-preset", "veryfast", "-crf", 17, "-pix_fmt", "yuv420p", out])
 
 
+def logo_sides(p, shots, pl):
+    """per talking-head shot: is the top-right logo box on the speaker (person mask from the selfie segmenter, 3 frames per shot)?
+    then try top-left, else hide the logo for that shot. Photos / B-roll keep top-right."""
+    c = pl["kit"]["captions"]; W, H = pl["kit"]["canvas"]["w"], pl["kit"]["canvas"]["h"]
+    sz = c.get("logo_main_px") or c.get("logo_px") or 120; top = c.get("logo_main_top", 190); m = 44
+    boxes = {"right": (W - m - sz, top, W - m, top + sz), "left": (m, top, m + sz, top + sz)}
+    try:
+        import cv2, numpy as np, mediapipe as mp
+        from mediapipe.tasks import python as mpp
+        from mediapipe.tasks.python import vision
+        seg = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(
+            base_options=mpp.BaseOptions(model_asset_path=str(TOOLS / "models" / "selfie_segmenter.tflite")), output_confidence_masks=True, output_category_mask=False))
+    except Exception:
+        return ["right"] * len(shots)
+    cap = cv2.VideoCapture(str(p.work / "cut_aroll.mp4")); out = []
+    for s in shots:
+        if s["kind"] != "main": out.append("right"); continue
+        hit = {"right": 0.0, "left": 0.0}
+        for f in (0.2, 0.5, 0.8):
+            cap.set(cv2.CAP_PROP_POS_MSEC, (s["os"] + f * (s["oe"] - s["os"])) * 1000); ok, fr = cap.read()
+            if not ok: continue
+            sm = cv2.resize(fr, (540, 960)); r = seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(sm, cv2.COLOR_BGR2RGB)))
+            mk = cv2.resize(r.confidence_masks[0].numpy_view().reshape(960, 540), (W, H))
+            for k, (x0, y0, x1, y1) in boxes.items():
+                pad = 24; hit[k] = max(hit[k], float((mk[max(0, y0 - pad):y1 + pad, max(0, x0 - pad):x1 + pad] > 0.5).mean()))
+        out.append("right" if hit["right"] < 0.02 else "left" if hit["left"] < 0.02 else "none")
+    cap.release(); seg.close(); return out
+
+
+def timeline_shots(p, D, words, tl):
+    """editor-chosen picture: project.json "timeline": [{"at": s, "src": file, "ss": s, "zoom": z, "focus": 0|1|2}], each shot runs to the next 'at'
+    (snapped into a word pause), the last to the end. src "ARoll" = the main shot."""
+    shots = []
+    ats = [snap(x["at"], words, 0.3) if x["at"] > 0 else 0.0 for x in tl] + [D]
+    for x, a, b in zip(tl, ats, ats[1:]):
+        if b - a < 0.3: continue
+        src = p.aroll.name if x["src"] in ("ARoll", "main") else x["src"]
+        kind = "main" if src == p.aroll.name else ("broll" if Path(src).suffix.lower() in VIDEO_EXT else "photo")
+        shots.append({"src": src, "kind": kind, "ss": x.get("ss", 0), "zoom": x.get("zoom", 1.0), "focus": x.get("focus", 0),
+                      "os": round(a, 3), "oe": round(b, 3), "len": round(b - a, 3)})
+    return shots
+
+
 def build(p):
     cj = p.j("cuts.json"); pl = p.j("plan.json") or {}; D = cj["out_duration"]
     W, H, fps = p.kit["canvas"]["w"], p.kit["canvas"]["h"], p.kit["canvas"]["fps"]
-    shots = shot_list(p, D, pl.get("words") or cj["words"])
+    words = pl.get("words") or cj["words"]
+    shots = timeline_shots(p, D, words, p.cfg["timeline"]) if p.cfg.get("timeline") else shot_list(p, D, words)
     tmp = p.work / "vis"; tmp.mkdir(exist_ok=True)
     for f in tmp.glob("*.mp4"): f.unlink()
     lst = []
@@ -112,6 +156,8 @@ def build(p):
     pl = p.j("plan.json")                    # transitions and whooshes go on the PICTURE cuts in a voice-over project
     if pl is not None:
         if pl["kit"]["captions"].get("transition"): pl["cut_times"] = [s["os"] for s in shots[1:]]
+        sides = logo_sides(p, shots, pl)
+        pl["shots"] = [{"os": s["os"], "oe": s["oe"], "kind": s["kind"], "logo": sd} for s, sd in zip(shots, sides)]   # logo never on the speaker's head
         p.save("plan.json", pl)
     print(f"visuals: {len(shots)} shots, {sum(1 for s in shots if s['kind'] == 'main')} main / {sum(1 for s in shots if s['kind'] != 'main')} inserts, {D:.1f}s")
     return shots

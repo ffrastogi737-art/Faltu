@@ -128,7 +128,7 @@ const Phrases: React.FC<{plan: any; plain?: boolean}> = ({plan, plain}) => {
           backdropFilter: c.pill_bg ? "blur(10px)" : undefined}}>
           {ph.words.map((w: any, i: number) => (
             <span key={i} style={{padding: `${c.size_px * 0.05}px ${c.size_px * 0.16}px`, borderRadius: c.size_px * 0.2,
-              background: !plain && i === cur ? c.box_color : "transparent", textShadow: !plain && i === cur ? "none" : c.shadow, fontWeight: plain && i === cur ? 800 : 600,
+              background: !plain && i === cur ? c.box_color : "transparent", color: i === cur && c.active_color ? c.active_color : undefined, textShadow: !plain && i === cur ? "none" : c.shadow, fontWeight: plain && i === cur ? 800 : 600,
               opacity: i > cur ? (c.upcoming_opacity ?? 1) : 1, display: "inline-block",
               transform: i === cur ? `scale(${interpolate(pop, [0, 1], [c.active_pop ?? 1, 1])})` : "none"}}>{w.t}</span>))}
         </div>
@@ -254,6 +254,15 @@ const Extra: React.FC<{e: any; plan: any}> = ({e, plan}) => {
       {lines.map((l: any, i: number) => { const a = interpolate(f, [10 + i * per, 18 + i * per], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
         return <div key={i} style={{alignSelf: l.side === "me" ? "flex-end" : "flex-start", maxWidth: "82%", opacity: a, transform: `translateY(${(1 - a) * 20}px)`, background: l.side === "me" ? "#1F9D55" : "#26262E", color: "#fff", fontFamily: fam("Inter"), fontWeight: 600, fontSize: 31, lineHeight: 1.25, padding: "16px 22px", borderRadius: 26}}>{l.text}</div>; })}</div></AbsoluteFill>);
   }
+  // ---- brand badge: metallic gold border, royal navy / black fill, gold text (owner, Project 2) ----
+  if (e.type === "badge") { const y = e.y ?? 58; const sl = interpolate(inn, [0, 1], [-80, 0]);
+    return (<AbsoluteFill style={{opacity: op}}><div style={{position: "absolute", left: 0, right: 0, top: `${y}%`, display: "flex", justifyContent: "center", transform: `translateX(${sl}px)`}}>
+      <div style={{padding: 4, borderRadius: 30, background: "linear-gradient(135deg,#7A5A12,#F7DE8A 30%,#B8872B 55%,#FFF1B5 75%,#9C7420)", boxShadow: "0 14px 34px rgba(0,0,0,.55)", maxWidth: W * 0.88}}>
+        <div style={{display: "flex", alignItems: "center", gap: 18, padding: "16px 28px", borderRadius: 26, background: "linear-gradient(160deg,#0E1A3A,#04070F)"}}>
+          {e.icon === "pin" ? <div style={{width: 34, height: 34, borderRadius: "50% 50% 50% 0", transform: "rotate(-45deg)", background: "linear-gradient(135deg,#F7DE8A,#B8872B)", flex: "none", position: "relative"}}><div style={{position: "absolute", left: 11, top: 11, width: 12, height: 12, borderRadius: 6, background: "#0E1A3A"}} /></div>
+            : <div style={{width: 34, height: 34, borderRadius: 17, background: "linear-gradient(135deg,#F7DE8A,#B8872B)", flex: "none", display: "flex", alignItems: "center", justifyContent: "center", color: "#0E1A3A", fontSize: 24, fontWeight: 900, fontFamily: fam("Inter")}}>&#10003;</div>}
+          <div style={{fontFamily: fam("Archivo Black"), fontSize: e.size ?? 40, lineHeight: 1.12, background: "linear-gradient(180deg,#FFF1B5,#F2C14E 55%,#C8962E)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", textAlign: "left"}}>{e.text}</div>
+        </div></div></div></AbsoluteFill>); }
   // ---- iOS-style glass widgets (ref-12) ----
   const lb = plan.layout === "letterbox"; const bandTop = lb ? (H - W * plan.src_aspect) / 2 : H * 0.3; const bandH = lb ? W * plan.src_aspect : H * 0.4;
   const gx = e.x != null ? W * e.x / 100 : W * 0.56, gy = e.y != null ? H * e.y / 100 : bandTop + bandH * 0.12, gw = W * (e.w ?? 0.38);
@@ -313,7 +322,11 @@ const Flash: React.FC<{plan: any}> = ({plan}) => {
 };
 
 const Logo: React.FC<{plan: any}> = ({plan}) => {
-  const z = plan.kit.safe_zone; const W = plan.kit.canvas.w;
+  const z = plan.kit.safe_zone; const W = plan.kit.canvas.w; const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps;
+  const sh = (plan.shots || []).find((s: any) => t >= s.os && t < s.oe);
+  if (sh && sh.logo === "none") return null;                                // the speaker fills both top corners in this shot
+  if (sh && sh.kind === "main" && plan.kit.captions.logo_main_px)          // talking head: smaller and higher, clear of the head / ear
+    return <Img src={staticFile(`assets/${plan.logo}`)} style={{position: "absolute", ...(sh.logo === "left" ? {left: 44} : {right: 44}), top: plan.kit.captions.logo_main_top ?? 190, height: plan.kit.captions.logo_main_px, objectFit: "contain", opacity: 0.95}} />;
   return <Img src={staticFile(`assets/${plan.logo}`)} style={{position: "absolute", right: 60, top: z.top_px + 12, height: plan.kit.captions.logo_px || 120, maxWidth: 320, objectFit: "contain", opacity: 0.92}} />;
 };
 

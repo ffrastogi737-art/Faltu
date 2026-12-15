@@ -213,7 +213,13 @@ def build(p, restore=()):
                                          f"on-screen action (motion {mot:.1f})" if mot >= c.get("action_ydif", 3.0) else "") if x)
             if b - a > c["dead_air_s"]: kept_gaps.append({"start": round(a, 2), "end": round(b, 2), "reason": f"not cut: {why}"})
         else:
-            for kk in range(k, j): dead[kk] = True  # raw talking-head A-roll: every pause between words is dead air (as before)
+            ws_ = list(range(win(a), win(max(a, b - 0.001)) + 1))
+            loud = sum(1 for i in ws_ if sound[i]) / max(1, len(ws_))
+            if b - a > 0.6 and loud > 0.4 and not any(drop[x] for x in range(k, j)):
+                # real voice with no transcript (whisper missed 'aapne pehen rakhi ho' on Project 2 and it was cut as dead air): keep, flag
+                kept_gaps.append({"start": round(a, 2), "end": round(b, 2), "reason": f"not cut: voice heard ({loud:.0%} loud) but no transcript, check the captions here"})
+            else:
+                for kk in range(k, j): dead[kk] = True  # raw talking-head A-roll: every pause between words is dead air (as before)
         k = j
     cutm = [(drop[k] or dead[k]) and not prot[k] for k in range(N)]
     # cut runs; pure dead-air runs must be longer than the allowed pause (pads already left a breath)
