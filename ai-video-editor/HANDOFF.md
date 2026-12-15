@@ -42,3 +42,11 @@ Design already decided (nothing written to code yet, the session was interrupted
 ## Commit message ending (current attribution)
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_011Dzy9rkujQKy7CFA71cHcw
+
+## Setup for srk-ultra (15 Dec 2026, owner: setup only, no video/style/proxy built yet; waiting for go-ahead)
+Installed + smoke-tested in the container (NOT committed, re-install on a fresh container):
+- `bash tools/setup.sh` (ffmpeg 6.1 with arnndn/loudnorm/zoompan/selectivecolor/colorbalance, whisper.cpp small, Remotion 4 (`compositions` lists KlayoEdit), mediapipe selfie segmenter, RNNoise): all OK.
+- faster-whisper **medium** (int8, cached in ~/.cache/huggingface): OK on numpy audio (the pipeline's path). Note: passing a FILE path fails (`av` 19 vs faster-whisper 1.2.1 `metadata_errors`); transcribe.py passes arrays, so no change needed.
+- Better speaker matte: `pip install onnxruntime` + `curl -sSL -o tools/models/rvm_mobilenetv3_fp32.onnx https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx` (RobustVideoMatting, GPL-3.0 code / model weights, soft hair edges; tested on a ref-09 frame: clean alpha).
+- Fonts (OFL, from npm @fontsource 5.1.0 via cdn.jsdelivr.net) in `tools/fonts-extra/`: montserrat 800/900, cinzel 700, cormorant-garamond 700 italic, playfair-display 900 italic, bebas-neue, jetbrains-mono 700, inter 800. URL: `https://cdn.jsdelivr.net/npm/@fontsource/<pkg>@5.1.0/files/<pkg>-latin-<w>-<style>.woff2`.
+- SFX: none downloaded on purpose (copyright-safe): sub-bass thud, shimmer cluster, mechanical click, whoosh are synthesized in numpy (smoke test OK, -17 LUFS raw).
