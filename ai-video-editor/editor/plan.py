@@ -51,6 +51,20 @@ def pick_style(p, cj, assets, ov):
     return cat.get("word-pop") or {"name": "word-pop", "captions": {}}, "default style (word-pop)"
 
 
+def resolve_extras(items, words, D):
+    """motion-graphic extras from project.json / overrides.json "extras": [{type, word|os, dur, ...}] -> absolute times.
+    types: step {n,label}, pointer {text,x,y}, strike {text,after}, sunburst {text,sub}, phone {lines:[{side,text}]}"""
+    out = []
+    for e in items or []:
+        e = dict(e); os_ = e.get("os")
+        if e.get("word"):
+            m = next((w for w in words if norm(w["text"]) == norm(e["word"])), None)
+            os_ = m["os"] if m else None
+        if os_ is None or os_ >= D: continue
+        e["os"] = round(os_ + e.get("offset", 0), 3); e["oe"] = round(min(D, e["os"] + e.get("dur", 2.0)), 3); out.append(e)
+    return out
+
+
 def english_words(p, cj, words, warn_cb=None):
     """caption words in English for Hindi/Hinglish speech: faster-whisper translate pass over the whole audio (cached in work/words_en.json),
     each English word mapped onto the output timeline through the kept segments (words inside a cut are dropped, like the Hindi ones).
@@ -233,8 +247,8 @@ def build(p):
         sc["zooms"].append(len(Z) - 1); last = w["os"]
     plan = {"fps": kit["canvas"]["fps"], "duration": D, "words": words, "captions": caps, "caption_style": kit["caption_style"], "style_why": style_why,
             "phrases": phrases(words, cap, cap["uppercase"]) if cap.get("mode") in ("phrase", "layered") else [],
-            "broll_mode": cfgv("broll", "glass"), "grade": cfgv("grade"),
-            "behind": bool(cap.get("mode") == "layered" and cfgv("behind", cap.get("behind", False)) and cap.get("kind") not in ("card", "red")),
+            "extras": resolve_extras(cfgv("extras", []), words, D), "broll_mode": cfgv("broll", "glass"), "grade": cfgv("grade"),
+            "behind": bool(cap.get("mode") == "layered" and cfgv("behind", cap.get("behind", False)) and cap.get("kind") not in ("card", "red") or cap.get("kind") == "collage"),
             "keys": keys_for(words, cap) if cap.get("mode") == "layered" else [],
             "cut_times": [x["out_s"] for x in cj["segments"][1:]] if cap.get("transition") else [],
             "logo": next((x.name for x in p.assets_dir.glob("logo.*") if x.suffix.lower() in IMAGE_EXT), None) if cfgv("logo", True) else None, "scenes": S, "overlays": ovl, "zooms": Z, "cta": cta, "style": kit.get("style", "neutral"),

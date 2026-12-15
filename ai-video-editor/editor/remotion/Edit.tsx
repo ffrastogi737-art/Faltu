@@ -45,6 +45,10 @@ const gradeFilter = (plan: any) => (plan.grade && GRADES[plan.grade]) || undefin
 const Base: React.FC<{plan: any}> = ({plan}) => {
   const scale = useBaseScale(plan);
   const bd = plan.kit.captions.backdrop;
+  if (bd && bd.mode === "cutout") {            // cutout-collage: no original background, the speaker is drawn on top by <Person>
+    return <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 38%, ${bd.color}, #2A0409 85%)`}}>
+      <AbsoluteFill style={{opacity: 0.12, backgroundImage: "repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 14px)"}} /></AbsoluteFill>;
+  }
   if (bd) {                                   // collage-red: speaker in a rounded frame on a coloured backdrop
     const fw = plan.kit.canvas.w * bd.frame, fh = plan.kit.canvas.h * bd.frame;
     return (
@@ -81,6 +85,15 @@ const Layered: React.FC<{plan: any; part?: "keys" | "line" | "all"}> = ({plan, p
   const neon = c.kind === "neon" ? `0 0 14px ${c.key_color}, 0 0 34px ${c.key_color}, 0 0 70px ${c.key_color}` : "0 6px 22px rgba(0,0,0,.35)";
   const keyY = c.kind === "card" ? 50 : c.key_y_pct;
   const maxW = W * 0.88; const est = k ? k.text.length * c.key_size_px * (c.key_font === "Anton" ? 0.5 : 0.62) : 0; const fit = est > maxW ? maxW / est : 1;
+  const side = k ? (plan.keys.indexOf(k) % 2 ? 1 : 0) : 0;
+  if (k && part !== "line" && c.kind === "collage") {          // key word on a yellow sticky note, left / right in turn
+    const sw = W * 0.44;
+    return (<AbsoluteFill>
+      <div style={{position: "absolute", left: side ? W * 0.52 : W * 0.04, top: H * 0.2, width: sw, height: sw, opacity: ko, background: "#FFD94A", boxShadow: "0 24px 50px rgba(0,0,0,.5)",
+        transform: `rotate(${side ? 5 : -6}deg) scale(${ks})`, display: "flex", alignItems: "center", justifyContent: "center", padding: 24, boxSizing: "border-box"}}>
+        <div style={{fontFamily: fam(c.key_font), fontSize: Math.min(c.key_size_px, sw / Math.max(3, k.text.length) * 1.5), color: "#B3121E", textAlign: "center", lineHeight: 1}}>{k.text}</div></div>
+      {ph && part !== "keys" ? <Phrases plan={plan} plain /> : null}</AbsoluteFill>);
+  }
   return (
     <AbsoluteFill>
       {k && part !== "line" && c.kind === "card" ? <AbsoluteFill style={{background: c.key_bg, opacity: ko}} /> : null}
@@ -169,6 +182,12 @@ const Card: React.FC<{o: any; plan: any}> = ({o, plan}) => {
   const centerY = isB ? H * 0.375 : cs ? H * 0.46 : H * g.product_cy_pct / 100;
   const centerX = isB || cs ? W / 2 : W * g.product_cx_pct / 100;
   const src = staticFile(`assets/${o.file}`);
+  if (plan.kit.captions.kind === "collage" && (o.kind === "product" || o.kind === "broll" || o.kind === "screen")) {   // tilted white polaroid
+    const pw = W * 0.36; const left = (parseInt(o.id.replace(/\D/g, "") || "1") % 2) ? W * 0.58 : W * 0.04; const wob = Math.sin((f / fps) * 2.4) * 1.5;
+    const m = /\.(mp4|mov|m4v|webm|mkv)$/i.test(o.file) ? <OffthreadVideo src={src} muted style={{width: "100%", height: "100%", objectFit: "cover"}} /> : <Img src={src} style={{width: "100%", height: "100%", objectFit: "cover"}} />;
+    return (<AbsoluteFill style={{opacity: op}}><div style={{position: "absolute", left, top: H * 0.58, width: pw, height: pw * 1.25, background: "#fff", padding: "14px 14px 54px", boxSizing: "border-box",
+      boxShadow: "0 24px 50px rgba(0,0,0,.55)", transform: `scale(${sc}) rotate(${(left < W / 2 ? -7 : 6) + wob}deg)`}}>{m}</div></AbsoluteFill>);
+  }
   if (plan.kit.captions.sticker && o.kind === "product") {   // serif-sticker: the asset as a small sticker beside the key phrase, no glass card
     const sw = W * 0.2; const wob = Math.sin((f / fps) * 5) * 4;
     return (<AbsoluteFill style={{opacity: op}}><Img src={src} style={{position: "absolute", right: W * 0.07, top: H * 0.15, width: sw, height: sw, objectFit: "contain",
@@ -206,6 +225,37 @@ const Person: React.FC<{plan: any}> = ({plan}) => {
     <OffthreadVideo src={staticFile("person.webm")} muted transparent style={{width: "100%", height: "100%", objectFit: "cover"}} /></AbsoluteFill>;
 };
 
+// ---- motion-graphic extras (ref-05): step badge, pointer tag, strike + reveal, sunburst poster, phone mock-up ----
+const Extra: React.FC<{e: any; plan: any}> = ({e, plan}) => {
+  const f = useCurrentFrame(); const {fps, durationInFrames} = useVideoConfig(); const W = plan.kit.canvas.w, H = plan.kit.canvas.h; const z = plan.kit.safe_zone;
+  const inn = spring({frame: f, fps, config: {damping: 13, stiffness: 200}, durationInFrames: 12});
+  const out = interpolate(f, [durationInFrames - 7, durationInFrames], [1, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}); const op = Math.min(1, inn * 1.5) * out;
+  if (e.type === "step") return (<AbsoluteFill style={{opacity: op}}><div style={{position: "absolute", left: 60, top: z.top_px + 10, display: "flex", alignItems: "center", gap: 18, transform: `translateX(${interpolate(inn, [0, 1], [-60, 0])}px)`}}>
+    <div style={{width: 74, height: 74, borderRadius: 37, background: "#D9432B", color: "#fff", fontFamily: fam("Inter"), fontWeight: 800, fontSize: 32, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 8px 20px rgba(0,0,0,.4)"}}>{e.n}</div>
+    <div style={{fontFamily: fam("Inter"), fontWeight: 700, fontSize: 40, color: "#fff", textShadow: "0 3px 12px rgba(0,0,0,.7)"}}>{e.label}</div></div></AbsoluteFill>);
+  if (e.type === "pointer") return (<AbsoluteFill style={{opacity: op}}><div style={{position: "absolute", left: `${e.x ?? 20}%`, top: `${e.y ?? 60}%`, transform: `scale(${interpolate(inn, [0, 1], [0.6, 1])})`, transformOrigin: "0 100%"}}>
+    <div style={{background: "#F5B731", color: "#2A1A16", fontFamily: fam("Inter"), fontWeight: 800, fontSize: 34, padding: "10px 24px", borderRadius: 22, boxShadow: "0 8px 20px rgba(0,0,0,.45)", whiteSpace: "nowrap"}}>{e.text}</div>
+    <div style={{width: 4, height: 54, background: "#F5B731", marginLeft: 30}} /><div style={{width: 22, height: 22, borderRadius: 11, background: "#F5B731", marginLeft: 21, marginTop: -4, boxShadow: "0 0 0 6px rgba(245,183,49,.35)"}} /></div></AbsoluteFill>);
+  if (e.type === "strike") {
+    const sp = interpolate(f, [8, 22], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}); const rv = spring({frame: f - 24, fps, config: {damping: 10, stiffness: 240}, durationInFrames: 12});
+    return (<AbsoluteFill style={{opacity: out, background: "#1C1210"}}><div style={{position: "absolute", left: 0, right: 0, top: "30%", textAlign: "center", fontFamily: fam("Anton"), fontSize: 190, color: "#fff", lineHeight: 1, transform: `scale(${interpolate(inn, [0, 1], [0.8, 1])})`}}>{e.text}
+      <div style={{position: "absolute", left: "8%", top: "46%", height: 26, width: `${84 * sp}%`, background: "#D9432B", transform: "rotate(-9deg)", transformOrigin: "0 50%", borderRadius: 6}} /></div>
+      {e.after ? <div style={{position: "absolute", left: 0, right: 0, top: "56%", textAlign: "center", fontFamily: fam("Anton"), fontSize: 260, color: "#D9432B", lineHeight: 1, opacity: Math.min(1, rv * 1.5), transform: `scale(${interpolate(rv, [0, 1], [1.5, 1])})`}}>{e.after}</div> : null}</AbsoluteFill>);
+  }
+  if (e.type === "sunburst") return (<AbsoluteFill style={{opacity: op, background: "radial-gradient(circle at 50% 45%, #7C3AED, #2E1065 70%)"}}>
+    <AbsoluteFill style={{opacity: 0.35, background: `repeating-conic-gradient(from ${f * 0.6}deg at 50% 45%, #fff 0deg 5deg, transparent 5deg 15deg)`}} />
+    <div style={{position: "absolute", left: 0, right: 0, top: "38%", textAlign: "center", fontFamily: fam("Anton"), fontSize: 190, color: "#fff", lineHeight: 1.05, transform: `scale(${interpolate(inn, [0, 1], [0.7, 1])})`}}>{e.text}
+      {e.sub ? <div style={{fontFamily: fam("Inter"), fontWeight: 800, fontSize: 64, color: "#F5B731", letterSpacing: 18, marginTop: 20}}>{e.sub}</div> : null}</div></AbsoluteFill>);
+  if (e.type === "phone") {
+    const pw = W * 0.62, ph = pw * 2.05; const lines: any[] = e.lines || []; const per = Math.max(10, Math.floor((durationInFrames - 20) / Math.max(1, lines.length)));
+    return (<AbsoluteFill style={{opacity: op, background: "linear-gradient(160deg,#241714,#0E0807)"}}><div style={{position: "absolute", left: (W - pw) / 2, top: (H - ph) / 2, width: pw, height: ph, borderRadius: 78, background: "#0B0B0F", border: "10px solid #2B2B33", boxSizing: "border-box", padding: "70px 26px 30px", display: "flex", flexDirection: "column", gap: 18, justifyContent: "flex-start", transform: `translateY(${interpolate(inn, [0, 1], [80, 0])}px)`}}>
+      <div style={{fontFamily: fam("Inter"), fontWeight: 800, fontSize: 34, color: "#fff", textAlign: "center", marginBottom: 10}}>{e.title || ""}</div>
+      {lines.map((l: any, i: number) => { const a = interpolate(f, [10 + i * per, 18 + i * per], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
+        return <div key={i} style={{alignSelf: l.side === "me" ? "flex-end" : "flex-start", maxWidth: "82%", opacity: a, transform: `translateY(${(1 - a) * 20}px)`, background: l.side === "me" ? "#1F9D55" : "#26262E", color: "#fff", fontFamily: fam("Inter"), fontWeight: 600, fontSize: 31, lineHeight: 1.25, padding: "16px 22px", borderRadius: 26}}>{l.text}</div>; })}</div></AbsoluteFill>);
+  }
+  return null;
+};
+
 // ---- cut transitions (style option): colour flash or a quick whip-blur at every jump cut ----
 const Flash: React.FC<{plan: any}> = ({plan}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const c = plan.kit.captions;
@@ -238,6 +288,8 @@ export const Edit: React.FC<{plan: any; showSafeZone?: boolean}> = ({plan, showS
         <Sequence key={o.id} from={t2f(o.os, fps)} durationInFrames={Math.max(1, t2f(o.oe, fps) - t2f(o.os, fps))}><Card o={o} plan={plan} /></Sequence>
       ))}
       {plan.behind ? <Person plan={plan} /> : null}
+      {(plan.extras || []).map((e: any, i: number) => (
+        <Sequence key={"x" + i} from={t2f(e.os, fps)} durationInFrames={Math.max(8, t2f(e.oe, fps) - t2f(e.os, fps))}><Extra e={e} plan={plan} /></Sequence>))}
       {plan.cut_times && plan.cut_times.length ? <Flash plan={plan} /> : null}
       {plan.behind ? <Layered plan={plan} part="line" /> : <Captions plan={plan} />}
       {plan.logo ? <Logo plan={plan} /> : null}

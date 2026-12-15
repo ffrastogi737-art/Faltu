@@ -36,5 +36,14 @@ Start-of-project questions (script, logo) map onto these keys. Compare looks che
 - `"broll": "full"` in project.json: a B-roll clip fills the whole frame (fade + slow scale-in) instead of the glass card (ref-11). Default stays the glass card.
 - An asset whose filename starts with `screen` (e.g. `screen-app.mp4`, a phone / screen recording) is shown in a rounded gradient-border frame (purple-pink-orange) on a dark backdrop (ref-08).
 - `"grade": "cinematic" | "warm" | "cool"`: colour grade on the A-roll (and the speaker cut-out), a CSS filter (ref-11 look).
-### Audit of the references (15 Dec 2026): what is NOT built
-ref-05 phone UI mock-up with numbered step badges + yellow pointer tags, the red strike-through "NAHI." reveal and the sunburst poster scene (app-promo motion graphics: each is content-specific, built when a project needs it); ref-10 speaker cut-out placed among sticky notes / retro objects (the cut-out exists now, the collage cards around it do not); cream and gingham backdrops for cards (only cream in keyword-card, maroon in collage-red); animated 3D intro / logo (ref-06, whose visuals were never seen); a real whip-pan (only a blur whip); automatic stickers (stickers come only from images the owner puts in Assets/). All looks were checked with single frames, not as rendered videos.
+### Motion-graphic extras + cut-out collage (15 Dec 2026, from ref-05 and ref-10)
+`project.json` / `overrides.json` key `"extras"`: a list, each with `"word"` (starts when this word is spoken) or `"os"` (seconds), `"dur"` (default 2 s):
+- `{"type":"step","n":"01","label":"Message"}` numbered red badge top-left (safe zone).
+- `{"type":"pointer","text":"Send","x":55,"y":70}` yellow tag with a pointer dot (x, y in % of the frame).
+- `{"type":"strike","text":"EDITING?","after":"NAHI."}` red bar strikes the old way, then the big reveal word slams in.
+- `{"type":"sunburst","text":"DIWALI SALE","sub":"SALE"}` purple rotating-rays poster scene.
+- `{"type":"phone","title":"Hyv","lines":[{"side":"them","text":"..."},{"side":"me","text":"..."}]}` dark phone mock-up, chat bubbles appear one by one.
+Style `cutout-collage` (ref-10): maroon backdrop, key words on tilted yellow sticky notes, images / clips from `Assets/` as tilted polaroids, the cut-out speaker in front, white subtitle at the bottom. Needs one person in frame.
+All checked as single frames on a test clip (extras share the screen with the speaker layer in the test, so they overlap there).
+### Audit of the references (15 Dec 2026): what is still NOT built
+Cream / gingham backdrops for cards (cream only in keyword-card, maroon in the collages); animated 3D intro / logo (ref-06, whose visuals were never seen); a real whip-pan (only a blur whip); automatic stickers (stickers come only from images the owner puts in Assets/); the phone mock-up shows text bubbles only, no app UI. All looks were checked with single frames, not as rendered videos.
