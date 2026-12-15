@@ -1014,7 +1014,7 @@ General information, not medical advice.
 **Hook:** Why do your muscles hurt two days after a workout, not right away?
 **Length:** 27 s · Chatterbox · hype music · sources in formats/70-doms/script.json
 **Experiment:** question hook; midday 12:00 IST explore slot.
-**Status:** QUEUED: goes public 15 Dec 12:00 IST (https://www.youtube.com/watch?v=7JiaZl2lFeQ)
+**Status:** PUBLIC 15 Dec 12:00 IST (https://www.youtube.com/watch?v=7JiaZl2lFeQ)
 
 ## 71 · `71-hangry.mp4` · inside-out (body-science kind; hook shape: question first; 28 s, 8 lines; match: inside-out 5 | myth-or-fact 3 | comic-pop 0)
 **Title:** Why Do You Get Angry When You're Hungry
