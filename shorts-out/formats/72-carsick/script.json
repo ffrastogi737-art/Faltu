@@ -1,0 +1,25 @@
+{
+ "title": "Why Do You Get Car Sick Looking At Your Phone",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "Scientific American, 'Here's What Causes Motion Sickness' (sensory conflict between inner ear and eyes; drivers less affected because they anticipate movement)",
+  "Stanford Medicine Ear Institute, Motion Sickness (mismatch between inner ear and vision; looking at the horizon / watching the road helps)",
+  "PubMed, 'Motion sickness: a synthesis and evaluation of the sensory conflict theory' (Reason & Brand-style review; theory, understanding incomplete)",
+  "Treisman 1977, Nature, 'Motion sickness: an evolutionary hypothesis' (poison-detection idea, a hypothesis only)"
+ ],
+ "lines": [
+  {"text": "Why do you feel sick in a car when you look at your phone?", "caps": "CAR + PHONE = *SICK?", "emo": 0.9},
+  {"text": "Your inner ear feels every turn and every bump.", "caps": "INNER *EAR | FEELS *MOTION", "emo": 0.85},
+  {"text": "But your eyes are locked on a screen that is not moving.", "caps": "EYES SEE *STILL", "emo": 0.85},
+  {"text": "So your eyes say we are sitting still, while your ears say we are moving.", "caps": "EYES: *STILL | EARS: *MOVING", "emo": 0.85},
+  {"text": "Your brain gets two stories that do not match, and one theory says it treats that like poison.", "caps": "TWO *STORIES | LIKE *POISON?", "emo": 0.9},
+  {"text": "The driver almost never gets sick, because they steer and see every turn coming.", "caps": "DRIVER *RARELY SICK | SEES THE *TURNS", "emo": 0.85},
+  {"text": "So look far out the front window, at the horizon.", "caps": "LOOK AT THE *HORIZON", "emo": 0.85},
+  {"text": "Now your eyes and ears agree, and the sick feeling fades.", "caps": "EYES + EARS *AGREE", "emo": 0.9}
+ ]
+}

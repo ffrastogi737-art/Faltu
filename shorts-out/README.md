@@ -1032,3 +1032,20 @@ General information, not medical advice.
 **Length:** 28 s · Chatterbox · hype music · sources in formats/71-hangry/script.json
 **Experiment:** question hook; morning 10:00 IST exploit slot.
 **Status:** PUBLIC 15 Dec 10:00 IST (https://www.youtube.com/watch?v=J3OqgPCYULU)
+
+## 72 · `72-carsick.mp4` · inside-out (body-science kind; hook shape: question first; 24 s, 8 lines; match: inside-out 5 | myth-or-fact 2 | isotype 0)
+**Title:** Why Do You Get Car Sick Looking At Your Phone
+**Description:**
+```
+Why do you feel sick in a car when you look at your phone? Your inner ear feels every turn and bump, but your eyes see a screen that is not moving. That mismatch is the leading explanation (the sensory conflict theory), and one idea says your brain treats it like a poison warning. Drivers are rarely sick because they steer and see turns coming, and looking far ahead at the horizon often helps.
+Sources: Scientific American, Here's What Causes Motion Sickness; Stanford Medicine Ear Institute, Motion Sickness; PubMed, Motion sickness: a synthesis and evaluation of the sensory conflict theory; Treisman 1977, Nature (poison hypothesis)
+Do you get car sick? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #motionsickness #carsick #bodyfacts #science #facts #brain
+```
+**Tags:** why do you get car sick, motion sickness explained, car sick phone, sensory conflict, inner ear and eyes, body facts, science facts, did you know
+**Hook:** Why do you feel sick in a car when you look at your phone?
+**Length:** 24 s · Chatterbox · hype music · sources in formats/72-carsick/script.json
+**Experiment:** question hook; evening 18:00 IST exploit slot.
+**Status:** WAITING UPLOAD
