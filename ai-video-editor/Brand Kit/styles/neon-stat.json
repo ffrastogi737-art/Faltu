@@ -1,16 +1,33 @@
 {
  "name": "neon-stat",
- "status": "SPEC ONLY: not built in Remotion yet, no render made",
- "captions": {
-  "mode": "word"
- },
  "from_refs": [
   "ref-09"
  ],
- "fits": "videos with statistics: the number glows neon magenta on the speaker",
- "spec": {
-  "number": "Anton/Archivo Black 220 px, #FF2FB3 with 0 0 24px glow, 0.9 s pop",
-  "small_subtitle": "thin white sans at ~73%",
-  "note": "only numbers the speaker says; never an invented stat"
+ "status": "built",
+ "fits": "videos with statistics: a number the speaker says glows neon pink over the speaker (only words with digits)",
+ "captions": {
+  "font": "Inter",
+  "size_px": 44,
+  "uppercase": false,
+  "color": "#FFFFFF",
+  "highlight_color": "#FFFFFF",
+  "stroke_px": 0,
+  "shadow": "0 2px 10px rgba(0,0,0,.8)",
+  "center_y_pct": 73,
+  "phrase_max_words": 5,
+  "phrase_max_chars": 28,
+  "max_width_pct": 86,
+  "mode": "layered",
+  "kind": "neon",
+  "key_font": "Anton",
+  "key_size_px": 230,
+  "key_color": "#FF2FB3",
+  "key_y_pct": 38,
+  "key_min_gap_s": 1.2,
+  "key_min_s": 0.9,
+  "key_max_s": 1.4,
+  "digits_only": true,
+  "transition": "flash",
+  "flash_color": "#FFFFFF"
  }
 }

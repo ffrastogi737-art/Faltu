@@ -10,6 +10,7 @@ const useFonts = () => {
     Promise.all([
       new FontFace("Archivo Black", `url(${staticFile("fonts/archivo-black-latin-400-normal.woff2")})`).load(),
       new FontFace("Inter", `url(${staticFile("fonts/inter-latin-600-normal.woff2")})`, {weight: "600"}).load(),
+      new FontFace("Noto Sans Devanagari", `url(${staticFile("fonts/noto-sans-devanagari-devanagari-700-normal.woff2")})`, {weight: "700"}).load(),
       new FontFace("Anton", `url(${staticFile("fonts/anton-latin-400-normal.woff2")})`).load(),
       new FontFace("Playfair Display", `url(${staticFile("fonts/playfair-display-latin-700-italic.woff2")})`, {style: "italic", weight: "700"}).load(),
     ]).then((fs) => { fs.forEach((f) => (document as any).fonts.add(f)); continueRender(h); }).catch(() => continueRender(h));
@@ -36,6 +37,17 @@ const Base: React.FC<{plan: any}> = ({plan}) => {
     if (f >= a && f <= b + 6) punch = Math.max(punch, 1 + (up - 1) * (f > b ? down : 1));
   }
   const scale = sc.framing * push * punch;
+  const bd = plan.kit.captions.backdrop;
+  if (bd) {                                   // collage-red: speaker in a rounded frame on a coloured backdrop
+    const fw = plan.kit.canvas.w * bd.frame, fh = plan.kit.canvas.h * bd.frame;
+    return (
+      <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 40%, ${bd.color}, #2A0409)`}}>
+        <div style={{position: "absolute", left: (plan.kit.canvas.w - fw) / 2, top: plan.kit.canvas.h * bd.y_pct / 100 - fh / 2, width: fw, height: fh, borderRadius: bd.radius, overflow: "hidden", boxShadow: "0 30px 80px rgba(0,0,0,.55)"}}>
+          <div style={{width: "100%", height: "100%", transform: `scale(${scale})`, transformOrigin: "50% 38%"}}>
+            <OffthreadVideo src={staticFile("cut_aroll.mp4")} muted style={{width: "100%", height: "100%", objectFit: "cover"}} /></div>
+        </div>
+      </AbsoluteFill>);
+  }
   return (
     <AbsoluteFill style={{background: "#1A1423"}}>
       <AbsoluteFill style={{transform: `scale(${scale})`, transformOrigin: "50% 38%"}}>
@@ -45,11 +57,37 @@ const Base: React.FC<{plan: any}> = ({plan}) => {
   );
 };
 
-const capFont = (c: any) => c.font === "Anton" ? "'Anton','Archivo Black',sans-serif" : c.font === "Playfair Display" ? "'Playfair Display',Georgia,serif"
-  : c.font === "Inter" ? "'Inter',system-ui,sans-serif" : FONT;
+const DEV = ",'Noto Sans Devanagari'";
+const fam = (f: string) => f === "Anton" ? "'Anton','Archivo Black'" + DEV + ",sans-serif" : f === "Playfair Display" ? "'Playfair Display',Georgia" + DEV + ",serif"
+  : f === "Inter" ? "'Inter',system-ui" + DEV + ",sans-serif" : "'Archivo Black','Inter'" + DEV + ",sans-serif";
+const capFont = (c: any) => fam(c.font);
+
+// ---- layered styles (keyword-card / serif-sticker / neon-stat / collage-red): small subtitle line + one big key word ----
+const Layered: React.FC<{plan: any}> = ({plan}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps; const c = plan.kit.captions; const W = plan.kit.canvas.w, H = plan.kit.canvas.h;
+  const ph = plan.phrases.find((x: any) => t >= x.os && t < x.oe);
+  const k = plan.keys.find((x: any) => t >= x.os && t < x.oe);
+  const kf = k ? f - t2f(k.os, fps) : 0;
+  const kin = k ? spring({frame: kf, fps, config: {damping: 12, stiffness: 260, mass: 0.6}, durationInFrames: 10}) : 0;
+  const kout = k ? interpolate(t, [k.oe - 0.12, k.oe], [1, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}) : 0;
+  const ko = Math.min(1, kin * 1.5) * kout; const ks = interpolate(kin, [0, 1], [c.kind === "card" ? 1.25 : 0.8, 1]);
+  const neon = c.kind === "neon" ? `0 0 14px ${c.key_color}, 0 0 34px ${c.key_color}, 0 0 70px ${c.key_color}` : "0 6px 22px rgba(0,0,0,.35)";
+  const keyY = c.kind === "card" ? 50 : c.key_y_pct;
+  const maxW = W * 0.88; const est = k ? k.text.length * c.key_size_px * (c.key_font === "Anton" ? 0.5 : 0.62) : 0; const fit = est > maxW ? maxW / est : 1;
+  return (
+    <AbsoluteFill>
+      {k && c.kind === "card" ? <AbsoluteFill style={{background: c.key_bg, opacity: ko}} /> : null}
+      {k ? <div style={{position: "absolute", left: 0, right: 0, top: `${keyY}%`, display: "flex", justifyContent: "center", opacity: ko,
+        transform: `translateY(-50%) scale(${ks * fit})`}}>
+        <div style={{fontFamily: fam(c.key_font), fontStyle: c.kind === "serif" ? "italic" : "normal", fontWeight: c.kind === "serif" ? 700 : 400, fontSize: c.key_size_px, lineHeight: 1,
+          color: c.kind === "card" ? c.key_ink : c.key_color, textShadow: c.kind === "card" ? "none" : neon, whiteSpace: "nowrap", letterSpacing: c.kind === "card" ? -2 : 0}}>{k.text}</div></div> : null}
+      {ph ? <Phrases plan={plan} plain /> : null}
+    </AbsoluteFill>
+  );
+};
 
 // ---- lower-third line, the spoken word in a filled box (style subtitle-box, from ref-04 / ref-05) ----
-const Phrases: React.FC<{plan: any}> = ({plan}) => {
+const Phrases: React.FC<{plan: any; plain?: boolean}> = ({plan, plain}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps; const c = plan.kit.captions; const W = plan.kit.canvas.w;
   const ph = plan.phrases.find((x: any) => t >= x.os && t < x.oe);
   if (!ph) return null;
@@ -65,11 +103,11 @@ const Phrases: React.FC<{plan: any}> = ({plan}) => {
       <div style={{position: "absolute", left: 0, right: 0, top: `${c.center_y_pct}%`, display: "flex", justifyContent: "center",
         transform: `translateY(calc(-50% + ${interpolate(inn, [0, 1], [24, 0])}px)) scale(${fit})`, opacity: inn}}>
         <div style={{display: "flex", gap: c.size_px * 0.12, fontFamily: capFont(c), fontWeight: 600, fontSize: c.size_px, lineHeight: 1.12, color: c.color,
-          whiteSpace: "nowrap", background: c.pill_bg || "transparent", padding: `${c.size_px * 0.2}px ${c.size_px * 0.28}px`, borderRadius: c.size_px * 0.42,
+          whiteSpace: "nowrap", background: plain ? "transparent" : (c.pill_bg || "transparent"), textShadow: plain ? c.shadow : undefined, padding: `${c.size_px * 0.2}px ${c.size_px * 0.28}px`, borderRadius: c.size_px * 0.42,
           backdropFilter: c.pill_bg ? "blur(10px)" : undefined}}>
           {ph.words.map((w: any, i: number) => (
             <span key={i} style={{padding: `${c.size_px * 0.05}px ${c.size_px * 0.16}px`, borderRadius: c.size_px * 0.2,
-              background: i === cur ? c.box_color : "transparent", textShadow: i === cur ? "none" : c.shadow,
+              background: !plain && i === cur ? c.box_color : "transparent", textShadow: !plain && i === cur ? "none" : c.shadow, fontWeight: plain && i === cur ? 800 : 600,
               opacity: i > cur ? (c.upcoming_opacity ?? 1) : 1, display: "inline-block",
               transform: i === cur ? `scale(${interpolate(pop, [0, 1], [c.active_pop ?? 1, 1])})` : "none"}}>{w.t}</span>))}
         </div>
@@ -82,6 +120,7 @@ const Phrases: React.FC<{plan: any}> = ({plan}) => {
 const Captions: React.FC<{plan: any}> = ({plan}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps; const c = plan.kit.captions; const W = plan.kit.canvas.w;
   if (c.mode === "phrase") return <Phrases plan={plan} />;
+  if (c.mode === "layered") return <Layered plan={plan} />;
   const cap = plan.captions.find((x: any) => t >= x.os && t < x.oe);
   if (!cap) return null;
   const lf = f - t2f(cap.os, fps);
@@ -112,6 +151,11 @@ const Card: React.FC<{o: any; plan: any}> = ({o, plan}) => {
   const centerY = isB ? H * 0.375 : cs ? H * 0.46 : H * g.product_cy_pct / 100;
   const centerX = isB || cs ? W / 2 : W * g.product_cx_pct / 100;
   const src = staticFile(`assets/${o.file}`);
+  if (plan.kit.captions.sticker && o.kind === "product") {   // serif-sticker: the asset as a small sticker beside the key phrase, no glass card
+    const sw = W * 0.2; const wob = Math.sin((f / fps) * 5) * 4;
+    return (<AbsoluteFill style={{opacity: op}}><Img src={src} style={{position: "absolute", right: W * 0.07, top: H * 0.15, width: sw, height: sw, objectFit: "contain",
+      transform: `scale(${sc}) rotate(${-8 + wob}deg)`, filter: "drop-shadow(0 10px 18px rgba(0,0,0,.4))"}} /></AbsoluteFill>);
+  }
   return (
     <AbsoluteFill style={{opacity: op}}>
       <div style={{position: "absolute", left: centerX - cardW / 2, top: centerY - cardH / 2 + (isB ? 0 : bob), width: cardW, height: cardH, transform: `scale(${sc}) rotate(${isB ? 0 : rot}deg)`, ...glass(g)}}>
@@ -137,6 +181,20 @@ const Cta: React.FC<{plan: any}> = ({plan}) => {
   );
 };
 
+// ---- cut transitions (style option): colour flash or a quick whip-blur at every jump cut ----
+const Flash: React.FC<{plan: any}> = ({plan}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const c = plan.kit.captions;
+  let op = 0, blur = 0;
+  for (const ct of plan.cut_times) { const a = t2f(ct, fps) - 2; const d = f - a; if (d >= 0 && d < 7) { const v = 1 - Math.abs(d - 2) / 5; if (c.transition === "flash") op = Math.max(op, 0.75 * v); else blur = Math.max(blur, 14 * v); } }
+  if (c.transition === "flash") return op > 0 ? <AbsoluteFill style={{background: c.flash_color || "#fff", opacity: op}} /> : null;
+  return blur > 0 ? <AbsoluteFill style={{backdropFilter: `blur(${blur}px)`, WebkitBackdropFilter: `blur(${blur}px)`}} /> : null;
+};
+
+const Logo: React.FC<{plan: any}> = ({plan}) => {
+  const z = plan.kit.safe_zone; const W = plan.kit.canvas.w;
+  return <Img src={staticFile(`assets/${plan.logo}`)} style={{position: "absolute", right: 60, top: z.top_px + 12, height: 120, maxWidth: 300, objectFit: "contain", opacity: 0.92}} />;
+};
+
 const Guide: React.FC<{plan: any}> = ({plan}) => {
   const z = plan.kit.safe_zone; const H = plan.kit.canvas.h;
   return <AbsoluteFill style={{pointerEvents: "none"}}>
@@ -153,7 +211,9 @@ export const Edit: React.FC<{plan: any; showSafeZone?: boolean}> = ({plan, showS
       {plan.overlays.map((o: any) => (
         <Sequence key={o.id} from={t2f(o.os, fps)} durationInFrames={Math.max(1, t2f(o.oe, fps) - t2f(o.os, fps))}><Card o={o} plan={plan} /></Sequence>
       ))}
+      {plan.cut_times && plan.cut_times.length ? <Flash plan={plan} /> : null}
       <Captions plan={plan} />
+      {plan.logo ? <Logo plan={plan} /> : null}
       {plan.cta ? <Sequence from={t2f(plan.cta.os, fps)} durationInFrames={Math.max(1, t2f(plan.duration, fps) - t2f(plan.cta.os, fps))}><Cta plan={plan} /></Sequence> : null}
       {showSafeZone ? <Guide plan={plan} /> : null}
     </AbsoluteFill>

@@ -53,7 +53,7 @@ class Project:
 
 
 def run(cmd, **kw):
-    r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, **kw)
+    r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, errors="replace", **kw)   # whisper.cpp prints half Devanagari letters
     if r.returncode != 0:
         sys.exit(f"FAILED: {' '.join(map(str, cmd))[:300]}\n{r.stderr[-1500:]}")
     return r

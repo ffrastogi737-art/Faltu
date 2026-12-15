@@ -28,9 +28,10 @@ def speech_spans(sil, dur, merge_gap=0.5, min_len=0.2):
 def whisper_words(wav, lang):
     base = Path(str(wav) + ".out")
     run(["whisper-cli", "-m", WHISPER_MODEL, "-f", wav, "-l", lang, "-ml", 1, "-sow", "-mc", 0, "-ojf", "-of", base])
-    raw = json.loads(Path(f"{base}.json").read_text()); out = []; depth = 0
+    raw = json.loads(Path(f"{base}.json").read_bytes().decode("utf-8", errors="replace")); out = []; depth = 0   # whisper.cpp -ml 1 can cut a Devanagari letter in half: invalid UTF-8
     for x in raw["transcription"]:
         t = x["text"].strip()
+        if "\ufffd" in t: continue                                # half a letter: faster-whisper supplies the real word
         # non-speech tags ([MUSIC PLAYING], (chimes), *sigh*) can be split over several tokens: skip everything inside the brackets
         opened = t.count("[") + t.count("(") + t.count("*") % 2 * (depth == 0); closed = t.count("]") + t.count(")") + t.count("*") % 2 * (depth > 0)
         inside = depth > 0 or opened > 0
@@ -141,3 +142,20 @@ if __name__ == "__main__":
     ap.add_argument("--force", action="store_true"); ap.add_argument("--raw"); ap.add_argument("--out")
     a = ap.parse_args(); r = transcribe(Project(a.project, a.raw, a.out), a.lang, a.force)
     print(f"{len(r['words'])} words, language={r['language']}, {r['duration']:.1f}s")
+
+
+def translate_words(p):
+    """English word list (translate task) for caption_lang "english": [{w, s, e}] in source time, cached in work/words_en.json."""
+    f = p.work / "words_en.json"
+    if f.exists(): return json.loads(f.read_text())
+    try:
+        import numpy as np, wave
+        from faster_whisper import WhisperModel
+    except Exception:
+        return None
+    wav = p.work / "aroll16k.wav"
+    with wave.open(str(wav)) as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    m = WhisperModel(os.environ.get("FW_MODEL", "medium"), device="cpu", compute_type="int8")
+    segs, _ = m.transcribe(x, task="translate", word_timestamps=True)
+    out = [{"w": w.word.strip(), "s": round(float(w.start), 3), "e": round(float(w.end), 3)} for sg in segs for w in (sg.words or []) if norm(w.word)]
+    f.write_text(json.dumps(out, ensure_ascii=False, indent=1)); return out

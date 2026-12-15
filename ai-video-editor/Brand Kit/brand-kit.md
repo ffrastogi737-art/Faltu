@@ -3,7 +3,7 @@
 > **This is the default for every project.** It is a pure video editor: it edits exactly what the owner's footage and instructions say (cuts, captions, zooms, assets he supplied, audio) in the pacing and caption look learned from the References. **No brand, colour scheme, CTA text or price rule is added on its own.** A brand/topic style (e.g. `klayo.md`) is used only when the owner names it, or sets `"style"` in `Raw Footage/Project N/project.json`. An end CTA or any brand element appears only when the owner asks for it in that project (`"cta": "text"` in project.json, or a named style that has one). Numbers: `brand-kit.json` (same values, machine-readable).
 
 ## Summary
-- **v4 (15 Dec, from 10 references):** every reference sits at -14 LUFS (target unchanged), cuts or a visual change every 1-2 s, 3.5-4.8 words/s, 0-3 pauses over 0.35 s. Two text layers are the shared pattern: a small calm subtitle at about 73% height + one key word/phrase set big in another font or colour (yellow, red, neon pink), often with a real-object sticker or a screenshot card. New look specs (not built, spec only): `styles/keyword-card.json` (ref-07/10), `styles/serif-sticker.json` (ref-08/09), `styles/neon-stat.json` (ref-09), `styles/collage-red.json` (ref-10). Details: sections 8-10.
+- **v4 (15 Dec, from 10 references):** every reference sits at -14 LUFS (target unchanged), cuts or a visual change every 1-2 s, 3.5-4.8 words/s, 0-3 pauses over 0.35 s. Two text layers are the shared pattern: a small calm subtitle at about 73% height + one key word/phrase set big in another font or colour (yellow, red, neon pink), often with a real-object sticker or a screenshot card. Looks now BUILT (15 Dec): `styles/keyword-card.json` (ref-07/10), `styles/serif-sticker.json` (ref-08/09), `styles/neon-stat.json` (ref-09), `styles/collage-red.json` (ref-10). Details: sections 8-10.
 - Captions: always the word-pop default below. Other presets in `styles/` (subtitle-box, headline-slam, serif-accent) are used only when the owner asks (auto-select removed by the owner, 14 Dec 2026).
 - **Captions:** one word at a time, white heavy sans (Archivo Black 88 px, UPPERCASE, dark outline), highlight word in neutral yellow `#FFD60A` (numbers, words that match an asset name, the hook word; max 28% of words), at 72% of the height, inside the safe zone.
 - **Cuts:** pauses over 0.35 s, fillers, stutters and retakes removed (last clean take kept); every cut is listed with a reason and can be vetoed in the storyboard.
@@ -77,7 +77,7 @@ What all four share, and what the default may borrow (not built unless the owner
 - **Visual change every 1-2 s** (cut, card, new location, or a whip-blur / flash transition); 0-3 pauses over 0.35 s in 20-57 s; pace 3.5-4.8 words/s.
 - **Backdrops for cutaway cards:** pale cream, blue gingham, dark maroon, tinted gradient border around screen recordings.
 - **Stats as glowing neon numbers** (ref-09), and stats / profiles shown as cards (ref-07, ref-10).
-Status: noted for the style library; no new preset built yet (owner: references are the source of style, he sends more first).
+Status: the four looks are built (15 Dec) as `styles/keyword-card|serif-sticker|neon-stat|collage-red.json`; the owner picks one with `caption_style` in project.json; more references add more.
 
 ## 7. Universal rules (every project, every style)
 1. **Never post, upload or schedule anything.** Final files go to `Exports/` only; the owner posts himself.

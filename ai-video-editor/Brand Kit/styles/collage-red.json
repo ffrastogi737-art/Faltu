@@ -1,17 +1,37 @@
 {
  "name": "collage-red",
- "status": "SPEC ONLY: not built in Remotion yet, no render made",
- "captions": {
-  "mode": "word"
- },
  "from_refs": [
   "ref-10"
  ],
- "fits": "personal update / goals / story reels with the speaker shown cut-out among objects on a dark maroon backdrop",
- "spec": {
-  "backdrop": "maroon #5E0B15 with soft paper collage cards (calendar, phone, TV frame) made from the owner's Assets",
-  "key_words": "red bold sans #E1252E, 1-2 per sentence",
-  "subtitle": "thin white sans at ~73%",
-  "note": "speaker cut-out needs background removal: not available yet"
+ "status": "built (framed speaker on a maroon backdrop; no cut-out of the speaker: needs background removal)",
+ "fits": "personal update / goals / story reels: speaker in a rounded frame on a dark maroon backdrop, red key words above, white thin subtitle below",
+ "captions": {
+  "font": "Inter",
+  "size_px": 44,
+  "uppercase": false,
+  "color": "#FFFFFF",
+  "highlight_color": "#FFFFFF",
+  "stroke_px": 0,
+  "shadow": "0 2px 10px rgba(0,0,0,.8)",
+  "center_y_pct": 86,
+  "phrase_max_words": 5,
+  "phrase_max_chars": 28,
+  "max_width_pct": 86,
+  "mode": "layered",
+  "kind": "red",
+  "key_font": "Archivo Black",
+  "key_size_px": 96,
+  "key_color": "#E1252E",
+  "key_y_pct": 13,
+  "key_min_gap_s": 1.2,
+  "key_min_s": 1.0,
+  "key_max_s": 1.6,
+  "backdrop": {
+   "color": "#5E0B15",
+   "frame": 0.78,
+   "radius": 46,
+   "y_pct": 52
+  },
+  "transition": "whip"
  }
 }

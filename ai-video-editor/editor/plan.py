@@ -17,6 +17,7 @@ def scan_assets(p):
         if f.stem.lower().startswith("music") and ext in AUDIO_EXT: music = f.name; continue
         if ext in AUDIO_EXT: music = music or f.name; continue
         if ext not in IMAGE_EXT | VIDEO_EXT: continue
+        if f.stem.lower() == "logo": continue                      # the owner's logo is drawn in a corner, not placed as a card
         toks = [t for t in re.split(r"[^a-z0-9]+", f.stem.lower()) if t and t not in GENERIC and not t.isdigit()]
         kind = "coming_soon" if "coming" in f.stem.lower() or "soon" in f.stem.lower() else ("broll" if ext in VIDEO_EXT else "product")
         dur = probe(f)["duration"] if ext in VIDEO_EXT else None
@@ -50,6 +51,35 @@ def pick_style(p, cj, assets, ov):
     return cat.get("word-pop") or {"name": "word-pop", "captions": {}}, "default style (word-pop)"
 
 
+def english_words(p, cj, words, warn_cb=None):
+    """caption words in English for Hindi/Hinglish speech: faster-whisper translate pass over the whole audio (cached in work/words_en.json),
+    each English word mapped onto the output timeline through the kept segments (words inside a cut are dropped, like the Hindi ones).
+    No faster-whisper -> the original words are kept."""
+    import transcribe
+    en = transcribe.translate_words(p)
+    if not en: return words
+    out = []
+    for w in en:
+        seg = next((s for s in cj["segments"] if s["src_s"] - 0.001 <= w["s"] < s["src_e"]), None)
+        if not seg: continue
+        os_ = seg["out_s"] + max(0, w["s"] - seg["src_s"]); oe = seg["out_s"] + min(seg["src_e"], w["e"]) - seg["src_s"]
+        out.append({"i": len(out), "w": w["w"], "s": w["s"], "e": w["e"], "os": round(os_, 3), "oe": round(max(oe, os_ + 0.05), 3), "flag": None})
+    return out or words
+
+
+def keys_for(words, cap):
+    """big key words of the layered styles: highlighted words (digits only for neon), spaced by key_min_gap_s, shown key_min_s..key_max_s"""
+    out, last = [], -9
+    for w in words:
+        if not w["hl"] and not (cap.get("digits_only") and re.search(r"\d", w["text"])): continue
+        if cap.get("digits_only") and not re.search(r"\d", w["text"]): continue
+        if w["os"] - last < cap.get("key_min_gap_s", 2): continue
+        d = min(cap.get("key_max_s", 1), max(cap.get("key_min_s", 0.5), w["oe"] - w["os"] + 0.3))
+        out.append({"text": w["text"].upper() if cap.get("uppercase_key", True) and cap.get("kind") != "serif" else w["text"], "os": w["os"], "oe": round(w["os"] + d, 3), "word": w["i"]})
+        last = w["os"]
+    return out
+
+
 def phrases(words, cap, upper):
     """lower-third lines of up to phrase_max_words / phrase_max_chars, split at sentence ends and pauses > 0.35 s"""
     out, cur = [], []
@@ -78,13 +108,17 @@ def build(p):
     assets, music = scan_assets(p)
     style, style_why = pick_style(p, cj, assets, ov)
     kit = json.loads(json.dumps(p.kit)); kit["captions"].update(style["captions"]); kit["caption_style"] = style["name"]
+    cfgv = lambda k, d=None: ov.get(k, p.cfg.get(k, d))               # owner options: project.json or overrides.json
+    if cfgv("highlight_color"): kit["captions"]["highlight_color"] = cfgv("highlight_color"); kit["captions"]["box_color"] = cfgv("highlight_color")
+    if cfgv("caption_lang") == "english":                           # Hindi speech, English captions (translate pass), timed to the same cuts
+        words = english_words(p, cj, words, warn_cb=lambda m: None)
     cap = kit["captions"]; zc = kit["zoom"]; ac = kit["assets"]
     akws = {k for a in assets for k in a["keywords"]}
     fix = ov.get("text_fix", {}); hl_add = {norm(x) for x in ov.get("highlight_add", [])}; hl_rm = {norm(x) for x in ov.get("highlight_remove", [])}
     warn = []
     # ---- captions ----
     for w in words:
-        t = fix.get(f"w{w['i']}") or fix.get(norm(w["w"])) or roman(w["w"])
+        t = fix.get(f"w{w['i']}") or fix.get(norm(w["w"])) or (w["w"] if cfgv("caption_script") == "devanagari" else roman(w["w"]))
         w["text"] = re.sub(r"[.,?!;:।]+$", "", t).strip() or t
         w["sentence_end"] = bool(re.search(r"[.?!।]$", w["w"]))
         nw = norm(w["text"])
@@ -198,7 +232,10 @@ def build(p):
         Z.append({"os": round(max(0, w["os"] - 0.05), 3), "oe": round(w["os"] + zc["hold_s"], 3), "scale": zc["punch_scale"], "word": w["text"]})
         sc["zooms"].append(len(Z) - 1); last = w["os"]
     plan = {"fps": kit["canvas"]["fps"], "duration": D, "words": words, "captions": caps, "caption_style": kit["caption_style"], "style_why": style_why,
-            "phrases": phrases(words, cap, cap["uppercase"]) if cap.get("mode") == "phrase" else [], "scenes": S, "overlays": ovl, "zooms": Z, "cta": cta, "style": kit.get("style", "neutral"),
+            "phrases": phrases(words, cap, cap["uppercase"]) if cap.get("mode") in ("phrase", "layered") else [],
+            "keys": keys_for(words, cap) if cap.get("mode") == "layered" else [],
+            "cut_times": [x["out_s"] for x in cj["segments"][1:]] if cap.get("transition") else [],
+            "logo": next((x.name for x in p.assets_dir.glob("logo.*") if x.suffix.lower() in IMAGE_EXT), None) if cfgv("logo", True) else None, "scenes": S, "overlays": ovl, "zooms": Z, "cta": cta, "style": kit.get("style", "neutral"),
             "assets": assets, "music": music, "warnings": warn, "aroll_src": p.aroll.name, "kit": {k: kit[k] for k in ("captions", "zoom", "glass_card", "colors", "cta", "canvas", "safe_zone")}}
     p.save("plan.json", plan); return plan
 

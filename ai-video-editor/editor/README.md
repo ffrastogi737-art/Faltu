@@ -17,4 +17,14 @@ Setup once per fresh container: `bash ai-video-editor/tools/setup.sh`. **This is
 The look (caption style, colours, zoom, pace, fonts) comes ONLY from `References/` -> `Brand Kit/` (owner: "reference video ka kaam style sikhana hai"); never ask the owner to pick it. At the start of a NEW project, before the first `edit.py all`, ask once with AskUserQuestion (Hindi, recommended option first, skippable; a skipped question = the default in brackets, say which was assumed) only what references cannot tell:
 1. Caption script: Roman Hinglish [default] / Hindi Devanagari.
 2. Logo / brand name: none [default] / small logo in a corner (`Assets/logo.png`).
-Then no more questions. Devanagari and logo are not built yet: build the one the owner picks before the first run. First use: the new video from 15 Dec. Caption presets in `Brand Kit/styles/` stay available when the owner names one; new references add or refine presets.
+Then no more questions. Both are built (see below): just write the owner's choice into project.json. First use: the new video from 15 Dec. Caption presets in `Brand Kit/styles/` stay available when the owner names one; new references add or refine presets.
+
+## Everything built and ready (15 Dec 2026, tested with stills only; no video rendered)
+Options per project in `Raw Footage/Project N/project.json` (or `Storyboards/Project N/overrides.json`, which wins):
+- `"caption_style"`: `word-pop` (default), `subtitle-box`, `headline-slam`, `serif-accent`, `keyword-card`, `serif-sticker`, `neon-stat`, `collage-red`. The four new ones (from ref-07..10) are **layered**: small subtitle line + one big key word (the highlighted word; neon-stat: numbers only) with their own transition (flash / whip-blur at every jump cut). serif-sticker shows an image asset whose filename matches a spoken word as a small sticker beside the phrase. collage-red frames the speaker on a maroon backdrop (no speaker cut-out: needs background removal, not available).
+- `"highlight_color": "#RRGGBB"`: colour of the key / highlight word and the boxed word.
+- `"caption_script": "devanagari"`: Hindi captions in Devanagari (Noto Sans Devanagari bundled) instead of Roman Hinglish.
+- `"caption_lang": "english"`: Hindi/Hinglish speech, English captions (faster-whisper translate pass, same cuts, `work/words_en.json`). Falls back to the spoken words if faster-whisper is missing.
+- Logo: put `logo.png` in `Assets/`; it is drawn top-right inside the safe zone (never used as a card). `"logo": false` switches it off.
+- Fixed on the way: whisper.cpp cut Devanagari letters in half (invalid UTF-8) and crashed the pipeline on the first Hindi clip (ref-05 as a test); `common.run` now decodes safely and half-letter tokens are skipped.
+Start-of-project questions (script, logo) map onto these keys. Compare looks cheaply with `python editor/style_stills.py --project N --t <seconds>`.
