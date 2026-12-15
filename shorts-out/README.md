@@ -998,3 +998,20 @@ General information, not medical advice.
 **Length:** 29 s · Chatterbox · hype music · sources in formats/69-happy-tears/script.json
 **Experiment:** question hook; afternoon 16:00 IST exploit slot.
 **Status:** PUBLIC 14 Dec 16:00 IST (https://www.youtube.com/watch?v=cp32ZcuZWjo)
+
+## 70 · `70-doms.mp4` · inside-out (body-science kind; hook shape: question first; 27 s, 8 lines; match: myth-or-fact 4 | inside-out | comic-pop 1)
+**Title:** Why Do Muscles Hurt 2 Days After A Workout
+**Description:**
+```
+Why do your muscles hurt two days after a workout, not right away? Most people blame lactic acid, but scientists have mostly dropped that idea. The leading explanation is tiny damage inside the muscle fibers, most often when a muscle lengthens under load, like lowering a weight or running downhill. Then inflammation starts repairs and that is when it hurts. Soreness usually peaks about 48 to 72 hours later, then fades. The exact cause is still debated, and some researchers think nerve endings in the muscle play a part.
+Sources: PubMed, Advances in Delayed-Onset Muscle Soreness (2018 review); PubMed, Mechanisms of exercise-induced delayed onset muscular soreness (1984 review); PMC reviews on DOMS (lactic acid rejected, nerve-ending theory)
+Which day hurts you most? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #doms #musclesoreness #bodyfacts #science #fitness #facts
+```
+**Tags:** why do muscles hurt after a workout, doms explained, muscle soreness, lactic acid myth, body facts, science facts, did you know
+**Hook:** Why do your muscles hurt two days after a workout, not right away?
+**Length:** 27 s · Chatterbox · hype music · sources in formats/70-doms/script.json
+**Experiment:** question hook; midday 12:00 IST explore slot.
+**Status:** UPLOADING

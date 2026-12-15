@@ -1,0 +1,53 @@
+{
+ "duration": 26.583,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why do your muscles hurt two days after a workout, not right away?",
+   "start": 0.3,
+   "end": 2.664
+  },
+  {
+   "i": 1,
+   "text": "Most people blame lactic acid, but scientists have mostly dropped that idea.",
+   "start": 2.884,
+   "end": 5.786
+  },
+  {
+   "i": 2,
+   "text": "The leading explanation is tiny damage inside your muscle fibers.",
+   "start": 6.006,
+   "end": 8.495
+  },
+  {
+   "i": 3,
+   "text": "It happens most when a muscle lengthens under load, like lowering a weight or running downhill.",
+   "start": 8.715,
+   "end": 11.786
+  },
+  {
+   "i": 4,
+   "text": "Then your body sends inflammation to start repairs, and that is when it starts to hurt.",
+   "start": 12.006,
+   "end": 15.226
+  },
+  {
+   "i": 5,
+   "text": "Soreness usually peaks around two to three days later, then fades.",
+   "start": 15.446,
+   "end": 18.294
+  },
+  {
+   "i": 6,
+   "text": "Scientists still debate the exact cause, and some think nerve endings in the muscle play a part.",
+   "start": 18.514,
+   "end": 22.381
+  },
+  {
+   "i": 7,
+   "text": "So that stiff walk down the stairs is your body repairing. Which day hurts you most?",
+   "start": 22.601,
+   "end": 25.683
+  }
+ ]
+}

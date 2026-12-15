@@ -1,0 +1,26 @@
+{
+ "title": "Why Do Muscles Hurt Two Days After A Workout",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "PubMed 30537791, 'Advances in Delayed-Onset Muscle Soreness (DOMS): Part I: Pathogenesis and Diagnostics' (2018 review): ultrastructural muscle injury with local inflammation, soreness peaks at 48 to 72 hours",
+  "PubMed 6392811, 'Mechanisms of exercise-induced delayed onset muscular soreness: a brief review' (1984): structural damage, breakdown products stimulate pain nerve endings, soreness lasts 1 to 5 days",
+  "PMC 8431437 (review): lactic acid explanation of DOMS largely rejected; some researchers dispute that the changes are damage",
+  "PMC 7139782 (review): nerve endings in muscle spindles proposed as a main cause, no single theory fully explains DOMS",
+  "Lumen Learning, Exercise-Induced Muscle Damage: soreness after downhill running or heavy eccentric work"
+ ],
+ "lines": [
+  {"text": "Why do your muscles hurt two days after a workout, not right away?", "caps": "MUSCLES *HURT LATER?", "emo": 0.9},
+  {"text": "Most people blame lactic acid, but scientists have mostly dropped that idea.", "caps": "NOT *LACTIC ACID", "emo": 0.85},
+  {"text": "The leading explanation is tiny damage inside your muscle fibers.", "caps": "TINY *DAMAGE", "emo": 0.85},
+  {"text": "It happens most when a muscle lengthens under load, like lowering a weight or running downhill.", "caps": "LOWERING *HURTS MOST", "emo": 0.85},
+  {"text": "Then your body sends inflammation to start repairs, and that is when it starts to hurt.", "caps": "THEN *INFLAMMATION", "emo": 0.85},
+  {"text": "Soreness usually peaks around two to three days later, then fades.", "caps": "PEAKS *2-3 DAYS", "emo": 0.9},
+  {"text": "Scientists still debate the exact cause, and some think nerve endings in the muscle play a part.", "caps": "STILL *DEBATED", "emo": 0.85},
+  {"text": "So that stiff walk down the stairs is your body repairing. Which day hurts you most?", "caps": "BODY *REPAIRING | WHICH *DAY?", "emo": 0.9}
+ ]
+}
