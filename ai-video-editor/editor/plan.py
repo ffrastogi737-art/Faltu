@@ -19,7 +19,7 @@ def scan_assets(p):
         if ext not in IMAGE_EXT | VIDEO_EXT: continue
         if f.stem.lower() == "logo": continue                      # the owner's logo is drawn in a corner, not placed as a card
         toks = [t for t in re.split(r"[^a-z0-9]+", f.stem.lower()) if t and t not in GENERIC and not t.isdigit()]
-        kind = "coming_soon" if "coming" in f.stem.lower() or "soon" in f.stem.lower() else ("broll" if ext in VIDEO_EXT else "product")
+        kind = "coming_soon" if "coming" in f.stem.lower() or "soon" in f.stem.lower() else ("screen" if f.stem.lower().startswith("screen") else ("broll" if ext in VIDEO_EXT else "product"))   # screen* = phone / screen recording, shown in a gradient-border frame (ref-08)
         dur = probe(f)["duration"] if ext in VIDEO_EXT else None
         items.append({"file": f.name, "kind": kind, "keywords": [norm(k) for k in kw.get(f.name, toks)], "clip_dur": dur})
     return items, music
@@ -233,6 +233,7 @@ def build(p):
         sc["zooms"].append(len(Z) - 1); last = w["os"]
     plan = {"fps": kit["canvas"]["fps"], "duration": D, "words": words, "captions": caps, "caption_style": kit["caption_style"], "style_why": style_why,
             "phrases": phrases(words, cap, cap["uppercase"]) if cap.get("mode") in ("phrase", "layered") else [],
+            "broll_mode": cfgv("broll", "glass"), "grade": cfgv("grade"),
             "behind": bool(cap.get("mode") == "layered" and cfgv("behind", cap.get("behind", False)) and cap.get("kind") not in ("card", "red")),
             "keys": keys_for(words, cap) if cap.get("mode") == "layered" else [],
             "cut_times": [x["out_s"] for x in cj["segments"][1:]] if cap.get("transition") else [],
