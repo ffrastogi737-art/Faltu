@@ -18,6 +18,12 @@ def build_video(p):
          "-crf", 16, "-g", 15, "-bf", 0, "-pix_fmt", "yuv420p", "-an", p.work / "cut_aroll.mp4"])
 
 
+def build_matte(p):
+    pl = p.j("plan.json") or {}
+    if pl.get("behind"):
+        import matte; matte.build(p)
+
+
 def two_pass_loudnorm(src, dst, I, tp, lra, pre=""):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(src), "-af", f"{pre}loudnorm=I={I}:TP={tp}:LRA={lra}:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
     m = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.S).group(0))
@@ -130,7 +136,7 @@ def build_mix(p):
 
 
 def build(p):
-    build_video(p); build_voice(p); build_mix(p)
+    build_video(p); build_matte(p); build_voice(p); build_mix(p)
     m = measure_lufs(p.work / "mix.m4a"); print("mix loudness:", m); return m
 
 

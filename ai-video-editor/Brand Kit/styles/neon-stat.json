@@ -4,7 +4,7 @@
   "ref-09"
  ],
  "status": "built",
- "fits": "videos with statistics: a number the speaker says glows neon pink over the speaker (only words with digits)",
+ "fits": "videos with statistics: a number the speaker says glows neon pink over the speaker (only words with digits) The key word is drawn BEHIND the speaker (cut-out) when the clip has one person; project.json {\"behind\": false} turns that off.",
  "captions": {
   "font": "Inter",
   "size_px": 44,
@@ -28,6 +28,7 @@
   "key_max_s": 1.4,
   "digits_only": true,
   "transition": "flash",
-  "flash_color": "#FFFFFF"
+  "flash_color": "#FFFFFF",
+  "behind": true
  }
 }

@@ -25,7 +25,7 @@ const glass = (k: any): React.CSSProperties => ({
 const t2f = (t: number, fps: number) => Math.round(t * fps);
 
 // ---- A-roll with framing alternation, slow push and punch-in zooms ----
-const Base: React.FC<{plan: any}> = ({plan}) => {
+const useBaseScale = (plan: any) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps; const zc = plan.kit.zoom;
   const sc = plan.scenes.find((s: any) => t >= s.os && t < s.oe) || plan.scenes[plan.scenes.length - 1];
   const push = 1 + (zc.slow_push[1] - 1) * interpolate(t, [sc.os, sc.oe], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
@@ -36,7 +36,11 @@ const Base: React.FC<{plan: any}> = ({plan}) => {
     const down = interpolate(f, [b, b + 6], [1, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
     if (f >= a && f <= b + 6) punch = Math.max(punch, 1 + (up - 1) * (f > b ? down : 1));
   }
-  const scale = sc.framing * push * punch;
+  return sc.framing * push * punch;
+};
+
+const Base: React.FC<{plan: any}> = ({plan}) => {
+  const scale = useBaseScale(plan);
   const bd = plan.kit.captions.backdrop;
   if (bd) {                                   // collage-red: speaker in a rounded frame on a coloured backdrop
     const fw = plan.kit.canvas.w * bd.frame, fh = plan.kit.canvas.h * bd.frame;
@@ -63,7 +67,7 @@ const fam = (f: string) => f === "Anton" ? "'Anton','Archivo Black'" + DEV + ",s
 const capFont = (c: any) => fam(c.font);
 
 // ---- layered styles (keyword-card / serif-sticker / neon-stat / collage-red): small subtitle line + one big key word ----
-const Layered: React.FC<{plan: any}> = ({plan}) => {
+const Layered: React.FC<{plan: any; part?: "keys" | "line" | "all"}> = ({plan, part = "all"}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps; const c = plan.kit.captions; const W = plan.kit.canvas.w, H = plan.kit.canvas.h;
   const ph = plan.phrases.find((x: any) => t >= x.os && t < x.oe);
   const k = plan.keys.find((x: any) => t >= x.os && t < x.oe);
@@ -76,12 +80,12 @@ const Layered: React.FC<{plan: any}> = ({plan}) => {
   const maxW = W * 0.88; const est = k ? k.text.length * c.key_size_px * (c.key_font === "Anton" ? 0.5 : 0.62) : 0; const fit = est > maxW ? maxW / est : 1;
   return (
     <AbsoluteFill>
-      {k && c.kind === "card" ? <AbsoluteFill style={{background: c.key_bg, opacity: ko}} /> : null}
-      {k ? <div style={{position: "absolute", left: 0, right: 0, top: `${keyY}%`, display: "flex", justifyContent: "center", opacity: ko,
+      {k && part !== "line" && c.kind === "card" ? <AbsoluteFill style={{background: c.key_bg, opacity: ko}} /> : null}
+      {k && part !== "line" ? <div style={{position: "absolute", left: 0, right: 0, top: `${keyY}%`, display: "flex", justifyContent: "center", opacity: ko,
         transform: `translateY(-50%) scale(${ks * fit})`}}>
         <div style={{fontFamily: fam(c.key_font), fontStyle: c.kind === "serif" ? "italic" : "normal", fontWeight: c.kind === "serif" ? 700 : 400, fontSize: c.key_size_px, lineHeight: 1,
           color: c.kind === "card" ? c.key_ink : c.key_color, textShadow: c.kind === "card" ? "none" : neon, whiteSpace: "nowrap", letterSpacing: c.kind === "card" ? -2 : 0}}>{k.text}</div></div> : null}
-      {ph ? <Phrases plan={plan} plain /> : null}
+      {ph && part !== "keys" ? <Phrases plan={plan} plain /> : null}
     </AbsoluteFill>
   );
 };
@@ -181,6 +185,13 @@ const Cta: React.FC<{plan: any}> = ({plan}) => {
   );
 };
 
+// ---- speaker on top of everything "behind" (work/person.webm = speaker + alpha mask, same zoom as the base) ----
+const Person: React.FC<{plan: any}> = ({plan}) => {
+  const scale = useBaseScale(plan);
+  return <AbsoluteFill style={{transform: `scale(${scale})`, transformOrigin: "50% 38%"}}>
+    <OffthreadVideo src={staticFile("person.webm")} muted transparent style={{width: "100%", height: "100%", objectFit: "cover"}} /></AbsoluteFill>;
+};
+
 // ---- cut transitions (style option): colour flash or a quick whip-blur at every jump cut ----
 const Flash: React.FC<{plan: any}> = ({plan}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const c = plan.kit.captions;
@@ -208,11 +219,13 @@ export const Edit: React.FC<{plan: any; showSafeZone?: boolean}> = ({plan, showS
   return (
     <AbsoluteFill style={{background: "#1A1423"}}>
       <Base plan={plan} />
+      {plan.behind ? <Layered plan={plan} part="keys" /> : null}
       {plan.overlays.map((o: any) => (
         <Sequence key={o.id} from={t2f(o.os, fps)} durationInFrames={Math.max(1, t2f(o.oe, fps) - t2f(o.os, fps))}><Card o={o} plan={plan} /></Sequence>
       ))}
+      {plan.behind ? <Person plan={plan} /> : null}
       {plan.cut_times && plan.cut_times.length ? <Flash plan={plan} /> : null}
-      <Captions plan={plan} />
+      {plan.behind ? <Layered plan={plan} part="line" /> : <Captions plan={plan} />}
       {plan.logo ? <Logo plan={plan} /> : null}
       {plan.cta ? <Sequence from={t2f(plan.cta.os, fps)} durationInFrames={Math.max(1, t2f(plan.duration, fps) - t2f(plan.cta.os, fps))}><Cta plan={plan} /></Sequence> : null}
       {showSafeZone ? <Guide plan={plan} /> : null}

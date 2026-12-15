@@ -233,6 +233,7 @@ def build(p):
         sc["zooms"].append(len(Z) - 1); last = w["os"]
     plan = {"fps": kit["canvas"]["fps"], "duration": D, "words": words, "captions": caps, "caption_style": kit["caption_style"], "style_why": style_why,
             "phrases": phrases(words, cap, cap["uppercase"]) if cap.get("mode") in ("phrase", "layered") else [],
+            "behind": bool(cap.get("mode") == "layered" and cfgv("behind", cap.get("behind", False)) and cap.get("kind") not in ("card", "red")),
             "keys": keys_for(words, cap) if cap.get("mode") == "layered" else [],
             "cut_times": [x["out_s"] for x in cj["segments"][1:]] if cap.get("transition") else [],
             "logo": next((x.name for x in p.assets_dir.glob("logo.*") if x.suffix.lower() in IMAGE_EXT), None) if cfgv("logo", True) else None, "scenes": S, "overlays": ovl, "zooms": Z, "cta": cta, "style": kit.get("style", "neutral"),
