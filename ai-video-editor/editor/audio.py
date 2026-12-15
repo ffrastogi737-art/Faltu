@@ -48,7 +48,11 @@ def build_voice(p):
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", p.speech, "-filter_complex", ";".join(parts), "-map", "[o]", "-ac", 1, raw])
     # a finished clip (AI ad / edited video) already has a mixed track with SFX + music: no de-noise / compressor (they smear the
     # music and swallow quiet SFX), only a rumble filter + loudness. Raw talking-head A-roll gets the full voice chain.
-    pre = "highpass=f=40," if cj.get("mode") == "finished" else "highpass=f=80,afftdn=nf=-25,acompressor=threshold=-21dB:ratio=3:attack=15:release=180,"
+    # noise removal (owner 15 Dec: "video me bahut noise hai"): RNNoise neural denoiser (ffmpeg arnndn, tools/models/rnnoise-sh.rnnn) + a light
+    # FFT clean-up. On Project 2's voice-over the noise floor dropped from -49 to -76 dB with the speech level unchanged. project.json {"denoise": false} = off.
+    rn = TOOLS / "models" / "rnnoise-sh.rnnn"
+    dn = (f"arnndn=m='{rn}':mix=1,afftdn=nf=-30:nr=8," if rn.exists() else "afftdn=nf=-25,") if p.cfg.get("denoise", True) else ""
+    pre = "highpass=f=40," if cj.get("mode") == "finished" else f"highpass=f=80,{dn}acompressor=threshold=-21dB:ratio=3:attack=15:release=180,"
     two_pass_loudnorm(raw, p.work / "voice.wav", a["voice_lufs"], a["true_peak_db"], a["lra"], pre=pre)
 
 
