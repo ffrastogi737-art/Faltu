@@ -1,0 +1,25 @@
+{
+ "title": "Why Do You Get Angry When You Are Hungry",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "Bushman, DeWall, Pond & Hanus, 'Low glucose relates to greater aggression in married couples', PNAS 2014 (107 couples, 21 days, evening glucose, voodoo doll pins, noise blasts); Ohio State news release 'Lashing out at your spouse? Check your blood sugar'",
+  "NPR, 'Voodoo Dolls Prove It: Hunger Makes Couples Turn On Each Other' (2014)",
+  "MacCormack & Lindquist, Emotion 2018 (APA press release 'Hangry'): hunger becomes anger when unpleasant hunger feelings are read as emotions about people or the situation",
+  "Cleveland Clinic / The Scientist: hanger is real but more complicated than a simple blood sugar drop"
+ ],
+ "lines": [
+  {"text": "Why do you get so angry when you are hungry?", "caps": "HUNGRY = *ANGRY?", "emo": 0.9},
+  {"text": "In one study, one hundred seven married couples tracked their blood sugar for twenty one days.", "caps": "107 *COUPLES | 21 *DAYS", "emo": 0.85},
+  {"text": "Every night, each person stuck pins into a voodoo doll of their spouse.", "caps": "VOODOO *DOLL", "emo": 0.85},
+  {"text": "The lower their blood sugar, the more pins they stuck.", "caps": "LOW SUGAR = *MORE PINS", "emo": 0.9},
+  {"text": "Later, those same people blasted their spouse with louder, longer noise too.", "caps": "LOUDER *NOISE", "emo": 0.85},
+  {"text": "But another team says it is not just sugar. Hunger feels unpleasant, and your brain can label that feeling as anger at whoever is nearby.", "caps": "NOT JUST *SUGAR | BRAIN LABELS *ANGER", "emo": 0.85},
+  {"text": "So being hangry is a mix of body signals and how your brain reads them.", "caps": "BODY + *BRAIN", "emo": 0.85},
+  {"text": "Next time you snap at someone, ask yourself: when did I last eat?", "caps": "LAST *MEAL?", "emo": 0.9}
+ ]
+}

@@ -1015,3 +1015,20 @@ General information, not medical advice.
 **Length:** 27 s · Chatterbox · hype music · sources in formats/70-doms/script.json
 **Experiment:** question hook; midday 12:00 IST explore slot.
 **Status:** QUEUED: goes public 15 Dec 12:00 IST (https://www.youtube.com/watch?v=7JiaZl2lFeQ)
+
+## 71 · `71-hangry.mp4` · inside-out (body-science kind; hook shape: question first; 28 s, 8 lines; match: inside-out 5 | myth-or-fact 3 | comic-pop 0)
+**Title:** Why Do You Get Angry When You're Hungry
+**Description:**
+```
+Why do you get so angry when you are hungry? In a 2014 study, 107 married couples tracked their blood sugar for 21 days and stuck pins into a voodoo doll of their spouse each night. The lower their blood sugar, the more pins, and later they blasted their spouse with louder, longer noise too. But another research team says it is not just sugar: hunger feels unpleasant, and the brain can label that feeling as anger at whoever is nearby. So hangry is a mix of body signals and how the brain reads them.
+Sources: Bushman et al., PNAS 2014 (Ohio State news release); NPR (Voodoo dolls prove it, 2014); MacCormack & Lindquist, Emotion 2018 (APA release); Cleveland Clinic
+When did you last get hangry? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #hangry #hunger #bodyfacts #psychology #science #facts
+```
+**Tags:** why do you get hangry, hangry explained, hunger and anger, low blood sugar, voodoo doll study, body facts, science facts, did you know
+**Hook:** Why do you get so angry when you are hungry?
+**Length:** 28 s · Chatterbox · hype music · sources in formats/71-hangry/script.json
+**Experiment:** question hook; morning 10:00 IST exploit slot.
+**Status:** UPLOADING
