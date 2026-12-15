@@ -39,6 +39,9 @@ const useBaseScale = (plan: any) => {
   return sc.framing * push * punch;
 };
 
+const GRADES: any = {cinematic: "contrast(1.1) saturate(1.12) sepia(0.1) hue-rotate(-4deg) brightness(0.97)", warm: "saturate(1.15) sepia(0.14) brightness(1.03)", cool: "contrast(1.06) saturate(1.05) hue-rotate(8deg)"};
+const gradeFilter = (plan: any) => (plan.grade && GRADES[plan.grade]) || undefined;
+
 const Base: React.FC<{plan: any}> = ({plan}) => {
   const scale = useBaseScale(plan);
   const bd = plan.kit.captions.backdrop;
@@ -54,7 +57,7 @@ const Base: React.FC<{plan: any}> = ({plan}) => {
   }
   return (
     <AbsoluteFill style={{background: "#1A1423"}}>
-      <AbsoluteFill style={{transform: `scale(${scale})`, transformOrigin: "50% 38%"}}>
+      <AbsoluteFill style={{transform: `scale(${scale})`, transformOrigin: "50% 38%", filter: gradeFilter(plan)}}>
         <OffthreadVideo src={staticFile("cut_aroll.mp4")} muted style={{width: "100%", height: "100%", objectFit: "cover"}} />
       </AbsoluteFill>
     </AbsoluteFill>
@@ -149,6 +152,17 @@ const Card: React.FC<{o: any; plan: any}> = ({o, plan}) => {
   const out = interpolate(f, [durationInFrames - g.out_frames, durationInFrames], [1, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
   const op = Math.min(1, inn * 1.4) * out; const sc = interpolate(inn, [0, 1], [0.9, 1]);
   const bob = Math.sin((f / fps) * (2 * Math.PI / 2.4)) * 14; const rot = Math.sin((f / fps) * (2 * Math.PI / 3.2)) * 3;
+  const isScreen = o.kind === "screen"; const isVid = /\.(mp4|mov|m4v|webm|mkv)$/i.test(o.file);
+  if ((o.kind === "broll" && plan.broll_mode === "full") || isScreen) {      // full-frame B-roll (ref-11) / screen recording in a gradient-border frame (ref-08)
+    const src2 = staticFile(`assets/${o.file}`); const a2 = interpolate(inn, [0, 1], [0, 1]) * out;
+    const media = isVid ? <OffthreadVideo src={src2} muted style={{width: "100%", height: "100%", objectFit: "cover"}} /> : <Img src={src2} style={{width: "100%", height: "100%", objectFit: "cover"}} />;
+    if (!isScreen) return <AbsoluteFill style={{opacity: a2, transform: `scale(${interpolate(inn, [0, 1], [1.06, 1])})`}}>{media}</AbsoluteFill>;
+    const fw = W * 0.72, fh = fw * 1.9 > H * 0.82 ? H * 0.82 : fw * 1.9, fw2 = fh / 1.9;
+    return (<AbsoluteFill style={{opacity: a2, background: "linear-gradient(160deg,#2B1B3D,#0B0910)"}}>
+      <div style={{position: "absolute", left: (W - fw2) / 2, top: (H - fh) / 2, width: fw2, height: fh, borderRadius: 54, padding: 10, boxSizing: "border-box",
+        background: "linear-gradient(135deg,#9B5DE5,#F15BB5,#FF9A3C)", boxShadow: "0 30px 90px rgba(0,0,0,.6)", transform: `scale(${interpolate(inn, [0, 1], [0.92, 1])})`}}>
+        <div style={{width: "100%", height: "100%", borderRadius: 44, overflow: "hidden"}}>{media}</div></div></AbsoluteFill>);
+  }
   const isB = o.kind === "broll";   const cardW = isB ? W * g.broll_card_w_pct / 100 : W * (o.kind === "coming_soon" ? 72 : g.product_w_pct) / 100;
   const cardH = isB ? H * 0.41 : cardW * 1.22;
   const cs = o.kind === "coming_soon";
@@ -188,7 +202,7 @@ const Cta: React.FC<{plan: any}> = ({plan}) => {
 // ---- speaker on top of everything "behind" (work/person.webm = speaker + alpha mask, same zoom as the base) ----
 const Person: React.FC<{plan: any}> = ({plan}) => {
   const scale = useBaseScale(plan);
-  return <AbsoluteFill style={{transform: `scale(${scale})`, transformOrigin: "50% 38%"}}>
+  return <AbsoluteFill style={{transform: `scale(${scale})`, transformOrigin: "50% 38%", filter: gradeFilter(plan)}}>
     <OffthreadVideo src={staticFile("person.webm")} muted transparent style={{width: "100%", height: "100%", objectFit: "cover"}} /></AbsoluteFill>;
 };
 
