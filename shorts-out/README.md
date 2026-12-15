@@ -1031,4 +1031,4 @@ General information, not medical advice.
 **Hook:** Why do you get so angry when you are hungry?
 **Length:** 28 s · Chatterbox · hype music · sources in formats/71-hangry/script.json
 **Experiment:** question hook; morning 10:00 IST exploit slot.
-**Status:** UPLOADING
+**Status:** QUEUED: goes public 15 Dec 10:00 IST (https://www.youtube.com/watch?v=J3OqgPCYULU)
