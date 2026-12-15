@@ -1,0 +1,19 @@
+{
+ "title": "Why Do Songs Give You Chills",
+ "voice": "am_michael", "speed": 1.0, "lead": 0.3, "outro": 0.9, "gap": 0.22, "music": "hype",
+ "sources": [
+  "Salimpoor, Benovoy, Larcher, Dagher & Zatorre, 'Anatomically distinct dopamine release during anticipation and experience of peak emotion to music', Nature Neuroscience 2011 (PET scans: caudate dopamine during anticipation, nucleus accumbens at peak)",
+  "McGill University news release / ScienceDaily, 'Why does music feel so good?' (Jan 2011): dopamine released in anticipation and at the peak of chills",
+  "Medical News Today coverage of the same study (2011)"
+ ],
+ "lines": [
+  {"text": "Why does a song give you chills down your spine?", "caps": "SONG = *CHILLS?", "emo": 0.9},
+  {"text": "When you hear a song you love, your brain starts predicting the best part.", "caps": "BRAIN *PREDICTS | THE BEST *PART", "emo": 0.85},
+  {"text": "In a famous 2011 study, scientists scanned people while they listened to music that gave them chills.", "caps": "2011 *STUDY | BRAIN *SCAN", "emo": 0.85},
+  {"text": "Just before the chills, a feel good chemical called dopamine was released in one part of the brain.", "caps": "BEFORE: *DOPAMINE", "emo": 0.85},
+  {"text": "Then at the peak, a different reward area got a second burst.", "caps": "THE *PEAK | *SECOND BURST", "emo": 0.9},
+  {"text": "So you get one reward for expecting the moment, and another when it arrives.", "caps": "*EXPECTING = REWARD | *ARRIVES = REWARD", "emo": 0.85},
+  {"text": "That is why a big swell or a surprise in a song can make your skin ripple.", "caps": "BIG *SWELL | SKIN *RIPPLE", "emo": 0.85},
+  {"text": "Which song gives you chills? Tell us below.", "caps": "YOUR *SONG?", "emo": 0.9}
+ ]
+}
