@@ -1048,4 +1048,4 @@ General information, not medical advice.
 **Hook:** Why do you feel sick in a car when you look at your phone?
 **Length:** 24 s · Chatterbox · hype music · sources in formats/72-carsick/script.json
 **Experiment:** question hook; evening 18:00 IST exploit slot.
-**Status:** WAITING UPLOAD
+**Status:** QUEUED: goes public 15 Dec 18:00 IST (https://www.youtube.com/watch?v=Ji4UxN5Dmjk)
