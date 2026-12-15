@@ -1,0 +1,53 @@
+{
+ "duration": 29.622,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A seven dollar energy drink every workday. What does it cost in ten years?",
+   "start": 0.3,
+   "end": 3.522
+  },
+  {
+   "i": 1,
+   "text": "Seven dollars, five days a week, is one thousand, eight hundred twenty dollars a year.",
+   "start": 3.822,
+   "end": 7.17
+  },
+  {
+   "i": 2,
+   "text": "After ten years, that is eighteen thousand, two hundred dollars.",
+   "start": 7.47,
+   "end": 10.314
+  },
+  {
+   "i": 3,
+   "text": "Now say you invested that same amount each year, growing at seven percent a year.",
+   "start": 10.614,
+   "end": 13.625
+  },
+  {
+   "i": 4,
+   "text": "It could be about twenty five thousand, one hundred dollars instead. Wow!",
+   "start": 13.925,
+   "end": 17.22
+  },
+  {
+   "i": 5,
+   "text": "Returns are never guaranteed, and markets can fall, so this is maths, not a promise.",
+   "start": 17.52,
+   "end": 21.15
+  },
+  {
+   "i": 6,
+   "text": "An energy drink can be worth it. Just choose it on purpose, not by habit.",
+   "start": 21.45,
+   "end": 24.65
+  },
+  {
+   "i": 7,
+   "text": "How many drinks do you buy a week? Comment below, and subscribe for one money habit every day.",
+   "start": 24.95,
+   "end": 28.622
+  }
+ ]
+}

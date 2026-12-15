@@ -1014,7 +1014,7 @@ General information, not medical advice.
 **Hook:** Why do your muscles hurt two days after a workout, not right away?
 **Length:** 27 s · Chatterbox · hype music · sources in formats/70-doms/script.json
 **Experiment:** question hook; midday 12:00 IST explore slot.
-**Status:** QUEUED: goes public 15 Dec 12:00 IST (https://www.youtube.com/watch?v=7JiaZl2lFeQ)
+**Status:** PUBLIC 15 Dec 12:00 IST (https://www.youtube.com/watch?v=7JiaZl2lFeQ)
 
 ## 71 · `71-hangry.mp4` · inside-out (body-science kind; hook shape: question first; 28 s, 8 lines; match: inside-out 5 | myth-or-fact 3 | comic-pop 0)
 **Title:** Why Do You Get Angry When You're Hungry
@@ -1032,3 +1032,37 @@ General information, not medical advice.
 **Length:** 28 s · Chatterbox · hype music · sources in formats/71-hangry/script.json
 **Experiment:** question hook; morning 10:00 IST exploit slot.
 **Status:** PUBLIC 15 Dec 10:00 IST (https://www.youtube.com/watch?v=J3OqgPCYULU)
+
+## 72 · `72-carsick.mp4` · inside-out (body-science kind; hook shape: question first; 24 s, 8 lines; match: inside-out 5 | myth-or-fact 2 | isotype 0)
+**Title:** Why Do You Get Car Sick Looking At Your Phone
+**Description:**
+```
+Why do you feel sick in a car when you look at your phone? Your inner ear feels every turn and bump, but your eyes see a screen that is not moving. That mismatch is the leading explanation (the sensory conflict theory), and one idea says your brain treats it like a poison warning. Drivers are rarely sick because they steer and see turns coming, and looking far ahead at the horizon often helps.
+Sources: Scientific American, Here's What Causes Motion Sickness; Stanford Medicine Ear Institute, Motion Sickness; PubMed, Motion sickness: a synthesis and evaluation of the sensory conflict theory; Treisman 1977, Nature (poison hypothesis)
+Do you get car sick? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #motionsickness #carsick #bodyfacts #science #facts #brain
+```
+**Tags:** why do you get car sick, motion sickness explained, car sick phone, sensory conflict, inner ear and eyes, body facts, science facts, did you know
+**Hook:** Why do you feel sick in a car when you look at your phone?
+**Length:** 24 s · Chatterbox · hype music · sources in formats/72-carsick/script.json
+**Experiment:** question hook; evening 18:00 IST exploit slot.
+**Status:** QUEUED: goes public 15 Dec 18:00 IST (https://www.youtube.com/watch?v=Ji4UxN5Dmjk)
+
+## 73 · `73-music-chills.mp4` · inside-out (body-science kind; hook shape: question first; 26 s, 8 lines; match: inside-out | myth-or-fact | comic-pop)
+**Title:** Why Do Songs Give You Chills
+**Description:**
+```
+Why does a song give you chills down your spine? In a 2011 brain-scan study, dopamine was released in one reward area just before the chills, and in a different area at the peak. So you get one reward for expecting the great moment and another when it arrives.
+Sources: Salimpoor et al., Nature Neuroscience 2011 (dopamine release during anticipation and peak emotion to music); McGill University / ScienceDaily release on the study (2011); Medical News Today coverage of the study
+Which song gives you chills? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #music #chills #brain #science #facts #psychology
+```
+**Tags:** why do songs give you chills, music chills explained, frisson, dopamine and music, brain facts, science facts, did you know
+**Hook:** Why does a song give you chills down your spine?
+**Length:** 26 s · Chatterbox · hype music · sources in formats/73-music-chills/script.json
+**Experiment:** question hook; afternoon 16:00 IST exploit slot.
+**Status:** QUEUED: goes public 15 Dec 16:00 IST (https://www.youtube.com/watch?v=QAqPC7-7QAI)
