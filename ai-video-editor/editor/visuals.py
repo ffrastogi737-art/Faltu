@@ -114,14 +114,15 @@ def logo_sides(p, shots, pl):
     for s in shots:
         if s["kind"] != "main": out.append("right"); continue
         hit = {"right": 0.0, "left": 0.0}
-        for f in (0.2, 0.5, 0.8):
+        for f in (0.05, 0.3, 0.5, 0.7, 0.95):
             cap.set(cv2.CAP_PROP_POS_MSEC, (s["os"] + f * (s["oe"] - s["os"])) * 1000); ok, fr = cap.read()
             if not ok: continue
             sm = cv2.resize(fr, (540, 960)); r = seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(sm, cv2.COLOR_BGR2RGB)))
             mk = cv2.resize(r.confidence_masks[0].numpy_view().reshape(960, 540), (W, H))
             for k, (x0, y0, x1, y1) in boxes.items():
-                pad = 24; hit[k] = max(hit[k], float((mk[max(0, y0 - pad):y1 + pad, max(0, x0 - pad):x1 + pad] > 0.5).mean()))
-        out.append("right" if hit["right"] < 0.02 else "left" if hit["left"] < 0.02 else "none")
+                pad = 70; hit[k] = max(hit[k], float((mk[max(0, y0 - pad):y1 + pad, max(0, x0 - pad):x1 + pad] > 0.3).mean()))
+        # strict: a clear margin (70 px) around the logo, hair edges count (mask > 0.3); 5 frames per shot
+        out.append("right" if hit["right"] < 0.005 else "left" if hit["left"] < 0.005 else "none")
     cap.release(); seg.close(); return out
 
 
