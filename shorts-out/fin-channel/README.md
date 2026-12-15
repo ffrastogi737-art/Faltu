@@ -365,4 +365,4 @@ For education only. Not financial advice.
 **Tags:** energy drink cost per year, how much does a daily drink cost in 10 years, save money, personal finance, money habits, compound interest, the real number, rich habits daily
 **Hook:** A seven dollar energy drink every workday. What does it cost in ten years?
 **Experiment:** same frozen format as 01 / 14-21, new topic (weekday energy drink), new numbers.
-**Status:** WAITING UPLOAD
+**Status:** SCHEDULED 15 Dec 2026 16:00 IST (https://youtu.be/59THBkYQaEE), publishAt 10:30Z read back, playlist Money Habits
