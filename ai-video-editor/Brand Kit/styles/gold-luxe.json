@@ -1,0 +1,36 @@
+{
+ "name": "gold-luxe",
+ "from_refs": [
+  "ref-08",
+  "ref-09",
+  "ref-12"
+ ],
+ "status": "built",
+ "fits": "jewellery / luxury product promos: calm small subtitle + key words big in glowing gold italic serif, gold flash on every picture cut",
+ "captions": {
+  "font": "Inter",
+  "size_px": 46,
+  "uppercase": false,
+  "color": "#FFFFFF",
+  "highlight_color": "#F5C542",
+  "stroke_px": 0,
+  "shadow": "0 2px 12px rgba(0,0,0,.85)",
+  "center_y_pct": 74,
+  "phrase_max_words": 5,
+  "phrase_max_chars": 28,
+  "max_width_pct": 86,
+  "mode": "layered",
+  "kind": "neon",
+  "key_font": "Playfair Display",
+  "key_size_px": 150,
+  "key_color": "#F5C542",
+  "key_y_pct": 58,
+  "key_min_gap_s": 1.6,
+  "key_min_s": 1.1,
+  "key_max_s": 1.6,
+  "uppercase_key": true,
+  "transition": "flash",
+  "flash_color": "#FFD98A",
+  "logo_px": 170
+ }
+}

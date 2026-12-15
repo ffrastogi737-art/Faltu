@@ -8,7 +8,7 @@ Note: the main shot's lips are not synced to the voice-over (it was recorded apa
 import argparse
 from common import *
 
-MAIN_PIECE, INSERT, PHOTO, END_KEEP = 3.0, 2.8, 2.6, 3.0
+MAIN_PIECE, INSERT, PHOTO, END_KEEP = 2.2, 2.6, 2.4, 3.0   # short main pieces: the voice-over is not lip-synced
 
 
 def snap(t, words, lim=0.6):
@@ -109,6 +109,10 @@ def build(p):
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", 0, "-i", tmp / "list.txt", "-t", D, "-c:v", "libx264", "-preset", "veryfast",
          "-crf", 16, "-g", 15, "-bf", 0, "-pix_fmt", "yuv420p", "-an", p.work / "cut_aroll.mp4"])
     p.save("visuals.json", shots)
+    pl = p.j("plan.json")                    # transitions and whooshes go on the PICTURE cuts in a voice-over project
+    if pl is not None:
+        if pl["kit"]["captions"].get("transition"): pl["cut_times"] = [s["os"] for s in shots[1:]]
+        p.save("plan.json", pl)
     print(f"visuals: {len(shots)} shots, {sum(1 for s in shots if s['kind'] == 'main')} main / {sum(1 for s in shots if s['kind'] != 'main')} inserts, {D:.1f}s")
     return shots
 

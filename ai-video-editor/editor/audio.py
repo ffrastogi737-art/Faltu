@@ -99,7 +99,8 @@ def build_sfx(p):
     f = p.work / "sfx.wav"; f.unlink(missing_ok=True)
     if cj.get("mode") == "finished" or p.cfg.get("sfx") is False: return None
     sr = 48000; buf = np.zeros(int(D * sr) + sr); ev = []
-    ev += [(s["out_s"] - 0.12, "w") for s in cj["segments"][1:]]                       # jump cuts
+    vis = p.j("visuals.json")
+    ev += [(s["os"] - 0.12, "w") for s in vis[1:]] if vis else [(s["out_s"] - 0.12, "w") for s in cj["segments"][1:]]   # picture cuts / jump cuts
     ev += [(o["os"] - 0.05, "w") for o in plan["overlays"] if o.get("kind") != "coming_soon"]   # cards / B-roll in
     if plan.get("cta"): ev.append((plan["cta"]["os"], "p"))
     ev = sorted({round(max(0, t), 2): k for t, k in ev}.items())

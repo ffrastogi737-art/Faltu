@@ -11,5 +11,79 @@
     "earrings-charmi-daily-red.jpg"
    ]
   }
+ ],
+ "caption_style": "gold-luxe",
+ "grade": "warm",
+ "extras": [
+  {
+   "type": "notify",
+   "word": "w53",
+   "dur": 3.6,
+   "icon": "✓",
+   "items": [
+    "50% wapsi ki guarantee",
+    "6 mahine ke andar"
+   ],
+   "x": 8,
+   "y": 50,
+   "w": 0.84
+  },
+  {
+   "type": "bigword",
+   "word": "w136",
+   "dur": 1.5,
+   "lead": "aap jaante hi honge",
+   "text": "50 SAAL",
+   "glow": "#5E0B15"
+  },
+  {
+   "type": "pointer",
+   "word": "w172",
+   "dur": 3.0,
+   "text": "₹250 se shuru",
+   "x": 24,
+   "y": 60,
+   "size": 50
+  },
+  {
+   "type": "search",
+   "word": "w203",
+   "dur": 3.8,
+   "lead": "aana padega",
+   "text": "6 Netaji Street, Tilak Road, Dehradun",
+   "x": 6,
+   "y": 55,
+   "w": 0.88
+  }
+ ],
+ "keys": [
+  {
+   "word": "w18",
+   "text": "22 CARAT"
+  },
+  {
+   "word": "w36",
+   "text": "1 GRAM GOLD"
+  },
+  {
+   "word": "w45",
+   "text": "ASLI"
+  },
+  {
+   "word": "w91",
+   "text": "USP"
+  },
+  {
+   "word": "w124",
+   "text": "REAL GOLD"
+  },
+  {
+   "word": "w158",
+   "text": "TRY"
+  },
+  {
+   "word": "w184",
+   "text": "FEEDBACK"
+  }
  ]
 }

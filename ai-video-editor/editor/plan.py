@@ -60,7 +60,8 @@ def resolve_extras(items, words, D):
     for e in items or []:
         e = dict(e); os_ = e.get("os")
         if e.get("word"):
-            m = next((w for w in words if norm(w["text"]) == norm(e["word"])), None)
+            wi = str(e["word"]); idx = int(wi[1:]) if re.fullmatch(r"w\d+", wi) else None
+            m = next((w for w in words if (w["i"] == idx if idx is not None else norm(w["text"]) == norm(wi))), None)
             os_ = m["os"] if m else None
         if os_ is None or os_ >= D: continue
         e["os"] = round(os_ + e.get("offset", 0), 3); e["oe"] = round(min(D, e["os"] + e.get("dur", 2.0)), 3); out.append(e)
@@ -81,6 +82,15 @@ def english_words(p, cj, words, warn_cb=None):
         os_ = seg["out_s"] + max(0, w["s"] - seg["src_s"]); oe = seg["out_s"] + min(seg["src_e"], w["e"]) - seg["src_s"]
         out.append({"i": len(out), "w": w["w"], "s": w["s"], "e": w["e"], "os": round(os_, 3), "oe": round(max(oe, os_ + 0.05), 3), "flag": None})
     return out or words
+
+
+def fixed_keys(items, words):
+    """key phrases chosen by the editor / owner: [{"word": "w18", "text": "22 CARAT", "dur": 1.4}] (the text must be the speaker's own words)"""
+    out = []
+    for k in items:
+        i = int(str(k["word"]).lstrip("w")); w = next((x for x in words if x["i"] == i), None)
+        if w: out.append({"text": k["text"], "os": w["os"], "oe": round(w["os"] + k.get("dur", 1.4), 3), "word": i})
+    return sorted(out, key=lambda x: x["os"])
 
 
 def keys_for(words, cap):
@@ -256,7 +266,7 @@ def build(p):
             "layout": cfgv("layout"), "title": cfgv("title"), "src_aspect": (lambda d: (d["h"] / d["w"]) if d.get("w") else 16 / 9)(probe(p.aroll)),
             "extras": resolve_extras(cfgv("extras", []), words, D), "broll_mode": cfgv("broll", "glass"), "grade": cfgv("grade"),
             "behind": bool(cap.get("mode") == "layered" and cfgv("behind", cap.get("behind", False)) and cap.get("kind") not in ("card", "red") or cap.get("kind") == "collage"),
-            "keys": keys_for(words, cap) if cap.get("mode") == "layered" else [],
+            "keys": (fixed_keys(cfgv("keys"), words) if cfgv("keys") else keys_for(words, cap)) if cap.get("mode") == "layered" else [],
             "cut_times": [x["out_s"] for x in cj["segments"][1:]] if cap.get("transition") else [],
             "logo": next((x.name for x in p.assets_dir.glob("logo.*") if x.suffix.lower() in IMAGE_EXT), None) if cfgv("logo", True) else None, "scenes": S, "overlays": ovl, "zooms": Z, "cta": cta, "style": kit.get("style", "neutral"),
             "assets": assets, "music": music, "warnings": warn, "aroll_src": p.aroll.name, "kit": {k: kit[k] for k in ("captions", "zoom", "glass_card", "colors", "cta", "canvas", "safe_zone")}}

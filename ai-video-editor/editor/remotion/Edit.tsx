@@ -83,7 +83,7 @@ const Layered: React.FC<{plan: any; part?: "keys" | "line" | "all"}> = ({plan, p
   const kin = k ? spring({frame: kf, fps, config: {damping: 12, stiffness: 260, mass: 0.6}, durationInFrames: 10}) : 0;
   const kout = k ? interpolate(t, [k.oe - 0.12, k.oe], [1, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}) : 0;
   const ko = Math.min(1, kin * 1.5) * kout; const ks = interpolate(kin, [0, 1], [c.kind === "card" ? 1.25 : 0.8, 1]);
-  const neon = c.kind === "neon" ? `0 0 14px ${c.key_color}, 0 0 34px ${c.key_color}, 0 0 70px ${c.key_color}` : "0 6px 22px rgba(0,0,0,.35)";
+  const neon = c.kind === "neon" ? `0 4px 14px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9), 0 0 22px ${c.key_color}, 0 0 54px ${c.key_color}` : "0 6px 22px rgba(0,0,0,.35)";
   const keyY = c.kind === "card" ? 50 : c.key_y_pct;
   const maxW = W * 0.88; const est = k ? k.text.length * c.key_size_px * (c.key_font === "Anton" ? 0.5 : 0.62) : 0; const fit = est > maxW ? maxW / est : 1;
   const side = k ? (plan.keys.indexOf(k) % 2 ? 1 : 0) : 0;
@@ -235,7 +235,7 @@ const Extra: React.FC<{e: any; plan: any}> = ({e, plan}) => {
     <div style={{width: 74, height: 74, borderRadius: 37, background: "#D9432B", color: "#fff", fontFamily: fam("Inter"), fontWeight: 800, fontSize: 32, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 8px 20px rgba(0,0,0,.4)"}}>{e.n}</div>
     <div style={{fontFamily: fam("Inter"), fontWeight: 700, fontSize: 40, color: "#fff", textShadow: "0 3px 12px rgba(0,0,0,.7)"}}>{e.label}</div></div></AbsoluteFill>);
   if (e.type === "pointer") return (<AbsoluteFill style={{opacity: op}}><div style={{position: "absolute", left: `${e.x ?? 20}%`, top: `${e.y ?? 60}%`, transform: `scale(${interpolate(inn, [0, 1], [0.6, 1])})`, transformOrigin: "0 100%"}}>
-    <div style={{background: "#F5B731", color: "#2A1A16", fontFamily: fam("Inter"), fontWeight: 800, fontSize: 34, padding: "10px 24px", borderRadius: 22, boxShadow: "0 8px 20px rgba(0,0,0,.45)", whiteSpace: "nowrap"}}>{e.text}</div>
+    <div style={{background: "#F5B731", color: "#2A1A16", fontFamily: fam("Inter"), fontWeight: 800, fontSize: e.size ?? 34, padding: "12px 28px", borderRadius: 22, boxShadow: "0 8px 20px rgba(0,0,0,.45)", whiteSpace: "nowrap"}}>{e.text}</div>
     <div style={{width: 4, height: 54, background: "#F5B731", marginLeft: 30}} /><div style={{width: 22, height: 22, borderRadius: 11, background: "#F5B731", marginLeft: 21, marginTop: -4, boxShadow: "0 0 0 6px rgba(245,183,49,.35)"}} /></div></AbsoluteFill>);
   if (e.type === "strike") {
     const sp = interpolate(f, [8, 22], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"}); const rv = spring({frame: f - 24, fps, config: {damping: 10, stiffness: 240}, durationInFrames: 12});
@@ -314,7 +314,7 @@ const Flash: React.FC<{plan: any}> = ({plan}) => {
 
 const Logo: React.FC<{plan: any}> = ({plan}) => {
   const z = plan.kit.safe_zone; const W = plan.kit.canvas.w;
-  return <Img src={staticFile(`assets/${plan.logo}`)} style={{position: "absolute", right: 60, top: z.top_px + 12, height: 120, maxWidth: 300, objectFit: "contain", opacity: 0.92}} />;
+  return <Img src={staticFile(`assets/${plan.logo}`)} style={{position: "absolute", right: 60, top: z.top_px + 12, height: plan.kit.captions.logo_px || 120, maxWidth: 320, objectFit: "contain", opacity: 0.92}} />;
 };
 
 const Guide: React.FC<{plan: any}> = ({plan}) => {
