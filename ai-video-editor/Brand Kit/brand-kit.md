@@ -79,6 +79,14 @@ What all four share, and what the default may borrow (not built unless the owner
 - **Stats as glowing neon numbers** (ref-09), and stats / profiles shown as cards (ref-07, ref-10).
 Status: the four looks are built (15 Dec) as `styles/keyword-card|serif-sticker|neon-stat|collage-red.json`; the owner picks one with `caption_style` in project.json; more references add more.
 
+## 11. ref-11 (15 Dec 2026): cinematic talking head + B-roll cutaways
+50.1 s English, -14.1 LUFS (peak -1.7), 3.78 words/s, no pause over 0.35 s, about 15 scene cuts. Seen in 24 frames + transcript:
+- **Two shot types alternate:** the speaker at a window (graded teal/warm, 3 slightly different framings from jump cuts), and **dark cinematic B-roll cutaways** (lounge, uni library, laptop, room at night) that fill the frame for 1-3 s while the voice continues.
+- **Text:** small white sentence-case subtitle low in frame (about 80% height), and on B-roll cutaways a **bold white sans key word with a thin lead-in line above** ("creative / PRODUCTION", "We write your / SCRIPTS", "I'd rather build you a / LONG-TERM"), placed beside the subject, not over the face.
+- **UI inserts:** dark mock-ups of a video call with two faces, a design-system board with a red circled label ("All Reels Format"), a comment-list card sliding in (left-bottom), on near-black backdrops.
+- **Words on screen change every 1-2 s**; the voice never pauses (0 gaps), so the tight feel comes from cutting every pause.
+- Maps onto existing pieces: key word + lead-in = `keyword`-style layered text; B-roll from `Assets/` = `broll` glass frame (or full-frame, a possible option); UI inserts = owner's screenshots as cards. Nothing new to build; a **full-frame B-roll option** (no glass card, key word beside it) is the one gap, noted for when a project needs it.
+
 ## 7. Universal rules (every project, every style)
 1. **Never post, upload or schedule anything.** Final files go to `Exports/` only; the owner posts himself.
 2. **No final render before the owner approves the storyboard** ("Scenes are approved, create the final video.").

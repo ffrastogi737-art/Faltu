@@ -9,3 +9,4 @@ https://www.instagram.com/reel/DfG6rPDNwq5/  -> ref-07.mp4 (14 Dec 2026): 29.6 s
 https://www.instagram.com/reel/Df4YwP4sI9V/  -> ref-08.mp4: 56.7 s, English "5 ways" productivity list, 3.56 w/s, -14.2 LUFS
 https://www.instagram.com/reel/Deg3CWyRy4C/  -> ref-09.mp4: 46.3 s, English luxury real-estate agent, 3.79 w/s, -14.1 LUFS
 https://www.instagram.com/reel/Dg5KeIoqPZL/  -> ref-10.mp4: 19.8 s, English creator goal update, 3.55 w/s, -14.1 LUFS
+https://www.instagram.com/reel/DgcXvxOs0_8/  -> ref-11.mp4 (15 Dec 2026): 50.1 s, 1920x1080 file, English creator reel ("agency vs creative production studio"), 3.78 w/s, 0 pauses > 0.35 s, -14.1 LUFS, peak -1.7, ~15 scene cuts
