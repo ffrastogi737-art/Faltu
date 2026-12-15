@@ -1048,7 +1048,7 @@ General information, not medical advice.
 **Hook:** Why do you feel sick in a car when you look at your phone?
 **Length:** 24 s · Chatterbox · hype music · sources in formats/72-carsick/script.json
 **Experiment:** question hook; evening 18:00 IST exploit slot.
-**Status:** QUEUED: goes public 15 Dec 18:00 IST (https://www.youtube.com/watch?v=Ji4UxN5Dmjk)
+**Status:** PUBLIC 15 Dec 18:00 IST (https://www.youtube.com/watch?v=Ji4UxN5Dmjk)
 
 ## 73 · `73-music-chills.mp4` · inside-out (body-science kind; hook shape: question first; 26 s, 8 lines; match: inside-out | myth-or-fact | comic-pop)
 **Title:** Why Do Songs Give You Chills
