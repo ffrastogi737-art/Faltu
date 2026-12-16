@@ -1,0 +1,25 @@
+{
+ "title": "Why Do Your Palms Sweat When You Are Nervous",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "PubMed 23428634, 'Psychological sweating: a systematic review focused on aetiology and cutaneous response' (acute psychological stress triggers sweating via sympathetic nerves; palms and soles respond)",
+  "Gizmodo, 'Why Your Palms Get Sweaty When You're Excited, Scared or Nervous' (palms and soles have dense sweat glands, emotional sweating is separate from heat sweating, grip theory flagged as a theory)",
+  "Wikipedia, 'Eccrine sweat gland' (highest density on palms and soles)"
+ ],
+ "lines": [
+  {"text": "Why do your palms sweat when you are nervous?", "caps": "WHY DO YOUR *PALMS | SWEAT WHEN *NERVOUS", "emo": 0.9},
+  {"text": "Nobody told your hands to sweat. Your nervous system did it for you.", "caps": "NOBODY *TOLD THEM | YOUR *NERVES DID", "emo": 0.85},
+  {"text": "When you feel stressed, your body switches on its fight or flight alarm.", "caps": "STRESS *ALARM | FIGHT OR *FLIGHT", "emo": 0.85},
+  {"text": "Nerves then signal your sweat glands to start working, even in a cool room.", "caps": "NERVES *SIGNAL | EVEN IN A *COOL ROOM", "emo": 0.85},
+  {"text": "Your palms and the soles of your feet have some of the most sweat glands on your body.", "caps": "*PALMS AND SOLES | MOST *GLANDS", "emo": 0.85},
+  {"text": "So that is where the stress sweat shows up first.", "caps": "STRESS *SWEAT | SHOWS UP *FIRST", "emo": 0.85},
+  {"text": "This is a different kind of sweating from cooling down when you are hot.", "caps": "NOT FOR *COOLING | A *DIFFERENT SWEAT", "emo": 0.85},
+  {"text": "One theory says slightly damp palms once helped us grip, but that is only a theory.", "caps": "A *GRIP THEORY | ONLY A *THEORY", "emo": 0.8},
+  {"text": "When do your hands sweat the most? Tell us below.", "caps": "WHEN DO YOUR *HANDS SWEAT?", "emo": 0.9}
+ ]
+}

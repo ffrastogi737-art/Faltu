@@ -1116,4 +1116,21 @@ General information, not medical advice.
 **Hook:** Why do you blush when you are embarrassed?
 **Length:** 25 s · Chatterbox · hype music · sources in formats/76-blush/script.json
 **Experiment:** question hook; evening 19:00 IST exploit slot.
+**Status:** QUEUED: goes public 16 Dec 19:00 IST (https://www.youtube.com/watch?v=XXJVHkXGt-8)
+
+## 77 · `77-sweaty-palms.mp4` · inside-out (body-science kind; hook shape: question first; 26 s, 9 lines; match: inside-out)
+**Title:** Why Do Your Palms Sweat When You Are Nervous
+**Description:**
+```
+Why do your palms sweat when you are nervous? When you feel stressed, your body switches on its fight or flight alarm, and nerves signal your sweat glands to start working, even in a cool room. Your palms and the soles of your feet have some of the most sweat glands on your body, so stress sweat shows up there first. It is a different kind of sweating from cooling down when you are hot. One theory says damp palms once helped us grip, but that is only a theory.
+Sources: PubMed, Psychological sweating: a systematic review (PMID 23428634); Gizmodo, Why Your Palms Get Sweaty When You're Excited, Scared or Nervous; Wikipedia, Eccrine sweat gland
+When do your hands sweat the most? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice. See a doctor if sweating is heavy or disrupts daily life.
+#shorts #sweat #nervous #science #facts #health #body
+```
+**Tags:** why do your palms sweat, sweaty palms when nervous, why do hands sweat, stress sweat, fight or flight, body facts, science facts, did you know
+**Hook:** Why do your palms sweat when you are nervous?
+**Length:** 26 s · Chatterbox · hype music · sources in formats/77-sweaty-palms/script.json
+**Experiment:** question hook; night 20:00 IST explore slot (17 Dec): testing night bin 20:00 IST, n=3, target >= 1.2x channel fair median (670).
 **Status:** BUILT, upload pending
