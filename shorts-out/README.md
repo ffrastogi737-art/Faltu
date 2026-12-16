@@ -1099,7 +1099,7 @@ General information, not medical advice. See a doctor if a lump feeling lasts or
 **Hook:** Why do you get a lump in your throat when you are sad?
 **Length:** 26 s · Chatterbox · hype music · sources in formats/75-throat-lump/script.json
 **Experiment:** question hook; night 21:00 IST exploit slot.
-**Status:** WAITING PUBLIC SWITCH (quota): private, switch to public after quota reset 17 Dec 13:30 IST (https://www.youtube.com/watch?v=yjRsYgwDEAI)
+**Status:** PUBLIC 16 Dec 21:03 IST (https://www.youtube.com/watch?v=yjRsYgwDEAI)
 
 ## 76 · `76-blush.mp4` · inside-out (body-science kind; hook shape: question first; 25 s, 9 lines; match: inside-out)
 **Title:** Why Do You Blush When You Are Embarrassed
