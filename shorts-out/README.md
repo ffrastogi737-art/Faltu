@@ -1082,7 +1082,7 @@ General information, not medical or dental advice.
 **Hook:** Why do your teeth hurt when you drink something ice cold?
 **Length:** 27 s · Chatterbox · hype music · sources in formats/74-cold-teeth/script.json
 **Experiment:** question hook; night 20:00 IST explore slot.
-**Status:** QUEUED: goes public 16 Dec 20:00 IST (https://www.youtube.com/watch?v=OlEo3XHBuhs)
+**Status:** PUBLIC 16 Dec 20:00 IST (https://www.youtube.com/watch?v=OlEo3XHBuhs)
 
 ## 75 · `75-throat-lump.mp4` · inside-out (body-science kind; hook shape: question first; 26 s, 9 lines; match: inside-out | myth-or-fact | comic-pop)
 **Title:** Why Do You Get A Lump In Your Throat When You Are Sad
