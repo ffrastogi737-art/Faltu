@@ -1116,7 +1116,7 @@ General information, not medical advice.
 **Hook:** Why do you blush when you are embarrassed?
 **Length:** 25 s · Chatterbox · hype music · sources in formats/76-blush/script.json
 **Experiment:** question hook; evening 19:00 IST exploit slot.
-**Status:** QUEUED: goes public 16 Dec 19:00 IST (https://www.youtube.com/watch?v=XXJVHkXGt-8)
+**Status:** PUBLIC 16 Dec 2026 19:00 IST (https://www.youtube.com/watch?v=XXJVHkXGt-8)
 
 ## 77 · `77-sweaty-palms.mp4` · inside-out (body-science kind; hook shape: question first; 26 s, 9 lines; match: inside-out)
 **Title:** Why Do Your Palms Sweat When You Are Nervous

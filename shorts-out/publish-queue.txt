@@ -70,5 +70,5 @@
 2026-12-15T10:30:00Z  QAqPC7-7QAI  Why Do Songs Give You Chills  DONE (public, read-back 15 Dec 10:31Z)
 2026-12-16T14:30:00Z  OlEo3XHBuhs  Why Do Your Teeth Hurt When You Drink Something Cold  PENDING
 2026-12-16T15:30:00Z  yjRsYgwDEAI  Why Do You Get A Lump In Your Throat When You Are Sad  PENDING
-2026-12-16T13:30:00Z  XXJVHkXGt-8  Why Do You Blush When You Are Embarrassed  PENDING
+2026-12-16T13:30:00Z  XXJVHkXGt-8  Why Do You Blush When You Are Embarrassed  DONE (public, read-back 16 Dec 13:31Z)
 2026-12-17T14:30:00Z  lO8aJzZcmxM  Why Do Your Palms Sweat When You Are Nervous  PENDING
