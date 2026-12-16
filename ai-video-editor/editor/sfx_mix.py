@@ -50,7 +50,7 @@ def cue_layers(plan, base, bus, cache, vpeak):
             cand = [f for f in bucket_files(bk) if f.name not in recent and f.name not in prev_files] or [f for f in bucket_files(bk) if f.name not in prev_files]
             f = cand[0] if not hist else min(cand, key=lambda x: sum(x.name in h for h in hist))        # least-used first
             if f.name not in cache: cache[f.name] = load(f)
-            g_db = BUCKET_GAIN_DB[bk]; s = cache[f.name].copy(); s = s / (np.abs(s).max() + 1e-9) * vpeak * 10 ** (g_db / 20)
+            g_db = min(BUCKET_GAIN_DB[bk], plan["ultra"].get("sfx_max_db", 0.0)); s = cache[f.name].copy(); s = s / (np.abs(s).max() + 1e-9) * vpeak * 10 ** (g_db / 20)
             fi, fo = int(FADE_S * SR), int(FADE_S * SR); s[:fi] *= np.linspace(0, 1, fi)[:, None]; s[-fo:] *= np.linspace(1, 0, fo)[:, None]
             i = int(c["t"] * SR); k = min(len(s), n - i)
             if k > 0: bus[i:i + k] += s[:k]

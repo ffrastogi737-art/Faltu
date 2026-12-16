@@ -106,6 +106,18 @@ Owner brief (universal for ALL SRK videos): agency-grade motion-graphics reel, n
     canvas; 1000061983 chains box, 1000061987 rope (under scanner, `prefer_photo`), 1000051904 bead chain (under Rs 250),
     1000061991 bangles, 1000051898 pendant set (guarantee card sits on it, never on the face). Ring 1000051753 kept for Day 3 in
     `Raw Footage/_Day3 hold/`. SONA BHI FAIL climax = handheld chain (61 @ 25.7 s).
+- DRAFT 3 (16 Dec, owner rejected draft 2 as hyper-chopped: cuts every 1-1.5 s, words cut mid-sentence, face cropped by punch-ins,
+  1-s B-roll flashes mid-sentence). Dashboard version 10, 55.7 s, 11 shots (mostly 4-7 s), waiting for approval.
+  - New project switch `ultra.pace = "calm"` (ultra.py + Ultra.tsx): no face-detector @aroll windows (only editor spans / pins),
+    no whip / emph / drift beats, adjacent same-source shots merged, camera = slow 0 -> 2.5 % push per shot (face + shoulders kept),
+    soft slam shake only, no hook front cards. `ultra.sfx_max_db` caps every SFX bucket (-20 here). Pins: `start_piece` snaps a photo
+    to the start of its assembled line.
+  - Full sentences restored (word ends checked with faster-whisper): 61 to 32.9 ("...iske bagal mein rakhna"), 66 to 6.85
+    ("...shop chala rahe hain"), 67 14.05-17.08 ("...50% wapsi ke hum le lete hain"); closing line has no picture replace (the old one
+    flashed a blue tray on "Shri Radha Krishna").
+  - Raw take 60 @ 79.3-80 has his head out of frame, so the finger drape (slow-mo 0.63 / 0.84) runs on under "ye plating wali
+    jewellery hai"; "bagal mein rakh doge... same to same" sits on the handheld side-by-side chains (61 @ 25.0).
+  - Known: 60 @ 2-3.5 s he holds the chain up to the lens (his own continuous take, kept).
 
 ## Commit message ending (current attribution)
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

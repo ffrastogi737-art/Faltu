@@ -29,16 +29,12 @@
      "from": 66.5,
      "to": 70.8,
      "clip": "1000061960.mp4",
-     "ss": 70.7,
+     "ss": 69.3,
      "speeds": [
-      1.35,
-      0.55,
-      1.25
+      0.63
      ],
      "split": [
-      0.3,
-      0.4,
-      0.3
+      1.0
      ],
      "treat": "window"
     }
@@ -48,7 +44,22 @@
    "clip": "1000061960.mp4",
    "ss": 78.8,
    "to": 80.7,
-   "text": "ye plating wali jewellery hai."
+   "text": "ye plating wali jewellery hai.",
+   "replace": [
+    {
+     "from": 78.8,
+     "to": 80.7,
+     "clip": "1000061960.mp4",
+     "ss": 72.0,
+     "speeds": [
+      0.84
+     ],
+     "split": [
+      1.0
+     ],
+     "treat": "window"
+    }
+   ]
   },
   {
    "clip": "1000061961.mp4",
@@ -60,28 +71,28 @@
    "clip": "1000061961.mp4",
    "ss": 15.95,
    "to": 21.75,
-   "text": "Inka wajan bhi aisa hoga ki aap bagal mein chain bhi rakh doge, dono ka wajan same to same rahega."
-  },
-  {
-   "clip": "1000061961.mp4",
-   "ss": 30.3,
-   "to": 31.8,
-   "text": "Sona bhi fail ho jayega.",
+   "text": "Inka wajan bhi aisa hoga ki aap bagal mein chain bhi rakh doge, dono ka wajan same to same rahega.",
    "replace": [
     {
-     "from": 30.3,
-     "to": 31.8,
+     "from": 17.6,
+     "to": 21.75,
      "clip": "1000061961.mp4",
-     "ss": 25.7,
+     "ss": 25.0,
      "treat": "window"
     }
    ]
   },
   {
+   "clip": "1000061961.mp4",
+   "ss": 30.3,
+   "to": 32.9,
+   "text": "Sona bhi fail ho jayega, iske bagal mein rakhna."
+  },
+  {
    "clip": "1000061966.mp4",
    "ss": 0.05,
-   "to": 3.55,
-   "text": "Band Bazaar mein hamare Neeraj Jewellers ke 50 saal ke bharose ke saath,"
+   "to": 6.85,
+   "text": "Band Bazaar mein hamare Neeraj Jewellers ke 50 saal ke bharose ke saath hum Shri Radha Krishna Jewellers shop chala rahe hain."
   },
   {
    "clip": "1000061966.mp4",
@@ -113,22 +124,14 @@
   {
    "clip": "1000061967.mp4",
    "ss": 14.05,
-   "to": 16.6,
-   "text": "to uske 50% ke hum le lete hain,"
+   "to": 17.08,
+   "text": "to uske 50% wapsi ke hum le lete hain,"
   },
   {
    "clip": "1000061967.mp4",
    "ss": 24.25,
    "to": 29.2,
-   "text": "aapko aana padega, Shri Radha Krishna Jewellers, Netaji Street, Dehradun, Tilak Road.",
-   "replace": [
-    {
-     "from": 24.25,
-     "to": 25.9,
-     "clip": "1000061967.mp4",
-     "ss": 21.0
-    }
-   ]
+   "text": "aapko aana padega, Shri Radha Krishna Jewellers, Netaji Street, Dehradun, Tilak Road."
   }
  ],
  "clip_words": "clip_words.json",
@@ -138,11 +141,11 @@
  "logo": true,
  "ultra": {
   "hook": {
-   "dur": 2.5,
+   "dur": 4.0,
    "punch": [
     1.0,
-    1.16,
-    1.07
+    1.0,
+    1.0
    ],
    "word": "NAKLI|JEWELLERY?",
    "sub": ""
@@ -198,23 +201,14 @@
    {
     "type": "location",
     "match": [
-     "radha",
+     "krishna",
      "netaji"
     ],
     "dur": 6.0,
     "until_end": true,
     "text": "6, Netaji Street, Tilak Road, Dehradun",
-    "sub": "Retail & Wholesale"
-   },
-   {
-    "type": "xray",
-    "match": [
-     "nakli"
-    ],
-    "max": 1,
-    "dur": 0.8,
-    "min_gap": 4.0,
-    "text": "NAKLI"
+    "sub": "Retail & Wholesale",
+    "after": 50.0
    },
    {
     "type": "bigword",
@@ -233,7 +227,7 @@
     ],
     "on": "window",
     "prefer_photo": true,
-    "dur": 4.0,
+    "dur": 4.6,
     "title": "22K PURITY SCAN",
     "note": "1-gram gold plated",
     "rows": [
@@ -258,7 +252,7 @@
     ],
     "on": "window",
     "prefer_photo": true,
-    "dur": 1.6,
+    "dur": 2.6,
     "text": "ASLI YA NAKLI?",
     "max": 1
    },
@@ -287,10 +281,9 @@
    {
     "type": "price",
     "match": [
-     "₹250",
-     "250"
+     "variety"
     ],
-    "dur": 3.2,
+    "dur": 3.4,
     "lead": "STARTS AT",
     "value": "₹250",
     "sub": "Daily wear chains"
@@ -301,7 +294,7 @@
      "guarantee"
     ],
     "dur": 8.0,
-    "until_word": "50%",
+    "until_word": "padega",
     "stamp_word": "50%",
     "title": "6-MONTH GUARANTEE CARD",
     "steps": [
@@ -310,34 +303,40 @@
      "50% VALUE EXCHANGE"
     ],
     "seal": "50% WAPSI PAKKA",
-    "until_pad": 1.2
+    "until_pad": 0.0
    }
   ],
   "music_gain": 0.16,
-  "music_duck_db": -12
+  "music_duck_db": -12,
+  "pace": "calm",
+  "sfx_max_db": -20.0
  },
  "pins": [
   {
    "src": "1000061983.png",
    "match": [
-    "jagah"
+    "lekin"
    ],
-   "after": 4.2,
-   "dur": 2.0
+   "until_word": "nakli",
+   "pad": 0.95
   },
   {
    "src": "1000061987.png",
    "match": [
-    "inka"
+    "chain"
    ],
-   "dur": 4.7
+   "start_piece": true,
+   "until_word": "hoga",
+   "pad": 0.0
   },
   {
    "src": "1000051904.png",
    "match": [
     "variety"
    ],
-   "dur": 3.3
+   "until_word": "shuru",
+   "pad": 0.6,
+   "start_piece": true
   },
   {
    "src": "1000061991.png",
@@ -351,8 +350,9 @@
    "match": [
     "guarantee"
    ],
-   "until_word": "50%",
-   "pad": 1.5
+   "start_piece": true,
+   "until_word": "padega",
+   "pad": 0.05
   }
  ]
 }

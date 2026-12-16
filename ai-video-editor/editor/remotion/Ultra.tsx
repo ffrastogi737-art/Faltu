@@ -46,6 +46,15 @@ export const camera = (plan: any, f: number, fps: number) => {
   const U = plan.ultra; const t = f / fps; const beats = plan.beats || [];
   const hp = U.hook.punch || [1, 1.16, 1.07];
   let s = 1, x = 0, y = 0, r = 0, blurX = 0, blurY = 0, blur = 0, streak = 0;
+  if (U.pace === "calm") {                     // calm commercial pace (owner 16 Dec): no punches / whips / reframes, a slow 0 -> 2.5 % push per shot, light slam shake
+    const sh = (plan.shots || []).find((q: any) => q.os <= t && t < q.oe);
+    if (sh) s = 1 + 0.025 * Math.min(1, (t - sh.os) / Math.max(1, sh.oe - sh.os));
+    for (const b of beats) {
+      if (b.kind !== "slam") continue; const d = f - t2f(b.t, fps); if (d < 0 || d > 12) continue;
+      const a = 6 * Math.exp(-d / 4); x += Math.sin(d * 2.9) * a; y += Math.cos(d * 3.7) * a * 0.7;
+    }
+    return {s, x, y, r, blurX, blurY, blur, streak};
+  }
   // hook: spring 100% -> 116% overshoot -> settle
   const hk = spring({frame: f, fps, config: {damping: 7, stiffness: 170, mass: 0.7}});
   const hookS = interpolate(hk, [0, 1], [hp[0], hp[2]]) + (hp[1] - hp[2]) * Math.max(0, Math.sin(Math.min(1, f / (0.32 * fps)) * Math.PI)) * (f < 0.32 * fps ? 1 : 0);

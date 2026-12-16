@@ -182,6 +182,7 @@ def auto_shots(p, plan, step=0.2):
     and inside it a stretch of >= 0.7 s with no face (the camera is on the jewellery) becomes a WINDOW shot showing the cut A-roll itself
     (src "@aroll"). project.json "shot_tags": [{"src_s", "src_e", "treat": "window"|"depth"}] (ARoll time) overrides the detector."""
     cj = p.j("cuts.json"); D = plan["cut_dur"]
+    calm = (p.cfg.get("ultra") or {}).get("pace") == "calm"     # owner 16 Dec (draft 2 rejected as hyper-chopped): no face-detector windows
     allf = faces(p, [{"os": 0.0, "oe": D, "treat": "depth"}], step); plan["_faces_all"] = allf
     has = lambda t: any(abs(x["t"] - t) < step / 2 + 1e-3 and x.get("w", 0) > 0.05 for x in allf)
     tags = []
@@ -203,7 +204,7 @@ def auto_shots(p, plan, step=0.2):
         while t < b: marks.append((t, has(t))); t += step
         runs, cur = [], None
         for t, f in marks:
-            tg = next((x[2] for x in tags if x[0] <= t < x[1]), None); win = (tg == "window") if tg else not f
+            tg = next((x[2] for x in tags if x[0] <= t < x[1]), None); win = (tg == "window") if tg else (not f and not calm)
             if cur and cur[2] == win: cur[1] = t + step
             else:
                 if cur: runs.append(cur)
@@ -237,8 +238,10 @@ def auto_shots(p, plan, step=0.2):
             if k is not None and (a is None or words[k]["os"] < a): a = words[k]["os"]
         if a is None: print("pin: no word for", pin["src"]); continue
         a = max(0.0, a - pin.get("lead", 0.0)); b = a + pin.get("dur", 2.0)
+        if pin.get("start_piece"):                              # snap the start back to the start of the assembled line it falls in
+            a = max([0.0] + [s["os"] for s in out if s["os"] <= a + 1e-3])
         if pin.get("until_word"):
-            k = _find(words, pin["until_word"], after=a)
+            k = _find(words, pin["until_word"], after=a + 0.05)
             if k is not None: b = words[k]["oe"] + pin.get("pad", 1.0)
         b = min(D, b)
         out = _carve(out, a, b, {"os": round(a, 3), "oe": round(b, 3), "kind": "photo", "src": pin["src"], "ss": 0, "zoom": 1.0, "pinned": True})
@@ -249,6 +252,12 @@ def auto_shots(p, plan, step=0.2):
         elif merged and merged[-1]["oe"] - merged[-1]["os"] < 0.35 and not merged[-1].get("pinned"): x["os"] = merged[-1]["os"]; merged[-1] = x
         else: merged.append(x)
     out = merged
+    if calm:                                                     # calm: one continuous take / window = one shot (no restart of the slow push at a join)
+        mm = []
+        for x in out:
+            if mm and not x.get("pinned") and not mm[-1].get("pinned") and x["kind"] == mm[-1]["kind"] and x["src"] == mm[-1]["src"]: mm[-1]["oe"] = x["oe"]
+            else: mm.append(x)
+        out = mm
     p.save("visuals.json", out)
     return out
 
@@ -367,12 +376,13 @@ def enrich(p):
     # ---- camera beats: cuts (whips), vocal transients + key words (micro punches), stamp slams, word-synced cadence fill ----
     tr, lead = onsets(p.work / "voice.wav") if (p.work / "voice.wav").exists() else ([], 0.0)
     plan["voice_lead_s"] = lead
+    calm = U.get("pace") == "calm"
     beats = [{"t": 0.0, "kind": "hook"}]
-    cuts = [s["os"] for s in shots[1:]]
+    cuts = [] if calm else [s["os"] for s in shots[1:]]       # calm: plain cuts, no whips
     for k, t in enumerate(cuts): beats.append({"t": t, "kind": "cut", "dir": ["zoom", "left", "right", "up"][k % 4]})
     emph = sorted({round(w["os"], 2) for w in plan["words"] if w["hl"]} | set(tr))
     hook_end = U["hook"]["dur"]
-    for t in emph:
+    for t in ([] if calm else emph):
         if t < hook_end or t >= D: continue
         if all(abs(t - b["t"]) >= 0.45 for b in beats): beats.append({"t": t, "kind": "emph"})
     for m in plan.get("modules", []):
@@ -384,6 +394,7 @@ def enrich(p):
     # word-level cadence (Square Explainer kit: a visual change about every 1.5 s, landing ON a spoken word): fill every gap longer than the
     # cadence with drift beats snapped to the nearest word start (within 0.4 s), never more than max_static_s apart
     cad, mx = U.get("cadence_s", 1.5), U.get("max_static_s", 1.8)
+    if calm: cad, mx = 1e9, 1e9                               # calm: no drift / reframe beats, the camera holds
     starts = [w["os"] for w in plan["words"]]
     fill = []
     for b1, b2 in zip(beats, beats[1:] + [{"t": D, "kind": "end"}]):
@@ -403,7 +414,7 @@ def enrich(p):
     plan["sfx"] = sfx_recipe(plan, shots, beats, D, T, hook_end)
     # ---- isolated jewellery for the floating front cards ----
     photos = sorted({s["src"] for s in shots if s["kind"] == "photo"})          # only photos the editor put in the picture (excluded / third-party ones never are)
-    plan["cutouts"] = cutouts(p, photos)
+    plan["cutouts"] = [] if calm else cutouts(p, photos)      # calm: no hook front cards over the speaker
     dims = {}
     for s in shots:                                       # h / w of every inserted asset: the window card takes the asset's own shape (no crop)
         if s["src"] == "@aroll": dims["@aroll"] = round(p.kit["canvas"]["h"] / p.kit["canvas"]["w"], 4); continue
