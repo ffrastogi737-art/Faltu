@@ -1082,4 +1082,21 @@ General information, not medical or dental advice.
 **Hook:** Why do your teeth hurt when you drink something ice cold?
 **Length:** 27 s · Chatterbox · hype music · sources in formats/74-cold-teeth/script.json
 **Experiment:** question hook; night 20:00 IST explore slot.
+**Status:** QUEUED: goes public 16 Dec 20:00 IST (https://www.youtube.com/watch?v=OlEo3XHBuhs)
+
+## 75 · `75-throat-lump.mp4` · inside-out (body-science kind; hook shape: question first; 26 s, 9 lines; match: inside-out | myth-or-fact | comic-pop)
+**Title:** Why Do You Get A Lump In Your Throat When You Are Sad
+**Description:**
+```
+Why do you get a lump in your throat when you are sad? There is no real lump. Under stress your glottis, the opening between your vocal cords, is thought to open wide, while swallowing makes other muscles try to close it. Those muscles pulling against each other feel like a lump. It is called globus sensation, it is harmless, and the exact cause is still debated.
+Sources: BBC Science Focus, lump in the throat when about to cry; Mental Floss, why we get a lump in our throats when we cry; IFLScience, why we get a lump in our throats when we're sad
+When did you last feel it? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice. See a doctor if a lump feeling lasts or you have trouble swallowing.
+#shorts #throat #emotions #science #facts #health #body
+```
+**Tags:** why do you get a lump in your throat, lump in throat when sad, globus sensation, why we cry, body facts, science facts, did you know
+**Hook:** Why do you get a lump in your throat when you are sad?
+**Length:** 26 s · Chatterbox · hype music · sources in formats/75-throat-lump/script.json
+**Experiment:** question hook; night 21:00 IST exploit slot.
 **Status:** WAITING UPLOAD

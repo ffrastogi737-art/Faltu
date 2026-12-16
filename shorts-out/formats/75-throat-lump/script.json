@@ -1,0 +1,20 @@
+{
+ "title": "Why Do You Get A Lump In Your Throat When You Are Sad",
+ "voice": "am_michael", "speed": 1.0, "lead": 0.3, "outro": 0.9, "gap": 0.22, "music": "hype",
+ "sources": [
+  "BBC Science Focus, 'Here's why you get a lump in your throat when you're about to cry' (globus sensation, glottis held open under stress, tension when swallowing)",
+  "Mental Floss, 'Why Do We Get a Lump in Our Throats When We Cry?' (glottis expands, swallowing closes it, exact cause still debated)",
+  "IFLScience, 'Why Do We Get A Lump In Our Throats When We're Sad?' (muscle tension, no actual lump, harmless and temporary)"
+ ],
+ "lines": [
+  {"text": "Why do you get a lump in your throat when you are sad?", "caps": "LUMP IN *THROAT? | WHEN *SAD", "emo": 0.9},
+  {"text": "There is no real lump. Nothing is stuck in there.", "caps": "NO *REAL LUMP | NOTHING *STUCK", "emo": 0.85},
+  {"text": "When you feel strong emotion, your body goes into stress mode and wants more air.", "caps": "*STRESS MODE | WANTS MORE *AIR", "emo": 0.85},
+  {"text": "So the opening between your vocal cords, called the glottis, is thought to open wide.", "caps": "THE *GLOTTIS | OPENS *WIDE", "emo": 0.85},
+  {"text": "But every time you swallow, other muscles try to close that opening.", "caps": "YOU *SWALLOW | MUSCLES *CLOSE IT", "emo": 0.85},
+  {"text": "Those muscles pulling against each other is what feels like a lump.", "caps": "MUSCLES *FIGHT | FEELS LIKE A *LUMP", "emo": 0.9},
+  {"text": "Doctors call it globus sensation, and the exact cause is still debated.", "caps": "*GLOBUS | SENSATION", "emo": 0.8},
+  {"text": "It is harmless, and once your emotions settle, it usually fades away.", "caps": "*HARMLESS | IT *FADES", "emo": 0.85},
+  {"text": "When did you last feel it? Tell us below.", "caps": "LAST *TIME?", "emo": 0.9}
+ ]
+}
