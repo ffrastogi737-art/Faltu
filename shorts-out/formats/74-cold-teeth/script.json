@@ -1,0 +1,20 @@
+{
+ "title": "Why Do Your Teeth Hurt When You Drink Something Cold",
+ "voice": "am_michael", "speed": 1.0, "lead": 0.3, "outro": 0.9, "gap": 0.22, "music": "hype",
+ "sources": [
+  "Wikipedia, 'Hydrodynamic theory (dentistry)': stimuli change fluid flow in dentinal tubules, mechanoreceptors on pulp nerves trigger brief sharp pain",
+  "Lin M et al., 'Fluid Mechanics in Dentinal Microtubules Provides Mechanistic Insights into the Difference between Hot and Cold Dental Pain', PLoS ONE 2011 (PMC3063177): cold causes outward fluid flow",
+  "Wikipedia, 'Dentin hypersensitivity': exposed dentin from enamel wear or gum recession; sensitivity toothpastes work by occluding tubules; theory still debated (PMC7409672)"
+ ],
+ "lines": [
+  {"text": "Why do your teeth hurt when you drink something ice cold?", "caps": "TEETH *HURT? | ICE *COLD", "emo": 0.9},
+  {"text": "Each tooth has a hard white shell called enamel, and under it is a softer layer called dentin.", "caps": "HARD *ENAMEL | SOFT *DENTIN", "emo": 0.85},
+  {"text": "Dentin is packed with thousands of tiny tubes that lead toward the nerve.", "caps": "*TINY TUBES | TO THE *NERVE", "emo": 0.85},
+  {"text": "When enamel wears thin or your gums pull back, those tubes get exposed.", "caps": "ENAMEL *WEARS | TUBES *EXPOSED", "emo": 0.85},
+  {"text": "Now a cold drink makes the fluid inside them shrink and move.", "caps": "COLD *DRINK | FLUID *MOVES", "emo": 0.85},
+  {"text": "Nerves at the other end feel that movement and fire a quick, sharp pain signal.", "caps": "NERVES *FEEL IT | SHARP *ZAP", "emo": 0.9},
+  {"text": "Scientists still debate the details, but this is the leading explanation.", "caps": "STILL *DEBATED | LEADING *THEORY", "emo": 0.8},
+  {"text": "That is why sensitive toothpaste works by blocking those tiny tubes.", "caps": "BLOCK THE *TUBES", "emo": 0.85},
+  {"text": "Does cold or hot hurt your teeth more? Tell us below.", "caps": "COLD OR *HOT?", "emo": 0.9}
+ ]
+}

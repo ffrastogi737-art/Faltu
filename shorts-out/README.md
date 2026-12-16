@@ -1066,3 +1066,20 @@ General information, not medical advice.
 **Length:** 26 s · Chatterbox · hype music · sources in formats/73-music-chills/script.json
 **Experiment:** question hook; afternoon 16:00 IST exploit slot.
 **Status:** PUBLIC 15 Dec 16:00 IST (https://www.youtube.com/watch?v=QAqPC7-7QAI)
+
+## 74 · `74-cold-teeth.mp4` · inside-out (body-science kind; hook shape: question first; 27 s, 9 lines; match: inside-out | myth-or-fact | comic-pop)
+**Title:** Why Do Your Teeth Hurt When You Drink Something Cold
+**Description:**
+```
+Why do your teeth hurt when you drink something ice cold? When enamel wears thin or gums pull back, tiny tubes in the dentin are exposed. Cold makes the fluid inside them move, and nerves at the other end fire a short, sharp pain signal. Scientists still debate the details, but this is the leading explanation.
+Sources: Wikipedia, Hydrodynamic theory (dentistry); Lin et al., Fluid Mechanics in Dentinal Microtubules, PLoS ONE 2011 (PMC3063177); Wikipedia, Dentin hypersensitivity (PMC7409672)
+Does cold or hot hurt your teeth more? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical or dental advice.
+#shorts #teeth #dentist #science #facts #health #body
+```
+**Tags:** why do teeth hurt when you drink cold, sensitive teeth explained, tooth sensitivity, dentin hypersensitivity, body facts, science facts, did you know
+**Hook:** Why do your teeth hurt when you drink something ice cold?
+**Length:** 27 s · Chatterbox · hype music · sources in formats/74-cold-teeth/script.json
+**Experiment:** question hook; night 20:00 IST explore slot.
+**Status:** WAITING UPLOAD
