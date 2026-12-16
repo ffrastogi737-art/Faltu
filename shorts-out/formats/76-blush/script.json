@@ -1,0 +1,25 @@
+{
+ "title": "Why Do You Blush When You Are Embarrassed",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "Darwin, The Expression of the Emotions in Man and Animals (1872), blushing chapter: 'the most peculiar and the most human of all expressions'",
+  "The Psychologist (British Psychological Society), 'The puzzle of blushing' (sympathetic nervous system, adrenaline widens facial blood vessels, social signal hypothesis)",
+  "The Swaddle, 'The Science Behind Why We Blush' (cheek vessels wider and closer to the surface, vasodilation)"
+ ],
+ "lines": [
+  {"text": "Why do you blush when you are embarrassed?", "caps": "WHY DO YOU *BLUSH? | WHEN *EMBARRASSED", "emo": 0.9},
+  {"text": "Your face turns red because of a rush of adrenaline.", "caps": "A RUSH OF *ADRENALINE | FACE TURNS *RED", "emo": 0.85},
+  {"text": "Adrenaline makes the tiny blood vessels in your cheeks widen, so more blood flows in.", "caps": "VESSELS *WIDEN | MORE *BLOOD", "emo": 0.85},
+  {"text": "Those cheek vessels are wide and sit close to the skin, so the red shows.", "caps": "CLOSE TO THE *SKIN | THE RED *SHOWS", "emo": 0.85},
+  {"text": "You cannot blush on purpose, and you cannot switch it off on command.", "caps": "NOT ON *PURPOSE | NO *OFF SWITCH", "emo": 0.85},
+  {"text": "Darwin called blushing the most peculiar and most human of all expressions.", "caps": "*DARWIN | MOST *HUMAN", "emo": 0.9},
+  {"text": "Some scientists think it is a signal to others that you care what they think.", "caps": "A *SIGNAL | YOU *CARE", "emo": 0.85},
+  {"text": "That is only a theory, and the exact trigger is still debated.", "caps": "ONLY A *THEORY | STILL *DEBATED", "emo": 0.8},
+  {"text": "What makes you blush the most? Tell us below.", "caps": "WHAT MAKES YOU *BLUSH?", "emo": 0.9}
+ ]
+}

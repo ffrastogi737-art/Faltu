@@ -1100,3 +1100,20 @@ General information, not medical advice. See a doctor if a lump feeling lasts or
 **Length:** 26 s · Chatterbox · hype music · sources in formats/75-throat-lump/script.json
 **Experiment:** question hook; night 21:00 IST exploit slot.
 **Status:** QUEUED: goes public 16 Dec 21:00 IST (https://www.youtube.com/watch?v=yjRsYgwDEAI)
+
+## 76 · `76-blush.mp4` · inside-out (body-science kind; hook shape: question first; 25 s, 9 lines; match: inside-out)
+**Title:** Why Do You Blush When You Are Embarrassed
+**Description:**
+```
+Why do you blush when you are embarrassed? A rush of adrenaline widens the tiny blood vessels in your cheeks, so more blood flows in. Those vessels are wide and sit close to the skin, so the red shows. You cannot blush on purpose or switch it off. Darwin called blushing the most peculiar and most human of all expressions. Some scientists think it is a social signal, but that is only a theory and the exact trigger is still debated.
+Sources: The Psychologist (British Psychological Society), The puzzle of blushing; Darwin, The Expression of the Emotions in Man and Animals (1872); The Swaddle, The Science Behind Why We Blush
+What makes you blush the most? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #blushing #embarrassed #science #facts #psychology #body
+```
+**Tags:** why do you blush, why do we blush when embarrassed, blushing explained, adrenaline, Darwin blushing, body facts, science facts, did you know
+**Hook:** Why do you blush when you are embarrassed?
+**Length:** 25 s · Chatterbox · hype music · sources in formats/76-blush/script.json
+**Experiment:** question hook; evening 19:00 IST exploit slot.
+**Status:** BUILT, upload pending
