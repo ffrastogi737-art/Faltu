@@ -12,6 +12,7 @@ pip install -q faster-whisper mediapipe onnxruntime || true
 mkdir -p models; [ -f models/rnnoise-sh.rnnn ] || curl -sL -o models/rnnoise-sh.rnnn https://raw.githubusercontent.com/richardpl/arnndn-models/master/sh.rnnn   # noise removal
  [ -f models/selfie_segmenter.tflite ] || curl -sL -o models/selfie_segmenter.tflite https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite  # speaker cut-out ('behind' effect)   # word aligner (medium model downloads on first use)
 [ -f models/rvm_mobilenetv3_fp32.onnx ] || curl -sL -o models/rvm_mobilenetv3_fp32.onnx https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx   # srk-ultra speaker matte (soft hair edges)
+[ -f models/blaze_face_short_range.tflite ] || curl -sL -o models/blaze_face_short_range.tflite https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/latest/blaze_face_short_range.tflite   # srk-ultra face safe zones
 echo "== 2 whisper.cpp (build + multilingual model) =="
 [ -d whisper.cpp ] || git clone -q --depth 1 https://github.com/ggml-org/whisper.cpp whisper.cpp
 if [ ! -x whisper.cpp/build/bin/whisper-cli ]; then (cd whisper.cpp && cmake -B build -DCMAKE_BUILD_TYPE=Release >/dev/null && cmake --build build -j"$(nproc)" --config Release --target whisper-cli >/dev/null); fi

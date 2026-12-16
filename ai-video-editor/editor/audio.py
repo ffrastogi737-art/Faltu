@@ -192,7 +192,7 @@ def build_mix(p):
         import math, klayo_ultra
         lv = float(p.cfg.get("music_level", klayo_ultra.load_style()["audio"]["music_level"])); a["music_duck_db"] = round(20 * math.log10(lv), 2); a["music_open_gain"] = min(1.0, lv * 1.8)
     voice = p.work / "voice.wav"; mix = p.work / "mix.m4a"
-    sfx = build_sfx(p)
+    sfx = build_sfx(p) if not plan.get("ultra") else None
     if sfx:                                                    # voice + SFX bed, so ducking and loudness treat them as one track
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-i", sfx, "-filter_complex", "[0:a][1:a]amix=inputs=2:normalize=0:duration=first",
              "-ar", 48000, p.work / "voice_sfx.wav"]); voice = p.work / "voice_sfx.wav"
@@ -200,6 +200,12 @@ def build_mix(p):
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-t", D, "-c:a", "aac", "-b:a", "192k", mix]); return
     mus = p.assets_dir / plan["music"]
     mraw = p.work / "music_raw.wav"
+    if plan.get("ultra"):                                     # srk-ultra: non-destructive mix (sfx_mix.py), the voice is never re-processed
+        import sfx_mix
+        run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", -1, "-i", mus, "-t", D + 0.5, "-ar", 48000, "-ac", 2, mraw])
+        two_pass_loudnorm(mraw, p.work / "music_norm.wav", a["music_open_lufs"], a["true_peak_db"], a["lra"])
+        a2 = {**a, "music_duck_db": plan["ultra"].get("music_duck_db", a["music_duck_db"])}
+        sfx_mix.mix(p, plan, envelope(plan, D, a2), p.work / "music_norm.wav"); return
     run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", -1, "-i", mus, "-t", D + 0.5, "-ar", 48000, "-ac", 2, mraw])
     two_pass_loudnorm(mraw, p.work / "music_norm.wav", a["music_open_lufs"], a["true_peak_db"], a["lra"])
     env = envelope(plan, D, a)

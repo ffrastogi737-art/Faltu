@@ -136,7 +136,7 @@ def ultra_info(p, plan):
     win = next((s for s in sh if s.get("treat") == "window"), None)
     if win: keys.append(("Floating jewellery window", win["os"] + 0.7))
     for m in plan.get("modules", []):
-        keys.append(({"scanner": "22K purity scanner HUD", "exchange": "50% exchange value engine + stamp", "legacy": "1976 legacy card", "price": "Starts at Rs 250"}.get(m["type"], m["type"]),
+        keys.append(({"scanner": "22K purity scanner HUD", "exchange": "50% exchange value engine + stamp", "legacy": "50+ years of trust card", "price": "Starts at Rs 250"}.get(m["type"], m["type"]),
                      min(m["oe"] - 0.2, m["os"] + (2.4 if m["type"] == "exchange" else 1.4))))
     dep = [s for s in sh if s.get("treat") == "depth" and s["os"] > 3]
     if dep: keys.append(("Depth: giant word behind the speaker", dep[len(dep) // 2]["os"] + 0.8))

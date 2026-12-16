@@ -91,20 +91,14 @@
     "match": [
      "usp",
      "nayi",
-     "shop"
-    ],
-    "word": "50 YRS",
-    "sub": "LEGACY"
-   },
-   {
-    "match": [
+     "shop",
      "saal",
      "purani",
      "neeraj",
      "bazaar"
     ],
-    "word": "1976",
-    "sub": "ESTD."
+    "word": "50 YEARS",
+    "sub": "OF TRUST"
    },
    {
     "match": [
@@ -177,9 +171,12 @@
      "neeraj"
     ],
     "dur": 3.0,
-    "year": "1976",
     "line1": "House of Neeraj Jewellers",
-    "line2": "Band Bazaar · 50 Years"
+    "line2": "Band Bazaar, Dehradun",
+    "count": 50,
+    "suffix": "+",
+    "label": "YEARS OF TRUST",
+    "hindi": "50 साल का भरोसा"
    },
    {
     "type": "price",
@@ -191,19 +188,90 @@
     "lead": "STARTS AT",
     "value": "₹250",
     "sub": "Retail & Wholesale"
+   },
+   {
+    "type": "xray",
+    "match": [
+     "pakki",
+     "guarantee",
+     "usp",
+     "asli"
+    ],
+    "max": 3,
+    "dur": 0.8,
+    "min_gap": 5.0
+   },
+   {
+    "type": "highlight",
+    "match": [
+     "daily",
+     "purpose",
+     "design",
+     "piece",
+     "hamari jewellery"
+    ],
+    "on": "window",
+    "dur": 1.6,
+    "label": "DAILY WEAR",
+    "sub": "1-gram gold plated",
+    "max": 1
    }
   ],
   "endcard": {
-   "dur": 2.8,
+   "dur": 3.8,
    "name1": "Shri Radha Krishna",
    "name2": "Jewellers",
    "tag": "1-Gram Gold-Plated Jewellery",
-   "house": "House of Neeraj Jewellers · Estd. 1976",
+   "house": "House of Neeraj Jewellers · 50+ Years of Trust",
    "address": "6, Netaji Street, Tilak Road, Dehradun",
-   "chip": "50% Exchange"
+   "chip": "50% Exchange",
+   "dm": {
+    "at": 1.7,
+    "comment": "GOLD",
+    "prompt": "Comment GOLD or RATE",
+    "reply": "Full catalogue + 50% Exchange details",
+    "sent": "Sent in DM"
+   }
   },
   "grade_ff": "luxe",
   "sfx_db": -24,
-  "bg_min_hold_s": 2.6
+  "bg_min_hold_s": 2.6,
+  "cadence_s": 1.5,
+  "music_duck_db": -5.3,
+  "music_gain": 0.22,
+  "experiments": {
+   "baseline": {
+    "bg_style": "metal",
+    "caption": "bar",
+    "window": "card",
+    "glint": 1.0
+   },
+   "exp_kinetic_hook": {
+    "bg_style": "outline",
+    "caption": "box",
+    "window": "card",
+    "glint": 1.4,
+    "punch": [
+     1.0,
+     1.2,
+     1.08
+    ]
+   },
+   "exp_ref_rhythm": {
+    "bg_style": "metal",
+    "caption": "bar",
+    "window": "bleed",
+    "glint": 1.0,
+    "cadence_s": 1.3,
+    "whip_frames": 6
+   },
+   "exp_hud_cards": {
+    "bg_style": "metal",
+    "caption": "bar",
+    "window": "card",
+    "glint": 1.0,
+    "hud": "light"
+   }
+  }
  }
 }

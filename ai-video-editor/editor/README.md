@@ -59,3 +59,8 @@ Also fixed on Project 2: forced-language faster-whisper dropped 20-30 s of a lon
 ## Brand 2: klayo-ultra engine (16 Dec 2026)
 klayo projects: project.json `{"style": "klayo", "caption_style": "klayo-ultra", "ku": {...}}` (options: `Brand Kit/klayo-brand-kit.md`). `plan.py` then calls `klayo_ultra.augment` (plan.ku: segments hook/depth/hud/windows/scrapbook/poll, 1-3 word beats, transitions, transient shakes, micro-motion, end card; duration = speech + end card), `audio.py` grades the picture (warm D2C) before the matte, writes text bands after it, and mixes layered SFX + the beat at 12 %; `remotion/Edit.tsx` hands the frame to `remotion/KlayoUltra.tsx`. Other styles and Brand 1 (SRK) are unaffected.
 Checks before showing the owner: `python editor/klayo_ultra.py check --project N` (on-screen price / claim violations, max static gap <= 1.8 s, frame-1 lead) and `python editor/klayo_ultra.py stills --project N --t 0.1,1.5,...` (frames + `work/ku_sheet.png`, no video render). Faceless: `klayo_ultra.py tts` (edge-tts storyteller -> Assets/voiceover.mp3) and `klayo_ultra.py sticker` (big-head white-bordered cut-out).
+
+### srk-ultra engine (Brand 1, SRK; 16 Dec 2026)
+`caption_style: "srk-ultra"` -> `editor/ultra.py` (plan + timing), `editor/remotion/Ultra.tsx` (composition), `editor/sfx_mix.py` (non-destructive mix),
+`editor/ultra_stills.py` (stills without a render), `editor/ultra_experiment.py` (variant compare), `tools/analyze_refs.py` (reference learner).
+Details and rules (no year on screen, 50+ Years of Trust) in HANDOFF.md, experiments in EXPERIMENT_LOG.md.

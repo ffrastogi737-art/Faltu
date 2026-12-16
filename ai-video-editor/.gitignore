@@ -10,3 +10,4 @@ editor/__pycache__/
 tools/fonts-extra/
 tools/models/rvm_*.onnx
 editor/remotion/.cache/
+References/frames/

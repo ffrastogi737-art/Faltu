@@ -11,6 +11,8 @@ import re
 from common import *
 
 nz = lambda s: re.sub(r"[^\w%₹]", "", str(s).lower())
+SECONDARY = ("xray", "highlight")
+KIT_SFX = ROOT / "Brand Kit" / "sfx"            # 17 short sounds from the Square Explainer kit (kit-made / Earshot, MIT): see Brand Kit/sfx/LICENSE.md
 
 
 def _find(words, phrase, after=-1.0):
@@ -28,6 +30,11 @@ def _find(words, phrase, after=-1.0):
 
 def attach(p, plan, U, cfgv):
     U = json.loads(json.dumps(U)); U.update(cfgv("ultra", {}) or {})
+    exp = cfgv("experiment") or U.get("experiment")                          # experiment preset (Brand Kit/styles/srk-ultra.json "experiments")
+    U["exp"] = {**(U.get("experiments", {}).get("baseline", {})), **(U.get("experiments", {}).get(exp, {}) if exp else {})}; U["exp_name"] = exp or "baseline"
+    for k in ("cadence_s", "whip_frames", "drift_every_s"):
+        if k in U["exp"]: U[k] = U["exp"][k]
+    if "punch" in U["exp"]: U["hook"]["punch"] = U["exp"]["punch"]
     words = plan["words"]; D = plan["duration"]
     plan["ultra"] = U; plan["cut_dur"] = D; plan["behind"] = True
     ec = U.get("endcard") or {}
@@ -36,7 +43,7 @@ def attach(p, plan, U, cfgv):
     plan["phrases"] = punch_phrases(words, plan["kit"]["captions"])          # generic badges are replaced by the HUD modules
     # keyword-driven HUD modules: each fires on its first matching spoken phrase, never overlapping the previous one
     mods, last_end = [], U.get("hook", {}).get("dur", 2.5)
-    for m in U.get("modules", []):
+    for m in [m for m in U.get("modules", []) if m["type"] not in SECONDARY]:
         hit = None
         for ph in m.get("match", []):
             k = _find(words, ph, after=last_end - 0.01)
@@ -45,7 +52,19 @@ def attach(p, plan, U, cfgv):
         os_ = words[hit]["os"]; oe = min(D - 0.05, os_ + m.get("dur", 2.6))
         if oe - os_ < 1.2: continue
         mods.append({**m, "os": round(os_, 3), "oe": round(oe, 3), "word": words[hit]["i"]}); last_end = oe + 0.4
-    plan["modules"] = mods
+    # secondary blocks (x-ray punch words, detail highlighter): placed on their own word, never over another module
+    for m in [m for m in U.get("modules", []) if m["type"] in SECONDARY]:
+        n, last = 0, -9.0
+        for ph in m.get("match", []):
+            k = -1
+            while n < m.get("max", 1):
+                k = _find(words, ph, after=words[k]["os"] if k >= 0 else U["hook"]["dur"])
+                if k is None: break
+                a = words[k]["os"]; b = min(D - 0.05, a + m.get("dur", 0.8))
+                if a - last < m.get("min_gap", 4.0) or any(a < x["oe"] + 0.3 and b > x["os"] - 0.3 for x in mods): continue
+                mods.append({**m, "os": round(a, 3), "oe": round(b, 3), "word": words[k]["i"], "text": m.get("text") or words[k]["text"].upper()})
+                n += 1; last = a
+    plan["modules"] = sorted(mods, key=lambda x: x["os"])
     # giant background word timeline (behind the speaker): latest rule match wins
     bgs = [{"t": 0.0, "word": U.get("hook", {}).get("word", ""), "sub": U.get("hook", {}).get("sub", "")}]
     for w in words:
@@ -132,6 +151,97 @@ def cutouts(p, files):
     return out
 
 
+def gold_focus(path):
+    """normalised point (x, y) of the densest gold detail in a jewellery photo / clip frame: where the highlighter loupe lands"""
+    import numpy as np, cv2
+    if path.suffix.lower() in VIDEO_EXT:
+        cap = cv2.VideoCapture(str(path)); ok, im = cap.read(); cap.release()
+        if not ok: return [0.5, 0.5]
+    else: im = cv2.imread(str(path), cv2.IMREAD_COLOR)
+    hsv = cv2.cvtColor(cv2.resize(im, (240, int(240 * im.shape[0] / im.shape[1]))), cv2.COLOR_BGR2HSV).astype(np.float32)
+    g = ((hsv[..., 0] * 2 > 12) & (hsv[..., 0] * 2 < 62) & (hsv[..., 1] > 90) & (hsv[..., 2] > 110)).astype(np.float32)
+    g = cv2.GaussianBlur(g, (0, 0), 9); g[:int(g.shape[0] * 0.08)] = 0; g[int(g.shape[0] * 0.92):] = 0; g[:, :int(g.shape[1] * 0.1)] = 0; g[:, int(g.shape[1] * 0.9):] = 0
+    y, x = np.unravel_index(int(g.argmax()), g.shape)
+    return [round(x / g.shape[1], 3), round(y / g.shape[0], 3)]
+
+
+FACE_MODEL = TOOLS / "models" / "blaze_face_short_range.tflite"
+
+
+def faces(p, shots, step=0.2):
+    """face box of the speaker every `step` s on main shots (MediaPipe face detector, CPU), normalised 0-1, top-left origin.
+    Port of the Square Explainer kit's face track (Apple Vision there): the box keeps kinetic words / cards / x-ray words off the face."""
+    if not FACE_MODEL.exists(): return []
+    import cv2, mediapipe as mp
+    from mediapipe.tasks import python as mpp
+    from mediapipe.tasks.python import vision
+    det = vision.FaceDetector.create_from_options(vision.FaceDetectorOptions(base_options=mpp.BaseOptions(model_asset_path=str(FACE_MODEL)), min_detection_confidence=0.5))
+    cap = cv2.VideoCapture(str(p.work / "cut_aroll.mp4")); out = []
+    for s in shots:
+        if s["treat"] != "depth": continue
+        t = s["os"] + 0.02
+        while t < s["oe"]:
+            cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000); ok, fr = cap.read()
+            if ok:
+                H, W = fr.shape[:2]; sm = cv2.resize(fr, (W // 2, H // 2))
+                r = det.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(sm, cv2.COLOR_BGR2RGB)))
+                if r.detections:
+                    b = max(r.detections, key=lambda d: d.bounding_box.width).bounding_box; w2, h2 = W // 2, H // 2
+                    # detector box is eyes-to-chin: grow it upward for hair / forehead and a little to the sides
+                    x, y, w, h = b.origin_x / w2, b.origin_y / h2, b.width / w2, b.height / h2
+                    out.append({"t": round(t, 2), "x": round(max(0, x - w * 0.12), 3), "y": round(max(0, y - h * 0.45), 3), "w": round(w * 1.24, 3), "h": round(h * 1.55, 3)})
+                else: out.append({"t": round(t, 2)})
+            t += step
+    cap.release(); det.close(); return out
+
+
+def sfx_recipe(plan, shots, beats, D, T, hook_end):
+    """frame-accurate cue list. Kit files (Brand Kit/sfx/*.wav) at the kit's quiet volumes (0.03-0.15 x voice), plus two of our own
+    synthesized sounds the kit has no match for ("synth:shimmer" gold reveal, "synth:thud" sub-bass stamp)."""
+    ev = []
+    add = lambda f, at, v, why: ev.append({"file": f, "at": round(max(0.0, at), 3), "vol": v, "why": why})
+    add("slam.wav", 0.0, 0.12, "hook impact"); add("synth:thud", 0.0, 0.16, "hook sub hit"); add("whoosh_fast.wav", 0.02, 0.11, "hook punch-in")
+    add("synth:shimmer", 0.12, 0.1, "macro gold glint")
+    for b in beats:
+        if b["kind"] == "cut": add("whoosh_fast.wav" if b.get("dir") != "zoom" else "whoosh_deep.wav", b["t"] - 0.12, 0.09 if b.get("dir") != "zoom" else 0.07, f"whip {b.get('dir')}")
+        if b["kind"] == "slam": add("slam.wav", b["t"] + 0.02, 0.12, "stamp / impact"); add("synth:thud", b["t"], 0.16, "sub-bass under the slam")
+    for s in shots[1:]:
+        if s["treat"] == "window": add("synth:shimmer", s["os"] + 0.12, 0.08, "gold reveal: jewellery window")
+    for m in plan.get("modules", []):
+        a = m["os"]
+        if m["type"] == "scanner":
+            add("click.wav", a + 0.05, 0.08, "HUD on"); add("whoosh_soft.wav", a + 0.2, 0.06, "scan beam")
+            for i in range(len(m.get("rows", []))):
+                for k in range(3): add(f"key_{k + 1}.wav", a + 0.47 + i * 0.33 + k * 0.06, 0.04, "telemetry typing")
+        elif m["type"] == "exchange":
+            add("click.wav", a + 0.05, 0.08, "card pop")
+            for k in range(1, 13): add("tick.wav", a + 0.07 + 0.45 * (1 - (1 - k / 13) ** (1 / 3)), 0.03, "counter tick")
+            add("pop.wav", a + 0.55, 0.06, "count lands"); add("swipe.wav", a + 1.0, 0.05, "value drains to 50%")
+        elif m["type"] == "legacy":
+            for k in range(1, 13): add("tick.wav", a + 0.4 + 0.5 * (1 - (1 - k / 13) ** (1 / 3)), 0.03, "50+ counter")
+            add("synth:shimmer", a + 0.95, 0.08, "50+ lands")
+        elif m["type"] == "price":
+            add("click.wav", a, 0.08, "card pop")
+            for k in range(1, 11): add("tick.wav", a + 0.13 + 0.5 * (1 - (1 - k / 11) ** (1 / 3)), 0.03, "price counter")
+            add("pop.wav", a + 0.67, 0.06, "price lands")
+        elif m["type"] == "highlight":
+            add("whoosh_soft.wav", a + 0.1, 0.06, "loupe zooms in"); add("marker_short.wav", a + 0.45, 0.07, "highlighter sweep")
+        elif m["type"] == "xray":
+            add("glitch_short.wav", a - 0.03, 0.06, "x-ray flash")
+    for ph in plan.get("phrases", []):
+        if any(w["hl"] for w in ph["words"]) and ph["os"] > hook_end: add("pop.wav", ph["os"], 0.035, "power word pops")
+    if T > D:
+        dm = (plan["ultra"].get("endcard") or {}).get("dm") or {}
+        add("whoosh_deep.wav", D - 0.15, 0.08, "into the end card"); add("synth:thud", D + 0.3, 0.16, "crest lands"); add("synth:shimmer", D + 0.4, 0.1, "crest shine")
+        add("pen.wav", D + 1.2, 0.05, "address types")
+        if dm:
+            c0 = D + dm.get("at", 1.9)
+            add("rise.wav", c0 - 1.3, 0.05, "riser into the CTA")
+            for k in range(len(dm.get("comment", "GOLD"))): add(f"key_{k % 3 + 1}.wav", c0 + 0.1 + k * 0.08, 0.05, "comment typing")
+            add("pop.wav", c0 + 0.75, 0.07, "DM arrives"); add("click.wav", c0 + 1.05, 0.06, "delivered")
+    return sorted([x for x in ev if 0 <= x["at"] < T], key=lambda x: x["at"])
+
+
 def enrich(p):
     plan = p.j("plan.json"); U = plan.get("ultra")
     if not U: return None
@@ -147,15 +257,22 @@ def enrich(p):
                       "treat": "depth" if depth else "window", "bg": b.get("word"), "bg_sub": b.get("sub", ""), "decor": ["rings", "halftone"][k % 2],
                       "logo": sides.get((s["os"], s["oe"]), "right")})
     plan["shots"] = shots
-    # window modules (scanner) must sit on a jewellery window: move onto the nearest window shot
+    # window modules (scanner, highlighter) must sit on a jewellery window: nearest free window shot; x-ray words only on depth (face) shots
+    used = set(); wins = [s for s in shots if s["treat"] == "window"]
     for m in plan.get("modules", []):
         if m.get("on") == "window":
-            wins = [s for s in shots if s["treat"] == "window"]
-            near = min(wins, key=lambda s: abs(s["os"] - m["os"]), default=None)
+            cand = [s for s in wins if shots.index(s) not in used and s["oe"] - s["os"] >= 1.2 and (m["type"] != "highlight" or s["kind"] == "photo")]
+            near = min(cand, key=lambda s: abs(s["os"] - m["os"]), default=None)
             if near and abs(near["os"] - m["os"]) < 4:
-                m["os"] = round(near["os"] + 0.08, 3); m["oe"] = round(min(near["oe"] - 0.05, m["os"] + m.get("dur", 2.6)), 3); m["shot"] = shots.index(near)
-    plan["modules"] = [m for m in plan.get("modules", []) if m["oe"] - m["os"] >= 1.0]
-    # ---- camera beats: cuts (whips), vocal transients + key words (micro punches), stamp slams, drift fill ----
+                m["os"] = round(near["os"] + 0.08, 3); m["oe"] = round(min(near["oe"] - 0.05, m["os"] + m.get("dur", 2.6)), 3); m["shot"] = shots.index(near); used.add(m["shot"])
+            else: m["oe"] = m["os"]                                                     # no window near its word: dropped
+        if m["type"] == "xray":
+            sh = next((x for x in shots if x["os"] <= m["os"] < x["oe"]), None)
+            if not sh or sh["treat"] != "depth" or m["oe"] > sh["oe"]: m["oe"] = m["os"]
+    plan["modules"] = [m for m in plan.get("modules", []) if m["oe"] - m["os"] >= (0.5 if m["type"] == "xray" else 1.0)]
+    for m in plan["modules"]:
+        if m["type"] == "highlight": m["focus"] = gold_focus(p.assets_dir / shots[m["shot"]]["src"])
+    # ---- camera beats: cuts (whips), vocal transients + key words (micro punches), stamp slams, word-synced cadence fill ----
     tr, lead = onsets(p.work / "voice.wav") if (p.work / "voice.wav").exists() else ([], 0.0)
     plan["voice_lead_s"] = lead
     beats = [{"t": 0.0, "kind": "hook"}]
@@ -168,33 +285,28 @@ def enrich(p):
         if all(abs(t - b["t"]) >= 0.45 for b in beats): beats.append({"t": t, "kind": "emph"})
     for m in plan.get("modules", []):
         if m["type"] == "exchange": beats.append({"t": round(m["os"] + min(2.2, (m["oe"] - m["os"]) * 0.62), 3), "kind": "slam"})
-        if m["type"] == "legacy": beats.append({"t": round(m["os"] + 0.5, 3), "kind": "slam"})
+        if m["type"] in ("legacy", "xray"): beats.append({"t": round(m["os"] + (0.5 if m["type"] == "legacy" else 0.0), 3), "kind": "slam"})
     beats.sort(key=lambda b: b["t"])
-    mx, de = U.get("max_static_s", 1.8), U.get("drift_every_s", 1.4)
-    fill, prev = [], 0.0
-    for b in beats + [{"t": D, "kind": "end"}]:
-        t = prev + de
-        while b["t"] - t > 0.35 and t - prev >= de - 0.01:
-            fill.append({"t": round(t, 3), "kind": "drift"}); prev = t; t += de
-        prev = max(prev, b["t"])
+    # word-level cadence (Square Explainer kit: a visual change about every 1.5 s, landing ON a spoken word): fill every gap longer than the
+    # cadence with drift beats snapped to the nearest word start (within 0.4 s), never more than max_static_s apart
+    cad, mx = U.get("cadence_s", 1.5), U.get("max_static_s", 1.8)
+    starts = [w["os"] for w in plan["words"]]
+    fill = []
+    for b1, b2 in zip(beats, beats[1:] + [{"t": D, "kind": "end"}]):
+        t = b1["t"]
+        while b2["t"] - t > mx or (b2["t"] - t > cad + 0.35):
+            want = t + cad; near = min((x for x in starts if abs(x - want) <= 0.4 and x - t >= 0.9 and b2["t"] - x >= 0.6), key=lambda x: abs(x - want), default=None)
+            nt = near if near is not None else min(t + mx - 0.05, want)
+            if b2["t"] - nt < 0.6: break
+            fill.append({"t": round(nt, 3), "kind": "drift", "word": near is not None}); t = nt
     beats = sorted(beats + fill, key=lambda b: b["t"])
-    gaps = [round(b2["t"] - b1["t"], 2) for b1, b2 in zip(beats, beats[1:]) if b1["t"] < D]
-    plan["beats"] = beats; plan["beat_max_gap"] = max(gaps or [0])
-    # ---- SFX cue list (audio.build_sfx renders it) ----
-    sfx = [{"t": 0.0, "k": "thud"}, {"t": 0.1, "k": "shimmer"}, {"t": 0.02, "k": "whoosh"}]
-    for b in beats:
-        if b["kind"] == "cut": sfx.append({"t": b["t"] - 0.13, "k": "whoosh"})
-        if b["kind"] == "slam": sfx.append({"t": b["t"], "k": "thud"})
-    for s in shots[1:]:
-        if s["treat"] == "window": sfx.append({"t": s["os"] + 0.12, "k": "shimmer"})
-    for m in plan.get("modules", []):
-        sfx.append({"t": m["os"] + 0.05, "k": "click"})
-        if m["type"] == "scanner": sfx += [{"t": m["os"] + 0.5 + i * 0.35, "k": "tick"} for i in range(len(m.get("rows", [])))]
-        if m["type"] == "exchange": sfx += [{"t": m["os"] + 0.7, "k": "tick"}, {"t": m["os"] + 1.5, "k": "tick"}]
-    for ph in plan.get("phrases", []):
-        if any(w["hl"] for w in ph["words"]) and ph["os"] > hook_end: sfx.append({"t": ph["os"], "k": "pop"})
-    if T > D: sfx += [{"t": D - 0.12, "k": "whoosh"}, {"t": D + 0.35, "k": "thud"}, {"t": D + 0.5, "k": "shimmer"}, {"t": D + 1.1, "k": "click"}]
-    plan["sfx"] = sorted([x for x in sfx if 0 <= x["t"] < T], key=lambda x: x["t"])
+    gaps = [round(b2["t"] - b1["t"], 2) for b1, b2 in zip(beats, beats[1:] + [{"t": D}]) if b1["t"] < D]
+    plan["beats"] = beats; plan["beat_max_gap"] = max(gaps or [0]); plan["beat_avg_gap"] = round(sum(gaps) / max(1, len(gaps)), 2)
+    plan["beat_on_word"] = round(sum(1 for b in beats if b["kind"] != "drift" or b.get("word")) / max(1, len(beats)), 2)
+    # ---- face boxes (keep captions / cards / x-ray words off the face) ----
+    plan["faces"] = faces(p, shots)
+    # ---- SFX recipe: kit sounds (Brand Kit/sfx) + our synthesized gold shimmer / sub thud; mixed by sfx_mix.py over the untouched voice ----
+    plan["sfx"] = sfx_recipe(plan, shots, beats, D, T, hook_end)
     # ---- isolated jewellery for the floating front cards ----
     photos = sorted({s["src"] for s in shots if s["kind"] == "photo"})          # only photos the editor put in the picture (excluded / third-party ones never are)
     plan["cutouts"] = cutouts(p, photos)
@@ -210,7 +322,8 @@ def enrich(p):
     plan["asset_dims"] = dims
     p.save("plan.json", plan)
     print(f"ultra: {len(shots)} shots ({sum(s['treat'] == 'window' for s in shots)} windows), {len(plan['modules'])} HUD modules, {len(beats)} beats "
-          f"(max gap {plan['beat_max_gap']} s), {len(plan['sfx'])} SFX cues, {len(plan['cutouts'])} cut-outs, voice lead {lead} s")
+          f"(avg {plan['beat_avg_gap']} s, max gap {plan['beat_max_gap']} s, {int(plan['beat_on_word'] * 100)}% on a word), {len(plan['sfx'])} SFX cues, "
+          f"{len(plan['cutouts'])} cut-outs, {sum(1 for x in plan['faces'] if x.get('w'))} face samples, voice lead {lead} s")
     return plan
 
 

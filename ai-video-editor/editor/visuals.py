@@ -88,9 +88,20 @@ GRADES_FF = {   # ffmpeg colour grades (style "ultra.grade_ff"): luxe = warm lux
 }
 
 
+# phone HDR (HLG / PQ) -> SDR BEFORE any grade, so iPhone / Android HDR clips never wash out (Square Explainer kit's non-Mac path, ffmpeg zscale)
+HDR_TO_SDR = "zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,"
+
+
+def is_hdr(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer", "-of", "default=nw=1:nk=1", str(path)],
+                       capture_output=True, text=True)
+    return r.stdout.strip().split(",")[0] in ("arib-std-b67", "smpte2084")
+
+
 def render_piece(p, s, out, W, H, fps, grade=None):
     src = p.assets_dir / s["src"] if s["kind"] != "main" else p.aroll
-    cover = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}" + (f",{GRADES_FF[grade]}" if grade in GRADES_FF else "")
+    pre = HDR_TO_SDR if s["kind"] != "photo" and is_hdr(src) else ""
+    cover = pre + f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}" + (f",{GRADES_FF[grade]}" if grade in GRADES_FF else "")
     if s["kind"] == "photo":
         n = max(2, int(round(s["len"] * fps))); z0 = s.get("zoom", 1.0); z1 = z0 + 0.08
         fx = ["iw/2-(iw/zoom/2)", "iw*0.28-(iw/zoom/2)", "iw*0.72-(iw/zoom/2)"][s.get("focus", 0)] if z0 > 1 else "iw/2-(iw/zoom/2)"

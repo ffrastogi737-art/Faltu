@@ -14,7 +14,7 @@ Read this first, then `README.md`, `WORKFLOW.md`, `editor/README.md`, `Brand Kit
 
 ## Projects
 - Project 1 (`Raw Footage/Project 1`): KLAYO AI ad, final `Exports/Project 1_v1.mp4` delivered. Dashboard https://claude.ai/artifact/PxgyXXo3Q3WecSCDBQw1wt
-- Project 2 (`Raw Footage/Project 2`): Shri Radha Krishna Jewellers (SRK), 1-gram gold-plated jewellery, 6 Netaji Street, Tilak Road, Dehradun; "from the House of Neeraj Jewellers" (Band Bazaar, 50 years; owner wrote Estd. 1976). Voice-over project (`project.json` "voiceover": the A-roll's own sound is broken). Final v1 (40.1 s) delivered: `Exports/Project 2_v1.mp4`. Dashboard https://claude.ai/artifact/8T3iy8UczH8ZjsHTToTB6J
+- Project 2 (`Raw Footage/Project 2`): Shri Radha Krishna Jewellers (SRK), 1-gram gold-plated jewellery, 6 Netaji Street, Tilak Road, Dehradun; "from the House of Neeraj Jewellers" (Band Bazaar, 50 years; owner wrote 50+ Years of Trust). Voice-over project (`project.json` "voiceover": the A-roll's own sound is broken). Final v1 (40.1 s) delivered: `Exports/Project 2_v1.mp4`. Dashboard https://claude.ai/artifact/8T3iy8UczH8ZjsHTToTB6J
   - Editor decisions live in `Raw Footage/Project 2/project.json` (timeline of shots, extras, caption style) and `Storyboards/Project 2/overrides.json` (word-level text_fix, cut_words with reasons).
   - Assets: main shot ARoll (ring tray 8.5-11.5 s shows price tags: never use; head turns away after 25.0 s), `broll-jewellery-tray.mp4` (blue box necklace: max 2 uses), `broll-jewellery-bust.mp4` (blue bottle visible: do not use), photos (necklace, mangalsutra x2, bangles, pendant-hand, earrings blue studs, gold octagon), Charmi earrings photos (third-party brand: do not use), `logo.png` (SRK crest, transparent), `Music.wav` (self-made royalty-free bed).
   - Owner fixes already applied: opens on "poore Bharat mein", caption "Band Bazaar" (he corrected it back), picture ends on the smile before the head turn.
@@ -33,8 +33,8 @@ Owner brief (universal for ALL SRK videos): agency-grade motion-graphics reel, n
 - `editor/remotion/Ultra.tsx` (`UltraEdit`, used when plan.ultra): 3 planes (giant metallic 3D word at 0.4x parallax -> speaker cut-out -> floating
   gold-rimmed glass cards), hook spring punch 1.0->1.16->1.07 + speed-ramped glint + sparkles, whip zoom/pan with real directional blur + gold streak,
   window shots = asset in its own shape inside a gold frame over navy #070D19 + blur + gold/crimson ribbons + 2 floating cut-out cards, HUDs: purity
-  scanner (on a window), 50% exchange value engine (counters, bar, stamp slam + shake, "Example"), 1976 legacy card, Rs 250 price; captions = heavy sans +
-  italic serif power word on a wiping crimson/gold bar with chromatic edge; crest only on depth shots; end card (crest, name, Estd. 1976, typed address +
+  scanner (on a window), 50% exchange value engine (counters, bar, stamp slam + shake, "Example"), 50+ Years of Trust card, Rs 250 price; captions = heavy sans +
+  italic serif power word on a wiping crimson/gold bar with chromatic edge; crest only on depth shots; end card (crest, name, 50+ Years of Trust, typed address +
   map pin, 50% Exchange chip). A lower HUD squeezes the window card upward (no overlap).
 - Matte: RobustVideoMatting ONNX (`tools/models/rvm_mobilenetv3_fp32.onnx`, setup.sh) on main shots only, state reset per shot; MediaPipe fallback.
 - Grade: ffmpeg `luxe` on the main shot (visuals.GRADES_FF). SFX: synthesized whoosh / sub thud / shimmer / click / tick / pop (audio.ultra_sfx), -24 dB.
@@ -45,8 +45,36 @@ Owner brief (universal for ALL SRK videos): agency-grade motion-graphics reel, n
 - Project 2 transcript is now PINNED: `Storyboards/Project 2/words.pinned.json` (faster-whisper medium, lang hi). The first session's transcript was
   lost with the container; overrides.json word numbers were remapped onto the pinned one by word alignment (all owner cuts/fixes kept; length 40.7 s +
   2.8 s end card). transcribe.py copies the pinned file into work/ on a fresh container.
-- Proxy published at the same dashboard URL (version 6). NEXT: owner feedback -> overrides -> `edit.py revise`; final only after approval:
+- Proxy published at the same dashboard URL (version 6; version 7 = the 16 Dec upgrade below). NEXT: owner feedback -> overrides -> `edit.py revise`; final only after approval:
   `edit.py final --project 2 --owner-approved --version v2`.
+
+## srk-ultra upgrade 16 Dec 2026 (owner: PDF kit Part B + reference learner + NO year)
+- **Owner rule: never show any founding / establishment year or "Estd." line.** Always "50+ Years of Trust" (cards / end card), "50 YEARS" (giant
+  word / counter), "50 साल का भरोसा" (Hindi). Removed from the style, end card, dashboard labels and this file.
+- **Owner rule (mobile, containers reset): everything learned must live in tracked files and be pushed before the session ends**:
+  `References/notes/<id>.md` (+ `<id>-sheet.jpg` contact sheet), `References/reference-dna.json`, `EXPERIMENT_LOG.md`, `experiments/*.jpg`, this file.
+- From the owner's "Square Explainer - Fast Cut" PDF (unpacked in a temp folder, deleted after; its 1:1 square / grey stage / no-music
+  rules NOT adopted, we stay full-screen 9:16 navy + crimson + gold):
+  1. 17 kit SFX in `Brand Kit/sfx/` (kit-made / Earshot MIT, see LICENSE.md) + `editor/sfx_mix.py` = the kit's non-destructive mix: the cut
+     voice (`work/voice.wav`, already trimmed at the speech start) is never re-processed; music bed (0.22 in gaps, ~12 % under speech) + SFX
+     cues are only added; a cue that would poke above voice peak + 1 dB is trimmed alone; one static gain to -14 LUFS. Cue list =
+     `ultra.sfx_recipe` (kit sounds + our synth gold shimmer / sub thud), sheet in `work/mix.cues.txt`.
+  2. Word-level cadence: every gap longer than `cadence_s` (1.5 s; 1.3 s in exp_ref_rhythm) gets a camera beat snapped to the nearest spoken
+     word start (`plan.beat_on_word`, 100 % on Project 2); kinetic words and HUD cards already fire on word times.
+  3. HDR -> SDR (`visuals.HDR_TO_SDR`, ffmpeg zscale + hable, the kit's non-Mac path) before the luxe grade when a clip is HLG / PQ.
+     Face boxes: `ultra.faces` (MediaPipe face detector `tools/models/blaze_face_short_range.tflite`, every 0.2 s on main shots) ->
+     `Ultra.tsx faceAt / clearY` keep captions, front cards, HUD cards and x-ray words below the face (camera transform applied).
+  4. Motion blocks restyled navy + gold: detail highlighter (gold loupe on the densest gold detail of a photo window + highlighter label,
+     module "highlight"), x-ray negative punch words (module "xray", difference blend + 2-frame negative flash, not on a whip), smooth counters
+     (giant words "50 YEARS", "50%", "Rs 250" roll up; legacy card 0 -> 50+), comment-to-DM CTA inside the end card ("Comment GOLD or RATE",
+     endcard.dm, end card now 3.8 s).
+- Reference learner: `python tools/analyze_refs.py [URL | References/x.mp4 ...]` (yt-dlp download from Instagram works from this cloud IP on
+  16 Dec; failures are logged to `References/notes/_download-log.md`). 11 reels analysed; pooled DNA: cuts every ~3 s median but a new visual
+  event every 0.6-1.3 s, text behind the presenter, serif italic + sans for luxury, neon numbers, collage burst as a 2nd hook.
+- Experiments: presets in `srk-ultra.json "experiments"`, compare with `python editor/ultra_experiment.py --project 2 --variants ...`.
+  E1 (16 Dec): winner `exp_ref_rhythm` (near full-bleed jewellery windows, cadence 1.3 s) -> Project 2 `"experiment": "exp_ref_rhythm"`.
+  Next queued in `EXPERIMENT_LOG.md` (collage burst, light leak, neon numbers, hand-drawn circle).
+- Exchange card middle step stays "BRING IT BACK" (not "RETURN ANYTIME": the spoken 6-month condition was cut; owner told why).
 
 ## Commit message ending (current attribution)
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
