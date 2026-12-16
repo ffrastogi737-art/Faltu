@@ -24,6 +24,43 @@ def synth(kind):
     return np.stack([x, x], 1).astype(np.float32)
 
 
+BUCKET_GAIN_DB = {"thud_deep": -18.0, "whoosh_soft": -20.0, "whoosh_whip": -20.0, "whoosh_fast": -20.0, "shimmer_gold": -20.0, "click_subtle": -22.0}
+# gain of each bucket's PEAK relative to the voice's peak (owner brief: SFX 18-22 dB under the vocals, never masking a word)
+HISTORY = 4               # a file is not reused within this many cues (and never twice in a row)
+FADE_S = 0.03
+
+
+def bucket_files(bucket):
+    out = sorted((KIT / "luxury").glob(f"{bucket}_*.wav")) + ([KIT / f"{bucket}.wav"] if (KIT / f"{bucket}.wav").exists() else [])
+    if not out: raise SystemExit(f"no files for SFX bucket {bucket}: run tools/make_luxury_sfx.py")
+    return out
+
+
+def cue_layers(plan, base, bus, cache, vpeak):
+    """lay the plan's cues (plan["sfx"] = [{t, buckets, why}]) on the bus: variant picked per bucket avoiding the last HISTORY cues' files,
+    peak = voice peak + bucket gain, 30 ms fades. Asserts zero consecutive duplicates and the cool-down; returns the cue-sheet lines."""
+    import numpy as np
+    hist, sheet, prev_t, prev_files = [], [], -99.0, set()
+    n = len(base)
+    for c in sorted(plan.get("sfx", []), key=lambda c: c["t"]):
+        assert c["t"] - prev_t >= 2.2 - 1e-6, f"SFX cooldown broken at {c['t']}"
+        used = []
+        for bk in c["buckets"]:
+            recent = {f for h in hist[-HISTORY:] for f in h}
+            cand = [f for f in bucket_files(bk) if f.name not in recent and f.name not in prev_files] or [f for f in bucket_files(bk) if f.name not in prev_files]
+            f = cand[0] if not hist else min(cand, key=lambda x: sum(x.name in h for h in hist))        # least-used first
+            if f.name not in cache: cache[f.name] = load(f)
+            g_db = BUCKET_GAIN_DB[bk]; s = cache[f.name].copy(); s = s / (np.abs(s).max() + 1e-9) * vpeak * 10 ** (g_db / 20)
+            fi, fo = int(FADE_S * SR), int(FADE_S * SR); s[:fi] *= np.linspace(0, 1, fi)[:, None]; s[-fo:] *= np.linspace(1, 0, fo)[:, None]
+            i = int(c["t"] * SR); k = min(len(s), n - i)
+            if k > 0: bus[i:i + k] += s[:k]
+            used.append(f.name); sheet.append(f"{c['t']:6.2f}s  {bk:13} {f.name:20} {g_db:+.0f} dB re voice peak  {c.get('why', '')}")
+        hist.append(used); prev_t = c["t"]; prev_files = set(used)
+    flat = [f for h in hist for f in h]
+    assert all(a != b for a, b in zip(flat, flat[1:])), "same SFX file twice in a row"
+    return sheet
+
+
 def mix(p, plan, music_env=None, music=None):
     import numpy as np, wave
     D = plan["duration"]; n = int(D * SR)
@@ -37,18 +74,8 @@ def mix(p, plan, music_env=None, music=None):
         sheet.append(f"music  {Path(music).name}  bed {mg:.2f} in gaps, {mg * 10 ** (plan['ultra'].get('music_duck_db', -18) / 20):.3f} under speech")
     cache = {}
     vpeak = float(np.abs(base).max() + 1e-9); limit = min(vpeak * 10 ** (1.0 / 20), 10 ** (-1.0 / 20))   # <= voice peak + 1 dB and <= -1 dBFS
+    sheet += cue_layers(plan, base, bus, cache, vpeak)
     trimmed = 0
-    for c in plan.get("sfx", []):
-        f = c["file"]
-        if f not in cache: cache[f] = synth(f.split(":", 1)[1]) if f.startswith("synth:") else load(KIT / f)
-        s = cache[f] * c["vol"]; i = int(c["at"] * SR); k = min(len(s), n - i)
-        if k <= 0: continue
-        here = base[i:i + k] + bus[i:i + k]; pk = float(np.abs(here + s[:k]).max())
-        cg = 1.0
-        if pk > limit:                                        # this cue alone would poke above the voice: trim only this cue
-            cg = max(0.15, (limit - float(np.abs(here).max())) / (float(np.abs(s[:k]).max()) + 1e-9)) if float(np.abs(here).max()) < limit else 0.15
-            trimmed += 1
-        bus[i:i + k] += s[:k] * cg; sheet.append(f"{c['at']:6.2f}s  {f:16} vol {c['vol'] * cg:.3f}  {c.get('why', '')}")
     g = 1.0
     for _ in range(40):                                       # scale ONLY the added bus until the mix peak <= voice peak
         if float(np.abs(base + bus * g).max()) <= limit + 1e-6: break

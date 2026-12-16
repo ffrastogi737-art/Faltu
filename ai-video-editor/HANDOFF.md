@@ -94,6 +94,18 @@ Owner brief (universal for ALL SRK videos): agency-grade motion-graphics reel, n
   58.5 s keeping every act (dropped: "har gali ke andar milti hai", a repeated "door se" line, "sona aur isko koi pehchaan nahi sakta",
   "jaise is type ke haar / kade", the example list "chain / set kharab", "apne haath mein leke khud test karne"). Owner told which lines
   could go next for ~52 s.
+- DRAFT 2 (16 Dec, owner rejected draft 1: cheap repeated "tit-tit" SFX, same tray clip 5x, bridal piece under Rs 250, guarantee card
+  over his mouth, scanner text collision). Now 50.8 s, dashboard version 9 at the same URL, waiting for approval (no final yet).
+  - SFX: 15 old kit files moved to `Brand Kit/sfx/_quarantine/` (see `Brand Kit/sfx/AUDIT.md`); new `Brand Kit/sfx/luxury/` buckets
+    (whoosh_soft / whoosh_fast / whoosh_whip / shimmer_gold / click_subtle / thud_deep, 2-3 variants, made by `tools/make_luxury_sfx.py`).
+    `sfx_mix.py`: least-used variant not in the last 4 cues, never the same file twice in a row, >= 2.2 s between cues (asserted),
+    gains re voice peak thud -18, whoosh/shimmer -20, click -22, 30 ms fades; music bed -28 dB under speech. Voice -14 LUFS, highpass 80.
+    `ultra.sfx_recipe` = 7-9 intentional cues only (hook, photo 1, ramp, scanner, climax, 50 YEARS, price, stamp, pin). Cue sheet:
+    `Storyboards/Project 4/work/mix.cues.txt`.
+  - Photos: project.json "pins" (image, word, after, dur / until) become floating gold windows (Ken Burns, light sweep) over the blurred
+    canvas; 1000061983 chains box, 1000061987 rope (under scanner, `prefer_photo`), 1000051904 bead chain (under Rs 250),
+    1000061991 bangles, 1000051898 pendant set (guarantee card sits on it, never on the face). Ring 1000051753 kept for Day 3 in
+    `Raw Footage/_Day3 hold/`. SONA BHI FAIL climax = handheld chain (61 @ 25.7 s).
 
 ## Commit message ending (current attribution)
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

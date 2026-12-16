@@ -42,18 +42,20 @@ def attach(p, plan, U, cfgv):
     plan["extras"] = [e for e in plan["extras"] if e.get("type") != "badge"]
     plan["phrases"] = punch_phrases(words, plan["kit"]["captions"])          # generic badges are replaced by the HUD modules
     # keyword-driven HUD modules: each fires on its first matching spoken phrase, never overlapping the previous one
-    mods, last_end = [], U.get("hook", {}).get("dur", 2.5)
-    for m in [m for m in U.get("modules", []) if m["type"] not in SECONDARY]:
+    mods, last_end = [], U.get("hook", {}).get("dur", 2.5); found = []
+    for m in [m for m in U.get("modules", []) if m["type"] not in SECONDARY]:       # every primary card finds its own word, then they are laid in time order
         hit = None
         for ph in m.get("match", []):
-            k = _find(words, ph, after=last_end - 0.01)
+            k = _find(words, ph, after=max(last_end, m.get("after", 0)) - 0.01)
             if k is not None and (hit is None or words[k]["os"] < words[hit]["os"]): hit = k
-        if hit is None: continue
-        os_ = words[hit]["os"]; oe = min(D - 0.05, os_ + m.get("dur", 2.6)); mm = dict(m)
+        if hit is not None: found.append((words[hit]["os"], hit, m))
+    for os_, hit, m in sorted(found, key=lambda x: x[0]):
+        if os_ < last_end: continue
+        oe = min(D - 0.05, os_ + m.get("dur", 2.6)); mm = dict(m)
         if m.get("until_end"): oe = D - 0.05                                   # stays to the last frame of the cut (CTA cards)
         if m.get("until_word"):                                                # card stays until this word has been said
             k = _find(words, m["until_word"], after=os_)
-            if k is not None: oe = min(D - 0.05, words[k]["oe"] + 0.35)
+            if k is not None: oe = min(D - 0.05, words[k]["oe"] + m.get("until_pad", 0.35))
         if m.get("stamp_word"):                                                # stamp / seal lands ON this spoken word
             k = _find(words, m["stamp_word"], after=os_)
             if k is not None and words[k]["os"] < oe: mm["stamp_at"] = round(words[k]["os"] - os_, 3)
@@ -65,7 +67,7 @@ def attach(p, plan, U, cfgv):
         for ph in m.get("match", []):
             k = -1
             while n < m.get("max", 1):
-                k = _find(words, ph, after=words[k]["os"] if k >= 0 else U["hook"]["dur"])
+                k = _find(words, ph, after=words[k]["os"] if k >= 0 else max(U["hook"]["dur"], m.get("after", 0)))
                 if k is None: break
                 a = words[k]["os"]; b = min(D - 0.05, a + m.get("dur", 0.8))
                 if a - last < m.get("min_gap", 4.0) or any(a < x["oe"] + 0.3 and b > x["os"] - 0.3 for x in mods): continue
@@ -219,8 +221,46 @@ def auto_shots(p, plan, step=0.2):
             out.append({"os": round(r0, 3), "oe": round(r1, 3), "kind": "broll" if r[2] else "main", "src": "@aroll" if r[2] else p.aroll.name, "ss": 0})
     for x, y in zip(out, out[1:]): x["oe"] = y["os"]
     if out: out[-1]["oe"] = D
+    # editor-forced treatment of whole pieces (assemble "treat") and the PHOTO pins (project.json "pins")
+    asm = p.j("assemble.json") or {}
+    def src2out(x):
+        g = next((g for g in cj["segments"] if g["src_s"] <= x <= g["src_e"]), None); return None if g is None else g["out_s"] + x - g["src_s"]
+    for sp in asm.get("spans", []):
+        a, b = src2out(sp["os"] + 1e-3), src2out(sp["oe"] - 1e-3)
+        if a is None or b is None: continue
+        out = _carve(out, a, b, {"os": a, "oe": b, "kind": "broll" if sp["treat"] == "window" else "main", "src": "@aroll" if sp["treat"] == "window" else p.aroll.name, "ss": 0})
+    words = plan["words"]
+    for pin in p.cfg.get("pins", []):
+        a = None
+        for ph in pin["match"]:
+            k = _find(words, ph, after=pin.get("after", -1.0))
+            if k is not None and (a is None or words[k]["os"] < a): a = words[k]["os"]
+        if a is None: print("pin: no word for", pin["src"]); continue
+        a = max(0.0, a - pin.get("lead", 0.0)); b = a + pin.get("dur", 2.0)
+        if pin.get("until_word"):
+            k = _find(words, pin["until_word"], after=a)
+            if k is not None: b = words[k]["oe"] + pin.get("pad", 1.0)
+        b = min(D, b)
+        out = _carve(out, a, b, {"os": round(a, 3), "oe": round(b, 3), "kind": "photo", "src": pin["src"], "ss": 0, "zoom": 1.0, "pinned": True})
+    plan["ramps"] = [x for x in (src2out(r) for r in asm.get("ramps", [])) if x is not None]
+    merged = []                                                  # no slivers: a shot shorter than 0.35 s joins the previous one (pins keep their length)
+    for x in out:
+        if merged and x["oe"] - x["os"] < 0.35 and not x.get("pinned"): merged[-1]["oe"] = x["oe"]
+        elif merged and merged[-1]["oe"] - merged[-1]["os"] < 0.35 and not merged[-1].get("pinned"): x["os"] = merged[-1]["os"]; merged[-1] = x
+        else: merged.append(x)
+    out = merged
     p.save("visuals.json", out)
     return out
+
+
+def _carve(shots, a, b, new):
+    """put `new` on [a, b], trimming / splitting the shots it overlaps (a cut / join inside stays a cut)"""
+    out = []
+    for s in shots:
+        if s["oe"] <= a + 1e-3 or s["os"] >= b - 1e-3: out.append(s); continue
+        if s["os"] < a - 0.05: out.append({**s, "oe": round(a, 3)})
+        if s["oe"] > b + 0.05: out.append({**s, "os": round(b, 3)})
+    out.append(new); return sorted(out, key=lambda x: x["os"])
 
 
 def faces(p, shots, step=0.2):
@@ -250,62 +290,43 @@ def faces(p, shots, step=0.2):
     cap.release(); det.close(); return out
 
 
+SFX_COOLDOWN_S = 2.2      # hard rule (owner 16 Dec 2026): never two SFX cues closer than this, so ~7-9 intentional cues in a 50 s reel
+
+
 def sfx_recipe(plan, shots, beats, D, T, hook_end):
-    """frame-accurate cue list. Kit files (Brand Kit/sfx/*.wav) at the kit's quiet volumes (0.03-0.15 x voice), plus two of our own
-    synthesized sounds the kit has no match for ("synth:shimmer" gold reveal, "synth:thud" sub-bass stamp)."""
-    ev = []
-    add = lambda f, at, v, why: ev.append({"file": f, "at": round(max(0.0, at), 3), "vol": v, "why": why})
-    add("slam.wav", 0.0, 0.12, "hook impact"); add("synth:thud", 0.0, 0.16, "hook sub hit"); add("whoosh_fast.wav", 0.02, 0.11, "hook punch-in")
-    add("synth:shimmer", 0.12, 0.1, "macro gold glint")
-    for b in beats:
-        if b["kind"] == "cut": add("whoosh_fast.wav" if b.get("dir") != "zoom" else "whoosh_deep.wav", b["t"] - 0.12, 0.09 if b.get("dir") != "zoom" else 0.07, f"whip {b.get('dir')}")
-        if b["kind"] == "slam": add("slam.wav", b["t"] + 0.02, 0.12, "stamp / impact"); add("synth:thud", b["t"], 0.16, "sub-bass under the slam")
-    for s in shots[1:]:
-        if s["treat"] == "window": add("synth:shimmer", s["os"] + 0.12, 0.08, "gold reveal: jewellery window")
+    """INTENTIONAL cue list only (owner 16 Dec: the first draft played a chime on every cut / text pop). One cue = a moment worth a sound,
+    each made of 1-2 BUCKETS (whoosh_soft / whoosh_whip / whoosh_fast / shimmer_gold / click_subtle / thud_deep); editor/sfx_mix.py picks a
+    different file of the bucket every time (no file again within 4 cues). Moments come from the plan, never from timestamps:
+      hook entrance | first photo window (gold gleam) | speed-ramp shot (whip) | purity scanner | climax word / stamp / 50% slam |
+      "50 YEARS" reveal | price reveal | guarantee stamp | location pin | end card.
+    A cue closer than SFX_COOLDOWN_S to a stronger earlier one is dropped (prio decides), micro-cuts and caption pops never get a sound."""
+    cues = []
+    add = lambda t, buckets, why, prio=5: cues.append({"t": round(max(0.0, t), 3), "buckets": buckets, "why": why, "prio": prio})
+    add(0.0, ["thud_deep", "whoosh_fast"], "hook entrance: punch-in", 10)
+    ph = next((x for x in shots if x["kind"] == "photo"), None)
+    if ph: add(ph["os"] + 0.12, ["shimmer_gold"], "first jewellery photo window: warm gold gleam", 6)
+    for r in (plan.get("ramps") or []): add(r - 0.1, ["whoosh_whip"], "speed-ramp macro shot", 6)
     for m in plan.get("modules", []):
         a = m["os"]
-        if m["type"] == "scanner":
-            add("click.wav", a + 0.05, 0.08, "HUD on"); add("whoosh_soft.wav", a + 0.2, 0.06, "scan beam")
-            for i in range(len(m.get("rows", []))):
-                for k in range(3): add(f"key_{k + 1}.wav", a + 0.47 + i * 0.33 + k * 0.06, 0.04, "telemetry typing")
-        elif m["type"] == "exchange":
-            add("click.wav", a + 0.05, 0.08, "card pop")
-            for k in range(1, 13): add("tick.wav", a + 0.07 + 0.45 * (1 - (1 - k / 13) ** (1 / 3)), 0.03, "counter tick")
-            add("pop.wav", a + 0.55, 0.06, "count lands"); add("swipe.wav", a + 1.0, 0.05, "value drains to 50%")
-        elif m["type"] == "legacy":
-            for k in range(1, 13): add("tick.wav", a + 0.4 + 0.5 * (1 - (1 - k / 13) ** (1 / 3)), 0.03, "50+ counter")
-            add("synth:shimmer", a + 0.95, 0.08, "50+ lands")
-        elif m["type"] == "price":
-            add("click.wav", a, 0.08, "card pop")
-            for k in range(1, 11): add("tick.wav", a + 0.13 + 0.5 * (1 - (1 - k / 11) ** (1 / 3)), 0.03, "price counter")
-            add("pop.wav", a + 0.67, 0.06, "price lands")
-        elif m["type"] == "highlight":
-            add("whoosh_soft.wav", a + 0.1, 0.06, "loupe zooms in"); add("marker_short.wav", a + 0.45, 0.07, "highlighter sweep")
-        elif m["type"] == "xray":
-            add("glitch_short.wav", a - 0.03, 0.06, "x-ray flash"); add("click.wav", a, 0.07, "shutter snap")
-        elif m["type"] == "callout":
-            add("marker_short.wav", a + 0.12, 0.06, "highlight wipe"); add("whoosh_soft.wav", a, 0.05, "callout slides in")
-            if m.get("coin"): add("synth:clink", a + 0.3, 0.12, "coin clink")
-        elif m["type"] == "bigword":
-            add("synth:thud", a, 0.18, "bass drop"); add("slam.wav", a + 0.02, 0.12, "word slams"); add("synth:shimmer", a + 0.08, 0.12, "chime / gold particles")
-        elif m["type"] == "guarantee":
-            add("swipe.wav", a, 0.07, "card slides in"); add("click.wav", a + 0.2, 0.07, "card lands")
-            for i in range(3): add("tick.wav", a + 0.6 + i * 0.55, 0.05, "step lights up")
-            st = a + m.get("stamp_at", 2.4); add("slam.wav", st + 0.02, 0.13, "stamp slam"); add("synth:thud", st, 0.18, "stamp sub thud")
-        elif m["type"] == "location":
-            add("pop.wav", a + 0.1, 0.08, "pin pops"); add("pen.wav", a + 0.4, 0.04, "address types")
-    for ph in plan.get("phrases", []):
-        if any(w["hl"] for w in ph["words"]) and ph["os"] > hook_end: add("pop.wav", ph["os"], 0.035, "power word pops")
-    if T > D:
-        dm = (plan["ultra"].get("endcard") or {}).get("dm") or {}
-        add("whoosh_deep.wav", D - 0.15, 0.08, "into the end card"); add("synth:thud", D + 0.3, 0.16, "crest lands"); add("synth:shimmer", D + 0.4, 0.1, "crest shine")
-        add("pen.wav", D + 1.2, 0.05, "address types")
-        if dm:
-            c0 = D + dm.get("at", 1.9)
-            add("rise.wav", c0 - 1.3, 0.05, "riser into the CTA")
-            for k in range(len(dm.get("comment", "GOLD"))): add(f"key_{k % 3 + 1}.wav", c0 + 0.1 + k * 0.08, 0.05, "comment typing")
-            add("pop.wav", c0 + 0.75, 0.07, "DM arrives"); add("click.wav", c0 + 1.05, 0.06, "delivered")
-    return sorted([x for x in ev if 0 <= x["at"] < T], key=lambda x: x["at"])
+        if m["type"] == "scanner": add(a + 0.05, ["shimmer_gold", "click_subtle"], "22K purity scanner sweep", 7)
+        elif m["type"] == "bigword": add(a, ["thud_deep"], "climax word + shake", 9)
+        elif m["type"] == "price": add(a, ["click_subtle"], "price reveal", 6)
+        elif m["type"] == "guarantee": add(a + m.get("stamp_at", 2.4), ["thud_deep"], "guarantee stamp slam", 9)
+        elif m["type"] == "location": add(a + 0.1, ["shimmer_gold"], "location pin", 6)
+        elif m["type"] == "exchange": add(a + min(2.2, (m["oe"] - a) * 0.62), ["thud_deep"], "50% exchange stamp slam", 9)
+        elif m["type"] == "legacy": add(a + 0.5, ["whoosh_soft", "shimmer_gold"], "50+ years legacy card", 6)
+    y = next((b for b in plan.get("bg_words", []) if "50 YEARS" in str(b.get("word", "")) or "50 Y" in str(b.get("word", ""))), None)
+    if y and y["t"] > 1:
+        w50 = next((w for w in plan["words"] if re.sub(r"\D", "", w["text"]) == "50" and w["os"] >= y["t"] - 0.5), None)           # lands on the spoken "50"
+        add(w50["os"] if w50 else y["t"], ["whoosh_soft"], "50 YEARS legacy reveal", 6)
+    if T > D: add(D - 0.15, ["whoosh_soft"], "into the end card", 6); add(D + 0.35, ["thud_deep", "shimmer_gold"], "crest lands", 8)
+    keep = []
+    for c in sorted(cues, key=lambda c: c["t"]):
+        if keep and c["t"] - keep[-1]["t"] < SFX_COOLDOWN_S:
+            if c["prio"] > keep[-1]["prio"] and (len(keep) < 2 or c["t"] - keep[-2]["t"] >= SFX_COOLDOWN_S): keep[-1] = c       # the stronger one wins
+            continue
+        keep.append(c)
+    return [x for x in keep if 0 <= x["t"] < T]
 
 
 def enrich(p):
@@ -329,13 +350,17 @@ def enrich(p):
     for m in plan.get("modules", []):
         if m.get("on") == "window":
             cand = [s for s in wins if shots.index(s) not in used and s["oe"] - s["os"] >= (0.9 if m["type"] == "callout" else 1.2) and (m["type"] != "highlight" or s["kind"] == "photo")]
-            near = min(cand, key=lambda s: abs(s["os"] - m["os"]), default=None)
+            near = min(cand, key=lambda s: abs(s["os"] - m["os"]) + (0 if (s["kind"] == "photo" or not m.get("prefer_photo")) else 6), default=None)
             if near and abs(near["os"] - m["os"]) < 4:
                 m["os"] = round(near["os"] + 0.08, 3); m["oe"] = round(min(near["oe"] - 0.05, m["os"] + m.get("dur", 2.6)), 3); m["shot"] = shots.index(near); used.add(m["shot"])
             else: m["oe"] = m["os"]                                                     # no window near its word: dropped
         if m["type"] == "xray":
             sh = next((x for x in shots if x["os"] <= m["os"] < x["oe"]), None)
             if not sh: m["oe"] = m["os"]
+    for m in plan.get("modules", []):                       # a card that starts inside a photo window leaves with it (e.g. STARTS AT Rs 250 never lingers)
+        if m["type"] in ("price", "guarantee", "exchange", "callout"):
+            w = next((x for x in shots if x["kind"] == "photo" and x["os"] - 0.05 <= m["os"] < x["oe"]), None)
+            if w: m["oe"] = round(min(m["oe"], w["oe"] - 0.03), 3)
     plan["modules"] = [m for m in plan.get("modules", []) if m["oe"] - m["os"] >= (0.5 if m["type"] == "xray" else 1.0)]
     for m in plan["modules"]:
         if m["type"] == "highlight": m["focus"] = gold_focus(p.assets_dir / shots[m["shot"]]["src"])
@@ -390,6 +415,7 @@ def enrich(p):
                 d = probe(fp); hw = (d["h"] or 16, d["w"] or 9)
             dims[s["src"]] = round(hw[0] / hw[1], 4)
     plan["asset_dims"] = dims
+    plan["asset_focus"] = {s["src"]: gold_focus(p.assets_dir / s["src"]) for s in shots if s["kind"] == "photo"}
     p.save("plan.json", plan)
     print(f"ultra: {len(shots)} shots ({sum(s['treat'] == 'window' for s in shots)} windows), {len(plan['modules'])} HUD modules, {len(beats)} beats "
           f"(avg {plan['beat_avg_gap']} s, max gap {plan['beat_max_gap']} s, {int(plan['beat_on_word'] * 100)}% on a word), {len(plan['sfx'])} SFX cues, "

@@ -97,9 +97,17 @@ def build(p, force=False):
         res = {"language": "hi", "duration": round(off, 3), "words": words, "speech_spans": spans, "refined": True,
                "aligner": "faster-whisper medium per clip, mapped by editor/assemble.py"}
         (p.story / "words.pinned.json").write_text(json.dumps(res, ensure_ascii=False, indent=1)); (p.work / "words.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
-    joins, o = [], 0.0
-    for pc in A[:-1]: o += pc["to"] - pc["ss"]; joins.append(round(o, 3))
-    (p.work / "assemble.json").write_text(json.dumps({"joins": joins, "pieces": [{"clip": pc["clip"], "ss": pc["ss"], "to": pc["to"]} for pc in A]}, indent=1))
+    joins, o, spans, ramps = [], 0.0, [], []
+    for i, pc in enumerate(A):
+        L = pc["to"] - pc["ss"]
+        if pc.get("treat"): spans.append({"os": round(o, 3), "oe": round(o + L, 3), "treat": pc["treat"]})
+        for r in pc.get("replace", []):
+            if r.get("speeds"): ramps.append(round(o + r["from"] - pc["ss"], 3))
+            if r.get("treat"): spans.append({"os": round(o + r["from"] - pc["ss"], 3), "oe": round(o + r["to"] - pc["ss"], 3), "treat": r["treat"]})
+        for r in pc.get("ramp", []): ramps.append(round(o + r["from"] - pc["ss"], 3))
+        o += L
+        if i < len(A) - 1: joins.append(round(o, 3))
+    (p.work / "assemble.json").write_text(json.dumps({"joins": joins, "spans": spans, "ramps": ramps, "pieces": [{"clip": pc["clip"], "ss": pc["ss"], "to": pc["to"]} for pc in A]}, indent=1))
     print(f"assemble: {len(A)} pieces, {k} picture segments -> {out} ({probe(out)['duration']:.1f}s)")
     return out
 

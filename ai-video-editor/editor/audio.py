@@ -14,6 +14,9 @@ def build_video(p):
     n = len(cj["segments"]); sel = []
     lb = (p.j("plan.json") or {}).get("layout") == "letterbox"      # ref-12: keep the source shape, black bars, title above
     fit = f"scale={W}:-2,pad={W}:{H}:0:(oh-ih)/2:black" if lb else f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}:(iw-{W})/2:(ih-{H})*0.4"
+    ug = ((p.j("plan.json") or {}).get("ultra") or {}).get("grade_ff")
+    if ug:                                              # srk-ultra 22K luxe grade on the speaker footage (HDR clips were tone-mapped to SDR in assemble.py first)
+        import visuals; fit += "," + visuals.GRADES_FF[ug]
     parts = [f"[0:v]fps={fps},{fit},setsar=1,split={n}" + "".join(f"[s{i}]" for i in range(n))]
     for i, s in enumerate(cj["segments"]):
         parts.append(f"[s{i}]trim=start={s['src_s']}:end={s['src_e']},setpts=PTS-STARTPTS[v{i}]"); sel.append(f"[v{i}]")
@@ -53,7 +56,7 @@ def build_voice(p):
     rn = TOOLS / "models" / "rnnoise-sh.rnnn"
     dn = (f"arnndn=m='{rn}':mix=1,afftdn=nf=-30:nr=8," if rn.exists() else "afftdn=nf=-25,") if p.cfg.get("denoise", True) else ""
     eq = "equalizer=f=220:t=q:w=1.0:g=-2.5,equalizer=f=3800:t=q:w=1.3:g=3.5,equalizer=f=9000:t=h:w=2000:g=1.5," if p.cfg.get("voice_eq", bool((p.j("plan.json") or {}).get("ku"))) else ""   # crisp, upfront voice
-    pre = "highpass=f=40," if cj.get("mode") == "finished" else f"highpass=f=90,{dn}{eq}acompressor=threshold=-21dB:ratio=3:attack=15:release=180,"
+    pre = "highpass=f=40," if cj.get("mode") == "finished" else f"highpass=f=80,{dn}{eq}acompressor=threshold=-21dB:ratio=3:attack=15:release=180,"
     two_pass_loudnorm(raw, p.work / "voice.wav", a["voice_lufs"], a["true_peak_db"], a["lra"], pre=pre)
 
 

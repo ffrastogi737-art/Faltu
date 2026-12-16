@@ -166,7 +166,7 @@ const Ribbons: React.FC<{t: number}> = ({t}) => (
 
 // a HUD card in the lower half (exchange / legacy / price) squeezes the window card into the upper half, animated (no overlap, no crop)
 const LOWER = ["exchange", "legacy", "price"];
-const KW: any = {exchange: 1, legacy: 1, price: 1, scanner: 0.5};                                  // the scanner panel needs only half the squeeze
+const KW: any = {exchange: 1, legacy: 1, price: 1, scanner: 0.5, guarantee: 1};                                  // the scanner panel needs only half the squeeze
 export const compactness = (plan: any, t: number) => Math.max(0, ...(plan.modules || []).filter((m: any) => KW[m.type]).map((m: any) => KW[m.type] *
   Math.min(interpolate(t, [m.os - 0.25, m.os + 0.1], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)}), interpolate(t, [m.oe - 0.1, m.oe + 0.25], [1, 0], {...cl, easing: Easing.inOut(Easing.cubic)}))));
 export const frameBox = (plan: any, sh: any, k = 0) => {
@@ -194,7 +194,7 @@ const WindowScene: React.FC<{plan: any; sh: any; c: any}> = ({plan, sh, c}) => {
   const satO = (1 - compactness(plan, t)) * (EXP(plan).window === "bleed" || hl ? 0 : 1);                                  // floating satellites step aside while a HUD card needs the space
   return (
     <AbsoluteFill style={{background: "#070D19"}}>
-      <AbsoluteFill style={{opacity: 0.5, filter: "blur(38px) saturate(1.3) brightness(.55)", transform: "scale(1.2)"}}>{media({width: "100%", height: "100%"}, "cover")}</AbsoluteFill>
+      {own ? null : <AbsoluteFill style={{opacity: 0.5, filter: "blur(38px) saturate(1.3) brightness(.55)", transform: "scale(1.2)"}}>{media({width: "100%", height: "100%"}, "cover")}</AbsoluteFill>}
       <AbsoluteFill style={{background: "radial-gradient(ellipse 80% 60% at 50% 40%, rgba(14,26,58,.35), rgba(7,13,25,.92) 80%)"}} />
       <Ribbons t={t} />
       {bwm ? <BigBehind m={bwm} t={t} fps={fps} f={f} /> : null}
@@ -202,7 +202,8 @@ const WindowScene: React.FC<{plan: any; sh: any; c: any}> = ({plan, sh, c}) => {
         opacity: Math.min(1, inn * 1.6), padding: 6, boxSizing: "border-box", borderRadius: 40, background: RIM,
         boxShadow: "0 40px 90px rgba(0,0,0,.75), 0 0 60px rgba(245,197,66,.25)"}}>
         <div style={{width: "100%", height: "100%", borderRadius: 34, overflow: "hidden", background: "#05070C", position: "relative"}}>
-          {media({width: "100%", height: "100%", filter: "contrast(1.07) saturate(1.12) brightness(1.03)"} as any)}
+          <div style={{position: "absolute", inset: 0, transform: `scale(${isVid || own ? 1 : interpolate(lf, [0, dur * fps], [1, 1.09], cl)})`, transformOrigin: `${(((plan.asset_focus || {})[sh.src] || [0.5, 0.5])[0]) * 100}% ${(((plan.asset_focus || {})[sh.src] || [0.5, 0.5])[1]) * 100}%`}}>
+            {media({width: "100%", height: "100%", filter: "contrast(1.07) saturate(1.14) brightness(1.03)"} as any)}</div>
           <AbsoluteFill style={{background: `linear-gradient(115deg, transparent ${lf * 2.2 - 40}%, rgba(255,240,200,.28) ${lf * 2.2 - 30}%, transparent ${lf * 2.2 - 20}%)`}} />
         </div>
       </div>
@@ -288,15 +289,15 @@ const Scanner: React.FC<{m: any; plan: any}> = ({m, plan}) => {
     <svg width={200} height={200} style={{position: "absolute", left: cx - 100, top: cy - 100, transform: `scale(${ret}) rotate(${fr * 3}deg)`, filter: "drop-shadow(0 0 10px rgba(245,197,66,.9))"}}>
       <circle cx={100} cy={100} r={70} fill="none" stroke="#F5C542" strokeWidth={4} strokeDasharray="30 14" /><circle cx={100} cy={100} r={44} fill="none" stroke="#FFF1B5" strokeWidth={2} />
       {[0, 90, 180, 270].map((a) => <line key={a} x1={100} y1={6} x2={100} y2={38} stroke="#FFF1B5" strokeWidth={4} transform={`rotate(${a} 100 100)`} />)}</svg>
-    <div style={{position: "absolute", left: 70, right: 70, top: 1920 * 0.632, ...cardRim(plan, fr), transform: `translateY(${interpolate(inn, [0, 1], [60, 0])}px)`, opacity: Math.min(1, inn * 1.5)}}>
-      <div style={{...glassIn, padding: "24px 34px"}}>
-        <div style={{display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10}}><Label c="#F5C542">{m.title}</Label>
+    <div style={{position: "absolute", left: 80, right: 80, top: 1920 * 0.6, ...cardRim(plan, fr), transform: `translateY(${interpolate(inn, [0, 1], [60, 0])}px)`, opacity: Math.min(1, inn * 1.5)}}>
+      <div style={{...glassIn, padding: "26px 42px 28px"}}>
+        <div style={{display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12}}><Label c="#F5C542">{m.title}</Label>
           <div style={{width: 16, height: 16, borderRadius: 8, background: fr % 14 < 7 ? "#3BE07A" : "#1C6B3B", boxShadow: "0 0 10px #3BE07A"}} /></div>
         {(m.rows || []).map((r: any, i: number) => { const a0 = 14 + i * 10; const n = Math.floor(interpolate(fr, [a0, a0 + r[1].length * 0.8], [0, r[1].length], cl));
           const on = fr >= a0;
-          return <div key={i} style={{display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "6px 0", borderTop: "1px solid rgba(245,197,66,.22)", opacity: on ? 1 : 0.15}}>
-            <span style={{fontFamily: MONO, fontWeight: 700, fontSize: 28, color: "#9FB0D6", letterSpacing: 3}}>{r[0]}</span>
-            <span style={{fontFamily: SANS, fontWeight: 900, fontSize: 38, background: GOLD_GRAD, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent"}}>{r[1].slice(0, n)}</span></div>; })}
+          return <div key={i} style={{padding: "8px 8px 10px", borderTop: "1px solid rgba(245,197,66,.22)", opacity: on ? 1 : 0.15}}>
+            <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 22, color: "#9FB0D6", letterSpacing: 3}}>{r[0]}</div>
+            <div style={{fontFamily: SANS, fontWeight: 900, fontSize: 40, lineHeight: 1.1, background: GOLD_GRAD, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", wordBreak: "break-word"}}>{r[1].slice(0, n)}</div></div>; })}
         {m.note ? <div style={{fontFamily: MONO, fontSize: 20, color: "rgba(255,255,255,.55)", marginTop: 8, letterSpacing: 2}}>{m.note}</div> : null}
       </div></div>
   </AbsoluteFill>;
@@ -429,7 +430,7 @@ const Callout: React.FC<{m: any; plan: any}> = ({m, plan}) => {
 };
 // 6-month guarantee card: 3 steps light up in turn along a gold progress line, then a metallic seal slams (50% WAPSI PAKKA)
 const Guarantee: React.FC<{m: any; plan: any}> = ({m, plan}) => {
-  const {fr, gt, c} = useGlobal(plan, m); const dur = (m.oe - m.os) * 30; const sz = clearY(plan, gt, c, 1920 * 0.44, 700);
+  const {fr, gt, c} = useGlobal(plan, m); const dur = (m.oe - m.os) * 30; const sz = clearY(plan, gt, c, 1920 * 0.475, 700);
   const inn = spring({frame: fr, fps: 30, config: {damping: 13, stiffness: 180}}); const out = interpolate(fr, [dur - 6, dur], [1, 0], cl);
   const steps: string[] = m.steps || []; const st = Math.round((m.stamp_at || 2.4) * 30);
   const sp = (i: number) => spring({frame: fr - 18 - i * 16, fps: 30, config: {damping: 12, stiffness: 220}});
