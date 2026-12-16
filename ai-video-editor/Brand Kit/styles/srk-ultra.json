@@ -271,6 +271,14 @@
     "window": "card",
     "glint": 1.0,
     "hud": "light"
+   },
+   "exp_pill_rhythm": {
+    "bg_style": "metal",
+    "caption": "box",
+    "window": "bleed",
+    "glint": 1.0,
+    "cadence_s": 1.3,
+    "whip_frames": 6
    }
   }
  }

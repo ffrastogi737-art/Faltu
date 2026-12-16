@@ -121,10 +121,11 @@ const countText = (txt: string, p: number) => txt.replace(/\d+/, (m) => (parseIn
 // ---------------- z-10: giant word behind the speaker + decor ----------------
 const BgWord: React.FC<{plan: any; c: any}> = ({plan, c}) => {
   const {f, fps, t} = useT(); const W = 1080;
-  const bw = (plan.bg_words || []).filter((b: any) => b.t <= t + 0.05); const b = bw[bw.length - 1]; if (!b || !b.word) return null;
+  const bwm = (plan.modules || []).find((m: any) => m.type === "bigword" && t >= m.os && t < m.oe);           // a spoken climax word takes over the wall
+  const bw = (plan.bg_words || []).filter((b: any) => b.t <= t + 0.05); const b = bwm ? {t: bwm.os, word: bwm.text, sub: bwm.sub || ""} : bw[bw.length - 1]; if (!b || !b.word) return null;
   const sh = shotAt(plan, t); const df = f - t2f(Math.max(b.t, sh ? sh.os : 0), fps) + (b.t === 0 && (!sh || sh.os === 0) ? 7 : 0);   // frame 1 already shows the hook word
   const inn = spring({frame: df, fps, config: {damping: 12, stiffness: 150, mass: 0.8}});
-  const len = b.word.length; const size = Math.min(520, 1000 / (len * 0.68));
+  const lines = String(b.word).split("|"); const size = Math.min(520, ...lines.map((l: string) => 1000 / (l.length * 0.68)));
   const sweep = ((t * 0.45) % 1.6) / 1.6 * 1.2;
   const decor = sh ? sh.decor : "rings";
   return (
@@ -139,7 +140,8 @@ const BgWord: React.FC<{plan: any; c: any}> = ({plan, c}) => {
         opacity: Math.min(1, inn * 1.4), transform: `scale(${interpolate(inn, [0, 1], [1.35, 1])})`, filter: `blur(${interpolate(inn, [0, 1], [14, 0])}px)`}}>
         {b.sub ? <div style={{fontFamily: SERIF, fontStyle: "italic", fontWeight: 900, fontSize: 74, color: "#F7DE8A", letterSpacing: 6, marginBottom: 6,
           textShadow: "0 4px 18px rgba(0,0,0,.7)"}}>{b.sub}</div> : null}
-        <Metal text={b.t > 0 ? countText(b.word, interpolate(df, [0, 16], [0, 1], {...cl, easing: Easing.out(Easing.cubic)})) : b.word} size={size} sweep={sweep} outline={EXP(plan).bg_style === "outline"} />
+        {lines.map((l: string, i: number) => <Metal key={i} text={b.t > 0 ? countText(l, interpolate(f - t2f(b.t, fps), [0, 16], [0, 1], {...cl, easing: Easing.out(Easing.cubic)})) : l} size={Math.min(lines.length > 1 ? 330 : 520, 1000 / (l.length * 0.68))}
+          sweep={sweep} outline={EXP(plan).bg_style === "outline"} />)}
       </div>
     </AbsoluteFill>);
 };
@@ -177,12 +179,15 @@ export const frameBox = (plan: any, sh: any, k = 0) => {
 const WindowScene: React.FC<{plan: any; sh: any; c: any}> = ({plan, sh, c}) => {
   const {f, fps, t} = useT(); const lf = f - t2f(sh.os, fps); const dur = sh.oe - sh.os;
   const inn = spring({frame: lf, fps, config: {damping: 13, stiffness: 160, mass: 0.8}});
-  const src = staticFile(`assets/${sh.src}`); const isVid = sh.kind === "broll";
+  const own = sh.src === "@aroll";                                    // a close-up from the speaker's own footage (multi-clip / talking projects)
+  const src = own ? staticFile("cut_aroll.mp4") : staticFile(`assets/${sh.src}`); const isVid = sh.kind === "broll";
   const {w, h, cx, cy} = frameBox(plan, sh, compactness(plan, t));
   const kb = interpolate(lf, [0, dur * fps], [0.97, 1.025], cl);       // Ken Burns on the whole card: nothing inside is ever cropped
-  const media = (st: React.CSSProperties, fit: "contain" | "cover" = "contain") => isVid
-    ? <OffthreadVideo src={src} startFrom={t2f(sh.ss || 0, fps)} muted style={{...st, objectFit: fit}} />
+  const media = (st: React.CSSProperties, fit: "contain" | "cover" = "contain") => own
+    ? <OffthreadVideo src={src} muted style={{...st, objectFit: fit}} />
+    : isVid ? <Sequence from={t2f(sh.os, fps)} layout="none"><OffthreadVideo src={src} startFrom={t2f(sh.ss || 0, fps)} muted style={{...st, objectFit: fit}} /></Sequence>
     : <Img src={src} style={{...st, objectFit: fit}} />;
+  const bwm = (plan.modules || []).find((m: any) => m.type === "bigword" && t >= m.os && t < m.oe);
   const cuts = (plan.cutouts || []).filter((x: any) => x.src !== sh.src);
   const sat = (k: number) => cuts.length ? cuts[(plan.shots.indexOf(sh) + k) % cuts.length] : null;
   const hl = (plan.modules || []).some((m: any) => m.type === "highlight" && t >= m.os - 0.2 && t < m.oe + 0.2);     // loupe needs the side space
@@ -192,6 +197,7 @@ const WindowScene: React.FC<{plan: any; sh: any; c: any}> = ({plan, sh, c}) => {
       <AbsoluteFill style={{opacity: 0.5, filter: "blur(38px) saturate(1.3) brightness(.55)", transform: "scale(1.2)"}}>{media({width: "100%", height: "100%"}, "cover")}</AbsoluteFill>
       <AbsoluteFill style={{background: "radial-gradient(ellipse 80% 60% at 50% 40%, rgba(14,26,58,.35), rgba(7,13,25,.92) 80%)"}} />
       <Ribbons t={t} />
+      {bwm ? <BigBehind m={bwm} t={t} fps={fps} f={f} /> : null}
       <div style={{position: "absolute", left: cx - w / 2, top: cy - h / 2, width: w, height: h, transform: `scale(${kb * interpolate(inn, [0, 1], [0.86, 1])}) rotate(${Math.sin(t * 1.3) * 0.6}deg)`,
         opacity: Math.min(1, inn * 1.6), padding: 6, boxSizing: "border-box", borderRadius: 40, background: RIM,
         boxShadow: "0 40px 90px rgba(0,0,0,.75), 0 0 60px rgba(245,197,66,.25)"}}>
@@ -391,7 +397,78 @@ const Highlight: React.FC<{m: any; plan: any}> = ({m, plan}) => {
       {m.sub ? <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 22, color: "#C9A75A", marginTop: 8, letterSpacing: 2}}>{m.sub}</div> : null}</div>
   </AbsoluteFill>;
 };
+// giant climax word BEHIND a floating window (SONA BHI FAIL): slams in, gold particles rise
+const BigBehind: React.FC<{m: any; t: number; fps: number; f: number}> = ({m, t, fps, f}) => {
+  const df = f - t2f(m.os, fps); const inn = spring({frame: df, fps, config: {damping: 9, stiffness: 200, mass: 0.7}});
+  const lines = String(m.text).split("|"); const size = Math.min(300, ...lines.map((l: string) => 1000 / (l.length * 0.62)));
+  return <AbsoluteFill>
+    {Array.from({length: 26}).map((_, i) => { const x = (i * 397) % 1080, sp = 60 + (i * 37) % 90, y = 1500 - ((df * sp / 30 + i * 61) % 1300);
+      return <div key={i} style={{position: "absolute", left: x, top: y, width: 6 + (i % 4) * 3, height: 6 + (i % 4) * 3, borderRadius: "50%", background: "radial-gradient(circle,#FFF6CF,#F5C542 60%,transparent)",
+        opacity: Math.min(1, df / 8) * (0.5 + 0.5 * Math.sin(t * 6 + i)), boxShadow: "0 0 12px rgba(245,197,66,.9)"}} />; })}
+    <div style={{position: "absolute", left: 0, right: 0, top: 230, display: "flex", flexDirection: "column", alignItems: "center", opacity: Math.min(1, inn * 1.5),
+      transform: `scale(${interpolate(inn, [0, 1], [1.8, 1])})`, filter: `blur(${interpolate(inn, [0, 1], [10, 0])}px)`}}>
+      {lines.map((l: string, i: number) => <Metal key={i} text={l} size={size} sweep={((t * 0.6) % 1.4) / 1.4 * 1.2} glow={1.6} />)}</div></AbsoluteFill>;
+};
+// callout: a short line with a crimson / gold highlighter wiping behind it (ASLI YA NAKLI?, spec badge, BRIDAL SETS & DAILY WEAR)
+const Callout: React.FC<{m: any; plan: any}> = ({m, plan}) => {
+  const {fr, gt, c} = useGlobal(plan, m); const dur = (m.oe - m.os) * 30; const sh = shotAt(plan, gt);
+  const inn = spring({frame: fr, fps: 30, config: {damping: 12, stiffness: 210}}); const out = interpolate(fr, [dur - 5, dur], [1, 0], cl);
+  const wipe = interpolate(fr, [3, 11], [0, 1], {...cl, easing: Easing.out(Easing.cubic)}); const spec = m.style === "spec";
+  let y = 1920 * 0.72;
+  if (sh && sh.treat === "window") { const b = frameBox(plan, sh, compactness(plan, gt)); y = Math.min(1440, b.cy + b.h / 2 + 40); }
+  else y = clearY(plan, gt, c, y, 120).y;
+  const bar = m.bar || (spec ? "#0E1A3A" : "#B3121E");
+  return <AbsoluteFill style={{opacity: out}}>
+    <div style={{position: "absolute", left: 0, right: 0, top: y, display: "flex", justifyContent: "center", transform: `translateY(${(1 - inn) * 40}px) scale(${interpolate(inn, [0, 1], [0.8, 1])})`, opacity: Math.min(1, inn * 1.5)}}>
+      <div style={{position: "relative", padding: spec ? "16px 30px" : "10px 30px", maxWidth: 980}}>
+        <div style={{position: "absolute", inset: 0, background: bar, transform: `scaleX(${wipe}) skewX(-8deg)`, transformOrigin: "0 50%", borderRadius: spec ? 22 : 10,
+          border: spec ? "3px solid #E9C46A" : "none", boxShadow: "0 16px 40px rgba(0,0,0,.6)"}} />
+        <span style={{position: "relative", fontFamily: SANS, fontWeight: 900, fontSize: m.size || (spec ? 40 : 64), letterSpacing: spec ? 3 : 1, whiteSpace: "nowrap",
+          ...(spec ? {background: GOLD_GRAD, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent"} : {color: "#fff"}),
+          filter: `drop-shadow(${-interpolate(fr, [0, 8], [4, 1], cl)}px 0 0 rgba(255,0,70,.5)) drop-shadow(${interpolate(fr, [0, 8], [4, 1], cl)}px 0 0 rgba(0,220,255,.45))`}}>{m.text}</span></div></div></AbsoluteFill>;
+};
+// 6-month guarantee card: 3 steps light up in turn along a gold progress line, then a metallic seal slams (50% WAPSI PAKKA)
+const Guarantee: React.FC<{m: any; plan: any}> = ({m, plan}) => {
+  const {fr, gt, c} = useGlobal(plan, m); const dur = (m.oe - m.os) * 30; const sz = clearY(plan, gt, c, 1920 * 0.44, 700);
+  const inn = spring({frame: fr, fps: 30, config: {damping: 13, stiffness: 180}}); const out = interpolate(fr, [dur - 6, dur], [1, 0], cl);
+  const steps: string[] = m.steps || []; const st = Math.round((m.stamp_at || 2.4) * 30);
+  const sp = (i: number) => spring({frame: fr - 18 - i * 16, fps: 30, config: {damping: 12, stiffness: 220}});
+  const prog = interpolate(fr, [18, 18 + 16 * (steps.length - 1) + 8], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)});
+  const d = fr - st; const ss = d < 0 ? 0 : interpolate(d, [0, 5, 8, 11], [1.6, 0.94, 1.03, 1], cl);
+  return <AbsoluteFill style={{opacity: out}}>
+    <div style={{position: "absolute", left: 60, right: 60, top: sz.y, ...cardRim(plan, fr), transformOrigin: "50% 0", transform: `translateX(${(1 - inn) * 700}px) scale(${sz.k})`}}>
+      <div style={{...glassIn, padding: "30px 36px 34px"}}>
+        <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}><Label c="#F5C542">{m.title}</Label>
+          <div style={{width: 16, height: 16, borderRadius: 8, background: "#3BE07A", boxShadow: "0 0 10px #3BE07A"}} /></div>
+        <div style={{position: "relative", marginTop: 26, paddingLeft: 48}}>
+          <div style={{position: "absolute", left: 17, top: 16, bottom: 16, width: 4, background: "rgba(255,255,255,.12)", borderRadius: 2}} />
+          <div style={{position: "absolute", left: 17, top: 16, height: `calc(${prog * 100}% - ${prog * 32}px)`, width: 4, background: "linear-gradient(#F7DE8A,#C8962E)", borderRadius: 2, boxShadow: "0 0 12px rgba(245,197,66,.7)"}} />
+          {steps.map((x: string, i: number) => { const q = sp(i); const last = i === steps.length - 1;
+            return <div key={i} style={{position: "relative", display: "flex", alignItems: "center", margin: "0 0 22px", opacity: 0.25 + 0.75 * Math.min(1, q * 1.4), transform: `translateX(${(1 - q) * 40}px)`}}>
+              <div style={{position: "absolute", left: -44, width: 30, height: 30, borderRadius: 15, background: q > 0.5 ? (last ? "#F5C542" : "#B3121E") : "rgba(255,255,255,.15)", border: "3px solid #F7DE8A"}} />
+              <span style={{fontFamily: SANS, fontWeight: 900, fontSize: last ? 58 : 40, ...(last ? {background: GOLD_GRAD, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent"} : {color: "#fff"})}}>{x}</span></div>; })}
+        </div>
+        <div style={{position: "relative", height: 210, marginTop: 6}}>
+          {d >= 0 ? <div style={{position: "absolute", left: "50%", top: 0, width: 210, height: 210, marginLeft: -105, borderRadius: "50%", transform: `scale(${ss}) rotate(-10deg)`, opacity: Math.min(1, d / 3),
+            background: "radial-gradient(circle at 35% 30%, #FFF6CF, #F5C542 40%, #9C7420 85%)", boxShadow: "0 0 0 6px #7A5A12, 0 0 0 10px #F7DE8A, 0 18px 40px rgba(0,0,0,.6)",
+            display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", fontFamily: SANS, fontWeight: 900, fontSize: 34, lineHeight: 1.05, color: "#3A2606", padding: 20, boxSizing: "border-box"}}>{m.seal}</div> : null}
+        </div></div></div></AbsoluteFill>;
+};
+// location pin card (lower third), synced to the address being spoken
+const Location: React.FC<{m: any; plan: any}> = ({m, plan}) => {
+  const {fr, gt, c} = useGlobal(plan, m); const dur = (m.oe - m.os) * 30; const sz = clearY(plan, gt, c, 1920 * 0.7, 190);
+  const inn = spring({frame: fr, fps: 30, config: {damping: 13, stiffness: 190}}); const pin = spring({frame: fr - 4, fps: 30, config: {damping: 7, stiffness: 180}});
+  const out = interpolate(fr, [dur - 4, dur], [1, 0], cl); const txt = m.text || ""; const n = Math.floor(interpolate(fr, [8, 8 + txt.length * 0.6], [0, txt.length], cl));
+  return <AbsoluteFill style={{opacity: out}}>
+    <div style={{position: "absolute", left: 50, right: 50, top: sz.y, padding: 3, borderRadius: 30, background: RIM, transform: `translateY(${(1 - inn) * 80}px) scale(${sz.k})`, opacity: Math.min(1, inn * 1.5), boxShadow: "0 24px 60px rgba(0,0,0,.65)"}}>
+      <div style={{borderRadius: 27, background: "linear-gradient(160deg,#0E1A3A,#070D19)", padding: "20px 26px", display: "flex", gap: 20, alignItems: "center"}}>
+        <div style={{width: 56, height: 56, flex: "none", borderRadius: "50% 50% 50% 0", background: "linear-gradient(135deg,#FF5A64,#B3121E)", transform: `rotate(-45deg) translate(${(1 - pin) * 40}px, ${-(1 - pin) * 40}px)`, position: "relative", boxShadow: "0 6px 14px rgba(0,0,0,.5)"}}>
+          <div style={{position: "absolute", left: 18, top: 18, width: 20, height: 20, borderRadius: 10, background: "#fff"}} /></div>
+        <div><div style={{fontFamily: SANS, fontWeight: 900, fontSize: 38, color: "#fff"}}>{txt.slice(0, n)}</div>
+          {m.sub ? <div style={{fontFamily: SERIF, fontStyle: "italic", fontWeight: 900, fontSize: 32, color: "#F7DE8A", marginTop: 4, opacity: interpolate(fr, [20, 28], [0, 1], cl)}}>{m.sub}</div> : null}</div></div></div></AbsoluteFill>;
+};
 const Module: React.FC<{m: any; plan: any}> = ({m, plan}) =>
+  m.type === "callout" ? <Callout m={m} plan={plan} /> : m.type === "guarantee" ? <Guarantee m={m} plan={plan} /> : m.type === "location" ? <Location m={m} plan={plan} /> : m.type === "bigword" ? null :
   m.type === "scanner" ? <Scanner m={m} plan={plan} /> : m.type === "exchange" ? <Exchange m={m} plan={plan} /> : m.type === "legacy" ? <Legacy m={m} plan={plan} />
     : m.type === "price" ? <Price m={m} plan={plan} /> : m.type === "xray" ? <XRay m={m} plan={plan} /> : m.type === "highlight" ? <Highlight m={m} plan={plan} /> : null;
 
@@ -417,7 +494,7 @@ const Punch: React.FC<{plan: any}> = ({plan}) => {
         {boxed ? <div style={{position: "absolute", left: "50%", top: "50%", width: `${Math.min(est, 1000) + 40}px`, height: 150, transform: "translate(-50%,-50%)", borderRadius: 26, padding: 3, background: RIM, boxShadow: "0 20px 50px rgba(0,0,0,.6)"}}>
           <div style={{width: "100%", height: "100%", borderRadius: 23, background: "linear-gradient(160deg, rgba(14,26,58,.92), rgba(7,13,25,.95))"}} /></div> : null}
         {ph.words.map((w: any, i: number) => {
-          const on = t >= w.os - 0.06; const wf = f - t2f(w.os - 0.06, fps); const wp = spring({frame: wf, fps, config: {damping: 11, stiffness: 300, mass: 0.5}});
+          const on = boxed || t >= w.os - 0.06; const wf = f - t2f(w.os - 0.06, fps); const wp = spring({frame: wf, fps, config: {damping: 11, stiffness: 300, mass: 0.5}});
           if (w.hl) {
             const wipe = interpolate(wf, [0, 6], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
             return <span key={i} style={{position: "relative", display: "inline-block", padding: "2px 22px 10px", opacity: on ? 1 : 0.0, transform: `scale(${interpolate(wp, [0, 1], [1.35, 1])})`}}>
@@ -437,8 +514,10 @@ const Punch: React.FC<{plan: any}> = ({plan}) => {
 // ---------------- crest (logo) top corner on depth shots only (per-shot side chosen by visuals.logo_sides) ----------------
 const Crest: React.FC<{plan: any}> = ({plan}) => {
   const {t} = useT(); const sh = shotAt(plan, t); if (!plan.logo || !sh || sh.treat !== "depth" || sh.logo === "none" || t < 0.6 || t >= plan.cut_dur) return null;
-  const c = plan.kit.captions;
-  return <Img src={staticFile(`assets/${plan.logo}`)} style={{position: "absolute", ...(sh.logo === "left" ? {left: 44} : {right: 44}), top: c.logo_main_top ?? 180, height: c.logo_main_px ?? 108,
+  const c = plan.kit.captions; const sz = c.logo_main_px ?? 108, top = c.logo_main_top ?? 180; const fb = faceAt(plan, t, camera(plan, Math.round(t * 30), 30));
+  const hit = (x0: number) => fb && x0 < fb.right + 40 && x0 + sz > fb.left - 40 && top < fb.bottom + 40 && top + sz > fb.top - 40;     // never on the head
+  const side = !hit(1080 - 44 - sz) ? "right" : !hit(44) ? "left" : null; if (!side) return null;
+  return <Img src={staticFile(`assets/${plan.logo}`)} style={{position: "absolute", ...(side === "left" ? {left: 44} : {right: 44}), top, height: sz,
     objectFit: "contain", filter: "drop-shadow(0 6px 14px rgba(0,0,0,.6))"}} />;
 };
 

@@ -1,0 +1,350 @@
+{
+ "day": 2,
+ "assemble": [
+  {
+   "clip": "1000061960.mp4",
+   "ss": 0.5,
+   "to": 4.75,
+   "text": "Ek baat batao, aapne bazaar ke andar aisi artificial jewellery toh bahut jagah dekhi hogi,"
+  },
+  {
+   "clip": "1000061960.mp4",
+   "ss": 8.3,
+   "to": 11.05,
+   "text": "lekin us sab jagah pe aisi quality nahi mil paati hai."
+  },
+  {
+   "clip": "1000061960.mp4",
+   "ss": 60.2,
+   "to": 63.45,
+   "text": "Aur door se dekhne mein koi bhi pakad leta hai ki ye nakli jewellery hai."
+  },
+  {
+   "clip": "1000061960.mp4",
+   "ss": 66.5,
+   "to": 70.8,
+   "text": "Hamari jewellery jo rehti hai, bilkul 1 gram gold plating ki finishing aati hai,",
+   "replace": [
+    {
+     "from": 66.5,
+     "to": 70.8,
+     "clip": "1000061960.mp4",
+     "ss": 69.6,
+     "speeds": [
+      1.35,
+      0.55,
+      1.25
+     ],
+     "split": [
+      0.3,
+      0.4,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "clip": "1000061960.mp4",
+   "ss": 75.7,
+   "to": 78.25,
+   "text": "koi bata nahi sakta ki ye nakli hai,"
+  },
+  {
+   "clip": "1000061960.mp4",
+   "ss": 78.8,
+   "to": 80.7,
+   "text": "ye plating wali jewellery hai."
+  },
+  {
+   "clip": "1000061961.mp4",
+   "ss": 12.2,
+   "to": 15.25,
+   "text": "Ab zara aap in chain ki finishing check karo."
+  },
+  {
+   "clip": "1000061961.mp4",
+   "ss": 15.95,
+   "to": 21.75,
+   "text": "Inka wajan bhi aisa hoga ki aap bagal mein chain bhi rakh doge, dono ka wajan same to same rahega.",
+   "replace": [
+    {
+     "from": 19.6,
+     "to": 21.75,
+     "clip": "1000061961.mp4",
+     "ss": 25.7
+    }
+   ]
+  },
+  {
+   "clip": "1000061961.mp4",
+   "ss": 30.3,
+   "to": 31.8,
+   "text": "Sona bhi fail ho jayega."
+  },
+  {
+   "clip": "1000061966.mp4",
+   "ss": 0.05,
+   "to": 6.35,
+   "text": "Band Bazaar mein hamare Neeraj Jewellers ke 50 saal ke bharose ke saath hum Shri Radha Krishna Jewellers shop chala rahe hain."
+  },
+  {
+   "clip": "1000061966.mp4",
+   "ss": 16.55,
+   "to": 19.9,
+   "text": "Aur hamari variety sirf ₹250 se shuru hai.",
+   "replace": [
+    {
+     "from": 17.4,
+     "to": 19.9,
+     "clip": "1000061961.mp4",
+     "ss": 15.0
+    }
+   ]
+  },
+  {
+   "clip": "1000061966.mp4",
+   "ss": 31.1,
+   "to": 35.65,
+   "text": "Jisko koi dekh ke bata nahi sakta ki ye artificial hai ya sona hai.",
+   "replace": [
+    {
+     "from": 31.1,
+     "to": 32.8,
+     "clip": "1000061966.mp4",
+     "ss": 26.9
+    },
+    {
+     "from": 32.8,
+     "to": 35.2,
+     "clip": "1000061966.mp4",
+     "ss": 35.0
+    }
+   ]
+  },
+  {
+   "clip": "1000061967.mp4",
+   "ss": 4.8,
+   "to": 10.0,
+   "text": "Aur hamare samaan ki hum guarantee dete hain, 6 mahine tak mein aapka samaan agar kharab hota hai,",
+   "replace": [
+    {
+     "from": 7.3,
+     "to": 8.8,
+     "clip": "1000061961.mp4",
+     "ss": 26.0
+    }
+   ]
+  },
+  {
+   "clip": "1000061967.mp4",
+   "ss": 14.05,
+   "to": 16.6,
+   "text": "to uske 50% ke hum le lete hain,",
+   "replace": [
+    {
+     "from": 14.05,
+     "to": 14.7,
+     "clip": "1000061961.mp4",
+     "ss": 3.6
+    }
+   ]
+  },
+  {
+   "clip": "1000061967.mp4",
+   "ss": 16.7,
+   "to": 19.0,
+   "text": "aapko 6 mahine ka card milega uske saath."
+  },
+  {
+   "clip": "1000061967.mp4",
+   "ss": 24.25,
+   "to": 29.2,
+   "text": "aapko aana padega, Shri Radha Krishna Jewellers, Netaji Street, Dehradun, Tilak Road."
+  }
+ ],
+ "clip_words": "clip_words.json",
+ "caption_style": "srk-ultra",
+ "experiment": "exp_pill_rhythm",
+ "voice_eq": true,
+ "logo": true,
+ "ultra": {
+  "hook": {
+   "dur": 2.5,
+   "punch": [
+    1.0,
+    1.16,
+    1.07
+   ],
+   "word": "NAKLI|JEWELLERY?",
+   "sub": ""
+  },
+  "endcard": null,
+  "bg_rules": [
+   {
+    "match": [
+     "plating",
+     "gram"
+    ],
+    "word": "1 GRAM|GOLD PLATED",
+    "sub": ""
+   },
+   {
+    "match": [
+     "finishing",
+     "wajan"
+    ],
+    "word": "22K|FINISH",
+    "sub": "LOOK"
+   },
+   {
+    "match": [
+     "bazaar",
+     "saal",
+     "bharose"
+    ],
+    "word": "50 YEARS",
+    "sub": "NEERAJ JEWELLERS · BAND BAZAAR"
+   },
+   {
+    "match": [
+     "₹250",
+     "250"
+    ],
+    "word": "₹250",
+    "sub": "STARTS AT"
+   },
+   {
+    "match": [
+     "guarantee",
+     "mahine"
+    ],
+    "word": "6 MONTH|GUARANTEE",
+    "sub": ""
+   },
+   {
+    "match": [
+     "aana",
+     "padega",
+     "netaji",
+     "tilak"
+    ],
+    "word": "TILAK ROAD",
+    "sub": "DEHRADUN"
+   }
+  ],
+  "modules": [
+   {
+    "type": "scanner",
+    "match": [
+     "wajan"
+    ],
+    "on": "window",
+    "dur": 3.4,
+    "title": "22K PURITY SCAN",
+    "note": "1-gram gold plated",
+    "rows": [
+     [
+      "WEIGHT",
+      "IDENTICAL TO REAL GOLD"
+     ],
+     [
+      "LINKS & S-HOOK",
+      "22K PRECISION"
+     ],
+     [
+      "SIDE-BY-SIDE",
+      "ZERO DIFFERENCE"
+     ]
+    ]
+   },
+   {
+    "type": "price",
+    "match": [
+     "₹250",
+     "250"
+    ],
+    "dur": 2.6,
+    "lead": "STARTS AT",
+    "value": "₹250",
+    "sub": "Daily wear chains"
+   },
+   {
+    "type": "guarantee",
+    "match": [
+     "guarantee"
+    ],
+    "dur": 7.0,
+    "until_word": "saath",
+    "stamp_word": "50%",
+    "title": "6-MONTH GUARANTEE CARD",
+    "steps": [
+     "ANY ISSUE IN 6 MONTHS",
+     "BRING IT BACK",
+     "50% VALUE EXCHANGE"
+    ],
+    "seal": "50% WAPSI PAKKA"
+   },
+   {
+    "type": "location",
+    "match": [
+     "radha",
+     "netaji"
+    ],
+    "dur": 6.0,
+    "until_end": true,
+    "text": "6, Netaji Street, Tilak Road, Dehradun",
+    "sub": "Retail & Wholesale"
+   },
+   {
+    "type": "callout",
+    "match": [
+     "quality"
+    ],
+    "on": "window",
+    "dur": 1.6,
+    "text": "ASLI YA NAKLI?",
+    "max": 1
+   },
+   {
+    "type": "xray",
+    "match": [
+     "nakli"
+    ],
+    "max": 1,
+    "dur": 0.8,
+    "min_gap": 4.0,
+    "text": "NAKLI"
+   },
+   {
+    "type": "callout",
+    "match": [
+     "plating"
+    ],
+    "on": "window",
+    "dur": 2.8,
+    "text": "1-GRAM GOLD PLATING · 22K FINISH",
+    "style": "spec",
+    "max": 1
+   },
+   {
+    "type": "bigword",
+    "match": [
+     "sona bhi fail"
+    ],
+    "dur": 2.6,
+    "text": "SONA|BHI FAIL",
+    "max": 1
+   },
+   {
+    "type": "callout",
+    "match": [
+     "artificial",
+     "sona hai"
+    ],
+    "dur": 2.5,
+    "text": "BRIDAL SETS & DAILY WEAR",
+    "max": 1
+   }
+  ]
+ }
+}

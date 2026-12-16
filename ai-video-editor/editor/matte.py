@@ -47,7 +47,12 @@ def build(p, force=False):
     if pl.get("ultra") and vis and RVM.exists():
         try:
             import onnxruntime  # noqa
-            return build_rvm(p, src, out, [(s["os"], s["oe"]) for s in vis if s["kind"] == "main"])
+            if p.cfg.get("voiceover"): return build_rvm(p, src, out, [(s["os"], s["oe"]) for s in vis if s["kind"] == "main"])
+        except ImportError: pass
+    if pl.get("ultra") and RVM.exists():                       # talking-head / multi-clip: the speaker everywhere (window shots never draw him)
+        try:
+            import onnxruntime  # noqa
+            cj = p.j("cuts.json"); return build_rvm(p, src, out, [(g["out_s"], g["out_e"]) for g in cj["segments"]])
         except ImportError: pass
     import numpy as np, cv2, mediapipe as mp
     from mediapipe.tasks import python as mpp

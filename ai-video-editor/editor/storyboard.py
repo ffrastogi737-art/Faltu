@@ -141,6 +141,8 @@ def ultra_info(p, plan):
     dep = [s for s in sh if s.get("treat") == "depth" and s["os"] > 3]
     if dep: keys.append(("Depth: giant word behind the speaker", dep[len(dep) // 2]["os"] + 0.8))
     if plan["duration"] > plan["cut_dur"]: keys.append(("End card: crest + map pin", plan["duration"] - 0.2))
+    cuts = [b["t"] for b in beats if b["kind"] == "cut"]                 # never pick a key frame in the middle of a whip
+    keys = [(lab, next((t + d for d in (0, 0.35, -0.35, 0.6, -0.6) if all(abs(t + d - c) > 0.25 for c in cuts)), t)) for lab, t in keys]
     media = p.story / "media"; media.mkdir(parents=True, exist_ok=True); frames = []
     try:
         import ultra_stills

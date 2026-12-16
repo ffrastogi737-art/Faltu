@@ -11,3 +11,5 @@ tools/fonts-extra/
 tools/models/rvm_*.onnx
 editor/remotion/.cache/
 References/frames/
+# built by editor/assemble.py from Clips/ (regenerable)
+Raw Footage/Project 4/ARoll.mp4

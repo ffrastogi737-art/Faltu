@@ -19,7 +19,7 @@ def load(path, sr=SR):
 
 def synth(kind):
     import numpy as np, audio
-    x = {"shimmer": audio.shimmer, "thud": audio.thud, "whoosh": audio.whoosh, "click": audio.click, "pop": audio.pop}[kind](SR)
+    x = {"shimmer": audio.shimmer, "thud": audio.thud, "whoosh": audio.whoosh, "click": audio.click, "pop": audio.pop, "clink": audio.clink}[kind](SR)
     x = x / (np.abs(x).max() + 1e-9)
     return np.stack([x, x], 1).astype(np.float32)
 

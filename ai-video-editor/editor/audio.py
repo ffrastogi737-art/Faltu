@@ -169,6 +169,16 @@ def click(sr, dur=0.05, f0=2400):
     return (a + b) / 1.4
 
 
+def clink(sr, dur=0.5):
+    """coin clink: two bright inharmonic metal hits 70 ms apart"""
+    import numpy as np
+    n = int(sr * dur); t = np.arange(n) / sr; x = np.zeros(n)
+    for k, d in enumerate((0.0, 0.07)):
+        i = int(d * sr); tt = t[:n - i]
+        x[i:] += sum(a * np.sin(2 * np.pi * f * tt) for f, a in ((3150 + 200 * k, 1), (4870, .6), (7230, .35), (9480, .2))) * np.exp(-tt * (14 + 6 * k)) * (1 - 0.35 * k)
+    return x / (np.abs(x).max() + 1e-9)
+
+
 def ultra_sfx(p, plan, buf, sr, D):
     """srk-ultra sound design: whoosh on whips, shimmer on gold reveals, clicks / ticks on UI pops, sub thud on slams. Each kind has its own gain."""
     import numpy as np, wave
@@ -196,6 +206,8 @@ def build_mix(p):
     if sfx:                                                    # voice + SFX bed, so ducking and loudness treat them as one track
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-i", sfx, "-filter_complex", "[0:a][1:a]amix=inputs=2:normalize=0:duration=first",
              "-ar", 48000, p.work / "voice_sfx.wav"]); voice = p.work / "voice_sfx.wav"
+    if not plan["music"] and plan.get("ultra"):                # srk-ultra without a music bed: still the non-destructive SFX mix
+        import sfx_mix; sfx_mix.mix(p, plan); return
     if not plan["music"]:
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-t", D, "-c:a", "aac", "-b:a", "192k", mix]); return
     mus = p.assets_dir / plan["music"]

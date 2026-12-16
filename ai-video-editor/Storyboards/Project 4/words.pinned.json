@@ -1,0 +1,1550 @@
+{
+ "language": "hi",
+ "duration": 58.55,
+ "words": [
+  {
+   "w": "Ek",
+   "s": 0.12,
+   "e": 0.236,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "baat",
+   "s": 0.256,
+   "e": 0.463,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "batao,",
+   "s": 0.483,
+   "e": 0.781,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "aapne",
+   "s": 0.801,
+   "e": 1.053,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "bazaar",
+   "s": 1.073,
+   "e": 1.371,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ke",
+   "s": 1.391,
+   "e": 1.507,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "andar",
+   "s": 1.527,
+   "e": 1.779,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "aisi",
+   "s": 1.799,
+   "e": 2.006,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "artificial",
+   "s": 2.026,
+   "e": 2.505,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "jewellery",
+   "s": 2.525,
+   "e": 2.959,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "toh",
+   "s": 2.979,
+   "e": 3.141,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "bahut",
+   "s": 3.161,
+   "e": 3.413,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "jagah",
+   "s": 3.433,
+   "e": 3.685,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "dekhi",
+   "s": 3.705,
+   "e": 3.958,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hogi,",
+   "s": 3.978,
+   "e": 4.23,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "lekin",
+   "s": 4.35,
+   "e": 4.609,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "us",
+   "s": 4.629,
+   "e": 4.749,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "sab",
+   "s": 4.769,
+   "e": 4.935,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "jagah",
+   "s": 4.955,
+   "e": 5.214,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "pe",
+   "s": 5.234,
+   "e": 5.354,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "aisi",
+   "s": 5.374,
+   "e": 5.587,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "quality",
+   "s": 5.607,
+   "e": 5.959,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "nahi",
+   "s": 5.979,
+   "e": 6.192,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "mil",
+   "s": 6.212,
+   "e": 6.378,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "paati",
+   "s": 6.398,
+   "e": 6.657,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hai.",
+   "s": 6.677,
+   "e": 6.89,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Aur",
+   "s": 7.11,
+   "e": 7.258,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "door",
+   "s": 7.278,
+   "e": 7.467,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "se",
+   "s": 7.487,
+   "e": 7.593,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "dekhne",
+   "s": 7.613,
+   "e": 7.886,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "mein",
+   "s": 7.906,
+   "e": 8.095,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "koi",
+   "s": 8.115,
+   "e": 8.263,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "bhi",
+   "s": 8.283,
+   "e": 8.431,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "pakad",
+   "s": 8.451,
+   "e": 8.682,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "leta",
+   "s": 8.702,
+   "e": 8.891,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hai",
+   "s": 8.911,
+   "e": 9.059,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ki",
+   "s": 9.079,
+   "e": 9.185,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ye",
+   "s": 9.205,
+   "e": 9.31,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "nakli",
+   "s": 9.33,
+   "e": 9.562,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "jewellery",
+   "s": 9.582,
+   "e": 9.981,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hai.",
+   "s": 10.001,
+   "e": 10.19,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Hamari",
+   "s": 10.32,
+   "e": 10.664,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "jewellery",
+   "s": 10.684,
+   "e": 11.184,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "jo",
+   "s": 11.204,
+   "e": 11.34,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "rehti",
+   "s": 11.36,
+   "e": 11.651,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hai,",
+   "s": 11.671,
+   "e": 11.911,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "bilkul",
+   "s": 11.931,
+   "e": 12.275,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "1",
+   "s": 12.295,
+   "e": 12.379,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "gram",
+   "s": 12.399,
+   "e": 12.639,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "gold",
+   "s": 12.659,
+   "e": 12.899,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "plating",
+   "s": 12.919,
+   "e": 13.315,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ki",
+   "s": 13.335,
+   "e": 13.47,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "finishing",
+   "s": 13.49,
+   "e": 13.99,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "aati",
+   "s": 14.01,
+   "e": 14.25,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hai,",
+   "s": 14.27,
+   "e": 14.51,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "koi",
+   "s": 14.61,
+   "e": 14.859,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "bata",
+   "s": 14.879,
+   "e": 15.196,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "nahi",
+   "s": 15.216,
+   "e": 15.532,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "sakta",
+   "s": 15.552,
+   "e": 15.936,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ki",
+   "s": 15.956,
+   "e": 16.138,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ye",
+   "s": 16.158,
+   "e": 16.34,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "nakli",
+   "s": 16.36,
+   "e": 16.744,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hai,",
+   "s": 16.764,
+   "e": 17.08,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ye",
+   "s": 17.24,
+   "e": 17.39,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "plating",
+   "s": 17.41,
+   "e": 17.845,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "wali",
+   "s": 17.865,
+   "e": 18.128,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "jewellery",
+   "s": 18.148,
+   "e": 18.696,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hai.",
+   "s": 18.716,
+   "e": 18.98,
+   "src": "editor line",
+   "piece": "1000061960.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Ab",
+   "s": 19.15,
+   "e": 19.319,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "zara",
+   "s": 19.339,
+   "e": 19.634,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "aap",
+   "s": 19.654,
+   "e": 19.887,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "in",
+   "s": 19.907,
+   "e": 20.076,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "chain",
+   "s": 20.096,
+   "e": 20.454,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ki",
+   "s": 20.474,
+   "e": 20.643,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "finishing",
+   "s": 20.663,
+   "e": 21.273,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "check",
+   "s": 21.293,
+   "e": 21.652,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "karo.",
+   "s": 21.672,
+   "e": 22.03,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Inka",
+   "s": 22.17,
+   "e": 22.437,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "wajan",
+   "s": 22.457,
+   "e": 22.781,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "bhi",
+   "s": 22.801,
+   "e": 23.011,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "aisa",
+   "s": 23.031,
+   "e": 23.297,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hoga",
+   "s": 23.317,
+   "e": 23.584,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ki",
+   "s": 23.604,
+   "e": 23.756,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "aap",
+   "s": 23.776,
+   "e": 23.986,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "bagal",
+   "s": 24.006,
+   "e": 24.33,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "mein",
+   "s": 24.35,
+   "e": 24.617,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "chain",
+   "s": 24.637,
+   "e": 24.961,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "bhi",
+   "s": 24.981,
+   "e": 25.191,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "rakh",
+   "s": 25.211,
+   "e": 25.478,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "doge,",
+   "s": 25.498,
+   "e": 25.822,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "dono",
+   "s": 25.842,
+   "e": 26.109,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ka",
+   "s": 26.129,
+   "e": 26.281,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "wajan",
+   "s": 26.301,
+   "e": 26.625,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "same",
+   "s": 26.645,
+   "e": 26.912,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "to",
+   "s": 26.932,
+   "e": 27.084,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "same",
+   "s": 27.104,
+   "e": 27.371,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "rahega.",
+   "s": 27.391,
+   "e": 27.83,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Sona",
+   "s": 27.93,
+   "e": 28.194,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "bhi",
+   "s": 28.214,
+   "e": 28.421,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "fail",
+   "s": 28.441,
+   "e": 28.705,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ho",
+   "s": 28.725,
+   "e": 28.876,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "jayega.",
+   "s": 28.896,
+   "e": 29.33,
+   "src": "editor line",
+   "piece": "1000061961.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Band",
+   "s": 29.48,
+   "e": 29.703,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Bazaar",
+   "s": 29.723,
+   "e": 30.043,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "mein",
+   "s": 30.063,
+   "e": 30.286,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hamare",
+   "s": 30.306,
+   "e": 30.626,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Neeraj",
+   "s": 30.646,
+   "e": 30.966,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Jewellers",
+   "s": 30.986,
+   "e": 31.452,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ke",
+   "s": 31.472,
+   "e": 31.598,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "50",
+   "s": 31.618,
+   "e": 31.743,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "saal",
+   "s": 31.763,
+   "e": 31.986,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ke",
+   "s": 32.006,
+   "e": 32.132,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "bharose",
+   "s": 32.152,
+   "e": 32.521,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ke",
+   "s": 32.541,
+   "e": 32.666,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "saath",
+   "s": 32.686,
+   "e": 32.958,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hum",
+   "s": 32.978,
+   "e": 33.152,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Shri",
+   "s": 33.172,
+   "e": 33.395,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Radha",
+   "s": 33.415,
+   "e": 33.687,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Krishna",
+   "s": 33.707,
+   "e": 34.075,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Jewellers",
+   "s": 34.095,
+   "e": 34.561,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "shop",
+   "s": 34.581,
+   "e": 34.804,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "chala",
+   "s": 34.824,
+   "e": 35.096,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "rahe",
+   "s": 35.116,
+   "e": 35.339,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hain.",
+   "s": 35.359,
+   "e": 35.63,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Aur",
+   "s": 35.8,
+   "e": 36.078,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hamari",
+   "s": 36.098,
+   "e": 36.599,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "variety",
+   "s": 36.619,
+   "e": 37.194,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "sirf",
+   "s": 37.214,
+   "e": 37.566,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "₹250",
+   "s": 37.586,
+   "e": 37.938,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "se",
+   "s": 37.958,
+   "e": 38.161,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "shuru",
+   "s": 38.181,
+   "e": 38.608,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hai.",
+   "s": 38.628,
+   "e": 38.98,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Jisko",
+   "s": 39.12,
+   "e": 39.491,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "koi",
+   "s": 39.511,
+   "e": 39.751,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "dekh",
+   "s": 39.771,
+   "e": 40.077,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ke",
+   "s": 40.097,
+   "e": 40.273,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "bata",
+   "s": 40.293,
+   "e": 40.598,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "nahi",
+   "s": 40.618,
+   "e": 40.924,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "sakta",
+   "s": 40.944,
+   "e": 41.315,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ki",
+   "s": 41.335,
+   "e": 41.51,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ye",
+   "s": 41.53,
+   "e": 41.706,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "artificial",
+   "s": 41.726,
+   "e": 42.422,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hai",
+   "s": 42.442,
+   "e": 42.683,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ya",
+   "s": 42.703,
+   "e": 42.879,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "sona",
+   "s": 42.899,
+   "e": 43.204,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hai.",
+   "s": 43.224,
+   "e": 43.53,
+   "src": "editor line",
+   "piece": "1000061966.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Aur",
+   "s": 43.67,
+   "e": 43.855,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hamare",
+   "s": 43.875,
+   "e": 44.214,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "samaan",
+   "s": 44.234,
+   "e": 44.574,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ki",
+   "s": 44.594,
+   "e": 44.728,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hum",
+   "s": 44.748,
+   "e": 44.933,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "guarantee",
+   "s": 44.953,
+   "e": 45.446,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "dete",
+   "s": 45.466,
+   "e": 45.703,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hain,",
+   "s": 45.723,
+   "e": 46.01,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "6",
+   "s": 46.03,
+   "e": 46.113,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "mahine",
+   "s": 46.133,
+   "e": 46.472,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "tak",
+   "s": 46.492,
+   "e": 46.677,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "mein",
+   "s": 46.697,
+   "e": 46.934,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "aapka",
+   "s": 46.954,
+   "e": 47.242,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "samaan",
+   "s": 47.262,
+   "e": 47.601,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "agar",
+   "s": 47.621,
+   "e": 47.858,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "kharab",
+   "s": 47.878,
+   "e": 48.217,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hota",
+   "s": 48.237,
+   "e": 48.473,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hai,",
+   "s": 48.493,
+   "e": 48.73,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "to",
+   "s": 48.82,
+   "e": 49.025,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "uske",
+   "s": 49.045,
+   "e": 49.401,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "50%",
+   "s": 49.421,
+   "e": 49.702,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ke",
+   "s": 49.722,
+   "e": 49.927,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hum",
+   "s": 49.947,
+   "e": 50.228,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "le",
+   "s": 50.248,
+   "e": 50.453,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "lete",
+   "s": 50.473,
+   "e": 50.829,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "hain,",
+   "s": 50.849,
+   "e": 51.28,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "aapko",
+   "s": 51.4,
+   "e": 51.694,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "6",
+   "s": 51.714,
+   "e": 51.799,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "mahine",
+   "s": 51.819,
+   "e": 52.166,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "ka",
+   "s": 52.186,
+   "e": 52.323,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "card",
+   "s": 52.343,
+   "e": 52.585,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "milega",
+   "s": 52.605,
+   "e": 52.951,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "uske",
+   "s": 52.971,
+   "e": 53.213,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "saath.",
+   "s": 53.233,
+   "e": 53.58,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "aapko",
+   "s": 53.69,
+   "e": 54.009,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "aana",
+   "s": 54.029,
+   "e": 54.292,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "padega,",
+   "s": 54.312,
+   "e": 54.744,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Shri",
+   "s": 54.764,
+   "e": 55.026,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Radha",
+   "s": 55.046,
+   "e": 55.365,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Krishna",
+   "s": 55.385,
+   "e": 55.817,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Jewellers,",
+   "s": 55.837,
+   "e": 56.439,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Netaji",
+   "s": 56.459,
+   "e": 56.835,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Street,",
+   "s": 56.855,
+   "e": 57.287,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Dehradun,",
+   "s": 57.307,
+   "e": 57.852,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Tilak",
+   "s": 57.872,
+   "e": 58.191,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  },
+  {
+   "w": "Road.",
+   "s": 58.211,
+   "e": 58.53,
+   "src": "editor line",
+   "piece": "1000061967.mp4",
+   "chunk": 0
+  }
+ ],
+ "speech_spans": [
+  [
+   0.12,
+   58.53
+  ]
+ ],
+ "refined": true,
+ "aligner": "faster-whisper medium per clip, mapped by editor/assemble.py"
+}

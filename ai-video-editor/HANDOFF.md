@@ -76,6 +76,25 @@ Owner brief (universal for ALL SRK videos): agency-grade motion-graphics reel, n
   Next queued in `EXPERIMENT_LOG.md` (collage burst, light leak, neon numbers, hand-drawn circle).
 - Exchange card middle step stays "BRING IT BACK" (not "RETURN ANYTIME": the spoken 6-month condition was cut; owner told why).
 
+## SRK Day 2 reel = Project 4 (16 Dec 2026, proxy waiting for the owner's approval)
+- Owner sent 4 phone clips (VID_20261216_202038 / 202617 / 203707 / 203845 = his names 1000061960 / 61 / 66 / 67, matched by length;
+  1000061964 bloopers not sent). Stored in `Raw Footage/Project 4/Clips/`. Project 3 stays reserved for the klayo track.
+- New: `editor/assemble.py` builds ARoll.mp4 from several clips per project.json "assemble" (editor's line picks in clip time, picture-only
+  "replace" incl. speed ramps, own audio untouched) + writes `Storyboards/Project 4/words.pinned.json`. Whisper (medium) mis-hears this
+  noisy shop audio, so every piece carries the editor's Roman-Hinglish "text" (captions), timed over the span whisper heard speech in.
+  `clip_words.json` = word anchors (faster-whisper medium on denoised audio, VAD; clip 60 70-81 s from the plain run).
+- srk-ultra now handles talking / multi-clip projects: `ultra.auto_shots` = every assembled line join is a cut (whip), and a stretch of
+  >= 0.7 s with no face (camera on the jewellery) becomes a WINDOW of the own footage (src "@aroll"); RVM matte over the whole cut.
+  New modules: callout (crimson / spec highlighter line), bigword (SONA BHI FAIL behind the window or the speaker + gold particles),
+  guarantee (6-month card: steps + gold seal on the spoken "50%"), location (pin card to the end). Keys: until_word, stamp_word, until_end.
+  Preset `exp_pill_rhythm` = exp_ref_rhythm + boxed (pill) captions, as his brief asked. No end card on Day 2 (brief ends on the CTA).
+- White box lids / price tags removed by picture replacement: 66 7.2-8.8 (not in the cut anyway), 66 29.2-31.6 (replaced by bridal
+  necklace + handheld bangles 35.0-37.4), 66 34.2-34.9, 67 12.0-14.4 (dropped line) and 67 14.05-14.7 (chain tray from 61).
+- Length: his "keep" ranges add up to ~124 s of speech; the brief's 46-52 s is not reachable without dropping whole messages. Editor cut to
+  58.5 s keeping every act (dropped: "har gali ke andar milti hai", a repeated "door se" line, "sona aur isko koi pehchaan nahi sakta",
+  "jaise is type ke haar / kade", the example list "chain / set kharab", "apne haath mein leke khud test karne"). Owner told which lines
+  could go next for ~52 s.
+
 ## Commit message ending (current attribution)
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_011Dzy9rkujQKy7CFA71cHcw

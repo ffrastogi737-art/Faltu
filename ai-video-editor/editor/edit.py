@@ -15,6 +15,8 @@ def main():
     ap.add_argument("--port", type=int, default=8765); ap.add_argument("--version", default="v1"); ap.add_argument("--owner-approved", action="store_true")
     ap.add_argument("--force-transcribe", action="store_true"); ap.add_argument("--no-serve", action="store_true")
     a = ap.parse_args(); p = Project(a.project, a.raw, a.out)
+    if p.cfg.get("assemble"):                  # multi-clip project: ARoll.mp4 is built from Clips/ by the editor's assemble list
+        import assemble; assemble.build(p)
     if not p.aroll.exists(): sys.exit(f"ARoll not found in {p.raw}: put ARoll.mp4 there")
     if a.stage in ("all", "transcribe"):
         r = transcribe.transcribe(p, a.lang, a.force_transcribe); print(f"[1] transcribed {len(r['words'])} words, language {r['language']}")

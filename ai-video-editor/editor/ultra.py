@@ -11,7 +11,7 @@ import re
 from common import *
 
 nz = lambda s: re.sub(r"[^\w%₹]", "", str(s).lower())
-SECONDARY = ("xray", "highlight")
+SECONDARY = ("xray", "highlight", "callout", "bigword")
 KIT_SFX = ROOT / "Brand Kit" / "sfx"            # 17 short sounds from the Square Explainer kit (kit-made / Earshot, MIT): see Brand Kit/sfx/LICENSE.md
 
 
@@ -49,9 +49,16 @@ def attach(p, plan, U, cfgv):
             k = _find(words, ph, after=last_end - 0.01)
             if k is not None and (hit is None or words[k]["os"] < words[hit]["os"]): hit = k
         if hit is None: continue
-        os_ = words[hit]["os"]; oe = min(D - 0.05, os_ + m.get("dur", 2.6))
+        os_ = words[hit]["os"]; oe = min(D - 0.05, os_ + m.get("dur", 2.6)); mm = dict(m)
+        if m.get("until_end"): oe = D - 0.05                                   # stays to the last frame of the cut (CTA cards)
+        if m.get("until_word"):                                                # card stays until this word has been said
+            k = _find(words, m["until_word"], after=os_)
+            if k is not None: oe = min(D - 0.05, words[k]["oe"] + 0.35)
+        if m.get("stamp_word"):                                                # stamp / seal lands ON this spoken word
+            k = _find(words, m["stamp_word"], after=os_)
+            if k is not None and words[k]["os"] < oe: mm["stamp_at"] = round(words[k]["os"] - os_, 3)
         if oe - os_ < 1.2: continue
-        mods.append({**m, "os": round(os_, 3), "oe": round(oe, 3), "word": words[hit]["i"]}); last_end = oe + 0.4
+        mods.append({**mm, "os": round(os_, 3), "oe": round(oe, 3), "word": words[hit]["i"]}); last_end = oe + 0.4
     # secondary blocks (x-ray punch words, detail highlighter): placed on their own word, never over another module
     for m in [m for m in U.get("modules", []) if m["type"] in SECONDARY]:
         n, last = 0, -9.0
@@ -168,6 +175,54 @@ def gold_focus(path):
 FACE_MODEL = TOOLS / "models" / "blaze_face_short_range.tflite"
 
 
+def auto_shots(p, plan, step=0.2):
+    """shots for a project whose picture is its own talking footage (no visuals.json): every kept segment is a shot (jump cuts become whips),
+    and inside it a stretch of >= 0.7 s with no face (the camera is on the jewellery) becomes a WINDOW shot showing the cut A-roll itself
+    (src "@aroll"). project.json "shot_tags": [{"src_s", "src_e", "treat": "window"|"depth"}] (ARoll time) overrides the detector."""
+    cj = p.j("cuts.json"); D = plan["cut_dur"]
+    allf = faces(p, [{"os": 0.0, "oe": D, "treat": "depth"}], step); plan["_faces_all"] = allf
+    has = lambda t: any(abs(x["t"] - t) < step / 2 + 1e-3 and x.get("w", 0) > 0.05 for x in allf)
+    tags = []
+    for tg in p.cfg.get("shot_tags", []):
+        for g in cj["segments"]:
+            a, b = max(tg["src_s"], g["src_s"]), min(tg["src_e"], g["src_e"])
+            if b > a: tags.append((g["out_s"] + a - g["src_s"], g["out_s"] + b - g["src_s"], tg["treat"]))
+    out = []
+    joins = []                                                  # assembled multi-clip lines: every join is a cut (whip) too
+    for x in (p.j("assemble.json") or {}).get("joins", []):
+        for g in cj["segments"]:
+            if g["src_s"] < x < g["src_e"]: joins.append(g["out_s"] + x - g["src_s"])
+    segs = []
+    for g in cj["segments"]:
+        pts = [g["out_s"]] + sorted(j for j in joins if g["out_s"] + 0.3 < j < g["out_e"] - 0.3) + [g["out_e"]]
+        segs += [{"out_s": a, "out_e": b} for a, b in zip(pts, pts[1:])]
+    for g in segs:
+        a, b = g["out_s"], g["out_e"]; t = a; marks = []
+        while t < b: marks.append((t, has(t))); t += step
+        runs, cur = [], None
+        for t, f in marks:
+            tg = next((x[2] for x in tags if x[0] <= t < x[1]), None); win = (tg == "window") if tg else not f
+            if cur and cur[2] == win: cur[1] = t + step
+            else:
+                if cur: runs.append(cur)
+                cur = [t, t + step, win]
+        if cur: runs.append(cur)
+        for r in runs:                                          # short no-face blips stay with the speaker
+            if r[2] and r[1] - r[0] < 0.7 and not any(x[0] <= r[0] < x[1] for x in tags): r[2] = False
+        merged = []
+        for r in runs:
+            if merged and merged[-1][2] == r[2]: merged[-1][1] = r[1]
+            else: merged.append(list(r))
+        for r in merged:
+            r0, r1 = max(a, r[0]), min(b, r[1])
+            if r1 - r0 < 0.05: continue
+            out.append({"os": round(r0, 3), "oe": round(r1, 3), "kind": "broll" if r[2] else "main", "src": "@aroll" if r[2] else p.aroll.name, "ss": 0})
+    for x, y in zip(out, out[1:]): x["oe"] = y["os"]
+    if out: out[-1]["oe"] = D
+    p.save("visuals.json", out)
+    return out
+
+
 def faces(p, shots, step=0.2):
     """face box of the speaker every `step` s on main shots (MediaPipe face detector, CPU), normalised 0-1, top-left origin.
     Port of the Square Explainer kit's face track (Apple Vision there): the box keeps kinetic words / cards / x-ray words off the face."""
@@ -189,7 +244,7 @@ def faces(p, shots, step=0.2):
                     b = max(r.detections, key=lambda d: d.bounding_box.width).bounding_box; w2, h2 = W // 2, H // 2
                     # detector box is eyes-to-chin: grow it upward for hair / forehead and a little to the sides
                     x, y, w, h = b.origin_x / w2, b.origin_y / h2, b.width / w2, b.height / h2
-                    out.append({"t": round(t, 2), "x": round(max(0, x - w * 0.12), 3), "y": round(max(0, y - h * 0.45), 3), "w": round(w * 1.24, 3), "h": round(h * 1.55, 3)})
+                    out.append({"t": round(t, 2), "x": round(max(0, x - w * 0.12), 3), "y": round(max(0, y - h * 0.45), 3), "w": round(w * 1.24, 3), "h": round(h * 1.75, 3)})   # + forehead / hair above, chin below
                 else: out.append({"t": round(t, 2)})
             t += step
     cap.release(); det.close(); return out
@@ -227,7 +282,18 @@ def sfx_recipe(plan, shots, beats, D, T, hook_end):
         elif m["type"] == "highlight":
             add("whoosh_soft.wav", a + 0.1, 0.06, "loupe zooms in"); add("marker_short.wav", a + 0.45, 0.07, "highlighter sweep")
         elif m["type"] == "xray":
-            add("glitch_short.wav", a - 0.03, 0.06, "x-ray flash")
+            add("glitch_short.wav", a - 0.03, 0.06, "x-ray flash"); add("click.wav", a, 0.07, "shutter snap")
+        elif m["type"] == "callout":
+            add("marker_short.wav", a + 0.12, 0.06, "highlight wipe"); add("whoosh_soft.wav", a, 0.05, "callout slides in")
+            if m.get("coin"): add("synth:clink", a + 0.3, 0.12, "coin clink")
+        elif m["type"] == "bigword":
+            add("synth:thud", a, 0.18, "bass drop"); add("slam.wav", a + 0.02, 0.12, "word slams"); add("synth:shimmer", a + 0.08, 0.12, "chime / gold particles")
+        elif m["type"] == "guarantee":
+            add("swipe.wav", a, 0.07, "card slides in"); add("click.wav", a + 0.2, 0.07, "card lands")
+            for i in range(3): add("tick.wav", a + 0.6 + i * 0.55, 0.05, "step lights up")
+            st = a + m.get("stamp_at", 2.4); add("slam.wav", st + 0.02, 0.13, "stamp slam"); add("synth:thud", st, 0.18, "stamp sub thud")
+        elif m["type"] == "location":
+            add("pop.wav", a + 0.1, 0.08, "pin pops"); add("pen.wav", a + 0.4, 0.04, "address types")
     for ph in plan.get("phrases", []):
         if any(w["hl"] for w in ph["words"]) and ph["os"] > hook_end: add("pop.wav", ph["os"], 0.035, "power word pops")
     if T > D:
@@ -246,6 +312,7 @@ def enrich(p):
     plan = p.j("plan.json"); U = plan.get("ultra")
     if not U: return None
     vis = p.j("visuals.json") or []; D = plan["cut_dur"]; T = plan["duration"]
+    if not p.cfg.get("voiceover"): vis = auto_shots(p, plan)                       # talking-head / multi-clip project: shots from the cut + face presence
     # ---- per-shot treatment ----
     sides = {(s["os"], s["oe"]): s.get("logo", "right") for s in plan.get("shots", [])}
     bgw = plan.get("bg_words", [])
@@ -261,14 +328,14 @@ def enrich(p):
     used = set(); wins = [s for s in shots if s["treat"] == "window"]
     for m in plan.get("modules", []):
         if m.get("on") == "window":
-            cand = [s for s in wins if shots.index(s) not in used and s["oe"] - s["os"] >= 1.2 and (m["type"] != "highlight" or s["kind"] == "photo")]
+            cand = [s for s in wins if shots.index(s) not in used and s["oe"] - s["os"] >= (0.9 if m["type"] == "callout" else 1.2) and (m["type"] != "highlight" or s["kind"] == "photo")]
             near = min(cand, key=lambda s: abs(s["os"] - m["os"]), default=None)
             if near and abs(near["os"] - m["os"]) < 4:
                 m["os"] = round(near["os"] + 0.08, 3); m["oe"] = round(min(near["oe"] - 0.05, m["os"] + m.get("dur", 2.6)), 3); m["shot"] = shots.index(near); used.add(m["shot"])
             else: m["oe"] = m["os"]                                                     # no window near its word: dropped
         if m["type"] == "xray":
             sh = next((x for x in shots if x["os"] <= m["os"] < x["oe"]), None)
-            if not sh or sh["treat"] != "depth" or m["oe"] > sh["oe"]: m["oe"] = m["os"]
+            if not sh: m["oe"] = m["os"]
     plan["modules"] = [m for m in plan.get("modules", []) if m["oe"] - m["os"] >= (0.5 if m["type"] == "xray" else 1.0)]
     for m in plan["modules"]:
         if m["type"] == "highlight": m["focus"] = gold_focus(p.assets_dir / shots[m["shot"]]["src"])
@@ -285,6 +352,8 @@ def enrich(p):
         if all(abs(t - b["t"]) >= 0.45 for b in beats): beats.append({"t": t, "kind": "emph"})
     for m in plan.get("modules", []):
         if m["type"] == "exchange": beats.append({"t": round(m["os"] + min(2.2, (m["oe"] - m["os"]) * 0.62), 3), "kind": "slam"})
+        if m["type"] == "guarantee": beats.append({"t": round(m["os"] + m.get("stamp_at", 2.4), 3), "kind": "slam"})
+        if m["type"] == "bigword": beats.append({"t": round(m["os"], 3), "kind": "slam"})
         if m["type"] in ("legacy", "xray"): beats.append({"t": round(m["os"] + (0.5 if m["type"] == "legacy" else 0.0), 3), "kind": "slam"})
     beats.sort(key=lambda b: b["t"])
     # word-level cadence (Square Explainer kit: a visual change about every 1.5 s, landing ON a spoken word): fill every gap longer than the
@@ -304,7 +373,7 @@ def enrich(p):
     plan["beats"] = beats; plan["beat_max_gap"] = max(gaps or [0]); plan["beat_avg_gap"] = round(sum(gaps) / max(1, len(gaps)), 2)
     plan["beat_on_word"] = round(sum(1 for b in beats if b["kind"] != "drift" or b.get("word")) / max(1, len(beats)), 2)
     # ---- face boxes (keep captions / cards / x-ray words off the face) ----
-    plan["faces"] = faces(p, shots)
+    plan["faces"] = plan.pop("_faces_all", None) or faces(p, shots)
     # ---- SFX recipe: kit sounds (Brand Kit/sfx) + our synthesized gold shimmer / sub thud; mixed by sfx_mix.py over the untouched voice ----
     plan["sfx"] = sfx_recipe(plan, shots, beats, D, T, hook_end)
     # ---- isolated jewellery for the floating front cards ----
@@ -312,6 +381,7 @@ def enrich(p):
     plan["cutouts"] = cutouts(p, photos)
     dims = {}
     for s in shots:                                       # h / w of every inserted asset: the window card takes the asset's own shape (no crop)
+        if s["src"] == "@aroll": dims["@aroll"] = round(p.kit["canvas"]["h"] / p.kit["canvas"]["w"], 4); continue
         if s["kind"] != "main" and s["src"] not in dims:
             fp = p.assets_dir / s["src"]
             if fp.suffix.lower() in IMAGE_EXT:
