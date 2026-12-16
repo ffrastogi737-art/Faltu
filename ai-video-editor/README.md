@@ -5,9 +5,9 @@ Folder names match the owner's guide (WORKFLOW.md) so its prompts work as writte
 
 | Folder | Use |
 |---|---|
-| References | style references (ref-01..04 sent by owner) |
+| References | style references, shared by all brands (ref-01..12); `References/analysis/` = measured metrics + keyframe grids (`python tools/ref_inspect.py`) |
 | Raw Footage | `Project N/ARoll.mp4`, `Project N/Assets/` (product PNGs, B-roll, Music.mp3) |
-| Brand Kit | `brand-kit.md` = neutral default editing style; `klayo.md` = optional KLAYO style (only when named); `_template.md` = start a new topic style |
+| Brand Kit | `brand-kit.md` = neutral default editing style (Brand 1 SRK work builds on it); `klayo-brand-kit.md` = Brand 2 klayo rules for `styles/klayo-ultra.json`; `klayo.md` = older KLAYO v1 look; `_template.md` = start a new topic style |
 | Storyboards | per-project interactive review dashboard (HTML) |
 | Exports | final 1080x1920 mp4, only after owner approval |
 | tools | installer + toolchain (`bash tools/setup.sh`) |

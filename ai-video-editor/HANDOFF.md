@@ -2,6 +2,8 @@
 
 Read this first, then `README.md`, `WORKFLOW.md`, `editor/README.md`, `Brand Kit/brand-kit.md`. Run `bash ai-video-editor/tools/setup.sh` on a fresh container (installs ffmpeg tools, whisper.cpp, faster-whisper, Remotion kit, mediapipe + libegl1, selfie-segmenter and RNNoise models).
 
+**Two isolated brand tracks (16 Dec 2026):** `# Brand 1: SRK Jewellers` (srk-ultra, Project 2; worked on in the SRK chat) and `# Brand 2: klayo` (klayo-ultra; last section). Shared by both: this header, `References/` (+ `References/analysis/`), `Raw Footage/` media pool, `tools/`, the `editor/` pipeline, `EVOLVING_BRAIN.md`. Never copy one brand's colours, claims or CTA into the other. Each chat edits only its own brand section.
+
 ## Who / how to talk
 - Owner: Krishna. Report in Hindi/Hinglish, SHORT (he dislikes long answers). He pastes English briefs.
 - He wants things done, not questions ("jo kaha hai usse karo bas"). Do not ask "can I / should I"; build what he asks.
@@ -16,6 +18,8 @@ Read this first, then `README.md`, `WORKFLOW.md`, `editor/README.md`, `Brand Kit
   - Editor decisions live in `Raw Footage/Project 2/project.json` (timeline of shots, extras, caption style) and `Storyboards/Project 2/overrides.json` (word-level text_fix, cut_words with reasons).
   - Assets: main shot ARoll (ring tray 8.5-11.5 s shows price tags: never use; head turns away after 25.0 s), `broll-jewellery-tray.mp4` (blue box necklace: max 2 uses), `broll-jewellery-bust.mp4` (blue bottle visible: do not use), photos (necklace, mangalsutra x2, bangles, pendant-hand, earrings blue studs, gold octagon), Charmi earrings photos (third-party brand: do not use), `logo.png` (SRK crest, transparent), `Music.wav` (self-made royalty-free bed).
   - Owner fixes already applied: opens on "poore Bharat mein", caption "Band Bazaar" (he corrected it back), picture ends on the smile before the head turn.
+
+# Brand 1: SRK Jewellers (srk-ultra) — untouched by the klayo chat
 
 ## THE OPEN TASK: build style "srk-ultra" (owner's universal brief for ALL SRK videos)
 His brief (verbatim intent): elite motion-graphics retention reel, NOT talking head + B-roll + pill subtitles.
@@ -50,3 +54,13 @@ Installed + smoke-tested in the container (NOT committed, re-install on a fresh 
 - Better speaker matte: `pip install onnxruntime` + `curl -sSL -o tools/models/rvm_mobilenetv3_fp32.onnx https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx` (RobustVideoMatting, GPL-3.0 code / model weights, soft hair edges; tested on a ref-09 frame: clean alpha).
 - Fonts (OFL, from npm @fontsource 5.1.0 via cdn.jsdelivr.net) in `tools/fonts-extra/`: montserrat 800/900, cinzel 700, cormorant-garamond 700 italic, playfair-display 900 italic, bebas-neue, jetbrains-mono 700, inter 800. URL: `https://cdn.jsdelivr.net/npm/@fontsource/<pkg>@5.1.0/files/<pkg>-latin-<w>-<style>.woff2`.
 - SFX: none downloaded on purpose (copyright-safe): sub-bass thud, shimmer cluster, mechanical click, whoosh are synthesized in numpy (smoke test OK, -17 LUFS raw).
+
+# Brand 2: klayo (klayo-ultra) — the klayo chat's section
+State 16 Dec 2026 (Step 1 of the owner's klayo brief done; Step 2 questions sent; NO klayo video / proxy built yet, waiting for his answers).
+- Brief (owner, 16 Dec): universal "klayo-ultra" style for klayo, Rajasthani Multani Mitti Twist-Up Clay Mask Stick 40g, Build in Public Series. Rules + palette: `Brand Kit/klayo-brand-kit.md` (ZERO price anywhere, no "100% Pure" / cure claims / ®).
+- Built: `Brand Kit/styles/klayo-ultra.json` (registered next to the other styles: project.json `{"style": "klayo", "caption_style": "klayo-ultra"}`), `editor/klayo_ultra.py` (beats, transients, shot tags -> plan.ku; compliance guard; layered SFX; warm grade; subject bands; edge-tts storyteller; big-head sticker maker; `check` + `stills`), `editor/remotion/KlayoUltra.tsx` (Edit.tsx hands over when plan.ku exists). Small additive hooks only in plan.py / audio.py / Edit.tsx (srk code paths unchanged). Fonts added: montserrat 900, dm-serif-display italic, caveat 700, jetbrains-mono 700.
+- Reference study: `python tools/ref_inspect.py` -> `References/analysis/` (metrics + grids); learnings in `EVOLVING_BRAIN.md`.
+- Tested only with stills on throw-away stand-ins (ref-02 talking head; faceless TTS + sticker): hook, HUD, poll, windows, scrapbook, wipes, end card, price guard ("$5" blocked).
+- Media for klayo in the repo: `Raw Footage/Project 1/ARoll.mp4` (17.1 s KLAYO AI ad, 1080x1920; no Assets), read-only klayo renders in `shorts-out/klayo/` (product-photo.png 1254x1254, final*.mp4, klayo-s*-teaser/prebook.mp4, klayo-v2-*.mp4; never edit shorts-out). No real footage / product cut-out PNG yet.
+- Next (Step 3, after the owner answers): new `Raw Footage/Project 3` for klayo (never reuse Project 2 = SRK), build the proxy with klayo-ultra, `klayo_ultra.py check` + `stills` (masking, no cropped pack, no face/UI overlap, zero price, contrast), republish the klayo dashboard at the SAME artifact URL as Project 1 (https://claude.ai/artifact/PxgyXXo3Q3WecSCDBQw1wt), Hindi report, final only after approval.
+- edge-tts in a cloud session: run with `SSL_CERT_FILE=/root/.ccr/ca-bundle.crt` (handled in code).

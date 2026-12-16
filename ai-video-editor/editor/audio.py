@@ -52,7 +52,7 @@ def build_voice(p):
     # FFT clean-up. On Project 2's voice-over the noise floor dropped from -49 to -76 dB with the speech level unchanged. project.json {"denoise": false} = off.
     rn = TOOLS / "models" / "rnnoise-sh.rnnn"
     dn = (f"arnndn=m='{rn}':mix=1,afftdn=nf=-30:nr=8," if rn.exists() else "afftdn=nf=-25,") if p.cfg.get("denoise", True) else ""
-    eq = "equalizer=f=220:t=q:w=1.0:g=-2.5,equalizer=f=3800:t=q:w=1.3:g=3.5,equalizer=f=9000:t=h:w=2000:g=1.5," if p.cfg.get("voice_eq") else ""   # crisp, upfront voice
+    eq = "equalizer=f=220:t=q:w=1.0:g=-2.5,equalizer=f=3800:t=q:w=1.3:g=3.5,equalizer=f=9000:t=h:w=2000:g=1.5," if p.cfg.get("voice_eq", bool((p.j("plan.json") or {}).get("ku"))) else ""   # crisp, upfront voice
     pre = "highpass=f=40," if cj.get("mode") == "finished" else f"highpass=f=90,{dn}{eq}acompressor=threshold=-21dB:ratio=3:attack=15:release=180,"
     two_pass_loudnorm(raw, p.work / "voice.wav", a["voice_lufs"], a["true_peak_db"], a["lra"], pre=pre)
 
@@ -71,7 +71,7 @@ def envelope(plan, D, a, sr=1000):
     lo = 10 ** (a["music_duck_db"] / 20); y, out = 0.0, []
     for k in range(n):
         y += (speech[k] - y) * (ga if speech[k] > y else gr)
-        g = 1 - y * (1 - lo)
+        g = 1 - y * (1 - lo) if "music_open_gain" not in a else lo + (a["music_open_gain"] - lo) * (1 - y)   # klayo-ultra caps the open level
         fade = min(1.0, max(0.0, (D - k / sr) / a["music_fade_out_s"]))
         out.append(g * fade)
     return out
@@ -96,6 +96,23 @@ def pop(sr, dur=0.09):
 
 
 def build_sfx(p):
+    plan = p.j("plan.json")
+    if plan.get("ku"):                                  # klayo-ultra: layered, frame-accurate SFX (whoosh / click / pop / riser / sub thud / shimmer)
+        return build_sfx_ku(p, plan)
+    return build_sfx_basic(p)
+
+
+def build_sfx_ku(p, plan):
+    import numpy as np, wave, klayo_ultra
+    if p.cfg.get("sfx") is False: return None
+    f = p.work / "sfx.wav"; buf, n = klayo_ultra.sfx(p, plan)
+    db = float(p.cfg.get("sfx_db", klayo_ultra.load_style()["audio"]["sfx_db"])); buf = buf * (10 ** (db / 20))
+    with wave.open(str(f), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(48000); w.writeframes((np.clip(buf, -1, 1) * 32767).astype("<i2").tobytes())
+    print(f"klayo-ultra SFX: {n} hits"); return f
+
+
+def build_sfx_basic(p):
     """work/sfx.wav: whoosh on every jump cut and on every card / B-roll entrance, pop on the end CTA. Subtle (level_db under the voice).
     Learned from the owner's reference tutorial (14 Dec 2026): Claude adds music AND sound effects AND transitions. Off for a
     finished clip (it has its own SFX) or with project.json {"sfx": false}; level with {"sfx_db": -24}."""
@@ -122,7 +139,10 @@ def build_sfx(p):
 
 
 def build_mix(p):
-    plan = p.j("plan.json"); a = p.kit["audio"]; D = plan["duration"]
+    plan = p.j("plan.json"); a = dict(p.kit["audio"]); D = plan["duration"]
+    if plan.get("ku"):                                  # klayo-ultra: energetic beat at 10-14 % under upfront vocals, a little louder in the gaps
+        import math, klayo_ultra
+        lv = float(p.cfg.get("music_level", klayo_ultra.load_style()["audio"]["music_level"])); a["music_duck_db"] = round(20 * math.log10(lv), 2); a["music_open_gain"] = min(1.0, lv * 1.8)
     voice = p.work / "voice.wav"; mix = p.work / "mix.m4a"
     sfx = build_sfx(p)
     if sfx:                                                    # voice + SFX bed, so ducking and loudness treat them as one track
@@ -146,7 +166,13 @@ def build_mix(p):
 
 
 def build(p):
-    build_video(p); build_matte(p); build_voice(p); build_mix(p)
+    build_video(p)
+    if (p.j("plan.json") or {}).get("ku"):
+        import klayo_ultra; klayo_ultra.after_video(p, "picture")       # warm D2C grade (before the matte so the cut-out matches)
+    build_matte(p)
+    if (p.j("plan.json") or {}).get("ku"):
+        klayo_ultra.after_video(p, "matte")                             # subject bands for text placement
+    build_voice(p); build_mix(p)
     m = measure_lufs(p.work / "mix.m4a"); print("mix loudness:", m); return m
 
 

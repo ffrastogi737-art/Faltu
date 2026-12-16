@@ -1,5 +1,6 @@
 import React, {useEffect, useState} from "react";
 import {AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
+import {KlayoUltra} from "./KlayoUltra";   // Brand 2 (klayo) motion engine: used when plan.ku exists (Brand Kit/styles/klayo-ultra.json)
 
 // Edit composition (style-neutral; style = plan.kit). All numbers come from plan.kit (= Brand Kit/brand-kit.json). 1080x1920, 30 fps.
 const FONT = "'Archivo Black','Inter',sans-serif";
@@ -340,6 +341,7 @@ const Guide: React.FC<{plan: any}> = ({plan}) => {
 export const Edit: React.FC<{plan: any; showSafeZone?: boolean}> = ({plan, showSafeZone}) => {
   useFonts(); const {fps} = useVideoConfig();
   if (!plan) return null;
+  if (plan.ku) return <KlayoUltra plan={plan} showSafeZone={showSafeZone} />;
   return (
     <AbsoluteFill style={{background: "#1A1423"}}>
       <Base plan={plan} />

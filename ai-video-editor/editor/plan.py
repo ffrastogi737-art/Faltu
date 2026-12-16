@@ -270,6 +270,8 @@ def build(p):
             "cut_times": [x["out_s"] for x in cj["segments"][1:]] if cap.get("transition") else [],
             "logo": next((x.name for x in p.assets_dir.glob("logo.*") if x.suffix.lower() in IMAGE_EXT), None) if cfgv("logo", True) else None, "scenes": S, "overlays": ovl, "zooms": Z, "cta": cta, "style": kit.get("style", "neutral"),
             "assets": assets, "music": music, "warnings": warn, "aroll_src": p.aroll.name, "kit": {k: kit[k] for k in ("captions", "zoom", "glass_card", "colors", "cta", "canvas", "safe_zone")}}
+    if style.get("engine") == "klayo-ultra":         # Brand 2 (klayo): universal motion engine adds plan["ku"] (editor/klayo_ultra.py)
+        import klayo_ultra; klayo_ultra.augment(p, plan, style, cj)
     p.save("plan.json", plan); return plan
 
 
