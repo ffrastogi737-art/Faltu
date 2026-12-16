@@ -118,6 +118,8 @@ Owner brief (universal for ALL SRK videos): agency-grade motion-graphics reel, n
   - Raw take 60 @ 79.3-80 has his head out of frame, so the finger drape (slow-mo 0.63 / 0.84) runs on under "ye plating wali
     jewellery hai"; "bagal mein rakh doge... same to same" sits on the handheld side-by-side chains (61 @ 25.0).
   - Known: 60 @ 2-3.5 s he holds the chain up to the lens (his own continuous take, kept).
+  - APPROVED by the owner 16 Dec; FINAL rendered: `Exports/Project 4_v1.mp4` (1080x1920, 30 fps, 55.68 s, -14 LUFS; mp4 is gitignored,
+    sent to the owner in chat). Not posted anywhere.
 
 ## Commit message ending (current attribution)
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
