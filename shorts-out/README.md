@@ -1099,4 +1099,4 @@ General information, not medical advice. See a doctor if a lump feeling lasts or
 **Hook:** Why do you get a lump in your throat when you are sad?
 **Length:** 26 s · Chatterbox · hype music · sources in formats/75-throat-lump/script.json
 **Experiment:** question hook; night 21:00 IST exploit slot.
-**Status:** WAITING UPLOAD
+**Status:** QUEUED: goes public 16 Dec 21:00 IST (https://www.youtube.com/watch?v=yjRsYgwDEAI)
