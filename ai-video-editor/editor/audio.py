@@ -121,6 +121,8 @@ def build_sfx_basic(p):
     f = p.work / "sfx.wav"; f.unlink(missing_ok=True)
     if cj.get("mode") == "finished" or p.cfg.get("sfx") is False: return None
     sr = 48000; buf = np.zeros(int(D * sr) + sr); ev = []
+    if plan.get("ultra") and plan.get("sfx"):                                       # srk-ultra: frame-accurate cue list from ultra.enrich
+        return ultra_sfx(p, plan, buf, sr, D)
     vis = p.j("visuals.json")
     ev += [(s["os"] - 0.12, "w") for s in vis[1:]] if vis else [(s["out_s"] - 0.12, "w") for s in cj["segments"][1:]]   # picture cuts / jump cuts
     ev += [(o["os"] - 0.05, "w") for o in plan["overlays"] if o.get("kind") != "coming_soon"]   # cards / B-roll in
@@ -133,6 +135,52 @@ def build_sfx_basic(p):
         i = int(t * sr); buf[i:i + len(snd)] += snd[:len(buf) - i]; last = t
     if not ev: return None
     db = float(p.cfg.get("sfx_db", -22)); buf = buf[:int(D * sr)] * (10 ** (db / 20)) * 0.9
+    with wave.open(str(f), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(buf, -1, 1) * 32767).astype("<i2").tobytes())
+    return f
+
+
+def thud(sr, dur=0.55):
+    """sub-bass impact (80 -> 35 Hz sweep) with a short click transient: stamp slams, hook impact, end card"""
+    import numpy as np
+    n = int(sr * dur); t = np.arange(n) / sr
+    body = np.sin(2 * np.pi * np.cumsum(35 + 45 * np.exp(-t * 9)) / sr) * np.exp(-t * 7)
+    hit = np.random.default_rng(3).standard_normal(n) * np.exp(-t * 260) * 0.35
+    return np.tanh((body + hit) * 1.6) / np.tanh(1.6)
+
+
+def shimmer(sr, dur=0.9, seed=5):
+    """metallic 'shing' for gold reveals: inharmonic high partials, fast attack, ringing decay, slight sparkle noise"""
+    import numpy as np
+    n = int(sr * dur); t = np.arange(n) / sr; rng = np.random.default_rng(seed)
+    parts = [(2637, 1.0), (3520, .8), (4186, .7), (5274, .55), (6645, .4), (7902, .3), (9397, .2)]
+    x = sum(a * np.sin(2 * np.pi * f * (1 + 0.002 * np.sin(2 * np.pi * 6 * t)) * t + rng.uniform(0, 6)) * np.exp(-t * (3 + f / 2500)) for f, a in parts)
+    sp = rng.standard_normal(n) * np.exp(-t * 9) * (rng.random(n) > 0.995) * 3
+    env = np.minimum(1, t / 0.006); y = (x / 3 + sp * 0.2) * env
+    return y / (np.abs(y).max() + 1e-9)
+
+
+def click(sr, dur=0.05, f0=2400):
+    """tactile mechanical UI click: two short damped ticks"""
+    import numpy as np
+    n = int(sr * dur); t = np.arange(n) / sr
+    a = np.sin(2 * np.pi * f0 * t) * np.exp(-t * 400); b = np.zeros(n); k = int(sr * 0.012)
+    b[k:] = np.sin(2 * np.pi * f0 * 1.6 * t[:n - k]) * np.exp(-t[:n - k] * 520) * 0.6
+    return (a + b) / 1.4
+
+
+def ultra_sfx(p, plan, buf, sr, D):
+    """srk-ultra sound design: whoosh on whips, shimmer on gold reveals, clicks / ticks on UI pops, sub thud on slams. Each kind has its own gain."""
+    import numpy as np, wave
+    lib = {"whoosh": (whoosh(sr, 0.34, 7), 0.75), "thud": (thud(sr), 1.0), "shimmer": (shimmer(sr), 0.42), "click": (click(sr), 0.7),
+           "tick": (click(sr, 0.035, 3400), 0.45), "pop": (pop(sr), 0.35)}
+    last = {}
+    for c in plan["sfx"]:
+        snd, g = lib[c["k"]]; t = max(0.0, c["t"])
+        if t - last.get(c["k"], -9) < (0.25 if c["k"] in ("tick", "click") else 0.45): continue
+        i = int(t * sr); seg = snd[:max(0, len(buf) - i)] * g; buf[i:i + len(seg)] += seg; last[c["k"]] = t
+    db = float(plan["ultra"].get("sfx_db", p.cfg.get("sfx_db", -24))); buf = buf[:int(D * sr)] * (10 ** (db / 20))
+    f = p.work / "sfx.wav"
     with wave.open(str(f), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(buf, -1, 1) * 32767).astype("<i2").tobytes())
     return f
@@ -172,7 +220,10 @@ def build(p):
     build_matte(p)
     if (p.j("plan.json") or {}).get("ku"):
         klayo_ultra.after_video(p, "matte")                             # subject bands for text placement
-    build_voice(p); build_mix(p)
+    build_voice(p)
+    if (p.j("plan.json") or {}).get("ultra"):                           # Brand 1 (SRK): srk-ultra timing engine (editor/ultra.py)
+        import ultra; ultra.enrich(p)
+    build_mix(p)
     m = measure_lufs(p.work / "mix.m4a"); print("mix loudness:", m); return m
 
 

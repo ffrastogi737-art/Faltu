@@ -9,3 +9,4 @@ editor/__pycache__/
 # downloaded by the srk-ultra setup (re-install commands in HANDOFF.md)
 tools/fonts-extra/
 tools/models/rvm_*.onnx
+editor/remotion/.cache/

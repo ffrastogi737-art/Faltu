@@ -119,6 +119,8 @@ def transcribe(p, lang="auto", force=False):
     """Whisper is run PER SPEECH CHUNK (split at real pauses). Reason: whisper silently drops a repeated sentence when it sees
     a retake in one pass, and its word times smear over pauses. Per-chunk runs keep every take and give tight times."""
     out = p.work / "words.json"
+    pin = p.story / "words.pinned.json"          # a project's transcript is pinned once the owner's overrides refer to its word numbers
+    if pin.exists() and not force and not out.exists(): shutil.copy(pin, out)
     if out.exists() and not force:
         res = json.loads(out.read_text())
         if not res.get("refined") and (p.work / "aroll16k.wav").exists():

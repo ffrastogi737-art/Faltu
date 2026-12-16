@@ -7,10 +7,11 @@ echo "== 1 FFmpeg (system) =="; ffmpeg -version | head -1 || { apt-get install -
 echo "== 3 yt-dlp (venv) =="
 [ -d .venv ] || python3 -m venv .venv
 .venv/bin/pip install -q -U yt-dlp && ln -sf "$T/.venv/bin/yt-dlp" .bin/yt-dlp && .bin/yt-dlp --version
-pip install -q faster-whisper mediapipe || true
+pip install -q faster-whisper mediapipe onnxruntime || true
 (apt-get update -q >/dev/null 2>&1; apt-get install -y -q libegl1 libgles2 >/dev/null 2>&1) || true   # mediapipe needs libEGL
 mkdir -p models; [ -f models/rnnoise-sh.rnnn ] || curl -sL -o models/rnnoise-sh.rnnn https://raw.githubusercontent.com/richardpl/arnndn-models/master/sh.rnnn   # noise removal
  [ -f models/selfie_segmenter.tflite ] || curl -sL -o models/selfie_segmenter.tflite https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite  # speaker cut-out ('behind' effect)   # word aligner (medium model downloads on first use)
+[ -f models/rvm_mobilenetv3_fp32.onnx ] || curl -sL -o models/rvm_mobilenetv3_fp32.onnx https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx   # srk-ultra speaker matte (soft hair edges)
 echo "== 2 whisper.cpp (build + multilingual model) =="
 [ -d whisper.cpp ] || git clone -q --depth 1 https://github.com/ggml-org/whisper.cpp whisper.cpp
 if [ ! -x whisper.cpp/build/bin/whisper-cli ]; then (cd whisper.cpp && cmake -B build -DCMAKE_BUILD_TYPE=Release >/dev/null && cmake --build build -j"$(nproc)" --config Release --target whisper-cli >/dev/null); fi

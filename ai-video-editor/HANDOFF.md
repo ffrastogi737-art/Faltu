@@ -21,33 +21,38 @@ Read this first, then `README.md`, `WORKFLOW.md`, `editor/README.md`, `Brand Kit
 
 # Brand 1: SRK Jewellers (srk-ultra) — untouched by the klayo chat
 
-## THE OPEN TASK: build style "srk-ultra" (owner's universal brief for ALL SRK videos)
-His brief (verbatim intent): elite motion-graphics retention reel, NOT talking head + B-roll + pill subtitles.
-1. Triple-layer hook 0-2.5 s: punch-in + giant glowing/3D keyword ("22K", context: 22K LOOK) BEHIND the speaker's shoulders (depth mask), speed-ramped macro gold glint flash; mixed-typography kinetic title (editorial serif + heavy geometric sans) with metallic gold glow / subtle RGB chromatic aberration on power words; first syllable on frame 1.
-2. Pattern interrupt every 1.5-2.5 s, never a static frame > 2 s, alternating:
-   a) subject-masked depth layers: speaker in front, giant background typography / halftone dot grid / glowing gold rings behind;
-   b) framed floating B-roll windows: macro jewellery in rounded, softly shadowed floating cards over a blurred or dark-luxury textured canvas, with sweeping gold/crimson accent lines;
-   c) custom animated HUD cards (no generic badges): 50% Exchange Value Card (Buy ₹1,000 -> Bring back -> ₹500 value locked, label it "Example"); Jewellery Spec HUD / scanner (Zero Stone · 22K Plain Finish Look · Starts ₹250); live-typing search/chat prompt when introducing an offer.
-3. Kinetic typography: 1-3 word groups in the centre-lower safe zone, varied scale/weight, solid crimson/gold highlight bars behind key phrases, scale-pop with ease-out overshoot, crisp drop shadows.
-4. Warm luxury grade (gold glows, skin natural); SRK crest subtle top-right (existing per-shot logic moves it left/hides it when the head is there); sharp Location & CTA END-CARD (6, Netaji Street, Tilak Road, Dehradun · Neeraj Jewellers Legacy · 50% Exchange); SFX on every text pop / UI slide / whip-zoom / card reveal (whooshes, mechanical clicks, subtle bass drops, shimmer hits) under upfront EQ'd vocals and a 10-15 % beat.
-
-Design already decided (nothing written to code yet, the session was interrupted right before):
-- New style file `Brand Kit/styles/srk-ultra.json` with captions mode "punch" (phrases of max 3 words), flag `plan.ultra`.
-- Put an `UltraEdit` composition inside `editor/remotion/Edit.tsx` (reuse `fam`, `t2f`, `useBaseScale`, `Person`, `Logo`, `Extra`); `Edit` returns it when `plan.ultra`.
-- Per-shot treatment from `visuals.py` into `plan.shots`: main shots = "depth" (giant bg word + halftone or gold rings, speaker cut-out from `work/person.webm` on top, Person only during main shots); photo/B-roll = "window" (blurred copy as background + dark vignette + framed rounded card + animated accent lines). Timeline items may carry `"bg": "22K"`, `"decor": "rings"|"halftone"`, `"treat"`.
-- Hook: punch-in 1.18 -> 1.0 in 12 frames, giant "22K" behind the speaker, front title serif italic + heavy sans "22K LOOK" with gold gradient and red/cyan offset shadows, diagonal glint sweep + sparkle at 0.2 s.
-- Whip-zoom on every picture cut (scale bump + short blur), whoosh.
-- HUD extras to add in `Extra`: `exchange` (3 animated steps, lock icon, "Example"), `scanner` (corner brackets + sweeping scan line + spec rows typing in); reuse `search` for the typing prompt.
-- End card: `project.json "endcard": {"dur": 2.4}`; plan duration = cut length + end card; base video wrapped in a Sequence of the cut length; music runs under the end card.
-- Grade in `visuals.render_piece` with ffmpeg (eq + selectivecolor yellows + colorbalance highlights) when `"grade_ff": "luxe"`; drop the CSS grade then.
-- SFX in `audio.build_sfx`: add synthesized click, bass drop (80->35 Hz), shimmer (high sine cluster); events = picture cuts, highlight-bar caption pops, extras starts, hook start, end card.
-- Then: plan Project 2 with srk-ultra, build proxy, check many stills incl. transitions, publish the dashboard (same artifact URL), report in short Hindi, wait for approval before the final (would be `--version v2`).
+## srk-ultra: BUILT 16 Dec 2026, Project 2 proxy (v2) waiting for the owner's approval
+Owner brief (universal for ALL SRK videos): agency-grade motion-graphics reel, no basic cuts / static slides / pill subtitles. Built as a data-driven engine
+(nothing hard-coded to Project 2 timestamps):
+- `Brand Kit/styles/srk-ultra.json`: captions mode "punch" + an `ultra` block (palette, hook, keyword `bg_rules`, keyword-fired HUD `modules`, end card,
+  `grade_ff: luxe`, sfx level). Any project: `project.json {"caption_style": "srk-ultra"}`; per-project override `{"ultra": {...}}` (merged over the style).
+- `editor/ultra.py`: `attach` (plan.py) = 1-3 word caption beats (break at punctuation / pauses, a number keeps its next word), giant-word timeline from
+  keywords (min hold 2.6 s), HUD modules fired on their spoken keyword, end-card length; `enrich` (audio.py, after picture + voice) = shot treatment
+  (main = depth, photo/B-roll = window), camera beats (picture cuts -> whips; voice transients from voice.wav + key words -> micro punches; drift fill so
+  nothing is still > 1.8 s; stamp slams), SFX cue list, jewellery cut-outs (gold keyed off dark velvet; busy-background photos skipped), asset shapes.
+- `editor/remotion/Ultra.tsx` (`UltraEdit`, used when plan.ultra): 3 planes (giant metallic 3D word at 0.4x parallax -> speaker cut-out -> floating
+  gold-rimmed glass cards), hook spring punch 1.0->1.16->1.07 + speed-ramped glint + sparkles, whip zoom/pan with real directional blur + gold streak,
+  window shots = asset in its own shape inside a gold frame over navy #070D19 + blur + gold/crimson ribbons + 2 floating cut-out cards, HUDs: purity
+  scanner (on a window), 50% exchange value engine (counters, bar, stamp slam + shake, "Example"), 1976 legacy card, Rs 250 price; captions = heavy sans +
+  italic serif power word on a wiping crimson/gold bar with chromatic edge; crest only on depth shots; end card (crest, name, Estd. 1976, typed address +
+  map pin, 50% Exchange chip). A lower HUD squeezes the window card upward (no overlap).
+- Matte: RobustVideoMatting ONNX (`tools/models/rvm_mobilenetv3_fp32.onnx`, setup.sh) on main shots only, state reset per shot; MediaPipe fallback.
+- Grade: ffmpeg `luxe` on the main shot (visuals.GRADES_FF). SFX: synthesized whoosh / sub thud / shimmer / click / tick / pop (audio.ultra_sfx), -24 dB.
+- Checks without a render: `python editor/ultra_stills.py --project 2 --t 0.5 10.3 ...` (one bundle, many frames). Dashboard has an "srk-ultra" box
+  with key frames (storyboard.ultra_info).
+- Honesty choices: "22K" always with "LOOK"; exchange middle step says "BRING IT BACK", not "return anytime" (the spoken 6-month condition was cut);
+  "Example" label on the Rs 1,000 -> Rs 500 math.
+- Project 2 transcript is now PINNED: `Storyboards/Project 2/words.pinned.json` (faster-whisper medium, lang hi). The first session's transcript was
+  lost with the container; overrides.json word numbers were remapped onto the pinned one by word alignment (all owner cuts/fixes kept; length 40.7 s +
+  2.8 s end card). transcribe.py copies the pinned file into work/ on a fresh container.
+- Proxy published at the same dashboard URL (version 6). NEXT: owner feedback -> overrides -> `edit.py revise`; final only after approval:
+  `edit.py final --project 2 --owner-approved --version v2`.
 
 ## Commit message ending (current attribution)
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_011Dzy9rkujQKy7CFA71cHcw
 
-## Setup for srk-ultra (15 Dec 2026, owner: setup only, no video/style/proxy built yet; waiting for go-ahead)
+## Setup for srk-ultra (15 Dec 2026; RVM + onnxruntime now in setup.sh, fonts copied into editor/remotion/fonts)
 Installed + smoke-tested in the container (NOT committed, re-install on a fresh container):
 - `bash tools/setup.sh` (ffmpeg 6.1 with arnndn/loudnorm/zoompan/selectivecolor/colorbalance, whisper.cpp small, Remotion 4 (`compositions` lists KlayoEdit), mediapipe selfie segmenter, RNNoise): all OK.
 - faster-whisper **medium** (int8, cached in ~/.cache/huggingface): OK on numpy audio (the pipeline's path). Note: passing a FILE path fails (`av` 19 vs faster-whisper 1.2.1 `metadata_errors`); transcribe.py passes arrays, so no change needed.

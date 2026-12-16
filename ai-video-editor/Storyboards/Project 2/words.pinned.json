@@ -1,0 +1,1559 @@
+{
+ "language": "hi",
+ "duration": 114.922667,
+ "words": [
+  {
+   "w": "अगर",
+   "s": 0.831,
+   "e": 1.351,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "पूरे",
+   "s": 1.351,
+   "e": 1.631,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "देरदुमने",
+   "s": 1.631,
+   "e": 2.271,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "पूरे",
+   "s": 2.271,
+   "e": 2.591,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "भारत",
+   "s": 2.591,
+   "e": 2.951,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "में",
+   "s": 2.951,
+   "e": 3.131,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "किसे",
+   "s": 3.131,
+   "e": 3.491,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "ने",
+   "s": 3.491,
+   "e": 3.651,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "भी",
+   "s": 3.651,
+   "e": 3.771,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "आपको",
+   "s": 3.771,
+   "e": 4.131,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "यह",
+   "s": 4.131,
+   "e": 4.231,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "जॉल्री",
+   "s": 4.231,
+   "e": 4.571,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "देखे",
+   "s": 4.571,
+   "e": 4.991,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "यह",
+   "s": 4.991,
+   "e": 5.251,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "नह",
+   "s": 5.251,
+   "e": 5.451,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "कही",
+   "s": 5.451,
+   "e": 5.791,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "कि",
+   "s": 5.791,
+   "e": 5.851,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "यह",
+   "s": 5.851,
+   "e": 6.031,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "बाईस",
+   "s": 6.031,
+   "e": 6.311,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "के",
+   "s": 6.311,
+   "e": 6.431,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "लिए",
+   "s": 6.431,
+   "e": 6.571,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "सुनने",
+   "s": 6.571,
+   "e": 7.031,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "की,",
+   "s": 7.031,
+   "e": 7.231,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "यह",
+   "s": 7.331,
+   "e": 7.751,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "रियल",
+   "s": 7.751,
+   "e": 8.171,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "सुनने",
+   "s": 8.171,
+   "e": 8.511,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "की",
+   "s": 8.511,
+   "e": 8.611,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "जॉल्री",
+   "s": 8.611,
+   "e": 8.971,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "नहीं",
+   "s": 8.971,
+   "e": 9.151,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "हैं,",
+   "s": 9.151,
+   "e": 9.771,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "तो",
+   "s": 9.771,
+   "e": 9.911,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "मैं",
+   "s": 9.911,
+   "e": 9.991,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "आपको",
+   "s": 9.991,
+   "e": 10.291,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "मान",
+   "s": 10.291,
+   "e": 10.531,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "जोंगा,",
+   "s": 10.531,
+   "e": 10.831,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "हमारे",
+   "s": 10.871,
+   "e": 11.271,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "वंगरम",
+   "s": 11.271,
+   "e": 11.851,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "गोल्ड",
+   "s": 11.851,
+   "e": 12.171,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "पेट्रेट",
+   "s": 12.171,
+   "e": 12.471,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "के",
+   "s": 12.471,
+   "e": 12.571,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "पीस",
+   "s": 12.571,
+   "e": 12.791,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "ऐसे",
+   "s": 12.791,
+   "e": 13.091,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "लगते",
+   "s": 13.091,
+   "e": 13.411,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "हैं",
+   "s": 13.411,
+   "e": 13.631,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "कि",
+   "s": 13.631,
+   "e": 13.671,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "असली",
+   "s": 13.671,
+   "e": 14.111,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "जॉल्र",
+   "s": 14.111,
+   "e": 14.331,
+   "src": "faster-whisper",
+   "chunk": 0
+  },
+  {
+   "w": "और",
+   "s": 16.551,
+   "e": 17.351,
+   "src": "faster-whisper",
+   "chunk": 1
+  },
+  {
+   "w": "इसके",
+   "s": 17.351,
+   "e": 17.871,
+   "src": "faster-whisper",
+   "chunk": 1
+  },
+  {
+   "w": "साथ",
+   "s": 17.871,
+   "e": 18.111,
+   "src": "faster-whisper",
+   "chunk": 1
+  },
+  {
+   "w": "सथ",
+   "s": 18.111,
+   "e": 18.471,
+   "src": "faster-whisper",
+   "chunk": 1
+  },
+  {
+   "w": "हम",
+   "s": 18.471,
+   "e": 18.771,
+   "src": "faster-whisper",
+   "chunk": 1
+  },
+  {
+   "w": "आपको",
+   "s": 18.771,
+   "e": 19.211,
+   "src": "faster-whisper",
+   "chunk": 1
+  },
+  {
+   "w": "50",
+   "s": 19.211,
+   "e": 19.691,
+   "src": "faster-whisper",
+   "chunk": 1
+  },
+  {
+   "w": "बापसी",
+   "s": 20.951,
+   "e": 21.631,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "की",
+   "s": 21.631,
+   "e": 21.811,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "भी",
+   "s": 21.811,
+   "e": 21.891,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "गारंटी",
+   "s": 21.891,
+   "e": 22.351,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "पक्की",
+   "s": 22.351,
+   "e": 22.751,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "दितते",
+   "s": 22.751,
+   "e": 23.151,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "हैं।",
+   "s": 23.151,
+   "e": 23.391,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "अगर",
+   "s": 23.596,
+   "e": 24.176,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "आपकी",
+   "s": 24.176,
+   "e": 24.536,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "जौल्री",
+   "s": 24.536,
+   "e": 24.896,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "चेह",
+   "s": 24.896,
+   "e": 25.216,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "मैंणे",
+   "s": 25.216,
+   "e": 25.556,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "के",
+   "s": 25.556,
+   "e": 25.676,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "अंदरी",
+   "s": 25.676,
+   "e": 26.016,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "कोई",
+   "s": 26.016,
+   "e": 26.216,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "खराब",
+   "s": 26.216,
+   "e": 26.616,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "हो",
+   "s": 26.616,
+   "e": 26.756,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "जाती",
+   "s": 26.756,
+   "e": 27.116,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "हैं,",
+   "s": 27.116,
+   "e": 27.596,
+   "src": "faster-whisper",
+   "chunk": 2
+  },
+  {
+   "w": "रंग",
+   "s": 29.156,
+   "e": 29.476,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "इसका",
+   "s": 29.476,
+   "e": 29.716,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "खराब",
+   "s": 29.716,
+   "e": 30.036,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "हो",
+   "s": 30.036,
+   "e": 30.156,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "जाता",
+   "s": 30.156,
+   "e": 30.436,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "हैं",
+   "s": 30.436,
+   "e": 30.516,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "तो",
+   "s": 30.516,
+   "e": 30.556,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "हम",
+   "s": 30.556,
+   "e": 30.716,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "आपको",
+   "s": 30.716,
+   "e": 30.996,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "50",
+   "s": 30.996,
+   "e": 31.376,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "की",
+   "s": 31.696,
+   "e": 31.856,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "बापसी",
+   "s": 31.856,
+   "e": 32.276,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "भी",
+   "s": 32.276,
+   "e": 32.376,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "देंगे।",
+   "s": 32.376,
+   "e": 33.056,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "और",
+   "s": 33.494,
+   "e": 34.114,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "सबसे",
+   "s": 34.114,
+   "e": 34.414,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "बड़ी",
+   "s": 34.414,
+   "e": 34.674,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "हमारी",
+   "s": 34.674,
+   "e": 35.074,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "यूस्पी",
+   "s": 35.074,
+   "e": 35.614,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "यह",
+   "s": 35.614,
+   "e": 35.834,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "है",
+   "s": 35.834,
+   "e": 36.054,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "कि",
+   "s": 36.054,
+   "e": 36.954,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "हम",
+   "s": 36.954,
+   "e": 38.114,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "कुई",
+   "s": 38.114,
+   "e": 38.314,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "नहीं",
+   "s": 38.314,
+   "e": 38.594,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "शॉप",
+   "s": 38.594,
+   "e": 38.874,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "नहीं",
+   "s": 38.874,
+   "e": 39.014,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "है,",
+   "s": 39.014,
+   "e": 39.154,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "हमारी",
+   "s": 39.154,
+   "e": 40.154,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "में",
+   "s": 40.154,
+   "e": 40.574,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "एश्टिग्वान",
+   "s": 40.574,
+   "e": 45.234,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "रियल",
+   "s": 45.234,
+   "e": 47.434,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "गोल्ड",
+   "s": 47.434,
+   "e": 47.794,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "एं",
+   "s": 47.794,
+   "e": 47.894,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "सिल्वर",
+   "s": 47.894,
+   "e": 48.334,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "का",
+   "s": 48.334,
+   "e": 48.534,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "भी",
+   "s": 48.534,
+   "e": 48.614,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "वर्क",
+   "s": 48.614,
+   "e": 48.894,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "है.",
+   "s": 48.894,
+   "e": 49.874,
+   "src": "faster-whisper",
+   "chunk": 3
+  },
+  {
+   "w": "हमारा",
+   "s": 53.594,
+   "e": 54.114,
+   "src": "faster-whisper",
+   "chunk": 4
+  },
+  {
+   "w": "रियल",
+   "s": 54.114,
+   "e": 54.754,
+   "src": "faster-whisper",
+   "chunk": 4
+  },
+  {
+   "w": "गोल्ड",
+   "s": 54.754,
+   "e": 55.234,
+   "src": "faster-whisper",
+   "chunk": 4
+  },
+  {
+   "w": "एं",
+   "s": 55.234,
+   "e": 55.394,
+   "src": "faster-whisper",
+   "chunk": 4
+  },
+  {
+   "w": "सिल्वर",
+   "s": 55.394,
+   "e": 55.934,
+   "src": "faster-whisper",
+   "chunk": 4
+  },
+  {
+   "w": "की",
+   "s": 55.934,
+   "e": 56.134,
+   "src": "faster-whisper",
+   "chunk": 4
+  },
+  {
+   "w": "भी",
+   "s": 56.134,
+   "e": 56.234,
+   "src": "faster-whisper",
+   "chunk": 4
+  },
+  {
+   "w": "शॉप",
+   "s": 56.234,
+   "e": 56.594,
+   "src": "faster-whisper",
+   "chunk": 4
+  },
+  {
+   "w": "है",
+   "s": 56.594,
+   "e": 56.734,
+   "src": "faster-whisper",
+   "chunk": 4
+  },
+  {
+   "w": "जहाँ",
+   "s": 56.734,
+   "e": 57.054,
+   "src": "faster-whisper",
+   "chunk": 4
+  },
+  {
+   "w": "पर",
+   "s": 57.054,
+   "e": 57.154,
+   "src": "faster-whisper",
+   "chunk": 4
+  },
+  {
+   "w": "हम",
+   "s": 57.154,
+   "e": 57.574,
+   "src": "faster-whisper",
+   "chunk": 4
+  },
+  {
+   "w": "real",
+   "s": 58.834,
+   "e": 59.894,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "gold",
+   "s": 59.894,
+   "e": 60.254,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "and",
+   "s": 60.254,
+   "e": 60.434,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "silver",
+   "s": 60.434,
+   "e": 60.754,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "की",
+   "s": 60.754,
+   "e": 60.994,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "deal",
+   "s": 60.994,
+   "e": 61.174,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "करते",
+   "s": 61.174,
+   "e": 61.574,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "हैं",
+   "s": 61.574,
+   "e": 62.174,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "आप",
+   "s": 62.174,
+   "e": 62.414,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "जानते",
+   "s": 62.414,
+   "e": 62.834,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "ही",
+   "s": 62.834,
+   "e": 62.954,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "होंगे",
+   "s": 62.954,
+   "e": 63.134,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "50",
+   "s": 63.134,
+   "e": 63.534,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "साल",
+   "s": 63.534,
+   "e": 63.854,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "प्राणी",
+   "s": 63.854,
+   "e": 64.274,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "shop",
+   "s": 64.274,
+   "e": 64.594,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "हमारी",
+   "s": 64.594,
+   "e": 65.014,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "band",
+   "s": 65.014,
+   "e": 65.314,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "bazaar",
+   "s": 65.314,
+   "e": 65.654,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "में",
+   "s": 65.654,
+   "e": 65.754,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "Neeraj",
+   "s": 65.754,
+   "e": 66.234,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "jewellers",
+   "s": 66.234,
+   "e": 66.954,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "नाम",
+   "s": 66.954,
+   "e": 67.614,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "से",
+   "s": 67.614,
+   "e": 68.234,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "इस्तित",
+   "s": 68.234,
+   "e": 68.694,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "हैं",
+   "s": 68.694,
+   "e": 69.834,
+   "src": "faster-whisper",
+   "chunk": 5
+  },
+  {
+   "w": "और",
+   "s": 71.314,
+   "e": 72.114,
+   "src": "faster-whisper",
+   "chunk": 6
+  },
+  {
+   "w": "हमारी",
+   "s": 72.114,
+   "e": 72.914,
+   "src": "faster-whisper",
+   "chunk": 6
+  },
+  {
+   "w": "आपको",
+   "s": 72.914,
+   "e": 74.214,
+   "src": "faster-whisper",
+   "chunk": 6
+  },
+  {
+   "w": "अर",
+   "s": 79.337,
+   "e": 79.727,
+   "chunk": 7,
+   "src": "whisper.cpp"
+  },
+  {
+   "w": "और",
+   "s": 81.607,
+   "e": 82.367,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "हमारी",
+   "s": 82.367,
+   "e": 82.767,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "जौल्री",
+   "s": 82.767,
+   "e": 83.207,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "आपको",
+   "s": 83.207,
+   "e": 83.647,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "ट्राइ",
+   "s": 83.647,
+   "e": 83.927,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "करने",
+   "s": 83.927,
+   "e": 84.307,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "के",
+   "s": 84.307,
+   "e": 84.447,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "लिए",
+   "s": 84.447,
+   "e": 84.987,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "याब",
+   "s": 84.987,
+   "e": 85.407,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "अपने",
+   "s": 85.407,
+   "e": 85.847,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "डेली",
+   "s": 85.847,
+   "e": 86.247,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "पर्पस",
+   "s": 86.247,
+   "e": 86.567,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "के",
+   "s": 86.567,
+   "e": 86.747,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "लिए",
+   "s": 86.747,
+   "e": 86.847,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "जैसे",
+   "s": 86.847,
+   "e": 87.247,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "लिए",
+   "s": 87.247,
+   "e": 87.467,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "थे",
+   "s": 87.467,
+   "e": 87.647,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "हैं,",
+   "s": 87.647,
+   "e": 88.807,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "250",
+   "s": 88.807,
+   "e": 89.187,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "रूप",
+   "s": 89.187,
+   "e": 89.387,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "से",
+   "s": 89.387,
+   "e": 89.647,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "शुरू",
+   "s": 89.647,
+   "e": 89.967,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "है,",
+   "s": 89.967,
+   "e": 90.387,
+   "src": "faster-whisper",
+   "chunk": 8
+  },
+  {
+   "w": "आप",
+   "s": 91.407,
+   "e": 91.767,
+   "src": "faster-whisper",
+   "chunk": 9
+  },
+  {
+   "w": "लिए",
+   "s": 91.767,
+   "e": 91.927,
+   "src": "faster-whisper",
+   "chunk": 9
+  },
+  {
+   "w": "जाके",
+   "s": 91.927,
+   "e": 92.187,
+   "src": "faster-whisper",
+   "chunk": 9
+  },
+  {
+   "w": "ट्राइ",
+   "s": 92.187,
+   "e": 92.487,
+   "src": "faster-whisper",
+   "chunk": 9
+  },
+  {
+   "w": "करीए,",
+   "s": 92.487,
+   "e": 92.867,
+   "src": "faster-whisper",
+   "chunk": 9
+  },
+  {
+   "w": "फिर",
+   "s": 92.987,
+   "e": 93.127,
+   "src": "faster-whisper",
+   "chunk": 9
+  },
+  {
+   "w": "हमें",
+   "s": 93.127,
+   "e": 93.447,
+   "src": "faster-whisper",
+   "chunk": 9
+  },
+  {
+   "w": "फीडबैग",
+   "s": 93.447,
+   "e": 93.927,
+   "src": "faster-whisper",
+   "chunk": 9
+  },
+  {
+   "w": "पताइए,",
+   "s": 93.927,
+   "e": 94.747,
+   "src": "faster-whisper",
+   "chunk": 9
+  },
+  {
+   "w": "आपको",
+   "s": 96.327,
+   "e": 99.987,
+   "src": "faster-whisper",
+   "chunk": 10
+  },
+  {
+   "w": "जौल्री",
+   "s": 99.987,
+   "e": 100.367,
+   "src": "faster-whisper",
+   "chunk": 10
+  },
+  {
+   "w": "लेने",
+   "s": 100.367,
+   "e": 101.927,
+   "src": "faster-whisper",
+   "chunk": 10
+  },
+  {
+   "w": "के",
+   "s": 101.927,
+   "e": 101.987,
+   "src": "faster-whisper",
+   "chunk": 10
+  },
+  {
+   "w": "लिए",
+   "s": 101.987,
+   "e": 102.087,
+   "src": "faster-whisper",
+   "chunk": 10
+  },
+  {
+   "w": "आना",
+   "s": 102.087,
+   "e": 102.347,
+   "src": "faster-whisper",
+   "chunk": 10
+  },
+  {
+   "w": "पड़ेगा,",
+   "s": 102.347,
+   "e": 102.747,
+   "src": "faster-whisper",
+   "chunk": 10
+  },
+  {
+   "w": "चेनेता",
+   "s": 102.927,
+   "e": 103.487,
+   "src": "faster-whisper",
+   "chunk": 10
+  },
+  {
+   "w": "जी",
+   "s": 103.487,
+   "e": 103.627,
+   "src": "faster-whisper",
+   "chunk": 10
+  },
+  {
+   "w": "महुला",
+   "s": 103.627,
+   "e": 104.167,
+   "src": "faster-whisper",
+   "chunk": 10
+  },
+  {
+   "w": "दॉबारा।",
+   "s": 108.07,
+   "e": 108.79,
+   "src": "faster-whisper",
+   "chunk": 11
+  },
+  {
+   "w": "आपको",
+   "s": 108.79,
+   "e": 109.17,
+   "src": "faster-whisper",
+   "chunk": 11
+  },
+  {
+   "w": "उसको",
+   "s": 109.17,
+   "e": 109.41,
+   "src": "faster-whisper",
+   "chunk": 11
+  },
+  {
+   "w": "लेने",
+   "s": 109.41,
+   "e": 109.77,
+   "src": "faster-whisper",
+   "chunk": 11
+  },
+  {
+   "w": "क्ले",
+   "s": 109.77,
+   "e": 109.87,
+   "src": "faster-whisper",
+   "chunk": 11
+  },
+  {
+   "w": "आना",
+   "s": 109.87,
+   "e": 110.11,
+   "src": "faster-whisper",
+   "chunk": 11
+  },
+  {
+   "w": "पड़ेगा",
+   "s": 110.11,
+   "e": 110.53,
+   "src": "faster-whisper",
+   "chunk": 11
+  },
+  {
+   "w": "च्ये",
+   "s": 110.53,
+   "e": 110.91,
+   "src": "faster-whisper",
+   "chunk": 11
+  },
+  {
+   "w": "नेता",
+   "s": 110.91,
+   "e": 111.25,
+   "src": "faster-whisper",
+   "chunk": 11
+  },
+  {
+   "w": "जी",
+   "s": 111.25,
+   "e": 111.45,
+   "src": "faster-whisper",
+   "chunk": 11
+  },
+  {
+   "w": "स्ट्रेट",
+   "s": 111.45,
+   "e": 111.83,
+   "src": "faster-whisper",
+   "chunk": 11
+  },
+  {
+   "w": "तेलक",
+   "s": 111.83,
+   "e": 112.25,
+   "src": "faster-whisper",
+   "chunk": 11
+  },
+  {
+   "w": "रोड",
+   "s": 112.25,
+   "e": 112.49,
+   "src": "faster-whisper",
+   "chunk": 11
+  },
+  {
+   "w": "तेरा",
+   "s": 112.49,
+   "e": 112.85,
+   "src": "faster-whisper",
+   "chunk": 11
+  },
+  {
+   "w": "तू।",
+   "s": 112.85,
+   "e": 113.07,
+   "src": "faster-whisper",
+   "chunk": 11
+  }
+ ],
+ "speech_spans": [
+  [
+   1.03056,
+   20.2326
+  ],
+  [
+   21.0081,
+   23.2251
+  ],
+  [
+   23.7956,
+   27.1708
+  ],
+  [
+   28.973,
+   32.9011
+  ],
+  [
+   33.6944,
+   49.0982
+  ],
+  [
+   52.2016,
+   52.8379
+  ],
+  [
+   53.6951,
+   57.4044
+  ],
+  [
+   59.0343,
+   61.651
+  ],
+  [
+   62.1797,
+   66.5009
+  ],
+  [
+   67.0727,
+   68.8443
+  ],
+  [
+   71.7606,
+   73.5546
+  ],
+  [
+   75.6696,
+   76.331
+  ],
+  [
+   79.3869,
+   87.9761
+  ],
+  [
+   88.8472,
+   90.0874
+  ],
+  [
+   91.469,
+   94.3832
+  ],
+  [
+   99.5954,
+   103.994
+  ],
+  [
+   107.25,
+   107.592
+  ],
+  [
+   108.853,
+   112.891
+  ]
+ ],
+ "refined": true,
+ "aligner": "faster-whisper medium (+ whisper.cpp for missed words)"
+}

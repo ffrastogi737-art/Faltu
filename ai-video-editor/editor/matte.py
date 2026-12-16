@@ -9,9 +9,46 @@ from common import *
 MODEL = TOOLS / "models" / "selfie_segmenter.tflite"
 
 
+RVM = TOOLS / "models" / "rvm_mobilenetv3_fp32.onnx"
+
+
+def build_rvm(p, src, out, mains):
+    """RobustVideoMatting (recurrent, soft hair edges): only frames inside main shots get the speaker, every other frame is fully transparent
+    (photos / B-roll are never cut out). The recurrent state is reset at every shot start so no ghost carries over a cut."""
+    import numpy as np, cv2, onnxruntime as ort
+    sess = ort.InferenceSession(str(RVM), providers=["CPUExecutionProvider"])
+    cap = cv2.VideoCapture(str(src)); W = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)); H = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)); fps = cap.get(cv2.CAP_PROP_FPS) or 30
+    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
+                            "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", "24", "-deadline", "realtime", "-cpu-used", "6", "-auto-alt-ref", "0", str(out)],
+                           stdin=subprocess.PIPE)
+    z = np.zeros((1, 1, 1, 1), np.float32); rec = [z] * 4; cur = None; n = 0; ratio = np.array([0.4], np.float32)
+    while True:
+        ok, fr = cap.read()
+        if not ok: break
+        t = n / fps; sh = next((k for k, (a, b) in enumerate(mains) if a - 0.02 <= t < b), None)
+        if sh is None: a = np.zeros((H, W), np.uint8); cur = None
+        else:
+            if sh != cur: rec = [z] * 4; cur = sh
+            sm = cv2.resize(fr, (540, int(540 * H / W)), interpolation=cv2.INTER_AREA)
+            x = (cv2.cvtColor(sm, cv2.COLOR_BGR2RGB).transpose(2, 0, 1)[None] / 255.).astype(np.float32)
+            _, pha, *rec = sess.run(None, {"src": x, "r1i": rec[0], "r2i": rec[1], "r3i": rec[2], "r4i": rec[3], "downsample_ratio": ratio})
+            m = np.clip((pha[0, 0] - 0.08) / 0.84, 0, 1)
+            a = (cv2.resize(m, (W, H), interpolation=cv2.INTER_CUBIC).clip(0, 1) * 255).astype("uint8")
+        enc.stdin.write(np.dstack([fr, a]).tobytes()); n += 1
+    cap.release(); enc.stdin.close(); enc.wait()
+    if enc.returncode or not out.exists(): sys.exit("matte encode failed")
+    print(f"matte (RVM): {n} frames, {len(mains)} main shots -> {out}"); return out
+
+
 def build(p, force=False):
     out = p.work / "person.webm"; src = p.work / "cut_aroll.mp4"
     if out.exists() and not force and out.stat().st_mtime >= src.stat().st_mtime: return out
+    vis = p.j("visuals.json"); pl = p.j("plan.json") or {}
+    if pl.get("ultra") and vis and RVM.exists():
+        try:
+            import onnxruntime  # noqa
+            return build_rvm(p, src, out, [(s["os"], s["oe"]) for s in vis if s["kind"] == "main"])
+        except ImportError: pass
     import numpy as np, cv2, mediapipe as mp
     from mediapipe.tasks import python as mpp
     from mediapipe.tasks.python import vision
