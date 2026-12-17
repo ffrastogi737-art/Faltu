@@ -1,0 +1,25 @@
+{
+ "title": "Why Does Your Heart Pound When You Are Scared",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "The Conversation, 'If anxiety is in my brain, why is my heart pounding? A psychiatrist explains the neuroscience and physiology of fear' (amygdala, hypothalamus, sympathetic nerves, adrenal glands release epinephrine, nerves raise heart rate and force of contraction, parasympathetic system is the brake)",
+  "Harvard Health, 'Understanding the stress response' (fight or flight: adrenaline raises heart rate and blood pressure, energy to muscles)",
+  "ScienceABC, 'Why Do Heartbeats Increase When We Perceive Danger?'"
+ ],
+ "lines": [
+  {"text": "Why does your heart pound when you are scared?", "caps": "WHY DOES YOUR *HEART | POUND WHEN *SCARED", "emo": 0.9},
+  {"text": "Your brain spots danger before you even have time to think.", "caps": "SPOTS *DANGER | BEFORE YOU *THINK", "emo": 0.85},
+  {"text": "A tiny part called the amygdala sounds the alarm.", "caps": "THE *AMYGDALA | SOUNDS THE *ALARM", "emo": 0.85},
+  {"text": "Nerves then tell glands above your kidneys to release adrenaline.", "caps": "NERVES TELL *GLANDS | RELEASE *ADRENALINE", "emo": 0.85},
+  {"text": "Other nerves reach your heart directly, so it beats faster and harder.", "caps": "HEART BEATS *FASTER | AND *HARDER", "emo": 0.9},
+  {"text": "That sends more blood to your muscles, ready to run or fight.", "caps": "MORE *BLOOD | TO YOUR *MUSCLES", "emo": 0.85},
+  {"text": "You feel it in your chest because the beats are stronger, not just quicker.", "caps": "YOU FEEL IT IN YOUR *CHEST | STRONGER *BEATS", "emo": 0.85},
+  {"text": "Then your calming nerves hit the brakes and slow it back down.", "caps": "CALMING *NERVES | HIT THE *BRAKES", "emo": 0.8},
+  {"text": "When did your heart last pound like that? Tell us below.", "caps": "WHEN DID YOUR *HEART | LAST *POUND?", "emo": 0.9}
+ ]
+}

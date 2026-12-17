@@ -1134,3 +1134,37 @@ General information, not medical advice. See a doctor if sweating is heavy or di
 **Length:** 26 s · Chatterbox · hype music · sources in formats/77-sweaty-palms/script.json
 **Experiment:** question hook; night 20:00 IST explore slot (17 Dec): testing night bin 20:00 IST, n=3, target >= 1.2x channel fair median (670).
 **Status:** QUEUED: goes public 17 Dec 20:00 IST (https://www.youtube.com/watch?v=lO8aJzZcmxM)
+
+## 78 · `78-nose-cycle.mp4` · inside-out (body-science kind; hook shape: question first; 26 s, 9 lines; match: inside-out)
+**Title:** Why Does Only One Side Of Your Nose Get Blocked
+**Description:**
+```
+Why does only one side of your nose get blocked? Nothing is wrong: the soft tissue inside each nostril is full of blood vessels, and when more blood flows into one side it swells and narrows the airway. Most of your air takes the open side, then every few hours the sides swap. It is called the nasal cycle, and doctors are still not sure exactly why we have it. If one side stays blocked and never switches, ask a doctor.
+Sources: PubMed Central PMC5053491, Measuring and Characterizing the Human Nasal Cycle; Cleveland Clinic, Why Your Nose Is Blocked on One Side; Medical Xpress (Mar 2026), Why one nostril feels blocked
+Which side is blocked right now? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice. See a doctor if a blocked nose lasts or never switches sides.
+#shorts #nose #nasalcycle #science #facts #health #body
+```
+**Tags:** nasal cycle, one nostril blocked, why is one side of my nose blocked, stuffy nose one side, nose facts, body facts, science facts, did you know
+**Hook:** Why does only one side of your nose get blocked?
+**Length:** 26 s · Chatterbox · hype music · sources in formats/78-nose-cycle/script.json
+**Experiment:** question hook; slot per slot.py (evening bin).
+**Status:** WAITING UPLOAD (quota)
+
+## 79 · `79-heart-pound.mp4` · inside-out (body-science kind; hook shape: question first; 23 s, 9 lines; match: inside-out)
+**Title:** Why Does Your Heart Pound When You Are Scared
+**Description:**
+```
+Why does your heart pound when you are scared? Your brain spots danger first, and the amygdala sounds the alarm. Nerves tell glands above your kidneys to release adrenaline, and other nerves reach your heart directly so it beats faster and harder, sending more blood to your muscles. Then your calming nerves hit the brakes and slow it back down.
+Sources: The Conversation, If anxiety is in my brain, why is my heart pounding?; Harvard Health, Understanding the stress response; ScienceABC, Why Do Heartbeats Increase When We Perceive Danger?
+When did your heart last pound like that? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice. See a doctor if your heart pounds often without a reason.
+#shorts #heart #fear #adrenaline #science #facts #body
+```
+**Tags:** why does my heart pound, heart pounding when scared, adrenaline, fight or flight, amygdala, body facts, science facts, did you know
+**Hook:** Why does your heart pound when you are scared?
+**Length:** 23 s · Chatterbox · hype music · sources in formats/79-heart-pound/script.json
+**Experiment:** question hook; slot per slot.py.
+**Status:** WAITING UPLOAD (quota)
