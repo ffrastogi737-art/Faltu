@@ -1133,7 +1133,7 @@ General information, not medical advice. See a doctor if sweating is heavy or di
 **Hook:** Why do your palms sweat when you are nervous?
 **Length:** 26 s · Chatterbox · hype music · sources in formats/77-sweaty-palms/script.json
 **Experiment:** question hook; night 20:00 IST explore slot (17 Dec): testing night bin 20:00 IST, n=3, target >= 1.2x channel fair median (670).
-**Status:** QUEUED: goes public 17 Dec 20:00 IST (https://www.youtube.com/watch?v=lO8aJzZcmxM)
+**Status:** PUBLIC 17 Dec 2026 20:00 IST (https://www.youtube.com/watch?v=lO8aJzZcmxM)
 
 ## 78 · `78-nose-cycle.mp4` · inside-out (body-science kind; hook shape: question first; 26 s, 9 lines; match: inside-out)
 **Title:** Why Does Only One Side Of Your Nose Get Blocked
