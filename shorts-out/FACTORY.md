@@ -355,8 +355,11 @@ SAMENESS RISK) the hook shape, structure, characters and colours must still diff
 ## DELIVER
 - **SUBSCRIBE ANIMATION (owner order 17 Dec 2026, starts with the videos built on 18 Dec IST; nothing already made or uploaded is touched):** every NEW daily
   video (solo and fin, YouTube and the Instagram reel copy) gets the subscribe animation (red SUBSCRIBE pill + bell with a soft ding-ding sound, last 4.2 s, bottom-centre; owner approved the look and sound 17 Dec) as the very last build
-  step, after QA and before the README entry, upload and commit: `python3 shorts-out/subscribe_cta.py <final.mp4>` (replaces the file in place; the bell is mixed into the audio,
+  step, after QA and before the README entry, upload and commit: `python3 shorts-out/subscribe_cta.py <final.mp4>` = the YOUTUBE copy (replaces the file in place; the bell is mixed into the audio,
   voice and music stay as they were; self-check: `--test`). Applies to EVERY template and track (solo: standard, tall-tale; fin: isotype). Once per video: the tool refuses a file that already has it, so a WAITING UPLOAD retry never gets a second button. Everything else about the video stays as it is. If the tool fails, upload the video without it and note it in the report.
+  **INSTAGRAM (solo only, owner 17 Dec): the reel must NOT say SUBSCRIBE (Instagram has Follow).** Order: finished raw video first, then
+  `python3 shorts-out/subscribe_cta.py <final.mp4> --follow` (writes `<final>-ig.mp4` with a FOLLOW button and the same bell sound, raw file untouched),
+  and only after that the YouTube copy in place. The ig-queue.json entry's `file` is the `-ig.mp4` path (commit it too). fin has no Instagram.
 - Videos over 20 MB: re-encode `-crf 23 -preset slow`. Commit video + README + logs, push.
 - Back up the source of every finished build: `bash shorts-out/backup_project.sh <proj>` copies script.json, make_script.py,
   src/shots.js, src/main.js, data/words.json, data/lines.json from /root/faceless-shorts/<proj> into shorts-out/formats/<proj>/

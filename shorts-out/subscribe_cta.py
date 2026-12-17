@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Add the SUBSCRIBE call-to-action animation (red pill, bell wobble, tap ring) to a finished daily short.
 Also mixes a soft bell ding-ding (about -12 dBFS) at the button pop. The rest of the video and its voice/music are unchanged (re-encoded once).
-  python3 shorts-out/subscribe_cta.py IN.mp4 [OUT.mp4]     OUT defaults to IN (replaced atomically)
+  python3 shorts-out/subscribe_cta.py IN.mp4 [OUT.mp4]     YouTube copy: SUBSCRIBE button; OUT defaults to IN (replaced atomically)
+  python3 shorts-out/subscribe_cta.py IN.mp4 --follow      Instagram copy: FOLLOW button, same bell sound, written to IN-ig.mp4
+                                                           (IN itself is untouched; run this on the raw video BEFORE the YouTube copy)
   options: --at SECONDS   start time (default: last 4.2 s of the video)
            --test         self-check: animation timing and the ffmpeg filter for a fake 10 s clip
 Runs on every new solo and fin daily video before upload (FACTORY.md DELIVER)."""
@@ -51,7 +53,7 @@ def draw_bell(d, cx, cy, s, colour):
     d.ellipse([cx - s * .10, cy + s * .34, cx + s * .10, cy + s * .50], fill=colour)
 
 
-def frame(t, font):
+def frame(t, font, label='SUBSCRIBE'):
     scale, alpha, wobble, ring = state(t)
     img = Image.new('RGBA', (CW, CH), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -62,11 +64,12 @@ def frame(t, font):
                   outline=(255, 255, 255, a), width=8)
     pill = Image.new('RGBA', (CW, CH), (0, 0, 0, 0))
     pd = ImageDraw.Draw(pill)
-    px0, py0, px1, py1 = CW / 2 - 330, CH / 2 - 72, CW / 2 + 330, CH / 2 + 72
+    half = 330 if label == 'SUBSCRIBE' else 255      # FOLLOW is a shorter word, so a shorter pill
+    px0, py0, px1, py1 = CW / 2 - half, CH / 2 - 72, CW / 2 + half, CH / 2 + 72
     pd.rounded_rectangle([px0 + 6, py0 + 12, px1 + 6, py1 + 12], radius=72, fill=(0, 0, 0, 120))   # shadow
     pd.rounded_rectangle([px0, py0, px1, py1], radius=72, fill=(230, 0, 30, 255), outline=(255, 255, 255, 255), width=8)
     draw_bell(pd, px0 + 88, CH / 2 - 4, 80, (255, 255, 255, 255))
-    pd.text((px0 + 170, CH / 2), 'SUBSCRIBE', font=font, fill=(255, 255, 255, 255), anchor='lm')
+    pd.text((px0 + 170, CH / 2), label, font=font, fill=(255, 255, 255, 255), anchor='lm')
     # rotate the whole pill slightly for the bell wobble, then scale around its centre
     pill = pill.rotate(wobble * 0.25, resample=Image.BICUBIC, center=(CW / 2, CH / 2))
     sw, sh = max(1, int(CW * scale)), max(1, int(CH * scale))
@@ -103,11 +106,11 @@ def bell_wav(path, start):
         w.writeframes((buf * 32767).astype('<i2').tobytes())
 
 
-def render_frames(out_dir):
+def render_frames(out_dir, label='SUBSCRIBE'):
     font = ImageFont.truetype(BOLD, 68)
     n = round(DUR * FPS)
     for i in range(n):
-        frame(i / FPS, font).save(os.path.join(out_dir, f'{i + 1:04d}.png'))
+        frame(i / FPS, font, label).save(os.path.join(out_dir, f'{i + 1:04d}.png'))
     return n
 
 
@@ -117,10 +120,10 @@ def duration_of(path):
     return float(json.loads(out)['format']['duration'])
 
 
-def build(inp, out, start):
+def build(inp, out, start, label='SUBSCRIBE'):
     tmp = tempfile.mkdtemp(prefix='subcta-')
     try:
-        render_frames(tmp)
+        render_frames(tmp, label)
         bell = os.path.join(tmp, 'bell.wav')
         bell_wav(bell, start)
         vf = (f'[1:v]format=rgba,setpts=PTS+{start:.3f}/TB[ov];'
@@ -173,6 +176,9 @@ def self_test():
         d = duration_of(out)
         assert abs(d - 10) < 0.2, d
         assert already_done(out) and not already_done(clip)
+        ig = os.path.join(td, 'clip-ig.mp4')
+        build(clip, ig, 5.8, 'FOLLOW')
+        assert already_done(ig) and abs(duration_of(ig) - 10) < 0.2
         probe = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=codec_name',
                                 '-of', 'csv=p=0', out], capture_output=True, text=True).stdout.strip()
         assert probe == 'aac', probe
@@ -182,18 +188,20 @@ def self_test():
 def main(argv):
     if '--test' in argv:
         return self_test()
+    follow = '--follow' in argv
+    if follow: argv.remove('--follow')
     at = None
     if '--at' in argv:
         i = argv.index('--at'); at = float(argv[i + 1]); del argv[i:i + 2]
     if not argv or len(argv) > 2:
         sys.exit(__doc__)
     inp = argv[0]
-    out = argv[1] if len(argv) == 2 else inp
+    out = argv[1] if len(argv) == 2 else (inp[:-4] + '-ig.mp4' if follow else inp)
     if already_done(inp):
         return print('subscribe CTA already on this file, nothing changed')
     start = start_time(duration_of(inp), at)
-    build(inp, out, start)
-    print(f'subscribe CTA added at {start:.2f}s -> {out}')
+    build(inp, out, start, 'FOLLOW' if follow else 'SUBSCRIBE')
+    print(f'{"follow" if follow else "subscribe"} CTA added at {start:.2f}s -> {out}')
 
 
 if __name__ == '__main__':
