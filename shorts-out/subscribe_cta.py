@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Add the SUBSCRIBE call-to-action animation (red pill, bell wobble, tap ring) to a finished daily short.
-Video and audio are otherwise copied unchanged (the picture is re-encoded once, audio is copied).
+Also mixes a soft bell ding-ding (about -12 dBFS) at the button pop. The rest of the video and its voice/music are unchanged (re-encoded once).
   python3 shorts-out/subscribe_cta.py IN.mp4 [OUT.mp4]     OUT defaults to IN (replaced atomically)
   options: --at SECONDS   start time (default: last 4.2 s of the video)
            --test         self-check: animation timing and the ffmpeg filter for a fake 10 s clip
 Runs on every new solo and fin daily video before upload (FACTORY.md DELIVER)."""
-import sys, os, math, json, shutil, subprocess, tempfile, pathlib
+import sys, os, math, json, shutil, subprocess, tempfile, pathlib, wave
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 1920
@@ -77,6 +78,31 @@ def frame(t, font):
     return img
 
 
+SR = 44100
+BELL_PEAK_DB = -12                # clearly audible over the voice (voice peaks about -2 dBFS), never clipping
+
+
+def bell_wav(path, start):
+    """Notification-bell ding-ding (inharmonic partials, exponential decay) placed `start` s into a silent track."""
+    def ding(f0, gain):
+        t = np.arange(int(1.5 * SR)) / SR
+        y = np.zeros_like(t)
+        for ratio, tau, a in ((1.0, 0.55, 1.0), (2.76, 0.30, 0.55), (5.40, 0.18, 0.30), (8.93, 0.10, 0.15)):
+            y += a * np.exp(-t / tau) * np.sin(2 * np.pi * f0 * ratio * t)
+        y *= np.minimum(1, t / 0.004)             # 4 ms attack, no click
+        return gain * y
+    total = start + TAP + 1.9
+    buf = np.zeros(int(total * SR))
+    for at, f0, g in ((start + TAP, 1318.5, 1.0), (start + TAP + 0.22, 1568.0, 0.8)):   # E6 then G6
+        i = int(at * SR)
+        d = ding(f0, g)
+        buf[i:i + len(d)] += d[:len(buf) - i]
+    buf *= 10 ** (BELL_PEAK_DB / 20) / np.abs(buf).max()
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((buf * 32767).astype('<i2').tobytes())
+
+
 def render_frames(out_dir):
     font = ImageFont.truetype(BOLD, 68)
     n = round(DUR * FPS)
@@ -95,14 +121,17 @@ def build(inp, out, start):
     tmp = tempfile.mkdtemp(prefix='subcta-')
     try:
         render_frames(tmp)
+        bell = os.path.join(tmp, 'bell.wav')
+        bell_wav(bell, start)
         vf = (f'[1:v]format=rgba,setpts=PTS+{start:.3f}/TB[ov];'
-              f'[0:v][ov]overlay={X}:{Y}:eof_action=pass:format=auto[v]')
+              f'[0:v][ov]overlay={X}:{Y}:eof_action=pass:format=auto[v];'
+              f'[0:a][2:a]amix=inputs=2:duration=first:normalize=0[a]')
         tmp_out = out + '.part.mp4'
         cmd = ['ffmpeg', '-v', 'error', '-y', '-i', inp,
-               '-framerate', str(FPS), '-i', os.path.join(tmp, '%04d.png'),
-               '-filter_complex', vf, '-map', '[v]', '-map', '0:a?',
+               '-framerate', str(FPS), '-i', os.path.join(tmp, '%04d.png'), '-i', bell,
+               '-filter_complex', vf, '-map', '[v]', '-map', '[a]',
                '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
-               '-c:a', 'copy', '-movflags', '+faststart', tmp_out]
+               '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp_out]
         subprocess.run(cmd, check=True)
         os.replace(tmp_out, out)
     finally:
@@ -120,6 +149,12 @@ def self_test():
     assert 0.3 <= state(0)[0] <= 0.31
     assert len(range(round(DUR * FPS))) == round(DUR * FPS) == 108
     assert start_time(10) == 5.8 and start_time(2) == 0.0 and start_time(10, 3) == 3
+    with tempfile.TemporaryDirectory() as td:        # bell: right level, silent before the pop
+        wv = os.path.join(td, 'b.wav'); bell_wav(wv, 2.0)
+        with wave.open(wv) as w:
+            y = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32767
+        assert abs(20 * math.log10(np.abs(y).max()) - BELL_PEAK_DB) < 0.3
+        assert np.abs(y[:int(2.3 * SR)]).max() < 1e-4 and np.abs(y[int(2.4 * SR):int(2.6 * SR)]).max() > 0.02
     # the filter timeline: overlay shifted to start time, audio mapped as-is
     with tempfile.TemporaryDirectory() as td:
         clip = os.path.join(td, 'clip.mp4')
