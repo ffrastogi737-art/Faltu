@@ -131,11 +131,18 @@ def build(inp, out, start):
                '-framerate', str(FPS), '-i', os.path.join(tmp, '%04d.png'), '-i', bell,
                '-filter_complex', vf, '-map', '[v]', '-map', '[a]',
                '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
-               '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp_out]
+               '-c:a', 'aac', '-b:a', '192k', '-metadata', 'comment=subscribe-cta', '-movflags', '+faststart', tmp_out]
         subprocess.run(cmd, check=True)
         os.replace(tmp_out, out)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def already_done(path):
+    """True when this file already carries the animation (so a re-run never stacks a second button)."""
+    out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format_tags=comment', '-of', 'csv=p=0', path],
+                         capture_output=True, text=True).stdout
+    return 'subscribe-cta' in out
 
 
 def start_time(dur, at=None):
@@ -165,6 +172,7 @@ def self_test():
         build(clip, out, start_time(duration_of(clip)))
         d = duration_of(out)
         assert abs(d - 10) < 0.2, d
+        assert already_done(out) and not already_done(clip)
         probe = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=codec_name',
                                 '-of', 'csv=p=0', out], capture_output=True, text=True).stdout.strip()
         assert probe == 'aac', probe
@@ -181,6 +189,8 @@ def main(argv):
         sys.exit(__doc__)
     inp = argv[0]
     out = argv[1] if len(argv) == 2 else inp
+    if already_done(inp):
+        return print('subscribe CTA already on this file, nothing changed')
     start = start_time(duration_of(inp), at)
     build(inp, out, start)
     print(f'subscribe CTA added at {start:.2f}s -> {out}')
