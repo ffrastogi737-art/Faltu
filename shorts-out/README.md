@@ -1167,4 +1167,4 @@ General information, not medical advice. See a doctor if your heart pounds often
 **Hook:** Why does your heart pound when you are scared?
 **Length:** 23 s · Chatterbox · hype music · sources in formats/79-heart-pound/script.json
 **Experiment:** question hook; slot per slot.py.
-**Status:** PRIVATE (Composio upload), timed public switch 2026-12-17 09:35Z (15:05 IST), id 0WI0IA4X34c
+**Status:** PUBLIC 17 Dec 15:05 IST (read-back)
