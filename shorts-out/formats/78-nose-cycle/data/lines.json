@@ -1,0 +1,59 @@
+{
+ "duration": 25.927,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why does only one side of your nose get blocked?",
+   "start": 0.3,
+   "end": 2.306
+  },
+  {
+   "i": 1,
+   "text": "Nothing is wrong with you. Your nose is switching sides on purpose.",
+   "start": 2.526,
+   "end": 5.224
+  },
+  {
+   "i": 2,
+   "text": "Inside each nostril is soft tissue full of blood vessels.",
+   "start": 5.444,
+   "end": 7.831
+  },
+  {
+   "i": 3,
+   "text": "When more blood flows into one side, that tissue swells up and narrows the airway.",
+   "start": 8.051,
+   "end": 11.297
+  },
+  {
+   "i": 4,
+   "text": "So most of your air takes the open side.",
+   "start": 11.517,
+   "end": 12.745
+  },
+  {
+   "i": 5,
+   "text": "Then, every few hours, the sides swap places.",
+   "start": 12.965,
+   "end": 15.106
+  },
+  {
+   "i": 6,
+   "text": "It is called the nasal cycle, and you almost never notice it, until you have a cold.",
+   "start": 15.326,
+   "end": 19.052
+  },
+  {
+   "i": 7,
+   "text": "Doctors are still not sure exactly why we have it.",
+   "start": 19.272,
+   "end": 21.29
+  },
+  {
+   "i": 8,
+   "text": "If one side stays blocked and never switches, ask a doctor. Which side is blocked right now?",
+   "start": 21.51,
+   "end": 25.027
+  }
+ ]
+}

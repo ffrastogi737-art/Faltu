@@ -1,0 +1,53 @@
+{
+ "duration": 29.92,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A five dollar breakfast sandwich on the way to work. What does it cost in ten years?",
+   "start": 0.3,
+   "end": 3.036
+  },
+  {
+   "i": 1,
+   "text": "Five dollars, five days a week, is one thousand, three hundred dollars a year.",
+   "start": 3.336,
+   "end": 7.108
+  },
+  {
+   "i": 2,
+   "text": "After ten years, that is thirteen thousand dollars.",
+   "start": 7.408,
+   "end": 9.635
+  },
+  {
+   "i": 3,
+   "text": "Now say you invested that same amount each year, growing at seven percent a year.",
+   "start": 9.935,
+   "end": 13.222
+  },
+  {
+   "i": 4,
+   "text": "It could be about seventeen thousand, nine hundred sixty dollars instead. Wow!",
+   "start": 13.522,
+   "end": 17.058
+  },
+  {
+   "i": 5,
+   "text": "Returns are never guaranteed, and markets can fall, so this is maths, not a promise.",
+   "start": 17.358,
+   "end": 21.109
+  },
+  {
+   "i": 6,
+   "text": "A good breakfast can be worth it. Just choose it on purpose, not by habit.",
+   "start": 21.409,
+   "end": 24.657
+  },
+  {
+   "i": 7,
+   "text": "How many breakfasts do you buy a week? Comment below, and subscribe for one money habit every day.",
+   "start": 24.957,
+   "end": 28.92
+  }
+ ]
+}

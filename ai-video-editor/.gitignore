@@ -6,3 +6,10 @@ Exports/*.mp4
 Exports/*.json
 Raw Footage/_selftest/
 editor/__pycache__/
+# downloaded by the srk-ultra setup (re-install commands in HANDOFF.md)
+tools/fonts-extra/
+tools/models/rvm_*.onnx
+editor/remotion/.cache/
+References/frames/
+# built by editor/assemble.py from Clips/ (regenerable)
+Raw Footage/Project 4/ARoll.mp4

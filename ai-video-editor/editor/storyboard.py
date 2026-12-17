@@ -58,6 +58,7 @@ small{color:var(--mut)}
 <div class="box"><h3>Brand check</h3><div id="brand"></div></div>
 <div class="box"><h3>All cuts (tick = bring it back)</h3><div id="cuts"></div></div>
 <div class="box"><h3>Pauses NOT cut, and why</h3><div id="kept"></div></div>
+<div class="box" id="ultrabox" hidden><h3>srk-ultra motion engine</h3><div id="ultra"></div></div>
 <div class="box" id="shotbox" hidden><h3>Picture track (voice-over project)</h3><div id="shots"></div></div></div>
 <div class="scenes" id="scenes"></div></main><div class="toast" id="toast"></div>
 <script>
@@ -106,7 +107,12 @@ $("#copy").onclick=async()=>{const L=[];D.scenes.forEach(s=>{const x=st(s.id);if
  const o=$("#out");o.value=txt;o.classList.add("show");let ok=true;try{await navigator.clipboard.writeText(txt)}catch(e){try{o.select();ok=document.execCommand("copy")}catch(e2){ok=false}}
  if(!ok){toast("Copy blocked: select the text in the box and copy it");return}
  toast(L.length?"Copied "+L.length+" change line(s) - paste in the chat":all?"Copied approval - paste in the chat":"Copied (not all approved)");window.__copied=txt};
-brand();cutsBox();keptBox();shotsBox();render();
+function ultraBox(){const u=D.ultra;if(!u)return;$("#ultrabox").hidden=false;
+ const fr=(u.frames||[]).map(k=>`<figure style="margin:0"><img src="media/${k.file}" alt="${esc(k.label)}" style="width:100%;border-radius:12px;aspect-ratio:9/16;object-fit:cover;background:#000"><figcaption style="font-size:12px;color:var(--mut)">${k.t.toFixed(1)} s · ${esc(k.label)}</figcaption></figure>`).join("");
+ $("#ultra").innerHTML=`<div class="chips"><span class="chip">${u.depth} depth shots (speaker in front of a giant word)</span><span class="chip">${u.windows} floating jewellery windows</span><span class="chip">${u.whips} whip transitions</span><span class="chip">${u.beats} camera beats · never still &gt; ${u.max_gap}s</span><span class="chip">${u.sfx} sound effects</span><span class="chip">${u.cutouts} jewellery cut-outs</span><span class="chip">end card ${u.endcard}s</span></div>`+
+ u.modules.map(m=>`<div class="kept"><b>${m.os.toFixed(1)}-${m.oe.toFixed(1)} s</b> ${esc(m.type)} card · fired by the word "${esc(m.word)}"</div>`).join("")+
+ (fr?`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">${fr}</div>`:"")}
+brand();cutsBox();keptBox();ultraBox();shotsBox();render();
 </script></body></html>'''
 
 
@@ -121,6 +127,35 @@ def transcript(words):
     return L
 
 
+def ultra_info(p, plan):
+    """srk-ultra: what the motion engine did (for the owner) + key frames rendered as stills into media/key_*.jpg"""
+    words = {w["i"]: w["text"] for w in plan["words"]}
+    mods = [{"type": m["type"], "os": m["os"], "oe": m["oe"], "word": words.get(m.get("word"), "")} for m in plan.get("modules", [])]
+    sh = plan.get("shots", []); beats = plan.get("beats", [])
+    keys = [("Hook: punch-in + 22K behind + front cards", 0.5)]
+    win = next((s for s in sh if s.get("treat") == "window"), None)
+    if win: keys.append(("Floating jewellery window", win["os"] + 0.7))
+    for m in plan.get("modules", []):
+        keys.append(({"scanner": "22K purity scanner HUD", "exchange": "50% exchange value engine + stamp", "legacy": "50+ years of trust card", "price": "Starts at Rs 250"}.get(m["type"], m["type"]),
+                     min(m["oe"] - 0.2, m["os"] + (2.4 if m["type"] == "exchange" else 1.4))))
+    dep = [s for s in sh if s.get("treat") == "depth" and s["os"] > 3]
+    if dep: keys.append(("Depth: giant word behind the speaker", dep[len(dep) // 2]["os"] + 0.8))
+    if plan["duration"] > plan["cut_dur"]: keys.append(("End card: crest + map pin", plan["duration"] - 0.2))
+    cuts = [b["t"] for b in beats if b["kind"] == "cut"]                 # never pick a key frame in the middle of a whip
+    keys = [(lab, next((t + d for d in (0, 0.35, -0.35, 0.6, -0.6) if all(abs(t + d - c) > 0.25 for c in cuts)), t)) for lab, t in keys]
+    media = p.story / "media"; media.mkdir(parents=True, exist_ok=True); frames = []
+    try:
+        import ultra_stills
+        outs = ultra_stills.stills(p, [t for _, t in keys], 0.5)
+        for (lab, t), f in zip(keys, outs):
+            dst = media / f"key_{int(round(t * 30)):05d}.jpg"; shutil.copy(f, dst); frames.append({"label": lab, "t": round(t, 2), "file": dst.name})
+    except SystemExit as e:
+        print("key stills failed:", str(e)[:300])
+    return {"modules": mods, "windows": sum(1 for s in sh if s.get("treat") == "window"), "depth": sum(1 for s in sh if s.get("treat") == "depth"),
+            "beats": len(beats), "whips": sum(1 for b in beats if b["kind"] == "cut"), "max_gap": plan.get("beat_max_gap"), "sfx": len(plan.get("sfx", [])),
+            "cutouts": len(plan.get("cutouts", [])), "lead": plan.get("voice_lead_s"), "endcard": round(plan["duration"] - plan["cut_dur"], 2), "frames": frames}
+
+
 def build(p, port=None):
     plan = p.j("plan.json"); cj = p.j("cuts.json")
     hl = {s["id"]: [w["text"] for w in plan["words"] if w["hl"] and s["w0"] <= w["i"] <= s["w1"]] for s in plan["scenes"]}
@@ -128,7 +163,8 @@ def build(p, port=None):
     data = {"project": p.n, "duration": plan["duration"], "src_duration": cj["src_duration"], "removed": cj["stats"]["removed_s"], "language": p.j("words.json")["language"],
             "cta": plan["cta"]["text"] if plan["cta"] else None, "style": plan.get("style", "neutral"), "caption_style": plan.get("caption_style"), "style_why": plan.get("style_why", ""), "price_rule": bool(p.kit["forbidden"]["price_words"]), "warnings": plan["warnings"], "cuts": [{**c, "at": next((g["out_s"] for g in cj["segments"] if g["src_s"] >= c["end"] - 0.1), cj["out_duration"])} for c in cj["cuts"]], "kept": cj.get("kept_gaps", []), "mode": cj.get("mode", "talking"), "transcript": transcript(p.j("words.json")["words"]), "shots": p.j("visuals.json") or [],
             "scenes": [{**{k: s[k] for k in ("id", "os", "oe", "text", "cuts", "warnings")}, "overlays": [ov[i] for i in s["overlays"]], "hl": hl[s["id"]],
-                        "zooms": [plan["zooms"][i] for i in s["zooms"]]} for s in plan["scenes"]]}
+                        "zooms": [] if plan.get("ultra") else [plan["zooms"][i] for i in s["zooms"]]} for s in plan["scenes"]]}
+    if plan.get("ultra"): data["ultra"] = ultra_info(p, plan)
     html = PAGE.replace("__N__", p.n).replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     (p.story / "index.html").write_text(html)
     return p.story / "index.html"

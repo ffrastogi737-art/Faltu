@@ -1,0 +1,358 @@
+{
+ "day": 2,
+ "assemble": [
+  {
+   "clip": "1000061960.mp4",
+   "ss": 0.5,
+   "to": 4.75,
+   "text": "Ek baat batao, aapne bazaar ke andar aisi artificial jewellery toh bahut jagah dekhi hogi,"
+  },
+  {
+   "clip": "1000061960.mp4",
+   "ss": 8.3,
+   "to": 11.05,
+   "text": "lekin us sab jagah pe aisi quality nahi mil paati hai."
+  },
+  {
+   "clip": "1000061960.mp4",
+   "ss": 60.2,
+   "to": 63.45,
+   "text": "Aur door se dekhne mein koi bhi pakad leta hai ki ye nakli jewellery hai."
+  },
+  {
+   "clip": "1000061960.mp4",
+   "ss": 66.5,
+   "to": 70.8,
+   "text": "Hamari jewellery jo rehti hai, bilkul 1 gram gold plating ki finishing aati hai,",
+   "replace": [
+    {
+     "from": 66.5,
+     "to": 70.8,
+     "clip": "1000061960.mp4",
+     "ss": 69.3,
+     "speeds": [
+      0.63
+     ],
+     "split": [
+      1.0
+     ],
+     "treat": "window"
+    }
+   ]
+  },
+  {
+   "clip": "1000061960.mp4",
+   "ss": 78.8,
+   "to": 80.7,
+   "text": "ye plating wali jewellery hai.",
+   "replace": [
+    {
+     "from": 78.8,
+     "to": 80.7,
+     "clip": "1000061960.mp4",
+     "ss": 72.0,
+     "speeds": [
+      0.84
+     ],
+     "split": [
+      1.0
+     ],
+     "treat": "window"
+    }
+   ]
+  },
+  {
+   "clip": "1000061961.mp4",
+   "ss": 12.2,
+   "to": 15.25,
+   "text": "Ab zara aap in chain ki finishing check karo."
+  },
+  {
+   "clip": "1000061961.mp4",
+   "ss": 15.95,
+   "to": 21.75,
+   "text": "Inka wajan bhi aisa hoga ki aap bagal mein chain bhi rakh doge, dono ka wajan same to same rahega.",
+   "replace": [
+    {
+     "from": 17.6,
+     "to": 21.75,
+     "clip": "1000061961.mp4",
+     "ss": 25.0,
+     "treat": "window"
+    }
+   ]
+  },
+  {
+   "clip": "1000061961.mp4",
+   "ss": 30.3,
+   "to": 32.9,
+   "text": "Sona bhi fail ho jayega, iske bagal mein rakhna."
+  },
+  {
+   "clip": "1000061966.mp4",
+   "ss": 0.05,
+   "to": 6.85,
+   "text": "Band Bazaar mein hamare Neeraj Jewellers ke 50 saal ke bharose ke saath hum Shri Radha Krishna Jewellers shop chala rahe hain."
+  },
+  {
+   "clip": "1000061966.mp4",
+   "ss": 16.55,
+   "to": 19.9,
+   "text": "Aur hamari variety sirf ₹250 se shuru hai."
+  },
+  {
+   "clip": "1000061966.mp4",
+   "ss": 31.1,
+   "to": 35.65,
+   "text": "Jisko koi dekh ke bata nahi sakta ki ye artificial hai ya sona hai.",
+   "replace": [
+    {
+     "from": 33.25,
+     "to": 35.65,
+     "clip": "1000061966.mp4",
+     "ss": 35.0,
+     "treat": "window"
+    }
+   ]
+  },
+  {
+   "clip": "1000061967.mp4",
+   "ss": 4.8,
+   "to": 9.9,
+   "text": "Aur hamare samaan ki hum guarantee dete hain, 6 mahine tak mein aapka samaan agar kharab hota hai,"
+  },
+  {
+   "clip": "1000061967.mp4",
+   "ss": 14.05,
+   "to": 17.08,
+   "text": "to uske 50% wapsi ke hum le lete hain,"
+  },
+  {
+   "clip": "1000061967.mp4",
+   "ss": 24.25,
+   "to": 29.2,
+   "text": "aapko aana padega, Shri Radha Krishna Jewellers, Netaji Street, Dehradun, Tilak Road."
+  }
+ ],
+ "clip_words": "clip_words.json",
+ "caption_style": "srk-ultra",
+ "experiment": "exp_pill_rhythm",
+ "voice_eq": true,
+ "logo": true,
+ "ultra": {
+  "hook": {
+   "dur": 4.0,
+   "punch": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "word": "NAKLI|JEWELLERY?",
+   "sub": ""
+  },
+  "endcard": null,
+  "bg_rules": [
+   {
+    "match": [
+     "plating",
+     "gram"
+    ],
+    "word": "1 GRAM|GOLD PLATED",
+    "sub": ""
+   },
+   {
+    "match": [
+     "finishing",
+     "wajan"
+    ],
+    "word": "22K|FINISH",
+    "sub": "LOOK"
+   },
+   {
+    "match": [
+     "bazaar",
+     "saal",
+     "bharose"
+    ],
+    "word": "50 YEARS",
+    "sub": "NEERAJ JEWELLERS · BAND BAZAAR"
+   },
+   {
+    "match": [
+     "samaan",
+     "guarantee",
+     "mahine"
+    ],
+    "word": "6 MONTH|GUARANTEE",
+    "sub": ""
+   },
+   {
+    "match": [
+     "aana",
+     "padega",
+     "netaji",
+     "tilak"
+    ],
+    "word": "TILAK ROAD",
+    "sub": "DEHRADUN"
+   }
+  ],
+  "modules": [
+   {
+    "type": "location",
+    "match": [
+     "krishna",
+     "netaji"
+    ],
+    "dur": 6.0,
+    "until_end": true,
+    "text": "6, Netaji Street, Tilak Road, Dehradun",
+    "sub": "Retail & Wholesale",
+    "after": 50.0
+   },
+   {
+    "type": "bigword",
+    "match": [
+     "sona bhi fail"
+    ],
+    "dur": 2.6,
+    "text": "SONA|BHI FAIL",
+    "max": 1
+   },
+   {
+    "type": "scanner",
+    "match": [
+     "inka",
+     "wajan"
+    ],
+    "on": "window",
+    "prefer_photo": true,
+    "dur": 4.6,
+    "title": "22K PURITY SCAN",
+    "note": "1-gram gold plated",
+    "rows": [
+     [
+      "WEIGHT",
+      "IDENTICAL TO REAL GOLD"
+     ],
+     [
+      "LINKS & S-HOOK",
+      "22K PRECISION"
+     ],
+     [
+      "SIDE-BY-SIDE TEST",
+      "ZERO DIFFERENCE"
+     ]
+    ]
+   },
+   {
+    "type": "callout",
+    "match": [
+     "quality"
+    ],
+    "on": "window",
+    "prefer_photo": true,
+    "dur": 2.6,
+    "text": "ASLI YA NAKLI?",
+    "max": 1
+   },
+   {
+    "type": "callout",
+    "match": [
+     "plating"
+    ],
+    "on": "window",
+    "dur": 2.8,
+    "text": "1-GRAM GOLD PLATING · 22K FINISH",
+    "style": "spec",
+    "max": 1
+   },
+   {
+    "type": "callout",
+    "match": [
+     "artificial"
+    ],
+    "on": "window",
+    "dur": 2.5,
+    "text": "BRIDAL SETS & DAILY WEAR",
+    "max": 1,
+    "after": 33.0
+   },
+   {
+    "type": "price",
+    "match": [
+     "variety"
+    ],
+    "dur": 3.4,
+    "lead": "STARTS AT",
+    "value": "₹250",
+    "sub": "Daily wear chains"
+   },
+   {
+    "type": "guarantee",
+    "match": [
+     "guarantee"
+    ],
+    "dur": 8.0,
+    "until_word": "padega",
+    "stamp_word": "50%",
+    "title": "6-MONTH GUARANTEE CARD",
+    "steps": [
+     "ANY ISSUE IN 6 MONTHS",
+     "BRING IT BACK",
+     "50% VALUE EXCHANGE"
+    ],
+    "seal": "50% WAPSI PAKKA",
+    "until_pad": 0.0
+   }
+  ],
+  "music_gain": 0.16,
+  "music_duck_db": -12,
+  "pace": "calm",
+  "sfx_max_db": -20.0
+ },
+ "pins": [
+  {
+   "src": "1000061983.png",
+   "match": [
+    "lekin"
+   ],
+   "until_word": "nakli",
+   "pad": 0.95
+  },
+  {
+   "src": "1000061987.png",
+   "match": [
+    "chain"
+   ],
+   "start_piece": true,
+   "until_word": "hoga",
+   "pad": 0.0
+  },
+  {
+   "src": "1000051904.png",
+   "match": [
+    "variety"
+   ],
+   "until_word": "shuru",
+   "pad": 0.6,
+   "start_piece": true
+  },
+  {
+   "src": "1000061991.png",
+   "match": [
+    "jisko"
+   ],
+   "dur": 2.15
+  },
+  {
+   "src": "1000051898.png",
+   "match": [
+    "guarantee"
+   ],
+   "start_piece": true,
+   "until_word": "padega",
+   "pad": 0.05
+  }
+ ]
+}

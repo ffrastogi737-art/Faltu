@@ -8,4 +8,5 @@
 2026-12-11 | 07-formula-guilt | 18368616466216054 | carousel | 10 | 0
 2026-12-12 | 07-formula-guilt | 18131840353850563 | carousel | 10 | (DUPLICATE of 07; record said FAILED but Instagram had posted it)
 2026-12-13 | 08-split-night-shift | 17906351259680107 | carousel | 10 | (record said FAILED, was live) reach 0
-2026-12-15 | reel-02-swaddle | 18021012437978826 | reel | 12 | 
+2026-12-15 | reel-02-swaddle | 18021012437978826 | reel | 12 | 35
+2026-12-17 | 09-painful-latch | 18110479352647279 | carousel | 15 | 

@@ -1,0 +1,285 @@
+{
+ "name": "srk-ultra",
+ "from_refs": [
+  "owner brief srk-ultra (15-16 Dec 2026)",
+  "ref-09",
+  "ref-11",
+  "ref-12"
+ ],
+ "status": "built",
+ "fits": "Shri Radha Krishna Jewellers (and any luxury product reel): data-driven motion engine. 3-plane depth hook, giant metallic words behind the speaker, framed floating jewellery windows, purity-scanner / exchange-value HUD cards, 1-3 word kinetic captions, whip transitions, crest end card, layered SFX",
+ "captions": {
+  "mode": "punch",
+  "font": "Montserrat",
+  "serif_font": "Playfair Display",
+  "size_px": 88,
+  "serif_size_px": 104,
+  "uppercase": true,
+  "color": "#FFFFFF",
+  "highlight_color": "#F5C542",
+  "stroke_px": 0,
+  "shadow": "0 4px 0 rgba(0,0,0,.55), 0 10px 26px rgba(0,0,0,.75)",
+  "center_y_pct": 71,
+  "phrase_max_words": 3,
+  "phrase_max_chars": 18,
+  "max_width_pct": 86,
+  "bar_colors": [
+   "#B3121E",
+   "#C8962E"
+  ],
+  "logo_px": 150,
+  "logo_main_px": 108,
+  "logo_main_top": 180
+ },
+ "ultra": {
+  "palette": {
+   "navy": "#070D19",
+   "navy2": "#0E1A3A",
+   "gold": "#F5C542",
+   "gold_hi": "#FFF1B5",
+   "gold_lo": "#9C7420",
+   "crimson": "#B3121E"
+  },
+  "hook": {
+   "dur": 2.5,
+   "punch": [
+    1.0,
+    1.16,
+    1.07
+   ],
+   "word": "22K",
+   "sub": "LOOK",
+   "title_serif": "Real",
+   "title_sans": "22K LOOK"
+  },
+  "max_static_s": 1.8,
+  "drift_every_s": 1.4,
+  "whip_frames": 7,
+  "bg_rules": [
+   {
+    "match": [
+     "22",
+     "carat",
+     "sone",
+     "gold",
+     "asli"
+    ],
+    "word": "22K",
+    "sub": "LOOK"
+   },
+   {
+    "match": [
+     "1 gram",
+     "1gram",
+     "plated",
+     "gram"
+    ],
+    "word": "1 GRAM",
+    "sub": "GOLD PLATED"
+   },
+   {
+    "match": [
+     "50%",
+     "wapsi",
+     "guarantee",
+     "pakki"
+    ],
+    "word": "50%",
+    "sub": "EXCHANGE"
+   },
+   {
+    "match": [
+     "usp",
+     "nayi",
+     "shop",
+     "saal",
+     "purani",
+     "neeraj",
+     "bazaar"
+    ],
+    "word": "50 YEARS",
+    "sub": "OF TRUST"
+   },
+   {
+    "match": [
+     "250",
+     "₹250",
+     "daily",
+     "purpose",
+     "shuru"
+    ],
+    "word": "₹250",
+    "sub": "STARTS AT"
+   },
+   {
+    "match": [
+     "netaji",
+     "tilak",
+     "dehradun",
+     "aana"
+    ],
+    "word": "DEHRADUN",
+    "sub": "TILAK ROAD"
+   }
+  ],
+  "modules": [
+   {
+    "type": "scanner",
+    "match": [
+     "1 gram",
+     "gold",
+     "plated",
+     "asli"
+    ],
+    "on": "window",
+    "dur": 2.6,
+    "rows": [
+     [
+      "FINISH",
+      "22K REAL GOLD LOOK"
+     ],
+     [
+      "STONE",
+      "0% · PURE PLAIN"
+     ],
+     [
+      "STARTS",
+      "₹250"
+     ]
+    ],
+    "title": "22K PURITY SCAN",
+    "note": "1-gram gold plated"
+   },
+   {
+    "type": "exchange",
+    "match": [
+     "50%"
+    ],
+    "dur": 3.6,
+    "buy": "₹1,000",
+    "back": "₹500",
+    "pct": 50,
+    "seal": "50% EXCHANGE GUARANTEED",
+    "label": "Example",
+    "mid": "BRING IT BACK"
+   },
+   {
+    "type": "legacy",
+    "match": [
+     "50 saal",
+     "saal",
+     "neeraj"
+    ],
+    "dur": 3.0,
+    "line1": "House of Neeraj Jewellers",
+    "line2": "Band Bazaar, Dehradun",
+    "count": 50,
+    "suffix": "+",
+    "label": "YEARS OF TRUST",
+    "hindi": "50 साल का भरोसा"
+   },
+   {
+    "type": "price",
+    "match": [
+     "₹250",
+     "250"
+    ],
+    "dur": 2.4,
+    "lead": "STARTS AT",
+    "value": "₹250",
+    "sub": "Retail & Wholesale"
+   },
+   {
+    "type": "xray",
+    "match": [
+     "pakki",
+     "guarantee",
+     "usp",
+     "asli"
+    ],
+    "max": 3,
+    "dur": 0.8,
+    "min_gap": 5.0
+   },
+   {
+    "type": "highlight",
+    "match": [
+     "daily",
+     "purpose",
+     "design",
+     "piece",
+     "hamari jewellery"
+    ],
+    "on": "window",
+    "dur": 1.6,
+    "label": "DAILY WEAR",
+    "sub": "1-gram gold plated",
+    "max": 1
+   }
+  ],
+  "endcard": {
+   "dur": 3.8,
+   "name1": "Shri Radha Krishna",
+   "name2": "Jewellers",
+   "tag": "1-Gram Gold-Plated Jewellery",
+   "house": "House of Neeraj Jewellers · 50+ Years of Trust",
+   "address": "6, Netaji Street, Tilak Road, Dehradun",
+   "chip": "50% Exchange",
+   "dm": {
+    "at": 1.7,
+    "comment": "GOLD",
+    "prompt": "Comment GOLD or RATE",
+    "reply": "Full catalogue + 50% Exchange details",
+    "sent": "Sent in DM"
+   }
+  },
+  "grade_ff": "luxe",
+  "sfx_db": -24,
+  "bg_min_hold_s": 2.6,
+  "cadence_s": 1.5,
+  "music_duck_db": -5.3,
+  "music_gain": 0.22,
+  "experiments": {
+   "baseline": {
+    "bg_style": "metal",
+    "caption": "bar",
+    "window": "card",
+    "glint": 1.0
+   },
+   "exp_kinetic_hook": {
+    "bg_style": "outline",
+    "caption": "box",
+    "window": "card",
+    "glint": 1.4,
+    "punch": [
+     1.0,
+     1.2,
+     1.08
+    ]
+   },
+   "exp_ref_rhythm": {
+    "bg_style": "metal",
+    "caption": "bar",
+    "window": "bleed",
+    "glint": 1.0,
+    "cadence_s": 1.3,
+    "whip_frames": 6
+   },
+   "exp_hud_cards": {
+    "bg_style": "metal",
+    "caption": "bar",
+    "window": "card",
+    "glint": 1.0,
+    "hud": "light"
+   },
+   "exp_pill_rhythm": {
+    "bg_style": "metal",
+    "caption": "box",
+    "window": "bleed",
+    "glint": 1.0,
+    "cadence_s": 1.3,
+    "whip_frames": 6
+   }
+  }
+ }
+}

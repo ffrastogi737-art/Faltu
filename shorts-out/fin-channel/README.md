@@ -366,3 +366,22 @@ For education only. Not financial advice.
 **Hook:** A seven dollar energy drink every workday. What does it cost in ten years?
 **Experiment:** same frozen format as 01 / 14-21, new topic (weekday energy drink), new numbers.
 **Status:** SCHEDULED 15 Dec 2026 16:00 IST (https://youtu.be/59THBkYQaEE), publishAt 10:30Z read back, playlist Money Habits
+
+## 23 · `23-bkfst-number.mp4` · isotype · "the real number" (kind fin-compound; frozen format i; 29.9 s; hook = concrete number + question; match: isotype only)
+**Title:** A $5 Breakfast Sandwich Every Workday: The Real 10-Year Number
+**Description:**
+```
+A $5 breakfast sandwich every workday: what is the real 10-year number? $5 x 5 x 52 weeks = $1,300 a year, or $13,000 in ten years.
+If that same $1,300 a year were invested at an assumed 7 % a year, it could grow to about $17,960. An illustration, not a promise.
+The maths: $1,300 x 10 years = $13,000 at 0 %; about $17,961 at 7 % a year, compounded yearly (deposits at year end). Returns are never guaranteed and markets can fall. The $5 sandwich is an example.
+Series: Money Habits
+Sources: SEC Investor.gov Compound Interest Calculator; Investopedia: Compound Interest.
+How many breakfasts do you buy a week? Comment below.
+Subscribe to Rich Habits Daily for one money habit every day.
+For education only. Not financial advice.
+#shorts #savemoney #moneyhabits #personalfinance #compoundinterest
+```
+**Tags:** breakfast cost per year, how much does a daily breakfast cost in 10 years, save money, personal finance, money habits, compound interest, the real number, rich habits daily
+**Hook:** A five dollar breakfast sandwich on the way to work. What does it cost in ten years?
+**Experiment:** same frozen format as 01 / 14-22, food-purchase family (post-mortem 15 Dec: snack / food / delivery numbers win, ride / fee numbers lose); new topic (weekday breakfast sandwich), new numbers.
+**Status:** SCHEDULED 16 Dec 2026 21:00 IST (https://youtu.be/xUhvTY2rUxM), publishAt 15:30Z read back, playlist Money Habits

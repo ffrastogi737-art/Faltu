@@ -1,5 +1,7 @@
 import React, {useEffect, useState} from "react";
+import {UltraEdit} from "./Ultra";
 import {AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
+import {KlayoUltra} from "./KlayoUltra";   // Brand 2 (klayo) motion engine: used when plan.ku exists (Brand Kit/styles/klayo-ultra.json)
 
 // Edit composition (style-neutral; style = plan.kit). All numbers come from plan.kit (= Brand Kit/brand-kit.json). 1080x1920, 30 fps.
 const FONT = "'Archivo Black','Inter',sans-serif";
@@ -13,6 +15,11 @@ const useFonts = () => {
       new FontFace("Noto Sans Devanagari", `url(${staticFile("fonts/noto-sans-devanagari-devanagari-700-normal.woff2")})`, {weight: "700"}).load(),
       new FontFace("Anton", `url(${staticFile("fonts/anton-latin-400-normal.woff2")})`).load(),
       new FontFace("Playfair Display", `url(${staticFile("fonts/playfair-display-latin-700-italic.woff2")})`, {style: "italic", weight: "700"}).load(),
+      new FontFace("Playfair Display", `url(${staticFile("fonts/playfair-display-latin-900-italic.woff2")})`, {style: "italic", weight: "900"}).load(),
+      new FontFace("Montserrat", `url(${staticFile("fonts/montserrat-latin-900-normal.woff2")})`, {weight: "900"}).load(),
+      new FontFace("Montserrat", `url(${staticFile("fonts/montserrat-latin-800-normal.woff2")})`, {weight: "800"}).load(),
+      new FontFace("Cinzel", `url(${staticFile("fonts/cinzel-latin-700-normal.woff2")})`, {weight: "700"}).load(),
+      new FontFace("JetBrains Mono", `url(${staticFile("fonts/jetbrains-mono-latin-700-normal.woff2")})`, {weight: "700"}).load(),
     ]).then((fs) => { fs.forEach((f) => (document as any).fonts.add(f)); continueRender(h); }).catch(() => continueRender(h));
   }, [h]);
 };
@@ -340,6 +347,8 @@ const Guide: React.FC<{plan: any}> = ({plan}) => {
 export const Edit: React.FC<{plan: any; showSafeZone?: boolean}> = ({plan, showSafeZone}) => {
   useFonts(); const {fps} = useVideoConfig();
   if (!plan) return null;
+  if (plan.ku) return <KlayoUltra plan={plan} showSafeZone={showSafeZone} />;
+  if (plan.ultra) return <UltraEdit plan={plan} />;          // Brand 1 (SRK): srk-ultra motion engine (Ultra.tsx)
   return (
     <AbsoluteFill style={{background: "#1A1423"}}>
       <Base plan={plan} />

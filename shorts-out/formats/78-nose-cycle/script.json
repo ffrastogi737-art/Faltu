@@ -1,0 +1,25 @@
+{
+ "title": "Why Does Only One Side Of Your Nose Get Blocked",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "PubMed Central PMC5053491, 'Measuring and Characterizing the Human Nasal Cycle' (blood flow asymmetry engorges erectile tissue of septum and turbinate in one nostril; periodicity roughly 1.5 to 4 hours while awake)",
+  "Cleveland Clinic, 'Why Your Nose Is Blocked on One Side' (nasal cycle is normal, the stuffy side swaps)",
+  "Medical Xpress, March 2026, 'Why one nostril feels blocked: the nasal cycle swaps airflow about every two hours' (a one-sided blockage that never switches can be a different problem)"
+ ],
+ "lines": [
+  {"text": "Why does only one side of your nose get blocked?", "caps": "WHY IS *ONE SIDE | OF YOUR *NOSE BLOCKED", "emo": 0.9},
+  {"text": "Nothing is wrong with you. Your nose is switching sides on purpose.", "caps": "NOTHING *WRONG | YOUR NOSE *SWITCHES", "emo": 0.85},
+  {"text": "Inside each nostril is soft tissue full of blood vessels.", "caps": "SOFT *TISSUE | FULL OF *BLOOD", "emo": 0.85},
+  {"text": "When more blood flows into one side, that tissue swells up and narrows the airway.", "caps": "MORE *BLOOD | THE TISSUE *SWELLS", "emo": 0.85},
+  {"text": "So most of your air takes the open side.", "caps": "AIR TAKES THE *OPEN SIDE", "emo": 0.85},
+  {"text": "Then, every few hours, the sides swap places.", "caps": "EVERY FEW *HOURS | THE SIDES *SWAP", "emo": 0.9},
+  {"text": "It is called the nasal cycle, and you almost never notice it, until you have a cold.", "caps": "THE *NASAL CYCLE | YOU NEVER *NOTICE", "emo": 0.85},
+  {"text": "Doctors are still not sure exactly why we have it.", "caps": "DOCTORS *DON'T KNOW | EXACTLY *WHY", "emo": 0.8},
+  {"text": "If one side stays blocked and never switches, ask a doctor. Which side is blocked right now?", "caps": "NEVER *SWITCHES? | ASK A *DOCTOR | WHICH *SIDE?", "emo": 0.9}
+ ]
+}

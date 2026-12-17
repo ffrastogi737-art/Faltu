@@ -150,6 +150,7 @@ def build(p):
         if t == "": w["text"] = ""; continue                       # text_fix "" = no caption for this word (its sound stays)
         w["text"] = re.sub(r"[.,?!;:।]+$", "", t).strip() or t
         w["sentence_end"] = bool(re.search(r"[.?!।]$", w["w"]))
+        w["punct"] = bool(re.search(r"[.,?!:;।]$", t.strip()) or re.search(r"[.,?!:;।]$", w["w"]))   # phrase break for 1-3 word captions
         nw = norm(w["text"])
         w["hl"] = (is_hl(nw, kit, akws) or nw in hl_add or f"w{w['i']}" in hl_add) and nw not in hl_rm and f"w{w['i']}" not in hl_rm
     words = [w for w in words if w["text"]]
@@ -262,7 +263,7 @@ def build(p):
         Z.append({"os": round(max(0, w["os"] - 0.05), 3), "oe": round(w["os"] + zc["hold_s"], 3), "scale": zc["punch_scale"], "word": w["text"]})
         sc["zooms"].append(len(Z) - 1); last = w["os"]
     plan = {"fps": kit["canvas"]["fps"], "duration": D, "words": words, "captions": caps, "caption_style": kit["caption_style"], "style_why": style_why,
-            "phrases": phrases(words, cap, cap["uppercase"]) if cap.get("mode") in ("phrase", "layered") else [],
+            "phrases": phrases(words, cap, cap["uppercase"]) if cap.get("mode") in ("phrase", "layered", "punch") else [],
             "layout": cfgv("layout"), "title": cfgv("title"), "src_aspect": (lambda d: (d["h"] / d["w"]) if d.get("w") else 16 / 9)(probe(p.aroll)),
             "extras": resolve_extras(cfgv("extras", []), words, D), "broll_mode": cfgv("broll", "glass"), "grade": cfgv("grade"),
             "behind": bool(cap.get("mode") == "layered" and cfgv("behind", cap.get("behind", False)) and cap.get("kind") not in ("card", "red") or cap.get("kind") == "collage"),
@@ -270,6 +271,10 @@ def build(p):
             "cut_times": [x["out_s"] for x in cj["segments"][1:]] if cap.get("transition") else [],
             "logo": next((x.name for x in p.assets_dir.glob("logo.*") if x.suffix.lower() in IMAGE_EXT), None) if cfgv("logo", True) else None, "scenes": S, "overlays": ovl, "zooms": Z, "cta": cta, "style": kit.get("style", "neutral"),
             "assets": assets, "music": music, "warnings": warn, "aroll_src": p.aroll.name, "kit": {k: kit[k] for k in ("captions", "zoom", "glass_card", "colors", "cta", "canvas", "safe_zone")}}
+    if style.get("engine") == "klayo-ultra":         # Brand 2 (klayo): universal motion engine adds plan["ku"] (editor/klayo_ultra.py)
+        import klayo_ultra; klayo_ultra.augment(p, plan, style, cj)
+    if style.get("ultra"):                           # Brand 1 (SRK): srk-ultra motion engine adds plan["ultra"] (editor/ultra.py)
+        import ultra; ultra.attach(p, plan, style["ultra"], cfgv)
     p.save("plan.json", plan); return plan
 
 

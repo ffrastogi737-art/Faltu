@@ -1066,3 +1066,105 @@ General information, not medical advice.
 **Length:** 26 s · Chatterbox · hype music · sources in formats/73-music-chills/script.json
 **Experiment:** question hook; afternoon 16:00 IST exploit slot.
 **Status:** PUBLIC 15 Dec 16:00 IST (https://www.youtube.com/watch?v=QAqPC7-7QAI)
+
+## 74 · `74-cold-teeth.mp4` · inside-out (body-science kind; hook shape: question first; 27 s, 9 lines; match: inside-out | myth-or-fact | comic-pop)
+**Title:** Why Do Your Teeth Hurt When You Drink Something Cold
+**Description:**
+```
+Why do your teeth hurt when you drink something ice cold? When enamel wears thin or gums pull back, tiny tubes in the dentin are exposed. Cold makes the fluid inside them move, and nerves at the other end fire a short, sharp pain signal. Scientists still debate the details, but this is the leading explanation.
+Sources: Wikipedia, Hydrodynamic theory (dentistry); Lin et al., Fluid Mechanics in Dentinal Microtubules, PLoS ONE 2011 (PMC3063177); Wikipedia, Dentin hypersensitivity (PMC7409672)
+Does cold or hot hurt your teeth more? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical or dental advice.
+#shorts #teeth #dentist #science #facts #health #body
+```
+**Tags:** why do teeth hurt when you drink cold, sensitive teeth explained, tooth sensitivity, dentin hypersensitivity, body facts, science facts, did you know
+**Hook:** Why do your teeth hurt when you drink something ice cold?
+**Length:** 27 s · Chatterbox · hype music · sources in formats/74-cold-teeth/script.json
+**Experiment:** question hook; night 20:00 IST explore slot.
+**Status:** PUBLIC 16 Dec 20:00 IST (https://www.youtube.com/watch?v=OlEo3XHBuhs)
+
+## 75 · `75-throat-lump.mp4` · inside-out (body-science kind; hook shape: question first; 26 s, 9 lines; match: inside-out | myth-or-fact | comic-pop)
+**Title:** Why Do You Get A Lump In Your Throat When You Are Sad
+**Description:**
+```
+Why do you get a lump in your throat when you are sad? There is no real lump. Under stress your glottis, the opening between your vocal cords, is thought to open wide, while swallowing makes other muscles try to close it. Those muscles pulling against each other feel like a lump. It is called globus sensation, it is harmless, and the exact cause is still debated.
+Sources: BBC Science Focus, lump in the throat when about to cry; Mental Floss, why we get a lump in our throats when we cry; IFLScience, why we get a lump in our throats when we're sad
+When did you last feel it? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice. See a doctor if a lump feeling lasts or you have trouble swallowing.
+#shorts #throat #emotions #science #facts #health #body
+```
+**Tags:** why do you get a lump in your throat, lump in throat when sad, globus sensation, why we cry, body facts, science facts, did you know
+**Hook:** Why do you get a lump in your throat when you are sad?
+**Length:** 26 s · Chatterbox · hype music · sources in formats/75-throat-lump/script.json
+**Experiment:** question hook; night 21:00 IST exploit slot.
+**Status:** PUBLIC 16 Dec 21:03 IST (https://www.youtube.com/watch?v=yjRsYgwDEAI)
+
+## 76 · `76-blush.mp4` · inside-out (body-science kind; hook shape: question first; 25 s, 9 lines; match: inside-out)
+**Title:** Why Do You Blush When You Are Embarrassed
+**Description:**
+```
+Why do you blush when you are embarrassed? A rush of adrenaline widens the tiny blood vessels in your cheeks, so more blood flows in. Those vessels are wide and sit close to the skin, so the red shows. You cannot blush on purpose or switch it off. Darwin called blushing the most peculiar and most human of all expressions. Some scientists think it is a social signal, but that is only a theory and the exact trigger is still debated.
+Sources: The Psychologist (British Psychological Society), The puzzle of blushing; Darwin, The Expression of the Emotions in Man and Animals (1872); The Swaddle, The Science Behind Why We Blush
+What makes you blush the most? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #blushing #embarrassed #science #facts #psychology #body
+```
+**Tags:** why do you blush, why do we blush when embarrassed, blushing explained, adrenaline, Darwin blushing, body facts, science facts, did you know
+**Hook:** Why do you blush when you are embarrassed?
+**Length:** 25 s · Chatterbox · hype music · sources in formats/76-blush/script.json
+**Experiment:** question hook; evening 19:00 IST exploit slot.
+**Status:** PUBLIC 16 Dec 2026 19:00 IST (https://www.youtube.com/watch?v=XXJVHkXGt-8)
+
+## 77 · `77-sweaty-palms.mp4` · inside-out (body-science kind; hook shape: question first; 26 s, 9 lines; match: inside-out)
+**Title:** Why Do Your Palms Sweat When You Are Nervous
+**Description:**
+```
+Why do your palms sweat when you are nervous? When you feel stressed, your body switches on its fight or flight alarm, and nerves signal your sweat glands to start working, even in a cool room. Your palms and the soles of your feet have some of the most sweat glands on your body, so stress sweat shows up there first. It is a different kind of sweating from cooling down when you are hot. One theory says damp palms once helped us grip, but that is only a theory.
+Sources: PubMed, Psychological sweating: a systematic review (PMID 23428634); Gizmodo, Why Your Palms Get Sweaty When You're Excited, Scared or Nervous; Wikipedia, Eccrine sweat gland
+When do your hands sweat the most? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice. See a doctor if sweating is heavy or disrupts daily life.
+#shorts #sweat #nervous #science #facts #health #body
+```
+**Tags:** why do your palms sweat, sweaty palms when nervous, why do hands sweat, stress sweat, fight or flight, body facts, science facts, did you know
+**Hook:** Why do your palms sweat when you are nervous?
+**Length:** 26 s · Chatterbox · hype music · sources in formats/77-sweaty-palms/script.json
+**Experiment:** question hook; night 20:00 IST explore slot (17 Dec): testing night bin 20:00 IST, n=3, target >= 1.2x channel fair median (670).
+**Status:** PUBLIC 17 Dec 2026 20:00 IST (https://www.youtube.com/watch?v=lO8aJzZcmxM)
+
+## 78 · `78-nose-cycle.mp4` · inside-out (body-science kind; hook shape: question first; 26 s, 9 lines; match: inside-out)
+**Title:** Why Does Only One Side Of Your Nose Get Blocked
+**Description:**
+```
+Why does only one side of your nose get blocked? Nothing is wrong: the soft tissue inside each nostril is full of blood vessels, and when more blood flows into one side it swells and narrows the airway. Most of your air takes the open side, then every few hours the sides swap. It is called the nasal cycle, and doctors are still not sure exactly why we have it. If one side stays blocked and never switches, ask a doctor.
+Sources: PubMed Central PMC5053491, Measuring and Characterizing the Human Nasal Cycle; Cleveland Clinic, Why Your Nose Is Blocked on One Side; Medical Xpress (Mar 2026), Why one nostril feels blocked
+Which side is blocked right now? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice. See a doctor if a blocked nose lasts or never switches sides.
+#shorts #nose #nasalcycle #science #facts #health #body
+```
+**Tags:** nasal cycle, one nostril blocked, why is one side of my nose blocked, stuffy nose one side, nose facts, body facts, science facts, did you know
+**Hook:** Why does only one side of your nose get blocked?
+**Length:** 26 s · Chatterbox · hype music · sources in formats/78-nose-cycle/script.json
+**Experiment:** question hook; slot per slot.py (evening bin).
+**Status:** PUBLIC 17 Dec 14:35 IST (read-back)
+
+## 79 · `79-heart-pound.mp4` · inside-out (body-science kind; hook shape: question first; 23 s, 9 lines; match: inside-out)
+**Title:** Why Does Your Heart Pound When You Are Scared
+**Description:**
+```
+Why does your heart pound when you are scared? Your brain spots danger first, and the amygdala sounds the alarm. Nerves tell glands above your kidneys to release adrenaline, and other nerves reach your heart directly so it beats faster and harder, sending more blood to your muscles. Then your calming nerves hit the brakes and slow it back down.
+Sources: The Conversation, If anxiety is in my brain, why is my heart pounding?; Harvard Health, Understanding the stress response; ScienceABC, Why Do Heartbeats Increase When We Perceive Danger?
+When did your heart last pound like that? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice. See a doctor if your heart pounds often without a reason.
+#shorts #heart #fear #adrenaline #science #facts #body
+```
+**Tags:** why does my heart pound, heart pounding when scared, adrenaline, fight or flight, amygdala, body facts, science facts, did you know
+**Hook:** Why does your heart pound when you are scared?
+**Length:** 23 s · Chatterbox · hype music · sources in formats/79-heart-pound/script.json
+**Experiment:** question hook; slot per slot.py.
+**Status:** PUBLIC 17 Dec 15:05 IST (read-back)
