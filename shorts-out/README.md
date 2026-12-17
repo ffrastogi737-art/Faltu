@@ -1150,7 +1150,7 @@ General information, not medical advice. See a doctor if a blocked nose lasts or
 **Hook:** Why does only one side of your nose get blocked?
 **Length:** 26 s · Chatterbox · hype music · sources in formats/78-nose-cycle/script.json
 **Experiment:** question hook; slot per slot.py (evening bin).
-**Status:** WAITING UPLOAD (quota)
+**Status:** PUBLIC 17 Dec 14:35 IST (read-back)
 
 ## 79 · `79-heart-pound.mp4` · inside-out (body-science kind; hook shape: question first; 23 s, 9 lines; match: inside-out)
 **Title:** Why Does Your Heart Pound When You Are Scared
@@ -1167,4 +1167,4 @@ General information, not medical advice. See a doctor if your heart pounds often
 **Hook:** Why does your heart pound when you are scared?
 **Length:** 23 s · Chatterbox · hype music · sources in formats/79-heart-pound/script.json
 **Experiment:** question hook; slot per slot.py.
-**Status:** WAITING UPLOAD (quota)
+**Status:** PUBLIC 17 Dec 15:05 IST (read-back)
