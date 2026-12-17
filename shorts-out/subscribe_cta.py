@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 1920
 CW, CH = 900, 230                 # overlay canvas (pill + ring)
-X, Y = (W - CW) // 2, 215         # top-centre, below the top margin, clear of the caption zone (y 1250+)
+X, Y = (W - CW) // 2, 1625        # bottom-centre, below the caption lines (solo ~y1400-1500, fin ~y1590) and above the app's title bar
 FPS = 30
 DUR = 3.6                         # animation length in seconds
 POP, TAP, OUT_T = 0.35, 0.35, 0.35
@@ -61,11 +61,11 @@ def frame(t, font):
                   outline=(255, 255, 255, a), width=8)
     pill = Image.new('RGBA', (CW, CH), (0, 0, 0, 0))
     pd = ImageDraw.Draw(pill)
-    px0, py0, px1, py1 = CW / 2 - 330, CH / 2 - 85, CW / 2 + 330, CH / 2 + 85
-    pd.rounded_rectangle([px0 + 6, py0 + 12, px1 + 6, py1 + 12], radius=85, fill=(0, 0, 0, 120))   # shadow
-    pd.rounded_rectangle([px0, py0, px1, py1], radius=85, fill=(230, 0, 30, 255), outline=(255, 255, 255, 255), width=8)
-    draw_bell(pd, px0 + 95, CH / 2 - 4, 92, (255, 255, 255, 255))
-    pd.text((px0 + 190, CH / 2), 'SUBSCRIBE', font=font, fill=(255, 255, 255, 255), anchor='lm')
+    px0, py0, px1, py1 = CW / 2 - 330, CH / 2 - 72, CW / 2 + 330, CH / 2 + 72
+    pd.rounded_rectangle([px0 + 6, py0 + 12, px1 + 6, py1 + 12], radius=72, fill=(0, 0, 0, 120))   # shadow
+    pd.rounded_rectangle([px0, py0, px1, py1], radius=72, fill=(230, 0, 30, 255), outline=(255, 255, 255, 255), width=8)
+    draw_bell(pd, px0 + 88, CH / 2 - 4, 80, (255, 255, 255, 255))
+    pd.text((px0 + 170, CH / 2), 'SUBSCRIBE', font=font, fill=(255, 255, 255, 255), anchor='lm')
     # rotate the whole pill slightly for the bell wobble, then scale around its centre
     pill = pill.rotate(wobble * 0.25, resample=Image.BICUBIC, center=(CW / 2, CH / 2))
     sw, sh = max(1, int(CW * scale)), max(1, int(CH * scale))
@@ -78,7 +78,7 @@ def frame(t, font):
 
 
 def render_frames(out_dir):
-    font = ImageFont.truetype(BOLD, 96)
+    font = ImageFont.truetype(BOLD, 68)
     n = round(DUR * FPS)
     for i in range(n):
         frame(i / FPS, font).save(os.path.join(out_dir, f'{i + 1:04d}.png'))
