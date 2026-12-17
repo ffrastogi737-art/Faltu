@@ -353,6 +353,10 @@ SAMENESS RISK) the hook shape, structure, characters and colours must still diff
 4. A style or idea that loses twice: stop using it, note it.
 
 ## DELIVER
+- **SUBSCRIBE ANIMATION (owner order 17 Dec 2026, starts with the videos built on 18 Dec IST; nothing already made or uploaded is touched):** every NEW daily
+  video (solo and fin, YouTube and the Instagram reel copy) gets the subscribe animation (red SUBSCRIBE pill + bell, last 4.2 s, top-centre) as the very last build
+  step, after QA and before the README entry, upload and commit: `python3 shorts-out/subscribe_cta.py <final.mp4>` (replaces the file in place; audio is copied
+  unchanged; self-check: `--test`). Everything else about the video stays as it is. If the tool fails, upload the video without it and note it in the report.
 - Videos over 20 MB: re-encode `-crf 23 -preset slow`. Commit video + README + logs, push.
 - Back up the source of every finished build: `bash shorts-out/backup_project.sh <proj>` copies script.json, make_script.py,
   src/shots.js, src/main.js, data/words.json, data/lines.json from /root/faceless-shorts/<proj> into shorts-out/formats/<proj>/

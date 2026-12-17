@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Add the SUBSCRIBE call-to-action animation (red pill, bell wobble, tap ring) to a finished daily short.
+Video and audio are otherwise copied unchanged (the picture is re-encoded once, audio is copied).
+  python3 shorts-out/subscribe_cta.py IN.mp4 [OUT.mp4]     OUT defaults to IN (replaced atomically)
+  options: --at SECONDS   start time (default: last 4.2 s of the video)
+           --test         self-check: animation timing and the ffmpeg filter for a fake 10 s clip
+Runs on every new solo and fin daily video before upload (FACTORY.md DELIVER)."""
+import sys, os, math, json, shutil, subprocess, tempfile, pathlib
+from PIL import Image, ImageDraw, ImageFont
+
+W, H = 1080, 1920
+CW, CH = 900, 230                 # overlay canvas (pill + ring)
+X, Y = (W - CW) // 2, 215         # top-centre, below the top margin, clear of the caption zone (y 1250+)
+FPS = 30
+DUR = 3.6                         # animation length in seconds
+POP, TAP, OUT_T = 0.35, 0.35, 0.35
+BOLD = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+
+
+def ease_out_back(t):
+    c1, c3 = 1.70158, 2.70158
+    return 1 + c3 * (t - 1) ** 3 + c1 * (t - 1) ** 2
+
+
+def state(t):
+    """(scale, alpha, wobble_deg, ring_radius_or_None) at time t seconds into the animation."""
+    if t < POP:
+        k = t / POP
+        scale, alpha = 0.3 + 0.7 * ease_out_back(k), min(1.0, k * 2.5)
+    else:
+        scale, alpha = 1.0, 1.0
+    if t > DUR - OUT_T:
+        k = (t - (DUR - OUT_T)) / OUT_T
+        scale, alpha = scale * (1 - 0.1 * k), 1 - k
+    wobble = 0.0
+    if POP < t < DUR - OUT_T:
+        wobble = 22 * math.exp(-(t - POP) * 2.2) * math.sin((t - POP) * 2 * math.pi * 3.0)
+    ring = None
+    if TAP <= t < TAP + 0.6:
+        ring = 0.5 + 0.5 * (t - TAP) / 0.6
+    return scale, alpha, wobble, ring
+
+
+def draw_bell(d, cx, cy, s, colour):
+    """Bell silhouette centred on (cx, cy), size s (pixels)."""
+    d.ellipse([cx - s * .30, cy - s * .48, cx + s * .30, cy + s * .14], fill=colour)
+    d.polygon([(cx - s * .30, cy - s * .08), (cx + s * .30, cy - s * .08),
+               (cx + s * .42, cy + s * .30), (cx - s * .42, cy + s * .30)], fill=colour)
+    d.rounded_rectangle([cx - s * .48, cy + s * .26, cx + s * .48, cy + s * .36], radius=s * .05, fill=colour)
+    d.ellipse([cx - s * .10, cy + s * .34, cx + s * .10, cy + s * .50], fill=colour)
+
+
+def frame(t, font):
+    scale, alpha, wobble, ring = state(t)
+    img = Image.new('RGBA', (CW, CH), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    if ring is not None:                       # tap ring around the pill, fades as it grows
+        r = 110 + 60 * ring
+        a = int(255 * (1 - ring) * alpha)
+        d.ellipse([CW / 2 - r * 1.9, CH / 2 - r * .8, CW / 2 + r * 1.9, CH / 2 + r * .8],
+                  outline=(255, 255, 255, a), width=8)
+    pill = Image.new('RGBA', (CW, CH), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(pill)
+    px0, py0, px1, py1 = CW / 2 - 330, CH / 2 - 85, CW / 2 + 330, CH / 2 + 85
+    pd.rounded_rectangle([px0 + 6, py0 + 12, px1 + 6, py1 + 12], radius=85, fill=(0, 0, 0, 120))   # shadow
+    pd.rounded_rectangle([px0, py0, px1, py1], radius=85, fill=(230, 0, 30, 255), outline=(255, 255, 255, 255), width=8)
+    draw_bell(pd, px0 + 95, CH / 2 - 4, 92, (255, 255, 255, 255))
+    pd.text((px0 + 190, CH / 2), 'SUBSCRIBE', font=font, fill=(255, 255, 255, 255), anchor='lm')
+    # rotate the whole pill slightly for the bell wobble, then scale around its centre
+    pill = pill.rotate(wobble * 0.25, resample=Image.BICUBIC, center=(CW / 2, CH / 2))
+    sw, sh = max(1, int(CW * scale)), max(1, int(CH * scale))
+    pill = pill.resize((sw, sh), Image.LANCZOS)
+    img.alpha_composite(pill, ((CW - sw) // 2, (CH - sh) // 2))
+    if alpha < 1:
+        a = img.getchannel('A').point(lambda v: int(v * alpha))
+        img.putalpha(a)
+    return img
+
+
+def render_frames(out_dir):
+    font = ImageFont.truetype(BOLD, 96)
+    n = round(DUR * FPS)
+    for i in range(n):
+        frame(i / FPS, font).save(os.path.join(out_dir, f'{i + 1:04d}.png'))
+    return n
+
+
+def duration_of(path):
+    out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'json', path],
+                         capture_output=True, text=True, check=True).stdout
+    return float(json.loads(out)['format']['duration'])
+
+
+def build(inp, out, start):
+    tmp = tempfile.mkdtemp(prefix='subcta-')
+    try:
+        render_frames(tmp)
+        vf = (f'[1:v]format=rgba,setpts=PTS+{start:.3f}/TB[ov];'
+              f'[0:v][ov]overlay={X}:{Y}:eof_action=pass:format=auto[v]')
+        tmp_out = out + '.part.mp4'
+        cmd = ['ffmpeg', '-v', 'error', '-y', '-i', inp,
+               '-framerate', str(FPS), '-i', os.path.join(tmp, '%04d.png'),
+               '-filter_complex', vf, '-map', '[v]', '-map', '0:a?',
+               '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
+               '-c:a', 'copy', '-movflags', '+faststart', tmp_out]
+        subprocess.run(cmd, check=True)
+        os.replace(tmp_out, out)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def start_time(dur, at=None):
+    """Start of the animation: explicit --at, else the last 4.2 s of the clip (never before 0)."""
+    return max(0.0, dur - 4.2) if at is None else at
+
+
+def self_test():
+    # animation: starts hidden, is fully visible during the hold, fades out at the end
+    assert state(0)[1] == 0 and state(DUR - OUT_T)[1] > 0.99 and abs(state(DUR)[1]) < 1e-6
+    assert 0.3 <= state(0)[0] <= 0.31
+    assert len(range(round(DUR * FPS))) == round(DUR * FPS) == 108
+    assert start_time(10) == 5.8 and start_time(2) == 0.0 and start_time(10, 3) == 3
+    # the filter timeline: overlay shifted to start time, audio mapped as-is
+    with tempfile.TemporaryDirectory() as td:
+        clip = os.path.join(td, 'clip.mp4')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=0x1e3c72:s=1080x1920:d=10:r=30',
+                        '-f', 'lavfi', '-i', 'sine=f=440:d=10', '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
+                        '-c:a', 'aac', clip], check=True)
+        out = os.path.join(td, 'out.mp4')
+        build(clip, out, start_time(duration_of(clip)))
+        d = duration_of(out)
+        assert abs(d - 10) < 0.2, d
+        probe = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=codec_name',
+                                '-of', 'csv=p=0', out], capture_output=True, text=True).stdout.strip()
+        assert probe == 'aac', probe
+    print('subscribe_cta self-test OK')
+
+
+def main(argv):
+    if '--test' in argv:
+        return self_test()
+    at = None
+    if '--at' in argv:
+        i = argv.index('--at'); at = float(argv[i + 1]); del argv[i:i + 2]
+    if not argv or len(argv) > 2:
+        sys.exit(__doc__)
+    inp = argv[0]
+    out = argv[1] if len(argv) == 2 else inp
+    start = start_time(duration_of(inp), at)
+    build(inp, out, start)
+    print(f'subscribe CTA added at {start:.2f}s -> {out}')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
