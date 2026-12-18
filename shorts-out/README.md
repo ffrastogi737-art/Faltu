@@ -1235,4 +1235,4 @@ General information, not medical advice.
 **Hook:** Why do your fingernails grow faster than your toenails?
 **Length:** 20.2 s · Chatterbox · hype music · subscribe animation · sources in formats/83-nail-growth/script.json
 **Experiment:** question hook; slot per slot.py (17:00 IST exploit).
-**Status:** QUEUED: goes public 18 Dec 17:00 IST (https://www.youtube.com/watch?v=-XyHU72jXJA)
+**Status:** PUBLIC 18 Dec 17:00 IST (https://www.youtube.com/watch?v=-XyHU72jXJA)
