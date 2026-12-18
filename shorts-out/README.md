@@ -1218,7 +1218,7 @@ General information, not medical advice. See a doctor if sleep talking starts su
 **Hook:** Why do you talk in your sleep?
 **Length:** 23.6 s · Chatterbox · hype music · subscribe animation · sources in formats/82-sleep-talk/script.json
 **Experiment:** question hook; slot per slot.py (18:00 IST exploit).
-**Status:** QUEUED: goes public 18 Dec 18:00 IST (https://www.youtube.com/watch?v=OEuXkfqgXhE)
+**Status:** PUBLIC 18 Dec 18:00 IST (https://www.youtube.com/watch?v=OEuXkfqgXhE)
 
 ## 83 · `83-nail-growth.mp4` · inside-out (body-science kind; hook shape: question first; 20.2 s, 8 lines; match: inside-out)
 **Title:** Why Do Fingernails Grow Faster Than Toenails
