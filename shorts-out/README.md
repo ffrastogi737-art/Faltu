@@ -1202,3 +1202,20 @@ General information, not medical advice. See a doctor if cramps are frequent or 
 **Length:** 23 s · Chatterbox · hype music · subscribe animation · sources in formats/81-night-leg-cramps/script.json
 **Experiment:** question hook; slot per slot.py.
 **Status:** QUEUED: goes public 18 Dec 15:05 IST (https://www.youtube.com/watch?v=_JlBpOaoDkc), catch-up slot
+
+## 82 · `82-sleep-talk.mp4` · inside-out (body-science kind; hook shape: question first; 23.6 s, 8 lines; match: inside-out)
+**Title:** Why Do You Talk In Your Sleep
+**Description:**
+```
+Why do you talk in your sleep? Scientists are not fully sure, but sleep talking can happen in any stage of sleep. In light sleep people can say whole sentences that make sense; in deep sleep it sounds more like moaning or gibberish. Studies found that up to two thirds of people have done it at least once. It can run in families, and stress or too little sleep make it worse. Most of the time it is harmless.
+Sources: Sleep Foundation, Sleep Talking; Cleveland Clinic, Talking in your sleep: here's what that could mean; Healthline, Sleep talking
+Has anyone caught you talking in your sleep? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice. See a doctor if sleep talking starts suddenly in adulthood or comes with screaming or violent movements.
+#shorts #sleeptalking #sleep #body #science #facts #brain
+```
+**Tags:** why do i talk in my sleep, sleep talking, somniloquy, sleep facts, body facts, science facts, did you know, brain facts
+**Hook:** Why do you talk in your sleep?
+**Length:** 23.6 s · Chatterbox · hype music · subscribe animation · sources in formats/82-sleep-talk/script.json
+**Experiment:** question hook; slot per slot.py (18:00 IST exploit).
+**Status:** BUILT (upload next)

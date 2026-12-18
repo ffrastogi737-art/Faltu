@@ -1,0 +1,53 @@
+{
+ "duration": 23.6,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why do you talk in your sleep?",
+   "start": 0.3,
+   "end": 1.441
+  },
+  {
+   "i": 1,
+   "text": "Scientists are not fully sure, but it can happen in any stage of sleep.",
+   "start": 1.661,
+   "end": 4.924
+  },
+  {
+   "i": 2,
+   "text": "In light sleep, people can say whole sentences that make sense.",
+   "start": 5.144,
+   "end": 7.557
+  },
+  {
+   "i": 3,
+   "text": "In deep sleep, it sounds more like moaning or gibberish.",
+   "start": 7.777,
+   "end": 9.738
+  },
+  {
+   "i": 4,
+   "text": "Studies found that up to two thirds of people have done it at least once.",
+   "start": 9.958,
+   "end": 12.586
+  },
+  {
+   "i": 5,
+   "text": "It can run in families, and stress or too little sleep make it worse.",
+   "start": 12.806,
+   "end": 15.463
+  },
+  {
+   "i": 6,
+   "text": "Most of the time it is harmless. See a doctor if it starts suddenly as an adult, or comes with screaming.",
+   "start": 15.683,
+   "end": 20.229
+  },
+  {
+   "i": 7,
+   "text": "Has anyone caught you talking in your sleep? Tell us below.",
+   "start": 20.449,
+   "end": 22.7
+  }
+ ]
+}

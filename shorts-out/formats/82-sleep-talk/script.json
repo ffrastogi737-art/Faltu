@@ -1,0 +1,24 @@
+{
+ "title": "Why Do You Talk In Your Sleep",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "Sleep Foundation, 'Sleep Talking': exact cause unclear; genetics, stress and sleep disruption are linked; studies found up to 66% of people have sleep talked at some point; sleep talking sometimes runs in families",
+  "Cleveland Clinic, 'Talking in your sleep: here's what that could mean': sleep talking can happen in any stage of sleep, REM and non-REM; see a specialist if it starts suddenly in adulthood or involves intense fear, screaming or violent actions",
+  "Healthline, 'Sleep talking': in lighter stages 1 and 2 speech can make sense; in deeper stages 3 and 4 it can sound like moaning or gibberish; Live Science: it gets worse when sleep deprived"
+ ],
+ "lines": [
+  {"text": "Why do you talk in your sleep?", "caps": "WHY DO YOU *TALK | IN YOUR *SLEEP", "emo": 0.9},
+  {"text": "Scientists are not fully sure, but it can happen in any stage of sleep.", "caps": "NOT FULLY *SURE | ANY *STAGE OF SLEEP", "emo": 0.85},
+  {"text": "In light sleep, people can say whole sentences that make sense.", "caps": "LIGHT *SLEEP | REAL *SENTENCES", "emo": 0.85},
+  {"text": "In deep sleep, it sounds more like moaning or gibberish.", "caps": "DEEP *SLEEP | *GIBBERISH", "emo": 0.85},
+  {"text": "Studies found that up to two thirds of people have done it at least once.", "caps": "UP TO *TWO THIRDS | DO IT *ONCE", "emo": 0.85},
+  {"text": "It can run in families, and stress or too little sleep make it worse.", "caps": "RUNS IN *FAMILIES | STRESS *MAKES IT WORSE", "emo": 0.85},
+  {"text": "Most of the time it is harmless. See a doctor if it starts suddenly as an adult, or comes with screaming.", "caps": "MOSTLY *HARMLESS | SEE A *DOCTOR | IF *SUDDEN | OR *SCREAMING", "emo": 0.8},
+  {"text": "Has anyone caught you talking in your sleep? Tell us below.", "caps": "CAUGHT *TALKING? | TELL US *BELOW", "emo": 0.9}
+ ]
+}
