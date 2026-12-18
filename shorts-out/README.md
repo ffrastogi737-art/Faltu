@@ -1184,7 +1184,7 @@ General information, not medical advice.
 **Hook:** Why do you wake up right before your alarm?
 **Length:** 23 s · Chatterbox · hype music · subscribe animation · sources in formats/80-wake-before-alarm/script.json
 **Experiment:** question hook; slot per slot.py (18:00 IST exploit).
-**Status:** WAITING UPLOAD (quota, 18 Dec 08:50 IST; Composio 429, Windsor already exhausted; slot.py gave 18:00 IST, re-ask slot.py --catchup on retry)
+**Status:** QUEUED: goes public 18 Dec 14:35 IST (https://www.youtube.com/watch?v=tWVbkOHKoj0), catch-up slot
 
 ## 81 · `81-night-leg-cramps.mp4` · inside-out (body-science kind; hook shape: question first; 23 s, 8 lines; match: inside-out)
 **Title:** Why Do You Get Leg Cramps At Night
