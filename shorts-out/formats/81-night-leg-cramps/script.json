@@ -1,0 +1,24 @@
+{
+ "title": "Why Do You Get Leg Cramps At Night",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "Mayo Clinic, 'Night leg cramps' (most of the time there is no known cause; likely tired muscles and nerve issues; risk rises with age; dehydration, pregnancy, lack of activity, some medicines; stretch the leg and flex the foot toward the face to relieve one)",
+  "HealthLink BC / Healthwise, 'Nighttime leg cramps' (sudden tightening of calf muscle at night, cause often unknown)",
+  "WebMD, 'What Are Nocturnal Leg Cramps?' (nerves may send wrong signals to muscles; cause uncertain)"
+ ],
+ "lines": [
+  {"text": "Why do you get leg cramps at night?", "caps": "WHY DO YOU GET *LEG CRAMPS | AT *NIGHT", "emo": 0.9},
+  {"text": "A night cramp is a calf muscle that suddenly locks tight.", "caps": "A CALF *MUSCLE | LOCKS *TIGHT", "emo": 0.85},
+  {"text": "It can yank you out of a deep sleep in seconds.", "caps": "YANKS YOU OUT | OF *SLEEP", "emo": 0.9},
+  {"text": "Here is the strange part. Most of the time, doctors cannot find a cause.", "caps": "THE STRANGE PART | NO KNOWN *CAUSE", "emo": 0.85},
+  {"text": "The main suspects are tired muscles and nerves that send mixed signals.", "caps": "TIRED *MUSCLES | MIXED *SIGNALS", "emo": 0.85},
+  {"text": "Your risk goes up with age, dehydration, pregnancy, and not moving much.", "caps": "AGE, *DEHYDRATION | PREGNANCY", "emo": 0.85},
+  {"text": "To stop one, stretch the leg and pull your foot up toward your face.", "caps": "PULL YOUR *FOOT | TOWARD YOUR *FACE", "emo": 0.9},
+  {"text": "Do you get night cramps? Tell us below.", "caps": "NIGHT *CRAMPS? | TELL US *BELOW", "emo": 0.9}
+ ]
+}

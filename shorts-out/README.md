@@ -1184,4 +1184,21 @@ General information, not medical advice.
 **Hook:** Why do you wake up right before your alarm?
 **Length:** 23 s · Chatterbox · hype music · subscribe animation · sources in formats/80-wake-before-alarm/script.json
 **Experiment:** question hook; slot per slot.py (18:00 IST exploit).
-**Status:** WAITING UPLOAD
+**Status:** WAITING UPLOAD (quota, 18 Dec 08:50 IST; Composio 429, Windsor already exhausted; slot.py gave 18:00 IST, re-ask slot.py --catchup on retry)
+
+## 81 · `81-night-leg-cramps.mp4` · inside-out (body-science kind; hook shape: question first; 23 s, 8 lines; match: inside-out)
+**Title:** Why Do You Get Leg Cramps At Night
+**Description:**
+```
+Why do you get leg cramps at night? A night cramp is a calf muscle that suddenly locks tight and can yank you out of sleep. Most of the time doctors cannot find a cause. The main suspects are tired muscles and nerves that send mixed signals, and risk rises with age, dehydration, pregnancy and low activity. To stop one, stretch the leg and pull your foot up toward your face.
+Sources: Mayo Clinic, Night leg cramps; HealthLink BC, Nighttime leg cramps; WebMD, What Are Nocturnal Leg Cramps?
+Do you get night cramps? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice. See a doctor if cramps are frequent or severe.
+#shorts #legcramps #sleep #body #science #facts #health
+```
+**Tags:** why do i get leg cramps at night, night leg cramps, charley horse, calf cramp, sleep facts, body facts, science facts, did you know
+**Hook:** Why do you get leg cramps at night?
+**Length:** 23 s · Chatterbox · hype music · subscribe animation · sources in formats/81-night-leg-cramps/script.json
+**Experiment:** question hook; slot per slot.py.
+**Status:** WAITING UPLOAD (quota, 18 Dec ~09:00 IST; retry with slot.py --catchup)
