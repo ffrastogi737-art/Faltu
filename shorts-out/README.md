@@ -1218,4 +1218,4 @@ General information, not medical advice. See a doctor if sleep talking starts su
 **Hook:** Why do you talk in your sleep?
 **Length:** 23.6 s · Chatterbox · hype music · subscribe animation · sources in formats/82-sleep-talk/script.json
 **Experiment:** question hook; slot per slot.py (18:00 IST exploit).
-**Status:** BUILT (upload next)
+**Status:** QUEUED: goes public 18 Dec 18:00 IST (https://www.youtube.com/watch?v=OEuXkfqgXhE)
