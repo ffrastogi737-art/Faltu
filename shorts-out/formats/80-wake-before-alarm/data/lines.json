@@ -1,0 +1,53 @@
+{
+ "duration": 23.292,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why do you wake up right before your alarm?",
+   "start": 0.3,
+   "end": 2.039
+  },
+  {
+   "i": 1,
+   "text": "Your body keeps track of the time you plan to get up.",
+   "start": 2.259,
+   "end": 4.105
+  },
+  {
+   "i": 2,
+   "text": "In one study, people who expected a six a.m. wake up got a stress hormone surge around four thirty.",
+   "start": 4.325,
+   "end": 8.303
+  },
+  {
+   "i": 3,
+   "text": "People who expected nine, but were woken at six, got no surge.",
+   "start": 8.523,
+   "end": 11.184
+  },
+  {
+   "i": 4,
+   "text": "Your body clock also lifts your temperature and cortisol before your usual wake time.",
+   "start": 11.404,
+   "end": 14.62
+  },
+  {
+   "i": 5,
+   "text": "That pulls you out of deep sleep, a little before the beep.",
+   "start": 14.84,
+   "end": 16.825
+  },
+  {
+   "i": 6,
+   "text": "Scientists still debate how much is planning, and how much is your normal morning rhythm.",
+   "start": 17.045,
+   "end": 20.414
+  },
+  {
+   "i": 7,
+   "text": "Do you wake up before your alarm? Tell us below.",
+   "start": 20.634,
+   "end": 22.392
+  }
+ ]
+}

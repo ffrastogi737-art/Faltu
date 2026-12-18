@@ -1168,3 +1168,20 @@ General information, not medical advice. See a doctor if your heart pounds often
 **Length:** 23 s · Chatterbox · hype music · sources in formats/79-heart-pound/script.json
 **Experiment:** question hook; slot per slot.py.
 **Status:** PUBLIC 17 Dec 15:05 IST (read-back)
+
+## 80 · `80-wake-before-alarm.mp4` · inside-out (body-science kind; hook shape: question first; 23 s, 8 lines; match: inside-out)
+**Title:** Why Do You Wake Up Right Before Your Alarm
+**Description:**
+```
+Why do you wake up right before your alarm? Your body tracks the time you plan to get up. In one study, people expecting a 6 a.m. wake-up got a stress hormone surge around 4:30, while people woken at 6 who expected 9 did not. Your body clock also lifts temperature and cortisol before your usual wake time. Scientists still debate how much is planning and how much is your normal morning rhythm.
+Sources: Psychology Today, The Stirring Sound of Stress (Born et al., 1999); Popular Science, Why do we wake up shortly before our alarm goes off; ScienceAlert, Scientists explain why you wake up minutes before your alarm
+Do you wake up before your alarm? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #sleep #alarm #body #science #facts #brain
+```
+**Tags:** why do i wake up before my alarm, wake up before alarm, cortisol, sleep facts, body clock, body facts, science facts, did you know
+**Hook:** Why do you wake up right before your alarm?
+**Length:** 23 s · Chatterbox · hype music · subscribe animation · sources in formats/80-wake-before-alarm/script.json
+**Experiment:** question hook; slot per slot.py (18:00 IST exploit).
+**Status:** WAITING UPLOAD

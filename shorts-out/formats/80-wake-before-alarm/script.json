@@ -1,0 +1,24 @@
+{
+ "title": "Why Do You Wake Up Right Before Your Alarm",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "Psychology Today, 'The Stirring Sound of Stress' (1999): Born et al., University of Lubeck, 15 volunteers; those expecting a 6 a.m. wake-up showed a rise in the stress hormone ACTH from about 4:30 a.m.; those woken at 6 a.m. but expecting 9 a.m. showed no such rise",
+  "Popular Science, 'Why do we wake up shortly before our alarm goes off' (body clock raises temperature and cortisol before your usual wake time; scientists still debate how much is anticipation vs the normal morning cortisol rise)",
+  "ScienceAlert, 'Scientists explain why you wake up minutes before your alarm'"
+ ],
+ "lines": [
+  {"text": "Why do you wake up right before your alarm?", "caps": "WHY DO YOU *WAKE UP | BEFORE YOUR *ALARM", "emo": 0.9},
+  {"text": "Your body keeps track of the time you plan to get up.", "caps": "YOUR BODY TRACKS | THE *TIME YOU PLAN", "emo": 0.85},
+  {"text": "In one study, people who expected a six a.m. wake up got a stress hormone surge around four thirty.", "caps": "EXPECT *6 AM | HORMONE *SURGE", "emo": 0.85},
+  {"text": "People who expected nine, but were woken at six, got no surge.", "caps": "EXPECT *NINE? | NO *SURGE", "emo": 0.85},
+  {"text": "Your body clock also lifts your temperature and cortisol before your usual wake time.", "caps": "BODY *CLOCK | LIFTS *CORTISOL", "emo": 0.85},
+  {"text": "That pulls you out of deep sleep, a little before the beep.", "caps": "PULLS YOU OUT | BEFORE THE *BEEP", "emo": 0.9},
+  {"text": "Scientists still debate how much is planning, and how much is your normal morning rhythm.", "caps": "SCIENTISTS *DEBATE | PLANNING OR *RHYTHM", "emo": 0.8},
+  {"text": "Do you wake up before your alarm? Tell us below.", "caps": "DO YOU WAKE *EARLY? | TELL US *BELOW", "emo": 0.9}
+ ]
+}
