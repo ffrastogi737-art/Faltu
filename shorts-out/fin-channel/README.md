@@ -403,4 +403,4 @@ For education only. Not financial advice.
 **Tags:** smoothie cost per year, how much does a daily smoothie cost in 10 years, save money, personal finance, money habits, compound interest, the real number, rich habits daily
 **Hook:** A six dollar smoothie every workday. What does it cost in ten years?
 **Experiment:** same frozen format as 01 / 14-23, food-purchase family; new topic (weekday smoothie), new numbers.
-**Status:** BUILT (upload next)
+**Status:** SCHEDULED 18 Dec 2026 16:00 IST (https://youtu.be/V-NFhsskCHA), publishAt 10:30Z read back, playlist Money Habits
