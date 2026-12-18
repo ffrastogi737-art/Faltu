@@ -10,3 +10,4 @@
 2026-12-13 | 08-split-night-shift | 17906351259680107 | carousel | 10 | (record said FAILED, was live) reach 0
 2026-12-15 | reel-02-swaddle | 18021012437978826 | reel | 12 | 35
 2026-12-17 | 09-painful-latch | 18110479352647279 | carousel | 15 | 
+2026-12-18 | reel-03-safesleep | 17983655450925310 | reel | 18 | 
