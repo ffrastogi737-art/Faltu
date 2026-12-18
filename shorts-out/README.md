@@ -1201,7 +1201,7 @@ General information, not medical advice. See a doctor if cramps are frequent or 
 **Hook:** Why do you get leg cramps at night?
 **Length:** 23 s · Chatterbox · hype music · subscribe animation · sources in formats/81-night-leg-cramps/script.json
 **Experiment:** question hook; slot per slot.py.
-**Status:** QUEUED: goes public 18 Dec 15:05 IST (https://www.youtube.com/watch?v=_JlBpOaoDkc), catch-up slot
+**Status:** PUBLIC 18 Dec 15:05 IST (https://www.youtube.com/watch?v=_JlBpOaoDkc), catch-up slot
 
 ## 82 · `82-sleep-talk.mp4` · inside-out (body-science kind; hook shape: question first; 23.6 s, 8 lines; match: inside-out)
 **Title:** Why Do You Talk In Your Sleep
