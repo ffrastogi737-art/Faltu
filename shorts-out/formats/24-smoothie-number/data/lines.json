@@ -1,0 +1,53 @@
+{
+ "duration": 31.197,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A six dollar smoothie every workday. What does it cost in ten years?",
+   "start": 0.3,
+   "end": 3.335
+  },
+  {
+   "i": 1,
+   "text": "Six dollars, five days a week, is one thousand, five hundred sixty dollars a year.",
+   "start": 3.635,
+   "end": 7.881
+  },
+  {
+   "i": 2,
+   "text": "After ten years, that is fifteen thousand, six hundred dollars.",
+   "start": 8.181,
+   "end": 10.755
+  },
+  {
+   "i": 3,
+   "text": "Now say you invested that same amount each year, growing at seven percent a year.",
+   "start": 11.055,
+   "end": 14.127
+  },
+  {
+   "i": 4,
+   "text": "It could be about twenty-one thousand, five hundred fifty dollars instead. Wow!",
+   "start": 14.427,
+   "end": 18.27
+  },
+  {
+   "i": 5,
+   "text": "Returns are never guaranteed, and markets can fall, so this is maths, not a promise.",
+   "start": 18.57,
+   "end": 22.407
+  },
+  {
+   "i": 6,
+   "text": "A good smoothie can be worth it. Just choose it on purpose, not by habit.",
+   "start": 22.707,
+   "end": 25.862
+  },
+  {
+   "i": 7,
+   "text": "How many smoothies do you buy a week? Comment below, and subscribe for one money habit every day.",
+   "start": 26.162,
+   "end": 30.197
+  }
+ ]
+}

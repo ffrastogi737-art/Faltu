@@ -385,3 +385,22 @@ For education only. Not financial advice.
 **Hook:** A five dollar breakfast sandwich on the way to work. What does it cost in ten years?
 **Experiment:** same frozen format as 01 / 14-22, food-purchase family (post-mortem 15 Dec: snack / food / delivery numbers win, ride / fee numbers lose); new topic (weekday breakfast sandwich), new numbers.
 **Status:** SCHEDULED 16 Dec 2026 21:00 IST (https://youtu.be/xUhvTY2rUxM), publishAt 15:30Z read back, playlist Money Habits
+
+## 24 · `24-smoothie-number.mp4` · isotype · "the real number" (kind fin-compound; frozen format i; 31.2 s; hook = concrete number + question; match: isotype only)
+**Title:** A $6 Smoothie Every Workday: The Real 10-Year Number
+**Description:**
+```
+A $6 smoothie every workday: what is the real 10-year number? $6 x 5 x 52 weeks = $1,560 a year, or $15,600 in ten years.
+If that same $1,560 a year were invested at an assumed 7 % a year, it could grow to about $21,550. An illustration, not a promise.
+The maths: $1,560 x 10 years = $15,600 at 0 %; about $21,554 at 7 % a year, compounded yearly (deposits at year end). Returns are never guaranteed and markets can fall. The $6 smoothie is an example.
+Series: Money Habits
+Sources: SEC Investor.gov Compound Interest Calculator; Investopedia: Compound Interest.
+How many smoothies do you buy a week? Comment below.
+Subscribe to Rich Habits Daily for one money habit every day.
+For education only. Not financial advice.
+#shorts #savemoney #moneyhabits #personalfinance #compoundinterest
+```
+**Tags:** smoothie cost per year, how much does a daily smoothie cost in 10 years, save money, personal finance, money habits, compound interest, the real number, rich habits daily
+**Hook:** A six dollar smoothie every workday. What does it cost in ten years?
+**Experiment:** same frozen format as 01 / 14-23, food-purchase family; new topic (weekday smoothie), new numbers.
+**Status:** BUILT (upload next)
