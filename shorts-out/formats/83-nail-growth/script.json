@@ -1,0 +1,24 @@
+{
+ "title": "Why Do Fingernails Grow Faster Than Toenails",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "PubMed 19744178, 'Growth rate of human fingernails and toenails in healthy American young adults' (2009): fingernails 3.47 mm/month vs toenails 1.62 mm/month, 22 young adults",
+  "Healthline, 'How fast do nails grow': fingernails grow faster than toenails; blood flow and use are discussed; cold can slow growth",
+  "Irish Times, 'Why do nails grow at a different rate?': the cause is not settled; the more a digit is used the faster its nail tends to grow"
+ ],
+ "lines": [
+  {"text": "Why do your fingernails grow faster than your toenails?", "caps": "FINGERNAILS *FASTER | THAN *TOENAILS?", "emo": 0.9},
+  {"text": "In one study, fingernails grew about three and a half millimeters a month.", "caps": "FINGERNAILS | *3.5 MM A MONTH", "emo": 0.85},
+  {"text": "Toenails grew only about one point six.", "caps": "TOENAILS | ONLY *1.6 MM", "emo": 0.85},
+  {"text": "That is roughly twice as fast.", "caps": "ROUGHLY *TWICE | AS *FAST", "emo": 0.9},
+  {"text": "Scientists are not sure why.", "caps": "SCIENTISTS | NOT *SURE *WHY", "emo": 0.85},
+  {"text": "One idea is that your hands work harder, so the body keeps making nails faster.", "caps": "ONE *IDEA | HANDS *WORK HARDER", "emo": 0.85},
+  {"text": "Another is that your fingers get more blood flow, and cold weather can slow growth.", "caps": "ANOTHER | MORE *BLOOD FLOW", "emo": 0.85},
+  {"text": "Which nails do you cut more often? Tell us below.", "caps": "WHICH NAILS | CUT *MORE? | TELL US *BELOW", "emo": 0.9}
+ ]
+}

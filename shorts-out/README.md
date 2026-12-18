@@ -1219,3 +1219,20 @@ General information, not medical advice. See a doctor if sleep talking starts su
 **Length:** 23.6 s · Chatterbox · hype music · subscribe animation · sources in formats/82-sleep-talk/script.json
 **Experiment:** question hook; slot per slot.py (18:00 IST exploit).
 **Status:** QUEUED: goes public 18 Dec 18:00 IST (https://www.youtube.com/watch?v=OEuXkfqgXhE)
+
+## 83 · `83-nail-growth.mp4` · inside-out (body-science kind; hook shape: question first; 20.2 s, 8 lines; match: inside-out)
+**Title:** Why Do Fingernails Grow Faster Than Toenails
+**Description:**
+```
+Why do your fingernails grow faster than your toenails? In one study of 22 young adults, fingernails grew about 3.5 mm a month and toenails about 1.6 mm, roughly twice as fast. Scientists are not sure why. One idea is that hands work harder, so the body keeps making nails faster. Another is that fingers get more blood flow, and cold weather can slow growth.
+Sources: PubMed, Growth rate of human fingernails and toenails in healthy American young adults (2009); Healthline, How fast do nails grow; Irish Times, Why do nails grow at a different rate?
+Which nails do you cut more often? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #nails #body #science #facts #health #didyouknow
+```
+**Tags:** why do fingernails grow faster than toenails, nail growth, how fast do nails grow, body facts, science facts, health facts, did you know, nails
+**Hook:** Why do your fingernails grow faster than your toenails?
+**Length:** 20.2 s · Chatterbox · hype music · subscribe animation · sources in formats/83-nail-growth/script.json
+**Experiment:** question hook; slot per slot.py (17:00 IST exploit).
+**Status:** BUILT (upload next)

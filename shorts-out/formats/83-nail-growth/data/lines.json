@@ -1,0 +1,53 @@
+{
+ "duration": 20.18,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why do your fingernails grow faster than your toenails?",
+   "start": 0.3,
+   "end": 2.404
+  },
+  {
+   "i": 1,
+   "text": "In one study, fingernails grew about three and a half millimeters a month.",
+   "start": 2.624,
+   "end": 5.119
+  },
+  {
+   "i": 2,
+   "text": "Toenails grew only about one point six.",
+   "start": 5.339,
+   "end": 7.003
+  },
+  {
+   "i": 3,
+   "text": "That is roughly twice as fast.",
+   "start": 7.223,
+   "end": 8.403
+  },
+  {
+   "i": 4,
+   "text": "Scientists are not sure why.",
+   "start": 8.623,
+   "end": 10.266
+  },
+  {
+   "i": 5,
+   "text": "One idea is that your hands work harder, so the body keeps making nails faster.",
+   "start": 10.486,
+   "end": 13.396
+  },
+  {
+   "i": 6,
+   "text": "Another is that your fingers get more blood flow, and cold weather can slow growth.",
+   "start": 13.616,
+   "end": 17.197
+  },
+  {
+   "i": 7,
+   "text": "Which nails do you cut more often? Tell us below.",
+   "start": 17.417,
+   "end": 19.28
+  }
+ ]
+}
