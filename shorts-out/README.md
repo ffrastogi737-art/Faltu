@@ -1201,4 +1201,4 @@ General information, not medical advice. See a doctor if cramps are frequent or 
 **Hook:** Why do you get leg cramps at night?
 **Length:** 23 s · Chatterbox · hype music · subscribe animation · sources in formats/81-night-leg-cramps/script.json
 **Experiment:** question hook; slot per slot.py.
-**Status:** WAITING UPLOAD (quota, 18 Dec ~09:00 IST; retry with slot.py --catchup)
+**Status:** QUEUED: goes public 18 Dec 15:05 IST (https://www.youtube.com/watch?v=_JlBpOaoDkc), catch-up slot
