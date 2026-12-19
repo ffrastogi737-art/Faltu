@@ -4,3 +4,4 @@
 2026-12-18 | POSTMORTEM 73-music-chills | 3 views vs median 988 | cause: other | evidence (Windsor/API shows 3 views at 3 days, siblings same day 1,069; likely suppressed or not distributed) | fix: none, watch; not repeated
 2026-12-18 | POSTMORTEM 60-hiccups | 11 views vs median 988 | cause: other | evidence (hiccups topic had an older sibling 'Why do you get hiccups' too; same topic twice) | fix: no topic repeats within 30 days
 2026-12-18 | POSTMORTEM 22-drink-number (fin) | 0 views vs median 57 | cause: slot|other | evidence (isotype 16:00 IST, 0 views at 3 days, 21-ride 27, 20-takeout 105; format that did 917/847 now gives 0-105) | fix: next fin = vending/delivery-type small snack numbers only
+2026-12-19 afternoon run: 84 + 85 uploaded (Windsor allows only 1 upload/day; Composio took the rest), 86 comic-pop x-bias explorer, 87 NEW STYLE blueprint (rule 7), fin 25 water number 22.8 s. 87 and 84/85 are 21.4/20.9 s (just under 22 s).
