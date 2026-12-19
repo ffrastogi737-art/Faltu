@@ -34,7 +34,8 @@ FIN_BANNED = {'comic-pop', 'comic-panels', 'myth-or-fact', 'tall-tale', 'neon-ve
 FREEZE_END = dt.date(2027, 1, 5)
 FIN_FROZEN = {'isotype'}
 SOLO_FROZEN = {'inside-out', 'myth-or-fact', 'comic-pop', 'isotype'}
-SOLO_FREEZE_END = dt.date(2026, 12, 18)      # owner 19 Dec 2026: solo's freeze is lifted (15 of 20 videos stuck at ~1,100 views); fin stays frozen until FREEZE_END
+SOLO_FREEZE_END = dt.date(2026, 12, 18)
+SOLO_TALL_PAUSE_END = dt.date(2026, 12, 28)      # owner 19 Dec 2026: solo's freeze is lifted (15 of 20 videos stuck at ~1,100 views); fin stays frozen until FREEZE_END
 def frozen(channel, today=None):
     end = SOLO_FREEZE_END if channel == 'solo' else FREEZE_END
     return ((today or dt.date.today()) <= end) and {'fin': FIN_FROZEN, 'solo': SOLO_FROZEN}.get(channel)
@@ -288,8 +289,9 @@ def solo_uploads(rows):
     """solo rows that have a real video id (planned, not-yet-uploaded rows do not count)."""
     return [r for r in rows if r['channel'] == 'solo' and r['video_id'].strip() not in ('', 'TBD')]
 
-def solo_track_next(rows):
+def solo_track_next(rows, today=None):
     """The track of the next solo upload = the opposite of the track of the last solo upload. No history: TALL-TALE first."""
+    if (today or dt.date.today()) < SOLO_TALL_PAUSE_END: return 'STANDARD'   # growth pivot 19 Dec 2026: tall-tale 50/50 paused until the 27 Dec review
     ups = solo_uploads(rows)
     if not ups: return 'TALL-TALE'
     return 'STANDARD' if ups[-1]['style'] == TALL else 'TALL-TALE'
@@ -425,11 +427,13 @@ def _test():
     assert apply_cooldown([{'style': 'comic-pop'}, {'style': 'a'}, {'style': 'b'}], ['comic-pop'])[1] == {'comic-pop'}
     assert apply_cooldown([{'style': 'comic-pop'}, {'style': 'a'}], ['comic-pop'])[1] == set(), 'fewer than 2 alternatives: no cooldown'
     assert gta_standard_styles('solo') == [] and 'fin-habit' in KINDS
-    assert solo_track_next([]) == 'TALL-TALE'
+    _AFTER = dt.date(2027, 1, 1)
+    assert solo_track_next([], _AFTER) == 'TALL-TALE'
+    assert solo_track_next([], dt.date(2026, 12, 20)) == 'STANDARD', 'tall-tale track paused during the pivot'
     tl = {'channel': 'solo', 'video_id': 'a', 'style': TALL}; sd = {'channel': 'solo', 'video_id': 'b', 'style': 'comic-panels'}
-    assert solo_track_next([tl]) == 'STANDARD' and solo_track_next([tl, sd]) == 'TALL-TALE', 'strict alternation, last upload decides'
-    assert solo_track_next([tl, {'channel': 'solo', 'video_id': 'TBD', 'style': 'deep-dive'}]) == 'STANDARD', 'planned rows do not count'
-    assert solo_track_next([tl, {'channel': 'gta', 'video_id': 'g', 'style': 'comic-pop'}]) == 'STANDARD', 'gta rows never count for solo'
+    assert solo_track_next([tl], _AFTER) == 'STANDARD' and solo_track_next([tl, sd], _AFTER) == 'TALL-TALE', 'strict alternation, last upload decides'
+    assert solo_track_next([tl, {'channel': 'solo', 'video_id': 'TBD', 'style': 'deep-dive'}], _AFTER) == 'STANDARD', 'planned rows do not count'
+    assert solo_track_next([tl, {'channel': 'gta', 'video_id': 'g', 'style': 'comic-pop'}], _AFTER) == 'STANDARD', 'gta rows never count for solo'
     ranked = [{'style': TALL, 'score': 1}, {'style': 'comic-pop', 'score': 2}, {'style': 'deep-dive', 'score': 1.5}, {'style': 'myth-or-fact', 'score': 1}, {'style': 'inside-out', 'score': 0.5}]
     rows_std = [{'channel': 'solo', 'video_id': str(i), 'style': x} for i, x in enumerate(['inside-out', 'deep-dive', 'comic-panels'])]
     keep, notes = solo_filter(ranked, 'STANDARD', rows_std)
