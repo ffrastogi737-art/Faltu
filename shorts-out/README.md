@@ -1252,7 +1252,7 @@ General information, not medical advice.
 **Hook:** Why do you see tiny squiggles floating across your vision?
 **Length:** 21.4 s · Chatterbox · hype music · subscribe animation · sources in formats/84-floaters/script.json
 **Experiment:** question hook; slot per slot.py (11:00 IST explore midday). Track note: solo 50/50 asked TALL-TALE but tall-tale is missing from the ranking; standard inside-out per LOOP.md freeze.
-**Status:** QUEUED: goes public 19 Dec 18:35 IST (https://youtu.be/rWAw2QXDTB4)
+**Status:** PUBLIC 19 Dec 18:37 IST (https://youtu.be/rWAw2QXDTB4)
 
 ## 85 · `85-cold-taste.mp4` · inside-out (body-science kind; hook shape: question first; 20.9 s, 8 lines; match: myth-or-fact 3 vs inside-out 0 on mood only, inside-out kept: proven frozen format, 8 of the last 10 solo wins)
 **Title:** Why Does Food Taste Bland When You Have A Cold
