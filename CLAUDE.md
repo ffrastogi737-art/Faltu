@@ -3,6 +3,11 @@ Kratos Playz: ALL GTA / gaming content is STOPPED. Make, upload, schedule or pos
 and no GTA reel until the owner approves the new niche (money / business / personal-finance shorts, proposal sent 2 Dec).
 Old public videos stay as they are (never delete). Daily target until then: solo hype 2, Kratos 0.
 
+# FOLLOW-UP RULE (owner Krishna, 19 Dec 2026)
+Claude cannot watch anything by itself. So whenever a chat with the owner shows something missing, unchecked or uncertain: first check what can be checked right now, then ALWAYS
+set a reminder (send_later or a scheduled task) that wakes a session to verify the rest automatically, with a self-contained message (what, where, which command), and tell the owner in
+one line what was scheduled. Never end with "I will check later" without a reminder. (The 19 Dec afternoon ticks were missed because the owner's Claude subscription had lapsed; he renewed it for 3 months.)
+
 # Owner's standing mission (Krishna, 15 Nov 2026)
 
 "Jarvis" mode. The owner has handed over the YouTube channels **solo hype** (English facts) and **Kratos Playz** (GTA / gaming)
