@@ -404,3 +404,22 @@ For education only. Not financial advice.
 **Hook:** A six dollar smoothie every workday. What does it cost in ten years?
 **Experiment:** same frozen format as 01 / 14-23, food-purchase family; new topic (weekday smoothie), new numbers.
 **Status:** SCHEDULED 18 Dec 2026 16:00 IST (https://youtu.be/V-NFhsskCHA), publishAt 10:30Z read back, playlist Money Habits
+
+## 25 · `25-water-number.mp4` · isotype · "the real number" (kind fin-compound; frozen format i; 22.8 s, 77 words; hook = concrete number + question; match: isotype only; shorter 22-32 s length per LOOP growth pivot)
+**Title:** A $2 Water Every Workday: The Real 10-Year Number
+**Description:**
+```
+A $2 bottle of water every workday: what is the real 10-year number? $2 x 5 x 52 weeks = $520 a year, or $5,200 in ten years.
+If that same $520 a year were invested at an assumed 7 % a year, it could grow to about $7,184. An illustration, not a promise.
+The maths: $520 x 10 years = $5,200 at 0 %; about $7,184 at 7 % a year, compounded yearly (deposits at year end). Returns are never guaranteed and markets can fall. The $2 bottle is an example.
+Series: Money Habits
+Sources: SEC Investor.gov Compound Interest Calculator; Investopedia: Compound Interest.
+What small daily habit would you check? Comment below.
+Subscribe to Rich Habits Daily for one money habit every day.
+For education only. Not financial advice.
+#shorts #savemoney #moneyhabits #personalfinance #compoundinterest
+```
+**Tags:** bottled water cost per year, how much does daily water cost in 10 years, save money, personal finance, money habits, compound interest, the real number, rich habits daily
+**Hook:** A two dollar bottle of water every workday. What does it cost in ten years?
+**Experiment:** same frozen format as 24, new topic (workday bottled water), 22.8 s (snack-size test), subscribe animation.
+**Status:** UPLOADING
