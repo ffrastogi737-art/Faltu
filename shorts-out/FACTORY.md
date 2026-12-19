@@ -297,7 +297,7 @@ The script chooses the template; a template never forces the script.
 - EXPERIMENTS 1-2 first. Topic: true, evergreen; no breaking news, politics, allegations about living people, medical
   advice, gore, or mocking any group. Not already in shorts-out/README.md.
 - Format: second person present tense, hook in 2 s, escalate, twist that explains why, short looping last line; 95-120
-  words, 40-55 s, a picture change every 1.5-3 s; title under 60 characters. Template: matched from the finished
+  words, 40-55 s (SUPERSEDED 19 Dec 2026 by LOOP.md GROWTH PIVOT: solo 22-32 s, 60-85 words, explorer slot, anti-template rules), a picture change every 1.5-3 s; title under 60 characters. Template: matched from the finished
   script (DECIDE 3); there is no "different from the previous entry" rule, vary the hook and the structure instead.
 - Deliver shorts-out/<NN>-<slug>.mp4 + README entry (number, file, style, Title, Description: two factual sentences,
   "Sources: ...", 6-8 hashtags starting #shorts; Tags: 8-12 phrases; Experiment; status).
@@ -353,6 +353,7 @@ SAMENESS RISK) the hook shape, structure, characters and colours must still diff
 4. A style or idea that loses twice: stop using it, note it.
 
 ## DELIVER
+- **GROWTH PIVOT (owner order 19 Dec 2026): read the GROWTH PIVOT block at the top of LOOP.md before DECIDE.** Pre-upload self-check for every video: length 22-32 s (`ffprobe`), hook visible and spoken in the first second, style/opening not repeated more than allowed, subscribe/follow tag present, topic and sub-family not repeated.
 - **SUBSCRIBE ANIMATION (owner order 17 Dec 2026, starts with the videos built on 18 Dec IST; nothing already made or uploaded is touched):** every NEW daily
   video (solo and fin, YouTube and the Instagram reel copy) gets the subscribe animation (red SUBSCRIBE pill + bell with a soft ding-ding sound, last 4.2 s, bottom-centre; owner approved the look and sound 17 Dec) as the very last build
   step, after QA and before the README entry, upload and commit: `python3 shorts-out/subscribe_cta.py <final.mp4>` = the YOUTUBE copy (replaces the file in place; the bell is mixed into the audio,

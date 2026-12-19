@@ -2,6 +2,25 @@
 The mistake was changing too much at once: fin switched GTA -> fin on 2 Dec and changed look 5 times in 4 days, so nothing was learned.
 Read this FIRST in every run (BRAIN.md and FACTORY.md step 00 point here). Nobody approves anything; the CLAUDE.md hard limits stay.
 
+## GROWTH PIVOT, OWNER ORDER 19 Dec 2026 (overrides the solo freeze, the solo topic limit and the solo length in FACTORY; fin stays frozen until 5 Jan)
+Owner (19 Dec): "views 1,000 par atak jaate hain, 3 mahine mein 20-25 subscribers; topics badlo ya naye topics daalo, market research karo, apne aap ko dhaalo."
+**Data (perf.csv + analytics, 18 Dec):** solo 84 videos, median 988, best 1,354: the top 15 all sit at 1,140-1,354 and 15 of the last 20 stop at 1,030-1,174 = one test batch of about 1,100 viewers and then nothing.
+Watch time 14-41 s per view, subscribers about 0.1 per 1,000 views (28 subs on 61k views). Same template (inside-out 38 of 84) and same topic family for weeks. Fin: median 57.
+**Market research (WebSearch, 19 Dec; creator and vendor blogs, no official YouTube numbers):** (1) a Short is tested on a small seed audience and pushed only if viewed-vs-swiped-away and retention are strong: hook and length are the lever;
+good targets quoted: 70%+ viewed, early swipe-away under 30-40%; 15-35 s completes best; a loop ending helps; keep the CTA to 1-2 s. (2) YouTube's July 2026 clarification of the inauthentic-content policy lists generic, repetitive, template-based videos as a Partner Program risk
+(AI voice alone is not the trigger; mass-produced sameness is). (3) Subscribers come from a next step: a recognisable series and a reason to come back, not from a spoken "please subscribe". (4) Fast niches quoted: did-you-know facts, psychology "bias of the day", quizzes, "what if"; finance has the best RPM.
+(5) Monetization reality: Shorts ad revenue needs 10M Shorts views in 90 days (rules from Feb 2027, existing partners grandfathered); the 500-subscriber tier needs 3M Shorts views in 90 days. We are at about 60k, so only a real breakout counts.
+**New rules (from 20 Dec, replacing the freeze for solo; `pick_style.py` solo freeze ended 19 Dec):**
+1. LENGTH: solo 22-32 s (60-85 words), not 40-55 s. Hook text on screen and spoken inside the first second. No intro, no spoken "follow/subscribe" outro (the animation and bell are the only CTA). The last line loops back to the first.
+2. NOT A TEMPLATE FARM: at most 2 of a day's 4 solo videos in the same style; never the same opening shot twice in a row; every script carries one concrete specific (a number, a named study, a date, a place) from 2 sources and its own angle. Pick the style with `pick_style.py solo match` from the WHOLE catalog (tall-tale, comic-panels, marker-board, myth-or-fact, comic-pop, inside-out; chalk-talk stays BANNED).
+3. TOPICS: 3 of the 4 daily solo videos stay body / everyday-science "Why ...?" but on a rotating sub-family (sleep, senses, pain, emotions, food reactions, brain illusions): no sub-family twice in a row and no topic repeat within 30 days (hiccups, snoring, nose were repeats).
+   1 of the 4 is the EXPLORER slot: a new family each day from this list, `kind` written as `x-<family>` in perf.csv: `x-bias` (a cognitive bias in 25 s, "Bias of the Day"), `x-whatif` ("What if you ..." body/space), `x-quiz` (A/B/C with a reveal), `x-illusion` (a trick the viewer can test right now, text on screen), `x-psych` (everyday psychology "Why do you ...").
+   Verdict after 3 videos of a family: ratio >= 1.5x the solo median = keep and make it a daily slot; < 0.5x = drop it. Log in experiments.txt.
+4. SUBSCRIBE REASON: description line "A new Why every day. Subscribe for tomorrow's." plus the same series name in every title suffix-free (titles stay honest, under 60 chars). The first-comment question is optional and comes last (pinning is not possible through the API).
+5. MEASURE (21:00 run, LOOP f): per video avgViewSec / video length: target >= 70 %; write `RET` lines; a video under 50 % gets a post-mortem naming hook | length | topic. Weekly (Sunday): compare explorer families, lengths and styles; keep what wins.
+6. FIN is unchanged (frozen until 5 Jan): only short "real number" snack-size numbers (vending / delivery / coffee type) and the affirmation loop, 22-32 s too.
+Owner to-do (not for the runs): request a higher YouTube Data API quota (the form in Google Cloud Console) so that more than 5 uploads a day fit; the default branch of the repo still points to an old branch (set it to ccr-8c1babe8-9jk0db).
+
 ## OWNER ORDER 7 Dec 2026: FOCUS ON SOLO (overrides sections b and c where they conflict)
 Owner: "ek pe focus karna chahiye", fin barely gets views, solo grows. Changes (this week's ONE variable for solo = topic family):
 - Volume: solo 4 a day, fin 1 a day (`slot.py` DAILY). Morning run = 2 solo, afternoon run = 2 solo + 1 fin. Fin stays alive in its frozen formats, nothing is deleted.

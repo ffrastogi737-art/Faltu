@@ -34,8 +34,10 @@ FIN_BANNED = {'comic-pop', 'comic-panels', 'myth-or-fact', 'tall-tale', 'neon-ve
 FREEZE_END = dt.date(2027, 1, 5)
 FIN_FROZEN = {'isotype'}
 SOLO_FROZEN = {'inside-out', 'myth-or-fact', 'comic-pop', 'isotype'}
+SOLO_FREEZE_END = dt.date(2026, 12, 18)      # owner 19 Dec 2026: solo's freeze is lifted (15 of 20 videos stuck at ~1,100 views); fin stays frozen until FREEZE_END
 def frozen(channel, today=None):
-    return ((today or dt.date.today()) <= FREEZE_END) and {'fin': FIN_FROZEN, 'solo': SOLO_FROZEN}.get(channel)
+    end = SOLO_FREEZE_END if channel == 'solo' else FREEZE_END
+    return ((today or dt.date.today()) <= end) and {'fin': FIN_FROZEN, 'solo': SOLO_FROZEN}.get(channel)
 FIN_KINDS = ['fin-habit', 'fin-compound', 'fin-founder', 'fin-compare', 'fin-sidehustle', 'fin-myth', 'fin-brand', 'fin-quiz', 'fin-scam', 'fin-trap', 'fin-goal', 'fin-manifest']
 KINDS = FIN_KINDS + ['body-science', 'history', 'weird-jobs', 'mystery', 'survival', 'funny-story', 'space-scale', 'money-stats', 'animals-nature', 'places',
          'psychology-myth', 'tech-invention', 'skit-karma', 'gaming-news', 'gaming-versus', 'gaming-list', 'gaming-guide', 'gaming-reaction']
@@ -416,7 +418,7 @@ def _test():
     fr = {x['style'] for x in rank({'stat': 2}, 'fin', [], [], [], None)}
     assert not (fr & FIN_BANNED) and 'isotype' not in FIN_BANNED and 'comic-pop' in {x['style'] for x in rank({'stat': 2}, 'solo', [], [], [], None)}, 'fin bans cartoon looks except the frozen isotype, solo keeps them'
     assert fr == FIN_FROZEN and {x['style'] for x in rank({'founder': 3}, 'fin', [], [], [], None)} == FIN_FROZEN, 'freeze: fin picks isotype only'
-    assert {x['style'] for x in rank({'stat': 2}, 'solo', [], [], [], None)} <= SOLO_FROZEN and frozen('fin', dt.date(2027, 1, 6)) is False, 'freeze: solo picks 4 styles; it ends after 5 Jan 2027'
+    assert frozen('solo') is False and frozen('fin', dt.date(2027, 1, 6)) is False, 'solo freeze lifted 19 Dec; fin freeze ends after 5 Jan 2027'
     FREEZE_END = dt.date(2000, 1, 1)                                             # rest of the asserts: unfrozen
     assert 'lux-story' in FIN_FROZEN | {'lux-story'} and 'paper-atlas' in FIN_BANNED
     assert explore_due(['a'] * 15) and not explore_due(['a'] * 16) and not explore_due(['a'] * 17) and explore_due(['a'] * 18)
