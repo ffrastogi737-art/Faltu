@@ -92,3 +92,4 @@ Why Do You Get Sleepy After Eating | 2026-12-13 10:00 IST | exploit morning bin 
 2026-12-16 74-cold-teeth | night 20:00 IST explore | testing night bin 20:00 IST n=3 -> >=1.2x channel fair median (670) | |
 2026-12-16 75-throat-lump | night 21:00 IST exploit | question hook + hedged mechanism | |
 Why Do Your Palms Sweat When You Are Nervous | 2026-12-17 20:00 IST | Testing night bin 20:00 IST, n=3 -> target >= 1.2x channel fair median (670) | | 
+x-bias | 86-spotlight | 2026-12-19 20:00 IST | explorer family x-bias, 25 s, statement hook, comic-pop | verdict after 3 videos (>=1.5x keep, <0.5x drop)

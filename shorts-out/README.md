@@ -1252,7 +1252,7 @@ General information, not medical advice.
 **Hook:** Why do you see tiny squiggles floating across your vision?
 **Length:** 21.4 s · Chatterbox · hype music · subscribe animation · sources in formats/84-floaters/script.json
 **Experiment:** question hook; slot per slot.py (11:00 IST explore midday). Track note: solo 50/50 asked TALL-TALE but tall-tale is missing from the ranking; standard inside-out per LOOP.md freeze.
-**Status:** WAITING UPLOAD (quota: Composio + Windsor both quotaExceeded 19 Dec 03:20Z; retry at the 14:00 IST run)
+**Status:** QUEUED: goes public 19 Dec 18:35 IST (https://youtu.be/rWAw2QXDTB4)
 
 ## 85 · `85-cold-taste.mp4` · inside-out (body-science kind; hook shape: question first; 20.9 s, 8 lines; match: myth-or-fact 3 vs inside-out 0 on mood only, inside-out kept: proven frozen format, 8 of the last 10 solo wins)
 **Title:** Why Does Food Taste Bland When You Have A Cold
@@ -1269,4 +1269,20 @@ General information, not medical advice.
 **Hook:** Why does food taste bland when you have a cold?
 **Length:** 20.9 s · Chatterbox · hype music · subscribe animation · sources in formats/85-cold-taste/script.json
 **Experiment:** question hook; slot per slot.py after the quota retry.
-**Status:** WAITING UPLOAD (quota: Composio + Windsor both quotaExceeded 19 Dec 03:20Z; retry at the 14:00 IST run)
+**Status:** QUEUED: goes public 19 Dec 19:05 IST (https://youtu.be/1LBLDmgCj28)
+
+## 86 · `86-spotlight.mp4` · comic-pop (x-bias EXPLORER kind; hook shape: statement first; 25.2 s, 10 lines; match: top-5-countdown 5.3 vs comic-pop 5, comic-pop chosen: cartoon icons fit a psychology bias; inside-out on cooldown)
+**Title:** Bias of the Day: The Spotlight Effect
+**Description:**
+```
+Bias of the day: you think everyone is watching you. In a 2000 Cornell study, students wore an embarrassing Barry Manilow T-shirt into a room and guessed about half the people noticed. In reality only about one in four did. It is called the spotlight effect.
+Sources: Gilovich, Medvec & Savitsky 2000, The spotlight effect in social judgment (J. Personality and Social Psychology); Wikipedia, Spotlight effect
+Do you feel it too? Tell us below.
+A new Why every day. Subscribe for tomorrow's.
+#shorts #psychology #bias #facts #didyouknow #mindset
+```
+**Tags:** spotlight effect, cognitive bias, bias of the day, psychology facts, Barry Manilow shirt study, Gilovich, social anxiety, did you know
+**Hook:** Bias of the day: you think everyone is watching you.
+**Length:** 25.2 s · Chatterbox · hype music · subscribe animation · sources in formats/86-spotlight/script.json
+**Experiment:** EXPLORER x-bias (family 1 of 3 for verdict); loop ending question; slot per slot.py 20:00 IST night exploit.
+**Status:** UPLOADING
