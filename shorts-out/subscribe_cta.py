@@ -120,15 +120,22 @@ def duration_of(path):
     return float(json.loads(out)['format']['duration'])
 
 
+def has_audio(path):
+    return bool(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', path],
+                               capture_output=True, text=True).stdout.strip())
+
+
 def build(inp, out, start, label='SUBSCRIBE'):
     tmp = tempfile.mkdtemp(prefix='subcta-')
     try:
         render_frames(tmp, label)
         bell = os.path.join(tmp, 'bell.wav')
         bell_wav(bell, start)
+        # a clip without an audio track gets the bell alone (padded to the video length), instead of an ffmpeg error
+        mix = ('[0:a][2:a]amix=inputs=2:duration=first:normalize=0[a]' if has_audio(inp)
+               else f'[2:a]apad,atrim=0:{duration_of(inp):.3f}[a]')
         vf = (f'[1:v]format=rgba,setpts=PTS+{start:.3f}/TB[ov];'
-              f'[0:v][ov]overlay={X}:{Y}:eof_action=pass:format=auto[v];'
-              f'[0:a][2:a]amix=inputs=2:duration=first:normalize=0[a]')
+              f'[0:v][ov]overlay={X}:{Y}:eof_action=pass:format=auto[v];' + mix)
         tmp_out = out + '.part.mp4'
         cmd = ['ffmpeg', '-v', 'error', '-y', '-i', inp,
                '-framerate', str(FPS), '-i', os.path.join(tmp, '%04d.png'), '-i', bell,
@@ -139,6 +146,7 @@ def build(inp, out, start, label='SUBSCRIBE'):
         os.replace(tmp_out, out)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+        if os.path.exists(out + '.part.mp4'): os.remove(out + '.part.mp4')   # failed ffmpeg must not leave a half file in the repo
 
 
 def already_done(path):

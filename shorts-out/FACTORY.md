@@ -1,5 +1,6 @@
 # Shorts factory: step by step
 
+> **SUPERSEDED FOR SOLO (owner 19 Dec 2026): read LOOP.md 'GROWTH PIVOT' first.** For solo the freeze, 'body-science only', the 40-55 s length, the one-variable-per-week rule and the tall-tale 50/50 track are all SUSPENDED until the 27 Dec review (solo 22-32 s, video A = proven style, video B = a NEVER-BUILT style, 1 explorer topic a day, subscribe/follow animation). Fin is unchanged (frozen until 5 Jan).
 > **OWNER ORDER 7 Dec 2026: FOCUS ON SOLO (see LOOP.md): solo 4 + fin 1 a day, morning = 2 solo, afternoon = 2 solo + 1 fin, solo topics body/everyday-science "Why ...?" only, reply to up to 10 solo comments per run.**
 > **30-DAY FREEZE until 5 Jan 2027: read `shorts-out/LOOP.md` first (owner 6 Dec 2026).** Frozen formats, daily targets solo 4 + fin 1 (owner 7 Dec), hook rule, one-variable-per-week. Where this file says solo 2 / fin 3 or solo 3 / fin 2, read solo 4 / fin 1; fin uses the `isotype` template only; morning run = 2 solo, afternoon run = 2 solo + 1 fin (slot.py gives the times).
 
@@ -162,7 +163,7 @@ Commit lines end with the session attribution the system gives you.
    voiceover | style-look | slot | other, with evidence and the fix), at most 5 per run, newest first. Past mistakes must not repeat.
 4. LOOP (6 Dec 2026, LOOP.md): `python3 shorts-out/loop_ratio.py` prints the 48 h ratio (views / channel median) per video; WIN >= 2x, LOSE < 0.5x. Every LOSE gets ONE line in `shorts-out/loop-log.txt`
    (ONE cause: hook | topic | title | slot | voice, and ONE change to try next). Only ONE variable changes per week per channel (hook shape OR topic family OR slot): check the WEEK block of loop-log.txt before changing anything.
-   Hook rule: the 3-second hook is a question or a concrete number first, on screen and spoken; check the first 2 s of every video before upload. Inside the freeze only the frozen styles are picked (`pick_style.py` enforces it).
+   Hook rule: the 3-second hook is a question or a concrete number first, on screen and spoken; check the first 2 s of every video before upload. Fin: inside the freeze only the frozen styles are picked (`pick_style.py` enforces it); solo's freeze ended 19 Dec (pivot).
 5. Commit `perf.csv`, `style-verdicts.txt`, `discovery-log.txt` and `loop-log.txt` with the run.
 Honest limit: the tick is an agent session, so step 00 is its first instruction; no OS job runs it without the agent.
 
@@ -266,7 +267,7 @@ The script chooses the template; a template never forces the script.
    open question that the poll card shows, written so its last words flow into the first line (loop-ready). Script target 95-115 words (24-28 s); poll card held >= 2 s.
    Voice -16 LUFS, beat -28 LUFS, SFX about -19 dBFS (mix.py itself is never changed). Top progress bar + 2-frame micro-shake are built into the renderer; fonts are Anton + Montserrat ExtraBold (in the style folder), audio plays to the last frame.
    Reaction mode (`render_commentary.py --react-clip`, STYLE.md, rules in CLAUDE.md) is an extra gta format only when the owner asks for it: perf style `gta-react`, creator credit mandatory, not part of the 50/50.
-5c. **solo only (7 Dec 2026: topics = body / everyday-science 'Why ...?' questions only, see LOOP.md OWNER ORDER; the tall-tale track too, e.g. 'Why You Jerk Awake As You Fall Asleep'): 50/50 TALL-TALE <-> STANDARD** (owner 21 Nov 2026; gta keeps its own 5b and pick_style.py's gta rules are untouched).
+5c. **[SUSPENDED for solo 19 Dec-27 Dec 2026 by the GROWTH PIVOT: pick_style.py now returns STANDARD until 28 Dec; the old text follows] solo only (7 Dec 2026: topics = body / everyday-science 'Why ...?' questions only, see LOOP.md OWNER ORDER; the tall-tale track too, e.g. 'Why You Jerk Awake As You Fall Asleep'): 50/50 TALL-TALE <-> STANDARD** (owner 21 Nov 2026; gta keeps its own 5b and pick_style.py's gta rules are untouched).
    The track of the next solo video is the OPPOSITE of the track of the last solo upload in perf.csv (rows with a real video id; planned rows do not count). No history: TALL-TALE.
    `python3 shorts-out/pick_style.py solo match script.json` prints `TRACK (solo 50/50): TALL-TALE|STANDARD`. `--track tall|standard` is a dry run only (prints "simulated").
    - TALL-TALE turn: match keeps only tall-tale. Build from a shot plan (`styles/tall-tale/STYLE.md`: section 8 pipeline). Content (owner 21 Nov 2026, the @aiwithcb formula): a true historical paradox,
@@ -412,14 +413,14 @@ SAMENESS RISK) the hook shape, structure, characters and colours must still diff
 
 ## INSTAGRAM (every new video)
 Add to shorts-out/ig-queue.json `{"id": "ig-<slug>", "at": <its YouTube slot UTC; +15 min if taken>, "file": <repo
-path>, "status": "PENDING", "caption": ...}`. Caption: 1-2 sentence hook, key facts, GTA: "Comment for Part 2: A = ...,
+path of the `-ig.mp4` FOLLOW copy (subscribe_cta.py --follow), never the SUBSCRIBE file>, "status": "PENDING", "caption": ...}`. Caption: 1-2 sentence hook, key facts, GTA: "Comment for Part 2: A = ...,
 B = ... 👇", normal: "Follow for a weird true fact every day 🧠", 6-8 plain # hashtags ending #reels #explore.
 Step P of a later run posts it. No send_later. Backfill: max 1 older video a day, at a slot.py slot, when a run has spare time.
 
 ## CHANNEL CARE (21:00 IST ANALYTICS run only, after the retry of WAITING UPLOAD; short)
 - Gate: run the perf refresh and everything below ONLY when every daily upload is scheduled (no entry still `WAITING UPLOAD` after the one retry).
   If one is still waiting: skip this section, say so in the report; the next 14:00 run uploads it first. Optional API writes (titles, comments) come last.
-- Sundays: the BRAIN.md weekly review and the LOOP.md weekly review (top 3 / bottom 3, what winners share, ONE change for next week, written in loop-log.txt). During the freeze the discovery experiment is only a new topic or hook inside the frozen formats.
+- Sundays: the BRAIN.md weekly review and the LOOP.md weekly review (top 3 / bottom 3, what winners share, ONE change for next week, written in loop-log.txt). Fin: the discovery experiment is only a new topic or hook inside the frozen formats; solo follows the LOOP.md pivot (new styles, explorer slot).
 - LOOP retention check (every analytics run): per video read averageViewDuration and views vs subscribers (Composio YOUTUBE_QUERY_ANALYTICS, dimensions video; no rows -> Windsor) and append `RET | file | avgViewSec | views | subsGained` to loop-log.txt. High views but no subscribers -> a stronger subscribe reason (series, 'Part 2 tomorrow'); low views but good retention -> better hook / title. Then run loop_ratio.py and write the post-mortems (LOOP.md d).
 - Refresh `shorts-out/perf.csv`: a Haiku subagent runs `shorts-out/perf_refresh.py` in COMPOSIO_REMOTE_WORKBENCH, saves the printed
   lines, then `python3 shorts-out/perf_merge.py < lines.txt`. A 48 h+ video with n>=2 evidence goes to style-verdicts.txt.

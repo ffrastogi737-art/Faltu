@@ -13,7 +13,7 @@ Goal: **monetization** (YouTube Partner Program: subscribers first, then Shorts 
 |---|---|
 | `CLAUDE.md` | owner rules. The block at the very top ("OWNER ORDER 2 Dec 2026") overrides everything below it about Kratos Playz / GTA. |
 | `shorts-out/BRAIN.md` | the thinking loop (observe, diagnose, decide, make, learn). |
-| `shorts-out/LOOP.md` | **current strategy truth**: 30-day freeze until 5 Jan 2027, daily targets, frozen formats, hook rule, weekly review. Read FIRST. |
+| `shorts-out/LOOP.md` | **current strategy truth**: top block = GROWTH PIVOT (19 Dec 2026, solo freeze lifted); below it the fin freeze until 5 Jan 2027. Read FIRST. |
 | `shorts-out/FACTORY.md` | the step-by-step: ticks, DECIDE, BUILD, DELIVER, UPLOAD, PUBLISH, guard, channel care, report. |
 | `shorts-out/fin-channel/PLAN.md` | plan of the money channel (partly older than LOOP.md: where they conflict, LOOP.md wins). |
 | `shorts-out/perf.csv` | one row per video: channel, file, video_id, style, kind, publish time (IST), views, title, hook. The data the loop learns from. |
@@ -42,8 +42,8 @@ Goal: **monetization** (YouTube Partner Program: subscribers first, then Shorts 
 
 ## 3. How one video is made (the pipeline, in order)
 1. **RESEARCH** the topic (WebSearch, 2+ sources). Topic kind must not be saturated (`pick_style.py solo|fin kinds`).
-2. **HOOK first**: the first 3 s is a question or a concrete number, shown on screen AND spoken. Then the **script** (`script.json`, 40-55 s for solo, about 110-130 words, a picture change every 1.5-3 s).
-3. **TEMPLATE MATCH**: `python3 shorts-out/pick_style.py solo|fin match script.json`. The story picks the template, never the other way round. Inside the freeze only the frozen styles are allowed.
+2. **HOOK first**: the first 3 s is a question or a concrete number, shown on screen AND spoken. Then the **script** (`script.json`, 22-32 s for solo (growth pivot 19 Dec 2026), about 60-85 words, a picture change every 1.5-3 s).
+3. **TEMPLATE MATCH**: `python3 shorts-out/pick_style.py solo|fin match script.json`. The story picks the template, never the other way round. Solo: video A of a run = proven style, video B = a NEVER-BUILT style (LOOP.md pivot rule 7); fin: only frozen styles until 5 Jan.
 4. **BUILD** (`bash .claude/skills/faceless-shorts/scripts/new_video.sh <style> <name>`): shots in `src/shots.js`, voice with a local TTS (Chatterbox/Kokoro-style, word timing in `data/words.json`),
    word-synced captions, sound effects and music mixed in `tools/mix.py` (voice about -16 LUFS), render with headless Chrome capture + ffmpeg to 1080x1920 H.264.
 5. **QA**: contact sheet of frames, hook visible in the first 2 s, captions readable, nothing colliding.

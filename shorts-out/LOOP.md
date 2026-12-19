@@ -27,6 +27,8 @@ good targets quoted: 70%+ viewed, early swipe-away under 30-40%; 15-35 s complet
 8. BREAKOUT RULE: a solo video above 2,500 views at 48 h (twice the ~1,100 ceiling) or above 2 subscribers per 1,000 views is a breakout. The next two factory runs build 2 more videos with the same family, hook shape and style (a different topic inside it), and the report says so as good news. Log it in experiments.txt as BREAKOUT.
 Owner to-do (not for the runs): request a higher YouTube Data API quota (the form in Google Cloud Console) so that more than 5 uploads a day fit; the default branch of the repo still points to an old branch (set it to ccr-8c1babe8-9jk0db).
 
+> **Sections OWNER ORDER 7 Dec, a, b (SOLO line), d (one variable per week) below are SUSPENDED FOR SOLO from 19 Dec until the 27 Dec review (the GROWTH PIVOT block above replaces them). They still apply to FIN until 5 Jan 2027.**
+
 ## OWNER ORDER 7 Dec 2026: FOCUS ON SOLO (overrides sections b and c where they conflict)
 Owner: "ek pe focus karna chahiye", fin barely gets views, solo grows. Changes (this week's ONE variable for solo = topic family):
 - Volume: solo 4 a day, fin 1 a day (`slot.py` DAILY). Morning run = 2 solo, afternoon run = 2 solo + 1 fin. Fin stays alive in its frozen formats, nothing is deleted.
