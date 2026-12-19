@@ -9,3 +9,4 @@
 17971928324998525 | 09-painful-latch | DONE live 17 Dec 09:30:44Z (media 18110479352647279, https://www.instagram.com/p/DhCMTJSIauE/); publish call returned code 4 but the post existed. Retry not needed.
 2026-12-18 | reel-03-safesleep | creation_id 17972216276998525 | cdn media-cdn.cosmofeed.com/user-assets/agent-assets/6942ef4bc1159e0013749dab/4b6e7a9c9eae8a2d634aae4d65f2f3813fa36acb5f6ac30c9162b33c4a950bc4.mp4 | FINISHED 18 Dec ~03:25Z, publish 18:00 IST via send_later
 17972493893998525 | 10-short-naps | PENDING container created 19 Dec 03:21Z, publish at 15:30Z (21:00 IST) via INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH account instagram_elapse-ramous ig_user_id 29746155301647259; on code 4 retry once after 5 min; never loop
+17972493893998525 | 10-short-naps | 19 Dec 15:37Z container ERROR after code 4; not posted. Rebuild once (new container from the same 8 CDN URLs in out/10-short-naps via sha256 .img URLs).
