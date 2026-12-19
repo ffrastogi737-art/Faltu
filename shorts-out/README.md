@@ -1286,3 +1286,20 @@ A new Why every day. Subscribe for tomorrow's.
 **Length:** 25.2 s · Chatterbox · hype music · subscribe animation · sources in formats/86-spotlight/script.json
 **Experiment:** EXPLORER x-bias (family 1 of 3 for verdict); loop ending question; slot per slot.py 20:00 IST night exploit.
 **Status:** QUEUED: goes public 19 Dec 20:00 IST (https://youtu.be/iYgjZEu-Lm8)
+
+## 87 · `87-funny-bone.mp4` · blueprint (NEW STYLE; body-science, sub-family pain/nerves; hook shape: question first; 21.4 s, 8 lines; match: invented 2D look on the comic-pop engine because the top UNPORTED ids (bio-glow, iso-cutaway) are slow 3D; LOOP rule 7 video B)
+**Title:** Why Does Hitting Your Funny Bone Feel So Weird
+**Description:**
+```
+Why does hitting your funny bone feel so weird? Because it is not a bone at all. It is the ulnar nerve, which runs right past your elbow with almost no padding. When you bang it, the nerve gets squashed against the bone behind it and sends a shock of tingling to your ring and pinky fingers.
+Sources: Cleveland Clinic, Ulnar nerve; University of Michigan Health, Funny bone
+Ever hit yours? Tell us below.
+A new Why every day. Subscribe for tomorrow's.
+General information, not medical advice.
+#shorts #body #nerves #science #facts #didyouknow
+```
+**Tags:** funny bone, why funny bone hurts, ulnar nerve, hitting your elbow, body facts, science facts, health facts, did you know
+**Hook:** Why does hitting your funny bone feel so weird?
+**Length:** 21.4 s · Chatterbox · hype music · subscribe animation · sources in formats/87-funny-bone/script.json
+**Experiment:** NEW STYLE blueprint (test 1 of 2), question hook, slot per slot.py 21:00 IST night.
+**Status:** UPLOADING

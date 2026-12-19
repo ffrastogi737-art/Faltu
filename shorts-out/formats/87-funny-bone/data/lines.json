@@ -1,0 +1,53 @@
+{
+ "duration": 21.445,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why does hitting your funny bone feel so weird?",
+   "start": 0.3,
+   "end": 2.1
+  },
+  {
+   "i": 1,
+   "text": "Because it is not a bone at all.",
+   "start": 2.32,
+   "end": 3.879
+  },
+  {
+   "i": 2,
+   "text": "It is the ulnar nerve, running right past your elbow.",
+   "start": 4.099,
+   "end": 6.383
+  },
+  {
+   "i": 3,
+   "text": "Almost nothing covers it there, no muscle, no fat.",
+   "start": 6.603,
+   "end": 9.012
+  },
+  {
+   "i": 4,
+   "text": "So when you bang your elbow, you squash the nerve against the bone behind it,",
+   "start": 9.232,
+   "end": 13.043
+  },
+  {
+   "i": 5,
+   "text": "and that sends a shock of tingling down to your ring and pinky fingers.",
+   "start": 13.263,
+   "end": 16.166
+  },
+  {
+   "i": 6,
+   "text": "Funny bone? It is really a funny nerve.",
+   "start": 16.386,
+   "end": 18.783
+  },
+  {
+   "i": 7,
+   "text": "So why is it called a funny bone?",
+   "start": 19.003,
+   "end": 20.545
+  }
+ ]
+}
