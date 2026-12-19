@@ -422,4 +422,4 @@ For education only. Not financial advice.
 **Tags:** bottled water cost per year, how much does daily water cost in 10 years, save money, personal finance, money habits, compound interest, the real number, rich habits daily
 **Hook:** A two dollar bottle of water every workday. What does it cost in ten years?
 **Experiment:** same frozen format as 24, new topic (workday bottled water), 22.8 s (snack-size test), subscribe animation.
-**Status:** SCHEDULED 19 Dec 2026 21:00 IST (https://youtu.be/PAwg4_g1Scc), publishAt 15:30Z read back, not in a playlist (id unknown)
+**Status:** PUBLIC 19 Dec 2026 21:00 IST (https://youtu.be/PAwg4_g1Scc), read back public; not in a playlist (id unknown)

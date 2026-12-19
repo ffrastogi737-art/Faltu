@@ -1302,4 +1302,4 @@ General information, not medical advice.
 **Hook:** Why does hitting your funny bone feel so weird?
 **Length:** 21.4 s · Chatterbox · hype music · subscribe animation · sources in formats/87-funny-bone/script.json
 **Experiment:** NEW STYLE blueprint (test 1 of 2), question hook, slot per slot.py 21:00 IST night.
-**Status:** QUEUED: goes public 19 Dec 21:00 IST (https://youtu.be/Lb4wAlZTqVA)
+**Status:** PUBLIC 19 Dec 21:01 IST (https://youtu.be/Lb4wAlZTqVA)
