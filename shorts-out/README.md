@@ -1285,7 +1285,7 @@ A new Why every day. Subscribe for tomorrow's.
 **Hook:** Bias of the day: you think everyone is watching you.
 **Length:** 25.2 s · Chatterbox · hype music · subscribe animation · sources in formats/86-spotlight/script.json
 **Experiment:** EXPLORER x-bias (family 1 of 3 for verdict); loop ending question; slot per slot.py 20:00 IST night exploit.
-**Status:** QUEUED: goes public 19 Dec 20:00 IST (https://youtu.be/iYgjZEu-Lm8)
+**Status:** PUBLIC 19 Dec 20:01 IST (https://youtu.be/iYgjZEu-Lm8)
 
 ## 87 · `87-funny-bone.mp4` · blueprint (NEW STYLE; body-science, sub-family pain/nerves; hook shape: question first; 21.4 s, 8 lines; match: invented 2D look on the comic-pop engine because the top UNPORTED ids (bio-glow, iso-cutaway) are slow 3D; LOOP rule 7 video B)
 **Title:** Why Does Hitting Your Funny Bone Feel So Weird
