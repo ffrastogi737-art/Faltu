@@ -1252,4 +1252,21 @@ General information, not medical advice.
 **Hook:** Why do you see tiny squiggles floating across your vision?
 **Length:** 21.4 s · Chatterbox · hype music · subscribe animation · sources in formats/84-floaters/script.json
 **Experiment:** question hook; slot per slot.py (11:00 IST explore midday). Track note: solo 50/50 asked TALL-TALE but tall-tale is missing from the ranking; standard inside-out per LOOP.md freeze.
-**Status:** UPLOADING
+**Status:** WAITING UPLOAD (quota: Composio + Windsor both quotaExceeded 19 Dec 03:20Z; retry at the 14:00 IST run)
+
+## 85 · `85-cold-taste.mp4` · inside-out (body-science kind; hook shape: question first; 20.9 s, 8 lines; match: myth-or-fact 3 vs inside-out 0 on mood only, inside-out kept: proven frozen format, 8 of the last 10 solo wins)
+**Title:** Why Does Food Taste Bland When You Have A Cold
+**Description:**
+```
+Why does food taste bland when you have a cold? Your taste buds still work, but they only sense a few basics like sweet, salty, sour and bitter. Most of what you call flavor is smell: aromas travel from your mouth up the back of your throat to your nose, and a cold blocks that path.
+Sources: Wikipedia, Retronasal smell; STAT News, What Covid-19-related loss of smell reveals about how the mind works; Rozin 1982, Taste-smell confusions and the duality of the olfactory sense
+Try it: pinch your nose and eat a jellybean. Tell us what you taste below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #taste #smell #body #science #facts #didyouknow
+```
+**Tags:** why food tastes bland with a cold, taste and smell, retronasal smell, flavor vs taste, body facts, science facts, health facts, did you know
+**Hook:** Why does food taste bland when you have a cold?
+**Length:** 20.9 s · Chatterbox · hype music · subscribe animation · sources in formats/85-cold-taste/script.json
+**Experiment:** question hook; slot per slot.py after the quota retry.
+**Status:** WAITING UPLOAD (quota: Composio + Windsor both quotaExceeded 19 Dec 03:20Z; retry at the 14:00 IST run)

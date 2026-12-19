@@ -1,0 +1,24 @@
+{
+ "title": "Why Does Food Taste Bland When You Have A Cold",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "Wikipedia, 'Retronasal smell': aroma molecules travel from the mouth up the back of the throat to the nose while eating, and much of flavor comes from this smell",
+  "STAT News, 'What Covid-19-related loss of smell reveals about how the mind works' (2020): flavor is mostly smell, taste buds only sense a few basic tastes",
+  "Rozin P., 'Taste-smell confusions and the duality of the olfactory sense', Perception & Psychophysics, 1982: smell works by two routes, sniffing in and from the mouth"
+ ],
+ "lines": [
+  {"text": "Why does food taste bland when you have a cold?", "caps": "FOOD TASTES *BLAND | WITH A *COLD?", "emo": 0.9},
+  {"text": "Your tongue is fine. Your taste buds still work.", "caps": "YOUR *TONGUE | IS *FINE", "emo": 0.85},
+  {"text": "But they only detect a few basics, like sweet, salty, sour, and bitter.", "caps": "ONLY *BASICS | SWEET, SALTY, *SOUR", "emo": 0.85},
+  {"text": "Most of what you call flavor is actually smell.", "caps": "MOST *FLAVOR | IS *SMELL", "emo": 0.9},
+  {"text": "As you chew, aromas travel from your mouth up the back of your throat to your nose.", "caps": "AROMAS *TRAVEL | MOUTH TO *NOSE", "emo": 0.85},
+  {"text": "A cold blocks that path, so the aromas never arrive.", "caps": "A COLD *BLOCKS | THE *PATH", "emo": 0.9},
+  {"text": "Try it. Pinch your nose and eat a jellybean.", "caps": "PINCH YOUR *NOSE | EAT A *JELLYBEAN", "emo": 0.9},
+  {"text": "You only taste sweet, until you let go.", "caps": "ONLY *SWEET | UNTIL YOU *LET GO", "emo": 0.9}
+ ]
+}
