@@ -1269,7 +1269,7 @@ General information, not medical advice.
 **Hook:** Why does food taste bland when you have a cold?
 **Length:** 20.9 s · Chatterbox · hype music · subscribe animation · sources in formats/85-cold-taste/script.json
 **Experiment:** question hook; slot per slot.py after the quota retry.
-**Status:** QUEUED: goes public 19 Dec 19:05 IST (https://youtu.be/1LBLDmgCj28)
+**Status:** PUBLIC 19 Dec 19:06 IST (https://youtu.be/1LBLDmgCj28)
 
 ## 86 · `86-spotlight.mp4` · comic-pop (x-bias EXPLORER kind; hook shape: statement first; 25.2 s, 10 lines; match: top-5-countdown 5.3 vs comic-pop 5, comic-pop chosen: cartoon icons fit a psychology bias; inside-out on cooldown)
 **Title:** Bias of the Day: The Spotlight Effect
