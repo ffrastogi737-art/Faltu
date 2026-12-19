@@ -1,0 +1,24 @@
+{
+ "title": "Why Do You See Floaters In Your Eyes",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "National Eye Institute, 'Vitreous Detachment': strands of vitreous cast shadows on the retina that appear as floaters; a sudden increase in floaters can signal detachment or a retinal tear; get a dilated eye exam",
+  "StatPearls (NCBI NBK470420), 'Vitreous Floaters': microscopic collagen fibers in the vitreous clump and cast shadows on the retina",
+  "Mayo Clinic, 'Eye floaters': age-related changes as the vitreous gel liquefies and contracts; sudden new floaters or flashes of light need an eye exam"
+ ],
+ "lines": [
+  {"text": "Why do you see tiny squiggles floating across your vision?", "caps": "TINY *SQUIGGLES | IN YOUR *VISION?", "emo": 0.9},
+  {"text": "They are not in the air. They are inside your eye.", "caps": "NOT IN THE *AIR | INSIDE YOUR *EYE", "emo": 0.85},
+  {"text": "Your eye is filled with a clear gel called the vitreous.", "caps": "A CLEAR *GEL | CALLED *VITREOUS", "emo": 0.85},
+  {"text": "Over time, tiny fibers in that gel can clump together.", "caps": "TINY *FIBERS | CLUMP *TOGETHER", "emo": 0.85},
+  {"text": "Light passes through, and the clumps cast shadows on your retina.", "caps": "CLUMPS CAST *SHADOWS | ON YOUR *RETINA", "emo": 0.85},
+  {"text": "Those shadows are the floaters you see.", "caps": "THOSE *SHADOWS | ARE *FLOATERS", "emo": 0.9},
+  {"text": "They drift away when you look at them, because they move with your eye.", "caps": "THEY *DRIFT AWAY | WHEN YOU *LOOK", "emo": 0.85},
+  {"text": "A sudden shower of new ones, or flashes of light, means see an eye doctor.", "caps": "SUDDEN *SHOWER? | SEE AN *EYE DOCTOR", "emo": 0.9}
+ ]
+}

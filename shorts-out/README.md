@@ -1236,3 +1236,20 @@ General information, not medical advice.
 **Length:** 20.2 s · Chatterbox · hype music · subscribe animation · sources in formats/83-nail-growth/script.json
 **Experiment:** question hook; slot per slot.py (17:00 IST exploit).
 **Status:** PUBLIC 18 Dec 17:00 IST (https://www.youtube.com/watch?v=-XyHU72jXJA)
+
+## 84 · `84-floaters.mp4` · inside-out (body-science kind; hook shape: question first; 21.4 s, 8 lines; match: inside-out)
+**Title:** Why Do You See Floaters In Your Eyes
+**Description:**
+```
+Why do you see tiny squiggles floating across your vision? They are shadows of tiny fiber clumps in the clear gel inside your eye (the vitreous), cast on your retina. They drift when you look at them because they move with your eye. A sudden shower of new floaters or flashes of light is a reason to see an eye doctor.
+Sources: National Eye Institute, Vitreous Detachment; StatPearls, Vitreous Floaters; Mayo Clinic, Eye floaters
+Have you spotted yours yet? Tell us below.
+Subscribe to solo hype for a new weird fact every day.
+General information, not medical advice.
+#shorts #eyes #body #science #facts #health #didyouknow
+```
+**Tags:** why do i see floaters, eye floaters, vitreous, floaters in vision, body facts, science facts, health facts, did you know
+**Hook:** Why do you see tiny squiggles floating across your vision?
+**Length:** 21.4 s · Chatterbox · hype music · subscribe animation · sources in formats/84-floaters/script.json
+**Experiment:** question hook; slot per slot.py (11:00 IST explore midday). Track note: solo 50/50 asked TALL-TALE but tall-tale is missing from the ranking; standard inside-out per LOOP.md freeze.
+**Status:** UPLOADING
