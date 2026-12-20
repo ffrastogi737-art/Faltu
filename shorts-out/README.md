@@ -1353,7 +1353,7 @@ General information, not medical advice.
 **Hook:** Why do you sleep better in a cold room?
 **Length:** 22.3 s · Chatterbox · hype music · subscribe animation · sources in formats/90-cold-sleep/script.json
 **Experiment:** control in an existing style (comic-pop), question hook, slot per slot.py 18:00 IST evening exploit.
-**Status:** QUEUED: goes public 20 Dec 18:00 IST (https://youtu.be/6V7oV0SRVrs)
+**Status:** PUBLIC 20 Dec 2026 18:00 IST (https://youtu.be/6V7oV0SRVrs), read back public
 
 ## 91 · `91-brain-freeze.mp4` · evidence-board (NEW STYLE, never built before; body-science, sub-family pain; hook shape: question first; 22.5 s, 9 lines; match: top 2D UNPORTED that fits was evidence-board (2D); 3D ids bio-glow / iso-cutaway skipped as slow)
 **Title:** Why Do You Get Brain Freeze
