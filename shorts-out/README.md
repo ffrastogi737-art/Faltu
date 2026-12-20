@@ -1337,3 +1337,20 @@ General information, not medical advice.
 **Length:** 22.7 s · Chatterbox · hype music · subscribe animation · sources in formats/89-blind-spot/script.json
 **Experiment:** NEW STYLE glitch-pack (test 1 of 2) + EXPLORER x-illusion (family 1 of 3), statement hook with an instruction, 4 s silent hold for the test.
 **Status:** QUEUED: goes public 20 Dec 14:40 IST (https://youtu.be/AVolwZcqnlA)
+
+## 90 · `90-cold-sleep.mp4` · comic-pop (control, proven style; body-science, sub-family sleep; hook shape: question first; 22.3 s, 9 lines; match: inside-out / marker-board ready, myth-or-fact / blueprint / glitch-pack in cooldown, comic-pop chosen for the colour-pop control)
+**Title:** Why Do You Sleep Better In A Cold Room
+**Description:**
+```
+Why do you sleep better in a cold room? Your core body temperature has to drop for you to fall asleep, and a cool bedroom helps it happen. Sleep experts suggest about 15 to 19 degrees Celsius (60 to 67 F); too cold wakes you up too.
+Sources: Sleep Foundation, best temperature for sleep; Cleveland Clinic / Harvard Health on sleep and body temperature
+What temperature do you sleep at? Tell us below.
+A new Why every day. Subscribe for tomorrow's.
+General information, not medical advice.
+#shorts #sleep #body #science #facts #didyouknow
+```
+**Tags:** cold room sleep, sleep better cold room, best bedroom temperature, core body temperature sleep, sleep facts, body facts, science facts, did you know
+**Hook:** Why do you sleep better in a cold room?
+**Length:** 22.3 s · Chatterbox · hype music · subscribe animation · sources in formats/90-cold-sleep/script.json
+**Experiment:** control in an existing style (comic-pop), question hook, slot per slot.py 18:00 IST evening exploit.
+**Status:** QUEUED: goes public 20 Dec 18:00 IST (https://youtu.be/6V7oV0SRVrs)

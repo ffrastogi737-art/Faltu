@@ -98,3 +98,4 @@ NEW STYLE glitch-pack | 2026-12-20 | solo 89-blind-spot, dark CRT/glitch look on
 x-illusion | 89-blind-spot | 20 Dec 2026 | explorer family x-illusion, 22.7 s, instruction hook, glitch-pack | verdict after 3 videos (>=1.5x keep, <0.5x drop)
 Why Does Asparagus Make Your Pee Smell Weird | 2026-12-20 11:00 IST | Testing midday bin 11:00 IST, n=4 -> target >= 1.2x channel fair median (1023); control myth-or-fact | |
 NEW STYLE evidence-board | 2026-12-20 | solo 91-brain-freeze, corkboard/pushpin/red-string look on comic-pop engine | verdict after 2 videos (>=1.5x keep, <0.5x drop)
+Why Do You Sleep Better In A Cold Room | 2026-12-20 18:00 IST | evening bin exploit; control comic-pop, sleep sub-family | | 
