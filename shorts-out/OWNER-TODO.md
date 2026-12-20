@@ -30,3 +30,4 @@
 - Kratos Playz: tev-QLHyKy0 is a private duplicate of the public Cfs1iSjYjFU (same title). Owner decides whether to delete it or keep it private.
 - Kratos Playz: ID0o6Y-NKes is an unlisted duplicate of the public IQK5LW-4vok. Owner decides whether to delete it or keep it unlisted.
 - Timing: the gta11 and gta12 Instagram reels went out about 3 and 6 hours before their planned times (the reminder fired early). The Shorts factory and publisher routines were switched back on at 12:21 UTC today.
+- LittleNest carousel 10-short-naps (NHS: short naps normal) did NOT post twice (Instagram code 4, then container ERROR). Slides + caption: shorts-out/nightfeed/out/10-short-naps (01-08.jpg, caption.txt). Post by hand if wanted; skip otherwise (20 Dec).
