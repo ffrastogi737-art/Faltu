@@ -1,0 +1,41 @@
+{
+ "duration": 21.733,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A seven dollar lottery ticket every week. What does it cost in ten years?",
+   "start": 0.3,
+   "end": 3.577
+  },
+  {
+   "i": 1,
+   "text": "Seven dollars, fifty-two weeks, is three hundred sixty-four dollars a year.",
+   "start": 3.827,
+   "end": 6.947
+  },
+  {
+   "i": 2,
+   "text": "After ten years, that is three thousand, six hundred forty dollars.",
+   "start": 7.197,
+   "end": 10.594
+  },
+  {
+   "i": 3,
+   "text": "Invested each year at an assumed seven percent, it could be about five thousand, twenty-nine dollars.",
+   "start": 10.844,
+   "end": 14.861
+  },
+  {
+   "i": 4,
+   "text": "Returns are never guaranteed. This is maths, not a promise.",
+   "start": 15.111,
+   "end": 18.229
+  },
+  {
+   "i": 5,
+   "text": "So what does your small weekly habit cost in ten years?",
+   "start": 18.479,
+   "end": 20.833
+  }
+ ]
+}

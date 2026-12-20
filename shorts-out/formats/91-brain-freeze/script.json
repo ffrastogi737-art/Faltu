@@ -1,0 +1,101 @@
+{
+ "title": "Why Do You Get Brain Freeze",
+ "voice": "am_michael",
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "Cleveland Clinic: brain freeze (sphenopalatine ganglioneuralgia) is triggered by cold on the roof of the mouth, usually lasts 30 seconds to a few minutes",
+  "Harvard Health / Mayo Clinic: cold causes blood vessels in the palate to constrict then dilate, the trigeminal nerve signals pain felt in the forehead; the brain itself has no pain receptors"
+ ],
+ "lines": [
+  {
+   "text": "Why does ice cream give you brain freeze?",
+   "vis": {
+    "k": "Q",
+    "icon": "brain",
+    "head": "BRAIN FREEZE?"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Something icy hits the roof of your mouth.",
+   "vis": {
+    "k": "I",
+    "icon": "water",
+    "head": "ICE ON YOUR PALATE",
+    "sub": "ROOF OF MOUTH",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "The blood vessels there tighten, then rush wide open again.",
+   "vis": {
+    "k": "S",
+    "big": "VESSELS SNAP OPEN",
+    "label": "THEN TIGHTEN",
+    "fx": "boom"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "A big facial nerve reads that as pain, and it points the signal at your forehead.",
+   "vis": {
+    "k": "I",
+    "icon": "nerve",
+    "head": "NERVE MIX-UP",
+    "sub": "PAIN IN THE WRONG SPOT",
+    "fx": "boom"
+   }
+  },
+  {
+   "text": "Doctors call it a cold-stimulus headache.",
+   "vis": {
+    "k": "S",
+    "big": "COLD-STIMULUS HEADACHE",
+    "label": "ITS REAL NAME",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Your brain is fine. It cannot even feel pain itself.",
+   "vis": {
+    "k": "I",
+    "icon": "brain",
+    "head": "BRAIN IS FINE",
+    "sub": "NO PAIN SENSORS",
+    "fx": "hit"
+   },
+   "emo": 0.85
+  },
+  {
+   "text": "It fades in about a minute. Eat slowly, and it may never start.",
+   "vis": {
+    "k": "S",
+    "big": "ABOUT 1 MINUTE",
+    "label": "THEN IT FADES",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Sipping something warm can end it faster.",
+   "vis": {
+    "k": "I",
+    "icon": "cup",
+    "head": "SIP SOMETHING WARM",
+    "sub": "ENDS IT FASTER",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "So that is why ice cream gives you brain freeze.",
+   "vis": {
+    "k": "Q",
+    "icon": "brain",
+    "head": "CASE CLOSED"
+   },
+   "emo": 0.9
+  }
+ ]
+}
