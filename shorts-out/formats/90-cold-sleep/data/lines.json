@@ -1,0 +1,53 @@
+{
+ "duration": 22.345,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why do you sleep better in a cold room?",
+   "start": 0.3,
+   "end": 1.919
+  },
+  {
+   "i": 1,
+   "text": "Because your body has to cool down before it can fall asleep.",
+   "start": 2.139,
+   "end": 4.571
+  },
+  {
+   "i": 2,
+   "text": "Your core temperature drops as bedtime gets close. It is a signal to your brain.",
+   "start": 4.791,
+   "end": 7.973
+  },
+  {
+   "i": 3,
+   "text": "A cool room helps that drop happen faster.",
+   "start": 8.193,
+   "end": 9.981
+  },
+  {
+   "i": 4,
+   "text": "That is why a warm, stuffy room keeps you tossing and turning.",
+   "start": 10.201,
+   "end": 12.992
+  },
+  {
+   "i": 5,
+   "text": "Sleep experts suggest about 15 to 19 degrees Celsius.",
+   "start": 13.212,
+   "end": 15.9
+  },
+  {
+   "i": 6,
+   "text": "But freezing is not better. Too cold wakes you up too.",
+   "start": 16.12,
+   "end": 18.176
+  },
+  {
+   "i": 7,
+   "text": "So you sleep better in a cold room, because your body wants to cool down first.",
+   "start": 18.396,
+   "end": 21.445
+  }
+ ]
+}
