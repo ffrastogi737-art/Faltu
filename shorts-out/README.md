@@ -1354,3 +1354,20 @@ General information, not medical advice.
 **Length:** 22.3 s · Chatterbox · hype music · subscribe animation · sources in formats/90-cold-sleep/script.json
 **Experiment:** control in an existing style (comic-pop), question hook, slot per slot.py 18:00 IST evening exploit.
 **Status:** QUEUED: goes public 20 Dec 18:00 IST (https://youtu.be/6V7oV0SRVrs)
+
+## 91 · `91-brain-freeze.mp4` · evidence-board (NEW STYLE, never built before; body-science, sub-family pain; hook shape: question first; 22.5 s, 9 lines; match: top 2D UNPORTED that fits was evidence-board (2D); 3D ids bio-glow / iso-cutaway skipped as slow)
+**Title:** Why Do You Get Brain Freeze
+**Description:**
+```
+Why do you get brain freeze? Something icy hits the roof of your mouth, the blood vessels there tighten and then open wide, and a facial nerve sends the pain signal to your forehead. Doctors call it a cold-stimulus headache; it usually fades in under a minute or two.
+Sources: Cleveland Clinic, brain freeze; Harvard Health / Mayo Clinic on cold-stimulus headache
+Have you ever had brain freeze? Tell us below.
+A new Why every day. Subscribe for tomorrow's.
+General information, not medical advice.
+#shorts #brainfreeze #body #science #facts #didyouknow
+```
+**Tags:** brain freeze, why brain freeze happens, ice cream headache, cold stimulus headache, body facts, science facts, health facts, did you know
+**Hook:** Why does ice cream give you brain freeze?
+**Length:** 22.5 s · Chatterbox · hype music · subscribe animation · sources in formats/91-brain-freeze/script.json
+**Experiment:** NEW STYLE evidence-board (test 1 of 2), question hook, slot per slot.py 19:00 IST evening exploit.
+**Status:** QUEUED: goes public 20 Dec 19:00 IST (https://youtu.be/ViIcPycCQ0Y)

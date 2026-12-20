@@ -423,3 +423,22 @@ For education only. Not financial advice.
 **Hook:** A two dollar bottle of water every workday. What does it cost in ten years?
 **Experiment:** same frozen format as 24, new topic (workday bottled water), 22.8 s (snack-size test), subscribe animation.
 **Status:** PUBLIC 19 Dec 2026 21:00 IST (https://youtu.be/PAwg4_g1Scc), read back public; not in a playlist (id unknown)
+
+## 26 · `26-lotto-number.mp4` · isotype · "the real number" (kind fin-compound; frozen format i; 21.7 s, 73 words; hook = concrete number + question; match: isotype only; 22-32 s length per LOOP growth pivot)
+**Title:** A $7 Lottery Ticket Every Week: The Real 10-Year Number
+**Description:**
+```
+A $7 lottery ticket every week: what is the real 10-year number? $7 x 52 weeks = $364 a year, or $3,640 in ten years.
+If that same $364 a year were invested at an assumed 7 % a year, it could grow to about $5,029. An illustration, not a promise.
+The maths: $364 x 10 years = $3,640 at 0 %; about $5,029 at 7 % a year, compounded yearly (deposits at year end). Returns are never guaranteed and markets can fall. The $7 ticket is an example price.
+Series: Money Habits
+Sources: SEC Investor.gov Compound Interest Calculator; Investopedia: Compound Interest.
+What small weekly habit would you check? Comment below.
+Subscribe to Rich Habits Daily for one money habit every day.
+For education only. Not financial advice.
+#shorts #savemoney #moneyhabits #personalfinance #compoundinterest
+```
+**Tags:** lottery ticket cost per year, how much does a weekly lottery ticket cost in 10 years, save money, personal finance, money habits, compound interest, the real number, rich habits daily
+**Hook:** A seven dollar lottery ticket every week. What does it cost in ten years?
+**Experiment:** same frozen format as 25, new weekly-habit topic (lottery ticket), subscribe animation.
+**Status:** SCHEDULED 20 Dec 2026 17:00 IST (https://youtu.be/WX4NzPFCb1U), publishAt 11:30Z read back, playlist Money Habits
