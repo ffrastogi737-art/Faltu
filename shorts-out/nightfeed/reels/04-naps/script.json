@@ -1,0 +1,85 @@
+{
+ "title": "Short naps can be normal",
+ "voice": "af_heart",
+ "speed": 0.98,
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.28,
+ "music": "bed",
+ "sources": [
+  "NHS (Baby sleep / Your baby's sleep): no single rule for daytime sleep; for babies 6-12 months naps can last about 20 minutes for some and a few hours for others",
+  "NHS: newborn sleep and waking is driven by feeding, changing and attention around the clock"
+ ],
+ "lines": [
+  {
+   "text": "Baby only naps twenty minutes?",
+   "vis": {
+    "k": "Q",
+    "icon": "clock",
+    "head": "20-MIN NAPS?"
+   },
+   "emo": 0.8
+  },
+  {
+   "text": "Put the clock away. Short naps can be completely normal.",
+   "vis": {
+    "k": "S",
+    "big": "CLOCK AWAY",
+    "label": "SHORT NAPS CAN BE NORMAL"
+   }
+  },
+  {
+   "text": "The NHS says there is no single rule for how much daytime sleep babies need.",
+   "vis": {
+    "k": "I",
+    "icon": "sun",
+    "head": "NO ONE RULE",
+    "sub": "SAYS THE NHS"
+   }
+  },
+  {
+   "text": "For babies around six to twelve months, a nap can last about twenty minutes, or a few hours.",
+   "vis": {
+    "k": "I",
+    "icon": "clock",
+    "head": "20 MIN TO HOURS",
+    "sub": "6 TO 12 MONTHS"
+   }
+  },
+  {
+   "text": "Newborns sleep around the clock, led by feeds and needs, not a timetable.",
+   "vis": {
+    "k": "I",
+    "icon": "person",
+    "head": "NEEDS, NOT CLOCKS",
+    "sub": "NEWBORNS"
+   }
+  },
+  {
+   "text": "Watch your baby, not the timer.",
+   "vis": {
+    "k": "S",
+    "big": "WATCH BABY",
+    "label": "NOT THE TIMER"
+   }
+  },
+  {
+   "text": "Comment NIGHT for your free guide.",
+   "vis": {
+    "k": "Q",
+    "icon": "hand",
+    "head": "COMMENT NIGHT",
+    "sub": "FREE GUIDE"
+   }
+  },
+  {
+   "text": "Follow Little Nest Studio for a free guide every week.",
+   "vis": {
+    "k": "I",
+    "icon": "sun",
+    "head": "FOLLOW US",
+    "sub": "@littlenest.studioo"
+   }
+  }
+ ]
+}
