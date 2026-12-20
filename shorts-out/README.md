@@ -1303,3 +1303,37 @@ General information, not medical advice.
 **Length:** 21.4 s · Chatterbox · hype music · subscribe animation · sources in formats/87-funny-bone/script.json
 **Experiment:** NEW STYLE blueprint (test 1 of 2), question hook, slot per slot.py 21:00 IST night.
 **Status:** PUBLIC 19 Dec 21:01 IST (https://youtu.be/Lb4wAlZTqVA)
+
+## 88 · `88-asparagus.mp4` · myth-or-fact (control, proven style; body-science, sub-family food reactions; hook shape: question first; 27.3 s, 8 lines; match: myth-or-fact top ready 2D (comic-pop, inside-out, blueprint in cooldown))
+**Title:** Why Does Asparagus Make Your Pee Smell Weird
+**Description:**
+```
+Why does asparagus make your pee smell weird? Because asparagus contains asparagusic acid, which your body breaks down into stinky sulfur compounds like methanethiol. And some people cannot smell it at all; scientists still argue about why.
+Sources: Pelchat et al. 2011, Chemical Senses (Monell Center); Scientific American / NPR 2016
+Can you smell it? Tell us below.
+A new Why every day. Subscribe for tomorrow's.
+General information, not medical advice.
+#shorts #body #food #science #facts #didyouknow
+```
+**Tags:** asparagus pee smell, why asparagus makes pee smell, asparagusic acid, methanethiol, body facts, food science, science facts, did you know
+**Hook:** Why does asparagus make your pee smell weird?
+**Length:** 27.3 s · Chatterbox · hype music · subscribe animation · sources in formats/88-asparagus/script.json
+**Experiment:** control in an existing style (myth-or-fact, first solo use of the day), question hook, slot per slot.py 11:00 IST midday explore.
+**Status:** BUILT 20 Dec, upload next
+
+## 89 · `89-blind-spot.mp4` · glitch-pack (NEW STYLE; explorer x-illusion, family 1 of 3; hook shape: statement with a challenge; 22.7 s, 5 lines; match: top 2D UNPORTED that fits a test-it-now script after the 3D ids (iso-cutaway, bio-glow))
+**Title:** Find The Hole In Your Eye (Blind Spot Test)
+**Description:**
+```
+Your eye has a hole, and you can find it. Close your left eye, stare at the plus with your right, and slowly move your phone closer: the dot vanishes. That is your blind spot, where the optic nerve leaves the eye and there are no light sensors. Your brain fills the gap with the background.
+Sources: American Academy of Ophthalmology, Blind spot; Scientific American, Mind the Gap
+Did it vanish for you? Tell us below.
+A new Why every day. Subscribe for tomorrow's.
+General information, not medical advice.
+#shorts #illusion #eyes #science #facts #didyouknow
+```
+**Tags:** blind spot test, eye blind spot, optical illusion, optic nerve, brain facts, eye facts, science facts, did you know
+**Hook:** Your eye has a hole, and you can find it.
+**Length:** 22.7 s · Chatterbox · hype music · subscribe animation · sources in formats/89-blind-spot/script.json
+**Experiment:** NEW STYLE glitch-pack (test 1 of 2) + EXPLORER x-illusion (family 1 of 3), statement hook with an instruction, 4 s silent hold for the test.
+**Status:** BUILT 20 Dec, upload after 88

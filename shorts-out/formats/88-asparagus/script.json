@@ -1,0 +1,90 @@
+{
+ "title": "Why Does Asparagus Make Your Pee Smell Weird",
+ "voice": "am_michael",
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "Pelchat et al. 2011, Chemical Senses (Monell Center): excretion and perception of a characteristic odor in urine after asparagus ingestion",
+  "Scientific American / NPR (2016): asparagusic acid is broken down into sulfur compounds such as methanethiol; who can smell it is still debated"
+ ],
+ "lines": [
+  {
+   "text": "Why does asparagus make your pee smell weird?",
+   "vis": {
+    "k": "Q",
+    "icon": "nose",
+    "head": "WEIRD PEE SMELL?"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Because asparagus contains asparagusic acid.",
+   "vis": {
+    "k": "S",
+    "big": "ASPARAGUSIC ACID",
+    "label": "ONLY IN ASPARAGUS",
+    "fx": "boom"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Your body breaks it down into stinky sulfur compounds, like methanethiol.",
+   "vis": {
+    "k": "I",
+    "icon": "bubble",
+    "head": "STINKY SULFUR",
+    "sub": "METHANETHIOL",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "They evaporate so easily that the smell shoots straight to your nose.",
+   "vis": {
+    "k": "I",
+    "icon": "nose",
+    "head": "STRAIGHT TO NOSE",
+    "fx": "boom"
+   }
+  },
+  {
+   "text": "And here is the twist. Everyone can smell it? Myth! Some people cannot smell it at all.",
+   "vis": {
+    "k": "M",
+    "head": "EVERYONE CAN SMELL IT",
+    "verdict": "MYTH",
+    "at": "Myth",
+    "sub": "SOME PEOPLE CAN NOT"
+   },
+   "emo": 0.85
+  },
+  {
+   "text": "Scientists still argue about why. Researchers even tested volunteers in a lab.",
+   "vis": {
+    "k": "S",
+    "big": "STILL A MYSTERY",
+    "label": "SCIENTISTS ARGUE",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "The smell is totally harmless. It is just chemistry.",
+   "vis": {
+    "k": "I",
+    "icon": "bubble",
+    "head": "HARMLESS",
+    "sub": "JUST CHEMISTRY"
+   }
+  },
+  {
+   "text": "So that is why your pee smells weird after asparagus.",
+   "vis": {
+    "k": "Q",
+    "icon": "nose",
+    "head": "NOW YOU KNOW"
+   },
+   "emo": 0.9
+  }
+ ]
+}

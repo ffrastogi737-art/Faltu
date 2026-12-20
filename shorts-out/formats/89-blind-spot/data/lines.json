@@ -1,0 +1,35 @@
+{
+ "duration": 22.68,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Your eye has a hole, and you can find it.",
+   "start": 0.3,
+   "end": 2.702
+  },
+  {
+   "i": 1,
+   "text": "Close your left eye. Stare at the plus. Slowly move your phone closer. Do not look at the dot. There, it vanished. If it did not work, move a little closer or farther.",
+   "start": 2.922,
+   "end": 13.094
+  },
+  {
+   "i": 2,
+   "text": "Everyone has one in each eye. That is your blind spot, where the optic nerve leaves your eye.",
+   "start": 13.314,
+   "end": 17.096
+  },
+  {
+   "i": 3,
+   "text": "No light sensors there, so your brain fills the gap with the background.",
+   "start": 17.316,
+   "end": 19.961
+  },
+  {
+   "i": 4,
+   "text": "It just edited a hole out of your eye.",
+   "start": 20.181,
+   "end": 21.78
+  }
+ ]
+}
