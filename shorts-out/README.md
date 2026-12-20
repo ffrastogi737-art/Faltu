@@ -1319,7 +1319,7 @@ General information, not medical advice.
 **Hook:** Why does asparagus make your pee smell weird?
 **Length:** 27.3 s · Chatterbox · hype music · subscribe animation · sources in formats/88-asparagus/script.json
 **Experiment:** control in an existing style (myth-or-fact, first solo use of the day), question hook, slot per slot.py 11:00 IST midday explore.
-**Status:** WAITING UPLOAD (quota)
+**Status:** QUEUED: scheduled public 20 Dec 14:10 IST via publishAt (https://youtu.be/6hCsTMY_zqI)
 
 ## 89 · `89-blind-spot.mp4` · glitch-pack (NEW STYLE; explorer x-illusion, family 1 of 3; hook shape: statement with a challenge; 22.7 s, 5 lines; match: top 2D UNPORTED that fits a test-it-now script after the 3D ids (iso-cutaway, bio-glow))
 **Title:** Find The Hole In Your Eye (Blind Spot Test)
@@ -1336,4 +1336,4 @@ General information, not medical advice.
 **Hook:** Your eye has a hole, and you can find it.
 **Length:** 22.7 s · Chatterbox · hype music · subscribe animation · sources in formats/89-blind-spot/script.json
 **Experiment:** NEW STYLE glitch-pack (test 1 of 2) + EXPLORER x-illusion (family 1 of 3), statement hook with an instruction, 4 s silent hold for the test.
-**Status:** WAITING UPLOAD (quota)
+**Status:** QUEUED: goes public 20 Dec 14:40 IST (https://youtu.be/AVolwZcqnlA)
