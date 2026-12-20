@@ -1370,4 +1370,4 @@ General information, not medical advice.
 **Hook:** Why does ice cream give you brain freeze?
 **Length:** 22.5 s · Chatterbox · hype music · subscribe animation · sources in formats/91-brain-freeze/script.json
 **Experiment:** NEW STYLE evidence-board (test 1 of 2), question hook, slot per slot.py 19:00 IST evening exploit.
-**Status:** QUEUED: goes public 20 Dec 19:00 IST (https://youtu.be/ViIcPycCQ0Y)
+**Status:** PUBLIC 20 Dec 2026 19:00 IST (https://youtu.be/ViIcPycCQ0Y), read back public
