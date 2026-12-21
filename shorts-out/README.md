@@ -1387,7 +1387,7 @@ General information, not medical advice.
 **Hook:** Why do you hate how your voice sounds on a recording?
 **Length:** 24.2 s · Chatterbox · hype music · subscribe animation · sources in formats/92-recorded-voice/script.json
 **Experiment:** control in an existing style (comic-pop), question hook, slot per slot.py 11:00 IST midday explore.
-**Status:** WAITING UPLOAD (quota, Composio 429 video_insert 21 Dec ~03:25Z; windsor also exhausted); 14:00 run uploads it first with slot.py --catchup
+**Status:** QUEUED: uploaded private via Windsor 21 Dec 08:11Z (https://youtu.be/DiIjvRK5wz4), Windsor says scheduled 08:35Z (unverified); goes public ~14:05 IST via step P if still private
 
 ## 93 · `93-no-sleep.mp4` · timeline-rail (NEW STYLE, never built before: scrolling vertical rail, no cuts or wipes; explorer x-whatif; hook shape: what-if question first; 24.1 s, 8 lines; match: no unported id fit a dated what-if story, so an original look was invented on the comic-pop engine)
 **Title:** What If You Never Slept For 11 Days
@@ -1404,4 +1404,4 @@ General information, not medical advice. Do not try this.
 **Hook:** What if you stayed awake for eleven days?
 **Length:** 24.1 s · Chatterbox · hype music · subscribe animation · sources in formats/93-no-sleep/script.json
 **Experiment:** NEW STYLE timeline-rail (test 1 of 2), explorer family x-whatif (sample 1 of 3), slot to be set by slot.py --catchup after upload.
-**Status:** WAITING UPLOAD (quota, Composio 429 + windsor exhausted 21 Dec ~03:25Z); 14:00 run uploads it after 92
+**Status:** QUEUED: uploaded private via Composio 21 Dec ~08:15Z (https://youtu.be/7zmXyFUu-dM), goes public 21 Dec 14:35 IST (09:05Z) via timer
