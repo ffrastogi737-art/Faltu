@@ -1,0 +1,59 @@
+{
+ "duration": 24.256,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why do you hate how your voice sounds on a recording?",
+   "start": 0.3,
+   "end": 2.028
+  },
+  {
+   "i": 1,
+   "text": "Because you have never actually heard it.",
+   "start": 2.248,
+   "end": 3.821
+  },
+  {
+   "i": 2,
+   "text": "When you talk, sound reaches your ears two ways: through the air, and through your skull.",
+   "start": 4.041,
+   "end": 7.141
+  },
+  {
+   "i": 3,
+   "text": "Scientists call the skull route bone conduction.",
+   "start": 7.361,
+   "end": 9.741
+  },
+  {
+   "i": 4,
+   "text": "The bone route adds deep bass. Only you get it.",
+   "start": 9.961,
+   "end": 11.934
+  },
+  {
+   "i": 5,
+   "text": "A recording keeps only the air route, so it sounds thinner and higher.",
+   "start": 12.154,
+   "end": 14.778
+  },
+  {
+   "i": 6,
+   "text": "That thin version is what everyone else has always heard.",
+   "start": 14.998,
+   "end": 17.334
+  },
+  {
+   "i": 7,
+   "text": "Cover your ears and talk. Hear how your voice gets deeper? That is the bone route.",
+   "start": 17.554,
+   "end": 20.934
+  },
+  {
+   "i": 8,
+   "text": "So your voice is fine. It is the one in your head that is fake.",
+   "start": 21.154,
+   "end": 23.356
+  }
+ ]
+}

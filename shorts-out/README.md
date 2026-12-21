@@ -1371,3 +1371,20 @@ General information, not medical advice.
 **Length:** 22.5 s · Chatterbox · hype music · subscribe animation · sources in formats/91-brain-freeze/script.json
 **Experiment:** NEW STYLE evidence-board (test 1 of 2), question hook, slot per slot.py 19:00 IST evening exploit.
 **Status:** PUBLIC 20 Dec 2026 19:00 IST (https://youtu.be/ViIcPycCQ0Y), read back public
+
+## 92 · `92-recorded-voice.mp4` · comic-pop (control, proven style; body-science, sub-family senses; hook shape: question first; 24.2 s, 9 lines)
+**Title:** Why Your Voice Sounds Weird On Recordings
+**Description:**
+```
+Why does your voice sound so different on a recording? When you talk, sound reaches your ears through the air and through your skull bones. The bone route adds deep bass only you hear, while a recording keeps only the air route, so it sounds thinner and higher.
+Sources: Scientific American, why does my voice sound different; Live Science / Popular Science on bone conduction
+Cover your ears and talk: does your voice get deeper? Tell us below.
+A new Why every day. Subscribe for tomorrow's.
+General information, not medical advice.
+#shorts #voice #body #science #facts #didyouknow
+```
+**Tags:** voice sounds different recorded, why my voice sounds weird, bone conduction voice, hate my recorded voice, body facts, science facts, did you know, sound science
+**Hook:** Why do you hate how your voice sounds on a recording?
+**Length:** 24.2 s · Chatterbox · hype music · subscribe animation · sources in formats/92-recorded-voice/script.json
+**Experiment:** control in an existing style (comic-pop), question hook, slot per slot.py 11:00 IST midday explore.
+**Status:** QUEUED: goes public 21 Dec 2026 11:00 IST

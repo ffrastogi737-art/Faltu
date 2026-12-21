@@ -100,3 +100,4 @@ Why Does Asparagus Make Your Pee Smell Weird | 2026-12-20 11:00 IST | Testing mi
 NEW STYLE evidence-board | 2026-12-20 | solo 91-brain-freeze, corkboard/pushpin/red-string look on comic-pop engine | verdict after 2 videos (>=1.5x keep, <0.5x drop)
 Why Do You Sleep Better In A Cold Room | 2026-12-20 18:00 IST | evening bin exploit; control comic-pop, sleep sub-family | | 
 Why Do You Get Brain Freeze | 2026-12-20 19:00 IST | evening bin exploit; NEW STYLE evidence-board | | 
+2026-12-21 08:30 IST run: Testing midday bin 11:00 IST, n=4 -> target >= 1.2x channel fair median (1018) (video 92-recorded-voice)
