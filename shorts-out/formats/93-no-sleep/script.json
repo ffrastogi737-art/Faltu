@@ -1,0 +1,99 @@
+{
+ "title": "What If You Never Slept For 11 Days",
+ "voice": "am_michael",
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.22,
+ "music": "hype",
+ "sources": [
+  "NPR 28 Jan 2024: Lessons from sleeplessness, 60th anniversary of Randy Gardner's record; 264 hours, Dement monitored, about 14 hours recovery sleep",
+  "Wikipedia: Randy Gardner sleep deprivation experiment (Dec 1963 - Jan 1964); Guinness stopped sleep-deprivation records in 1996"
+ ],
+ "lines": [
+  {
+   "text": "What if you stayed awake for eleven days?",
+   "vis": {
+    "k": "Q",
+    "icon": "eye",
+    "head": "AWAKE 11 DAYS?",
+    "tag": "WHAT IF"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "In 1963, a seventeen year old named Randy Gardner did exactly that.",
+   "vis": {
+    "k": "S",
+    "big": "264 HOURS",
+    "label": "NO SLEEP",
+    "tag": "DEC 1963",
+    "fx": "boom"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "By day three, he felt sick and his memory was slipping.",
+   "vis": {
+    "k": "I",
+    "icon": "brain",
+    "head": "MEMORY SLIPS",
+    "sub": "DAY 3",
+    "tag": "DAY 3",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "A Stanford sleep scientist watched over him, and kept him awake with pinball.",
+   "vis": {
+    "k": "I",
+    "icon": "person",
+    "head": "DEMENT WATCHES",
+    "sub": "PINBALL",
+    "tag": "WATCHED",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "His body held up. His mind fell apart first.",
+   "vis": {
+    "k": "I",
+    "icon": "brain",
+    "head": "MIND FIRST",
+    "tag": "THE RESULT",
+    "fx": "boom"
+   },
+   "emo": 0.85
+  },
+  {
+   "text": "When he finally slept, it was about fourteen hours. Not eleven days of catch up.",
+   "vis": {
+    "k": "S",
+    "big": "14 HOURS",
+    "label": "THE RECOVERY SLEEP",
+    "tag": "JAN 1964",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Guinness stopped tracking the record in 1996, because it is too dangerous.",
+   "vis": {
+    "k": "I",
+    "icon": "bed",
+    "head": "RECORD RETIRED",
+    "sub": "TOO DANGEROUS",
+    "tag": "1996",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "So what if you stayed awake for eleven days? Your mind would quit first.",
+   "vis": {
+    "k": "Q",
+    "icon": "eye",
+    "head": "MIND QUITS FIRST",
+    "tag": "SO..."
+   },
+   "emo": 0.9
+  }
+ ]
+}
