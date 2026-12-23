@@ -280,7 +280,7 @@ def rank(f, channel, hist, ok, E, demand=None):
 
 # ---------- solo 50/50: TALL-TALE <-> STANDARD (owner 21 Nov 2026). gta has its own rule (render_commentary.due); nothing here touches gta. ----------
 TALL = 'tall-tale'
-SOLO_STD_COOLDOWN = 3                                   # a STANDARD solo style used in the last 3 STANDARD uploads cannot win (if 2+ remain)
+SOLO_STD_COOLDOWN = 5                                   # owner 23 Dec 2026: a solo style used in any of the last 5 reels cannot win
 SOLO_SETTINGS = ['office', 'gym', 'school', 'street', 'friends']        # tall-tale settings, rotated
 SOLO_CASTS = ['tony', 'lucy', 'hank', 'gus', 'rex', 'dee', 'max', 'pete', 'moe', 'nia', 'rookie', 'cop']   # the 12 characters of cast.js
 TRACK_OVERRIDE = None                                   # --track standard|tall: dry-run only, prints "simulated"
@@ -301,11 +301,11 @@ def solo_filter(res, track, rows):
     if track == 'TALL-TALE':
         keep = [r for r in res if r['style'] == TALL]
         return (keep or res), ([] if keep else ['tall-tale is not in the ranking (LOSE or missing): the TALL-TALE turn cannot run; decide with the owner'])
-    std = [r['style'] for r in solo_uploads(rows) if r['style'] != TALL]
+    std = [r['style'] for r in rows if r['channel'] == 'solo' and r['style'] != TALL]   # planned / WAITING reels count too
     recent = set(std[-SOLO_STD_COOLDOWN:])
     alt = [r for r in res if r['style'] != TALL and r['style'] not in recent]
-    if len(alt) >= 2: return alt, [f"COOLDOWN (solo STANDARD, last {SOLO_STD_COOLDOWN} uploads cannot win): {', '.join(sorted(recent))}"]
-    return [r for r in res if r['style'] != TALL], ['cooldown skipped: fewer than 2 alternatives']
+    if alt: return alt, [f"COOLDOWN (solo STANDARD, last {SOLO_STD_COOLDOWN} reels cannot win): {', '.join(sorted(recent))}"]
+    return [r for r in res if r['style'] != TALL], ['cooldown skipped: no alternative']
 
 def tall_history():
     """settings and casts of the tall-tale videos already made: formats/*/shot_plan.json, plus #18 (office, built before shot plans)."""
@@ -437,7 +437,9 @@ def _test():
     ranked = [{'style': TALL, 'score': 1}, {'style': 'comic-pop', 'score': 2}, {'style': 'deep-dive', 'score': 1.5}, {'style': 'myth-or-fact', 'score': 1}, {'style': 'inside-out', 'score': 0.5}]
     rows_std = [{'channel': 'solo', 'video_id': str(i), 'style': x} for i, x in enumerate(['inside-out', 'deep-dive', 'comic-panels'])]
     keep, notes = solo_filter(ranked, 'STANDARD', rows_std)
-    assert [r['style'] for r in keep] == ['comic-pop', 'myth-or-fact'], keep     # the last 3 STANDARD styles blocked, tall-tale never
+    assert [r['style'] for r in keep] == ['comic-pop', 'myth-or-fact'], keep     # the recent STANDARD styles blocked, tall-tale never
+    five = [{'channel': 'solo', 'video_id': 'TBD', 'style': x} for x in ['comic-pop', 'a', 'b', 'c', 'd']]
+    assert [r['style'] for r in solo_filter(ranked, 'STANDARD', five)[0]] == ['deep-dive', 'myth-or-fact', 'inside-out'], '5 reels back is still blocked, TBD counts'
     keep, _ = solo_filter(ranked, 'TALL-TALE', rows_std); assert [r['style'] for r in keep] == [TALL]
     setting, cast = tall_suggestion(); assert setting in SOLO_SETTINGS and len(cast) == 3 and all(c in SOLO_CASTS for c in cast)
     print('pick_style.py: self-check OK')
