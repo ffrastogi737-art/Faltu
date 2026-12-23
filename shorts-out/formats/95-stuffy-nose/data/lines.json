@@ -1,0 +1,61 @@
+{
+ "duration": 28.465,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why does your nose block up the second you lie down?",
+   "start": 0.2,
+   "end": 3.099
+  },
+  {
+   "i": 1,
+   "text": "Because gravity quits its job.",
+   "start": 3.299,
+   "end": 5.159
+  },
+  {
+   "i": 2,
+   "text": "Standing up, gravity helps mucus drain out of your sinuses.",
+   "start": 5.359,
+   "end": 9.071
+  },
+  {
+   "i": 3,
+   "text": "Lying down, that help is gone, so it hangs around.",
+   "start": 9.271,
+   "end": 12.335
+  },
+  {
+   "i": 4,
+   "text": "Plus, more blood flows to your head.",
+   "start": 12.535,
+   "end": 14.507
+  },
+  {
+   "i": 5,
+   "text": "Your nose lining is packed with tiny blood vessels, so it puffs up.",
+   "start": 14.707,
+   "end": 18.665
+  },
+  {
+   "i": 6,
+   "text": "Less drainage, more swelling, and you can't breathe.",
+   "start": 18.865,
+   "end": 21.624
+  },
+  {
+   "i": 7,
+   "text": "Prop your head up on a pillow and it often eases.",
+   "start": 21.824,
+   "end": 24.69
+  },
+  {
+   "i": 8,
+   "text": "Why does your nose block up when you lie down?",
+   "start": 24.89,
+   "end": 27.365
+  }
+ ]
+}

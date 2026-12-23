@@ -1,0 +1,98 @@
+{
+ "title": "Why Your Nose Blocks When You Lie Down",
+ "voice": "am_michael",
+ "lead": 0.2,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "hype",
+ "sources": [
+  "Cleveland Clinic (health.clevelandclinic.org/why-does-my-nose-get-stuffy-at-night): lying down removes gravity's drainage help and sends more blood to the head so nasal tissue swells",
+  "UPMC HealthBeat (upmc.com/healthbeat/respiratory-illness/congestion-relief-sleep-positions): same two mechanisms; raising the head helps drainage"
+ ],
+ "lines": [
+  {
+   "text": "Why does your nose block up the second you lie down?",
+   "vis": {
+    "k": "Q",
+    "icon": "nose",
+    "head": "LIE DOWN = BLOCKED?"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Because gravity quits its job.",
+   "vis": {
+    "k": "S",
+    "big": "GRAVITY QUITS",
+    "label": "WHEN YOU LIE FLAT",
+    "fx": "boom"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Standing up, gravity helps mucus drain out of your sinuses.",
+   "vis": {
+    "k": "I",
+    "icon": "person",
+    "head": "GRAVITY DRAINS",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Lying down, that help is gone, so it hangs around.",
+   "vis": {
+    "k": "I",
+    "icon": "bed",
+    "head": "NO HELP",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Plus, more blood flows to your head.",
+   "vis": {
+    "k": "I",
+    "icon": "brain",
+    "head": "MORE BLOOD",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Your nose lining is packed with tiny blood vessels, so it puffs up.",
+   "vis": {
+    "k": "I",
+    "icon": "nose",
+    "head": "PUFFY LINING",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Less drainage, more swelling, and you can't breathe.",
+   "vis": {
+    "k": "S",
+    "big": "BLOCKED",
+    "label": "DRAINAGE + SWELLING",
+    "fx": "boom"
+   },
+   "emo": 0.85
+  },
+  {
+   "text": "Prop your head up on a pillow and it often eases.",
+   "vis": {
+    "k": "I",
+    "icon": "bed",
+    "head": "PROP YOUR HEAD",
+    "sub": "OFTEN HELPS",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Why does your nose block up when you lie down?",
+   "vis": {
+    "k": "Q",
+    "icon": "nose",
+    "head": "NOW YOU KNOW"
+   },
+   "emo": 0.9
+  }
+ ]
+}
