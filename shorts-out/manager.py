@@ -17,6 +17,7 @@ import perf_merge, slot, yt_route
 D = pathlib.Path(__file__).parent
 SAME_LOOK, MAYBE, LAST = 0.72, 0.60, 5
 STOCK_DAYS = 3
+SELF_PUBLISH = False                                     # True once the owner says yes (asked 23 Dec): solo reels then need YouTube's own publish time; until then the send_later timer is normal
 HOOK_TYPES = {'question': '"Why does ...?"', 'belief': 'a broken belief: "Everyone says __. They are wrong."', 'you': 'direct "you" / fear of loss: "If your __ does this ..."', 'number': 'a number or a hard fact first'}
 HOOK_N, HOOK_SE, HOOK_MIN_VIEWS = 12, 3, 300            # reels a side, standard errors, views before a reel counts. Simulated: checked daily over 160 reels, 7 % false winners; a real 8-point gap found after ~50 reels
 MIN_S, MAX_S = 20, 33                                    # LOOP.md: solo 22-32 s, one second or two of slack
@@ -169,7 +170,7 @@ def parse_live(text):
     t = lambda s: dt.datetime.strptime(s, '%Y-%m-%dT%H:%M') if s else None
     return {p[1]: (p[2], t(p[3]), t(p[4]), int(p[5]), p[7]) for l in text.splitlines() if len(p := l.strip().split('|')) >= 8}
 
-def publish_check(live, missing, perf, queue, now):
+def publish_check(live, missing, perf, queue, now, self_publish=SELF_PUBLISH):
     """(fixes, notes) about going public. live holds only what changed: a recorded reel that is neither there nor in missing is public and unchanged."""
     fix, note, known = [], [], set()
     for r in perf:
@@ -181,6 +182,7 @@ def publish_check(live, missing, perf, queue, now):
         if vid not in live: continue
         priv, at, pub, _, _ = live[vid]
         if priv != 'public' and t < now - dt.timedelta(minutes=15): fix.append(f"{r['file']} {vid}: OVERDUE, still {priv}, was due {t:%d %b %H:%M}Z -> slot.py --catchup, set publish_at")
+        elif priv != 'public' and not at and not self_publish and r['channel'] == 'solo': note.append(f"{r['file']}: goes public {t:%d %b %H:%M}Z by the old timer")
         elif priv != 'public' and not at: fix.append(f"{r['file']} {vid}: no publishAt, waits for a Claude timer -> set publish_at {t:%Y-%m-%dT%H:%M:00Z}")
         elif priv != 'public' and abs((at - t).total_seconds()) > 600: fix.append(f"{r['file']} {vid}: publishAt {at:%d %b %H:%M}Z but our record says {t:%d %b %H:%M}Z")
         elif priv == 'public' and pub > max(t + dt.timedelta(minutes=30), now - dt.timedelta(hours=36)): note.append(f"{r['file']}: went public {(pub - t).total_seconds() / 3600:.1f} h late")
@@ -295,10 +297,11 @@ def _test():
     perf = [R('late', 'LATE', '2026-12-22 14:30'), R('due', 'DUE', '2026-12-23 14:05'), R('timer', 'TIMER', '2026-12-23 18:00'), R('okay', 'OKAY', '2026-12-23 19:00'),
             R('off', 'OFF', '2026-12-23 19:00'), R('gone', 'GONE', '2026-12-22 19:00'), R('tbd', 'TBD', ''), R('old', 'OLDGONE', '2026-11-01 10:00')]
     q = '2026-12-22T09:00:00Z  LATE  Late one  PENDING (catch-up)\n2026-11-29T04:30:00Z  HELD1  Held one  HELD (old look)'
-    fix, note = publish_check(live, {'GONE'}, perf, q, now); F, N = '\n'.join(fix), '\n'.join(note)
+    fix, note = publish_check(live, {'GONE'}, perf, q, now, True); F, N = '\n'.join(fix), '\n'.join(note)
     assert 'due DUE: OVERDUE' in F and 'timer TIMER: no publishAt' in F and 'off OFF: publishAt' in F and 'gone GONE: not on YouTube' in F and 'tbd: never uploaded' in F and 'LATE is public -> mark DONE' in F, F
     assert 'okay' not in F and 'old' not in F.replace('HELD', '') and 'late: went public 3.0 h late' in N and 'GHOST' in N and 'HELD1' not in N and 'KLAYO' not in N, (F, N)
     assert 'KLAYO K2 is public' in F and 'KLAYO K is' not in F and not publish_check({}, set(), [perf[0]], '', now)[0]          # not printed = public and unchanged
+    fix, note = publish_check(live, {'GONE'}, perf, q, now, False); assert 'timer' not in ' '.join(fix) and 'timer: goes public' in ' '.join(note) and 'due DUE: OVERDUE' in ' '.join(fix)   # before the yes: a waiting timer is no fault, an overdue reel is
     rs = [R('a', '1', '2026-12-17 14:35', 'Why Does Only One Side Of Your Nose Get Blocked'), R('b', '2', '2026-10-01 14:35', 'Why Do You Yawn'), R('c', '3', '2026-12-10 14:35', 'Why Does Your Eyelid Twitch')]
     assert same_topic('Why Your Nose Blocks Up When You Lie Down', rs, now) == [rs[0]['title']]
     assert not same_topic('Why Do You Yawn In Class', rs, now) and not same_topic('Why Your Knees Crack', rs, now)
