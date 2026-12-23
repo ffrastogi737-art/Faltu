@@ -286,16 +286,20 @@ SOLO_COOLDOWN = 5                                       # also across a round bo
 SOLO_SETTINGS = ['office', 'gym', 'school', 'street', 'friends']        # tall-tale settings, rotated
 SOLO_CASTS = ['tony', 'lucy', 'hank', 'gus', 'rex', 'dee', 'max', 'pete', 'moe', 'nia', 'rookie', 'cop']   # the 12 characters of cast.js
 
-def solo_filter(res, rows):
-    """(ranking, notes): only styles not yet used in this round (planned / WAITING rows count), and none of the last 5 reels."""
+def solo_filter(res, rows, med=0):
+    """(ranking, notes): styles not yet used in this round (planned / WAITING rows count), none of the last 5 reels.
+    From round 2: a style under 0.5x the median is dropped, one at 1.5x or more may come back within the round."""
     made = [r['style'] for r in rows if r['channel'] == 'solo']
-    universe = {r['style'] for r in res}; seen = set()
+    lost = {r['style'] for r in res if med and r.get('n') and r['med'] < 0.5 * med}
+    won = {r['style'] for r in res if med and r.get('n') and r['med'] >= 1.5 * med}
+    universe = {r['style'] for r in res}; seen = set(); rounds = 0
     for x in made:
         if x in universe: seen.add(x)
-        if seen >= universe: seen = set()               # round complete: start again
-    fresh = [r for r in res if r['style'] not in seen]
+        if seen >= universe - (lost if rounds else set()): seen = set(); rounds += 1      # round complete: start again
+    pool = [r for r in res if not (rounds and r['style'] in lost)]
+    fresh = [r for r in pool if r['style'] not in seen or (rounds and r['style'] in won)]
     keep = [r for r in fresh if r['style'] not in made[-SOLO_COOLDOWN:]] or fresh
-    return keep, [f"ROUND: {len(seen)} of {len(universe)} styles used; pick ONLY from the list below (none of the last {SOLO_COOLDOWN} reels)"]
+    return keep, [f"ROUND {rounds + 1}: {len(seen)} of {len(universe)} styles used; pick ONLY from the list below (none of the last {SOLO_COOLDOWN} reels)"]
 
 def tall_history():
     """settings and casts of the tall-tale videos already made: formats/*/shot_plan.json, plus #18 (office, built before shot plans)."""
@@ -325,7 +329,7 @@ def cmd_match(channel, path):
     std = gta_standard_styles(channel); recent = set()
     if channel in ('gta', 'fin'): res, recent = apply_cooldown(res, std)
     if channel == 'solo':
-        res, solo_notes = solo_filter(res, list(csv.DictReader((D / 'perf.csv').open())))
+        res, solo_notes = solo_filter(res, list(csv.DictReader((D / 'perf.csv').open())), st.median([r['views'] for r in ok]) if ok else 0)
     print(f"SCRIPT: {info['lines']} lines, {info['avg_words']} words/line ({'fast' if f['fast'] else 'calm' if f['calm'] else 'medium'} pacing)")
     print(f"HOOK: \"{texts[0]}\"  flags: {', '.join(hook_flags(texts[0])) or 'none'}")
     if channel == 'solo':
@@ -419,6 +423,9 @@ def _test():
     assert names('abcdefg') == ['a', 'b'], 'round complete: starts again, last 5 (cdefg) still blocked'
     assert names('abcdefga') == ['b', 'c'], 'second round skips what it has used'
     assert solo_filter(ranked, [{'channel': 'fin', 'style': 'a'}])[0] == ranked, 'other channels never count'
+    scored = [{'style': x, 'n': 1, 'med': m} for x, m in zip('abcdefg', (10, 100, 100, 100, 100, 100, 200))]
+    two = [r['style'] for r in solo_filter(scored, rows('abcdefg' + 'bcdef'), 100)[0]]
+    assert two == ['g'], two                                    # round 2: the failed a is dropped, the winner g is back
     big = {x['style']: x for x in rank({'stat': 1}, 'solo', [], [], [], None)}
     assert not any('(-1' in w for r in big.values() for w in r['why']), 'solo: no 3D / unbuilt penalty'
     setting, cast = tall_suggestion(); assert setting in SOLO_SETTINGS and len(cast) == 3 and all(c in SOLO_CASTS for c in cast)
