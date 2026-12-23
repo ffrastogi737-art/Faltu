@@ -8,6 +8,8 @@
   python3 shorts-out/pick_style.py --test                      self-check
 Left as rules: a LOSE verdict blocks a style unless script.json names it ("demand": "<style>"). Repeating one of the last two styles
 is only a soft penalty plus a SAMENESS RISK note.
+SOLO (owner 23 Dec 2026): the printed list is BINDING, not advice. A solo reel uses a style not yet used in this round of the whole catalog
+(3D included, no penalty for slow or unbuilt); when every style has been used the round starts again. None of the last 5 reels' styles.
 fin (Rich Habits Daily, old gta) STANDARD runs only (owner 21 Nov 2026; solo is untouched): a style used in the last 3 STANDARD runs cannot win (while 2+ alternatives are left);
 every 3rd STANDARD run is an EXPLORE run (the highest-scoring UNPORTED template is built, or a new custom one if no library id fits); a style with 5+ counted
 videos gets +1 instead of +2 for being proven. Commentary and react rows are other tracks, so they never count as STANDARD runs. A perf.csv row counts when it has a real view count and video id, is public by now
@@ -264,8 +266,8 @@ def rank(f, channel, hist, ok, E, demand=None):
         tags = TAGS.get(s, set()); hit = sorted(t for t in tags if f.get(t))
         sc = sum(f[t] for t in hit); why = list(hit)
         unported = s not in LOCAL and s not in PORTED
-        if '3d' in tags: sc -= 1; why.append('3D slow render (-1)')
-        if unported: sc -= 1.5; why.append('needs a port (-1.5)')
+        if '3d' in tags and channel != 'solo': sc -= 1; why.append('3D slow render (-1)')
+        if unported and channel != 'solo': sc -= 1.5; why.append('needs a port (-1.5)')
         vs = by.get(s, []); n, m = len(vs), (st.median(vs) if vs else 0)
         if n >= 2 and m >= 1.5 * med:
             bonus = 1 if channel in ('gta', 'fin') and n >= 5 else 2     # gta decay (21 Nov): 5+ videos -> +1, so old hits stop monopolising
@@ -278,34 +280,22 @@ def rank(f, channel, hist, ok, E, demand=None):
         out.append({'style': s, 'score': round(sc, 1), 'why': why, 'unported': unported, 'slow': '3d' in tags, 'repeat': bool(rep), 'n': n, 'med': m})
     return sorted(out, key=lambda r: (-r['score'], r['style']))
 
-# ---------- solo 50/50: TALL-TALE <-> STANDARD (owner 21 Nov 2026). gta has its own rule (render_commentary.due); nothing here touches gta. ----------
+# ---------- solo: one round through the whole catalog, then again (owner 23 Dec 2026; replaces the 50/50 tall-tale track). ----------
 TALL = 'tall-tale'
-SOLO_STD_COOLDOWN = 5                                   # owner 23 Dec 2026: a solo style used in any of the last 5 reels cannot win
+SOLO_COOLDOWN = 5                                       # also across a round boundary: no style of the last 5 reels
 SOLO_SETTINGS = ['office', 'gym', 'school', 'street', 'friends']        # tall-tale settings, rotated
 SOLO_CASTS = ['tony', 'lucy', 'hank', 'gus', 'rex', 'dee', 'max', 'pete', 'moe', 'nia', 'rookie', 'cop']   # the 12 characters of cast.js
-TRACK_OVERRIDE = None                                   # --track standard|tall: dry-run only, prints "simulated"
 
-def solo_uploads(rows):
-    """solo rows that have a real video id (planned, not-yet-uploaded rows do not count)."""
-    return [r for r in rows if r['channel'] == 'solo' and r['video_id'].strip() not in ('', 'TBD')]
-
-def solo_track_next(rows, today=None):
-    """The track of the next solo upload = the opposite of the track of the last solo upload. No history: TALL-TALE first."""
-    if (today or dt.date.today()) < SOLO_TALL_PAUSE_END: return 'STANDARD'   # growth pivot 19 Dec 2026: tall-tale 50/50 paused until the 27 Dec review
-    ups = solo_uploads(rows)
-    if not ups: return 'TALL-TALE'
-    return 'STANDARD' if ups[-1]['style'] == TALL else 'TALL-TALE'
-
-def solo_filter(res, track, rows):
-    """(ranking, notes) for the solo track. TALL-TALE turn: only tall-tale. STANDARD turn: never tall-tale, and the last 3 STANDARD styles blocked."""
-    if track == 'TALL-TALE':
-        keep = [r for r in res if r['style'] == TALL]
-        return (keep or res), ([] if keep else ['tall-tale is not in the ranking (LOSE or missing): the TALL-TALE turn cannot run; decide with the owner'])
-    std = [r['style'] for r in rows if r['channel'] == 'solo' and r['style'] != TALL]   # planned / WAITING reels count too
-    recent = set(std[-SOLO_STD_COOLDOWN:])
-    alt = [r for r in res if r['style'] != TALL and r['style'] not in recent]
-    if alt: return alt, [f"COOLDOWN (solo STANDARD, last {SOLO_STD_COOLDOWN} reels cannot win): {', '.join(sorted(recent))}"]
-    return [r for r in res if r['style'] != TALL], ['cooldown skipped: no alternative']
+def solo_filter(res, rows):
+    """(ranking, notes): only styles not yet used in this round (planned / WAITING rows count), and none of the last 5 reels."""
+    made = [r['style'] for r in rows if r['channel'] == 'solo']
+    universe = {r['style'] for r in res}; seen = set()
+    for x in made:
+        if x in universe: seen.add(x)
+        if seen >= universe: seen = set()               # round complete: start again
+    fresh = [r for r in res if r['style'] not in seen]
+    keep = [r for r in fresh if r['style'] not in made[-SOLO_COOLDOWN:]] or fresh
+    return keep, [f"ROUND: {len(seen)} of {len(universe)} styles used; pick ONLY from the list below (none of the last {SOLO_COOLDOWN} reels)"]
 
 def tall_history():
     """settings and casts of the tall-tale videos already made: formats/*/shot_plan.json, plus #18 (office, built before shot plans)."""
@@ -334,18 +324,11 @@ def cmd_match(channel, path):
     res = rank(f, channel, hist, ok, E, script.get('demand'))
     std = gta_standard_styles(channel); recent = set()
     if channel in ('gta', 'fin'): res, recent = apply_cooldown(res, std)
-    track = None
     if channel == 'solo':
-        rows = list(csv.DictReader((D / 'perf.csv').open()))
-        track = TRACK_OVERRIDE or solo_track_next(rows)
-        res, solo_notes = solo_filter(res, track, rows)
+        res, solo_notes = solo_filter(res, list(csv.DictReader((D / 'perf.csv').open())))
     print(f"SCRIPT: {info['lines']} lines, {info['avg_words']} words/line ({'fast' if f['fast'] else 'calm' if f['calm'] else 'medium'} pacing)")
     print(f"HOOK: \"{texts[0]}\"  flags: {', '.join(hook_flags(texts[0])) or 'none'}")
     if channel == 'solo':
-        print(f"TRACK (solo 50/50): {track}{'  (simulated with --track)' if TRACK_OVERRIDE else ''}")
-        if track == 'TALL-TALE':
-            setting, cast = tall_suggestion()
-            print(f"  TALL-TALE turn: use the upgraded tall-tale template. Setting: {setting}. Cast: {', '.join(cast)} (not used by the last 2 tall-tale videos). Write shot_plan.json by hand.")
         for n in solo_notes: print('  ' + n)
     print('MOOD tags:', ', '.join(f'{t}={w}' for t, w in f.most_common() if w) or 'none')
     if channel == 'gta' and not re.search(PAT['gaming'], ' '.join(texts).lower()): print('!! gta channel: this script has no GTA / gaming content (topic focus is GTA 6 news, leaks, details, comparisons).')
@@ -354,9 +337,11 @@ def cmd_match(channel, path):
         tag = 'UNPORTED' if r['unported'] else ('slow 3D' if r['slow'] else 'ready')
         print(f"{r['score']:>5}  {r['style']:<17} {tag:<9} {'; '.join(r['why'])[:110]}")
     top = res[0]
+    if channel == 'solo' and top['style'] == TALL:
+        setting, cast = tall_suggestion(); print(f"TALL-TALE: setting {setting}, cast {', '.join(cast)}; write shot_plan.json by hand.")
     if len(res) > 1 and top['score'] - res[1]['score'] < 1: print(f"CLOSE CALL: {top['style']} vs {res[1]['style']}: decide on the hook and mood, not on the score.")
     if top['repeat']: print('SAMENESS RISK: the best match repeats a recent style. Allowed because it fits best: change the hook shape, the structure, the characters and the colours.')
-    if top['unported']: print(f"PORT NEEDED: build it now, do not settle: bash .claude/skills/faceless-shorts/scripts/port_style.sh {top['style']} {'lux-finance' if channel == 'fin' else 'comic-pop' if not top['slow'] else '<3D base: see STYLE-LIBRARY.md, render_html.mjs>'}  (then edit shots.js, estimate.py + capture.mjs check, add to LOCAL and PORTED here).")
+    if top['unported']: print(f"PORT NEEDED: build it now, do not settle: bash .claude/skills/faceless-shorts/scripts/port_style.sh {top['style']} {'lux-finance' if channel == 'fin' else 'comic-pop (then rewrite layout, font and motion)' if not top['slow'] else '<3D base: see STYLE-LIBRARY.md, render_html.mjs>'}  (then edit shots.js, estimate.py + capture.mjs check, add to LOCAL and PORTED here).")
     if channel in ('gta', 'fin'):
         if recent: print(f"COOLDOWN ({channel}, last {COOLDOWN} STANDARD runs cannot win): {', '.join(sorted(recent))}")
         if explore_due(std):
@@ -415,7 +400,7 @@ def _test():
     assert {'gaming-guide', 'gaming-reaction'} <= set(KINDS)
     ok6 = [{'style': 'comic-pop', 'views': 900}] * 6 + [{'style': 'deep-dive', 'views': 100}] * 6          # median 500: comic-pop 900 is proven
     sg = {x['style']: x['score'] for x in rank({'gaming': 2}, 'gta', [], ok6, [], None)}; ss = {x['style']: x['score'] for x in rank({'gaming': 2}, 'solo', [], ok6, [], None)}
-    assert sg['comic-pop'] == ss['comic-pop'] - 1 and sg['deep-dive'] == ss['deep-dive'], 'fin: 5+ videos -> +1 (decay); solo keeps +2'
+    assert sg['comic-pop'] == ss['comic-pop'] - 1 and sg['deep-dive'] == ss['deep-dive'] - 1, 'fin: 5+ videos -> +1 (decay); solo keeps +2 and has no 3D penalty'
     FREEZE_END = _fe
     fr = {x['style'] for x in rank({'stat': 2}, 'fin', [], [], [], None)}
     assert not (fr & FIN_BANNED) and 'isotype' not in FIN_BANNED and 'comic-pop' in {x['style'] for x in rank({'stat': 2}, 'solo', [], [], [], None)}, 'fin bans cartoon looks except the frozen isotype, solo keeps them'
@@ -427,28 +412,19 @@ def _test():
     assert apply_cooldown([{'style': 'comic-pop'}, {'style': 'a'}, {'style': 'b'}], ['comic-pop'])[1] == {'comic-pop'}
     assert apply_cooldown([{'style': 'comic-pop'}, {'style': 'a'}], ['comic-pop'])[1] == set(), 'fewer than 2 alternatives: no cooldown'
     assert gta_standard_styles('solo') == [] and 'fin-habit' in KINDS
-    _AFTER = dt.date(2027, 1, 1)
-    assert solo_track_next([], _AFTER) == 'TALL-TALE'
-    assert solo_track_next([], dt.date(2026, 12, 20)) == 'STANDARD', 'tall-tale track paused during the pivot'
-    tl = {'channel': 'solo', 'video_id': 'a', 'style': TALL}; sd = {'channel': 'solo', 'video_id': 'b', 'style': 'comic-panels'}
-    assert solo_track_next([tl], _AFTER) == 'STANDARD' and solo_track_next([tl, sd], _AFTER) == 'TALL-TALE', 'strict alternation, last upload decides'
-    assert solo_track_next([tl, {'channel': 'solo', 'video_id': 'TBD', 'style': 'deep-dive'}], _AFTER) == 'STANDARD', 'planned rows do not count'
-    assert solo_track_next([tl, {'channel': 'gta', 'video_id': 'g', 'style': 'comic-pop'}], _AFTER) == 'STANDARD', 'gta rows never count for solo'
-    ranked = [{'style': TALL, 'score': 1}, {'style': 'comic-pop', 'score': 2}, {'style': 'deep-dive', 'score': 1.5}, {'style': 'myth-or-fact', 'score': 1}, {'style': 'inside-out', 'score': 0.5}]
-    rows_std = [{'channel': 'solo', 'video_id': str(i), 'style': x} for i, x in enumerate(['inside-out', 'deep-dive', 'comic-panels'])]
-    keep, notes = solo_filter(ranked, 'STANDARD', rows_std)
-    assert [r['style'] for r in keep] == ['comic-pop', 'myth-or-fact'], keep     # the recent STANDARD styles blocked, tall-tale never
-    five = [{'channel': 'solo', 'video_id': 'TBD', 'style': x} for x in ['comic-pop', 'a', 'b', 'c', 'd']]
-    assert [r['style'] for r in solo_filter(ranked, 'STANDARD', five)[0]] == ['deep-dive', 'myth-or-fact', 'inside-out'], '5 reels back is still blocked, TBD counts'
-    keep, _ = solo_filter(ranked, 'TALL-TALE', rows_std); assert [r['style'] for r in keep] == [TALL]
+    ranked = [{'style': x} for x in 'abcdefg']
+    rows = lambda used: [{'channel': 'solo', 'video_id': 'TBD', 'style': x} for x in used]
+    names = lambda used: [r['style'] for r in solo_filter(ranked, rows(used))[0]]
+    assert names('') == list('abcdefg') and names('ab') == list('cdefg'), 'used styles are out, TBD rows count'
+    assert names('abcdefg') == ['a', 'b'], 'round complete: starts again, last 5 (cdefg) still blocked'
+    assert names('abcdefga') == ['b', 'c'], 'second round skips what it has used'
+    assert solo_filter(ranked, [{'channel': 'fin', 'style': 'a'}])[0] == ranked, 'other channels never count'
+    big = {x['style']: x for x in rank({'stat': 1}, 'solo', [], [], [], None)}
+    assert not any('(-1' in w for r in big.values() for w in r['why']), 'solo: no 3D / unbuilt penalty'
     setting, cast = tall_suggestion(); assert setting in SOLO_SETTINGS and len(cast) == 3 and all(c in SOLO_CASTS for c in cast)
     print('pick_style.py: self-check OK')
 
 def main():
-    global TRACK_OVERRIDE
-    if '--track' in sys.argv:
-        i = sys.argv.index('--track'); TRACK_OVERRIDE = {'tall': 'TALL-TALE', 'standard': 'STANDARD'}[sys.argv[i + 1].lower()]
-        del sys.argv[i:i + 2]
     if sys.argv[1:2] == ['--test']: return _test()
     channel, mode = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else 'kinds')
     if mode == '--verdicts':
