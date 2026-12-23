@@ -1,0 +1,61 @@
+{
+ "duration": 28.171,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Quiz: who has more bones, a baby or an adult?",
+   "start": 0.2,
+   "end": 3.124
+  },
+  {
+   "i": 1,
+   "text": "Think about it. Adults have two hundred and six.",
+   "start": 3.324,
+   "end": 6.115
+  },
+  {
+   "i": 2,
+   "text": "The answer is the baby.",
+   "start": 6.315,
+   "end": 7.777
+  },
+  {
+   "i": 3,
+   "text": "A newborn has roughly two hundred seventy to three hundred.",
+   "start": 7.977,
+   "end": 11.399
+  },
+  {
+   "i": 4,
+   "text": "Many of them are soft cartilage at first.",
+   "start": 11.599,
+   "end": 14.03
+  },
+  {
+   "i": 5,
+   "text": "As the baby grows, small bones fuse into bigger ones.",
+   "start": 14.23,
+   "end": 17.801
+  },
+  {
+   "i": 6,
+   "text": "The skull does it too, closing its soft spots.",
+   "start": 18.001,
+   "end": 20.828
+  },
+  {
+   "i": 7,
+   "text": "So you lost about a hundred bones just by growing up.",
+   "start": 21.028,
+   "end": 24.426
+  },
+  {
+   "i": 8,
+   "text": "Who has more bones, a baby or an adult?",
+   "start": 24.626,
+   "end": 27.071
+  }
+ ]
+}

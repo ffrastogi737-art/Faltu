@@ -1,0 +1,105 @@
+{
+ "title": "Who Has More Bones: A Baby Or An Adult",
+ "voice": "am_michael",
+ "lead": 0.2,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "hype",
+ "sources": [
+  "Cleveland Clinic (health.clevelandclinic.org/how-many-bones-does-a-baby-have): newborn 275-300 bones, most adults 206, small bones merge as the child grows",
+  "Healthline / KidsHealth / Wikipedia: baby bones fuse, some are cartilage, newborn about 270; counts vary, adult 206 is the standard figure, said as 'roughly'"
+ ],
+ "lines": [
+  {
+   "text": "Quiz: who has more bones, a baby or an adult?",
+   "vis": {
+    "k": "C",
+    "items": [
+     [
+      "person",
+      "ADULT"
+     ],
+     [
+      "bed",
+      "BABY"
+     ]
+    ]
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Think about it. Adults have two hundred and six.",
+   "vis": {
+    "k": "S",
+    "big": "206 BONES",
+    "label": "ADULT",
+    "fx": "boom"
+   }
+  },
+  {
+   "text": "The answer is the baby.",
+   "vis": {
+    "k": "S",
+    "big": "THE BABY!",
+    "label": "MORE BONES",
+    "fx": "boom"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "A newborn has roughly two hundred seventy to three hundred.",
+   "vis": {
+    "k": "S",
+    "big": "270 TO 300",
+    "label": "NEWBORN",
+    "fx": "boom"
+   }
+  },
+  {
+   "text": "Many of them are soft cartilage at first.",
+   "vis": {
+    "k": "I",
+    "icon": "bed",
+    "head": "SOFT CARTILAGE",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "As the baby grows, small bones fuse into bigger ones.",
+   "vis": {
+    "k": "I",
+    "icon": "person",
+    "head": "BONES FUSE",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "The skull does it too, closing its soft spots.",
+   "vis": {
+    "k": "I",
+    "icon": "brain",
+    "head": "SKULL FUSES",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "So you lost about a hundred bones just by growing up.",
+   "vis": {
+    "k": "I",
+    "icon": "person",
+    "head": "LOST ~100",
+    "fx": "hit"
+   },
+   "emo": 0.85
+  },
+  {
+   "text": "Who has more bones, a baby or an adult?",
+   "vis": {
+    "k": "Q",
+    "icon": "bed",
+    "head": "NOW YOU KNOW"
+   },
+   "emo": 0.9
+  }
+ ]
+}
