@@ -90,6 +90,6 @@
 2026-12-23T10:35:00Z  7zmXyFUu-dM  What If You Never Slept For 11 Days  DONE (public, live read 23 Dec 10:38Z)
 2026-12-23T12:30:00Z  yovr1WS72rM  Why Your Eyes Water When You Yawn  PENDING (publishAt set on YouTube for this time, read back 23 Dec: YouTube makes it public itself; do not switch or reschedule it, only mark DONE once it is public)
 2026-12-23T14:30:00Z  GJMtfq2XfVM  Why Your Nose Blocks Up When You Lie Down  PENDING (publishAt set on YouTube for this time, read back 23 Dec: YouTube makes it public itself; do not switch or reschedule it, only mark DONE once it is public)
-2026-12-23T15:30:00Z  A0HBPWfBtas  Why Your Mouth Waters When You Imagine A Lemon  PENDING
-2026-12-24T05:30:00Z  eJNfBRUfkOg  Who Has More Bones: A Baby Or An Adult  PENDING
-2026-12-24T04:30:00Z  wBnfOCus58Q  Why Your Stomach Drops On A Roller Coaster  PENDING
+2026-12-23T15:30:00Z  A0HBPWfBtas  Why Your Mouth Waters When You Imagine A Lemon  PENDING (publishAt set on YouTube for this time, 23 Dec: YouTube makes it public itself; do not switch or reschedule it, only mark DONE once it is public)
+2026-12-24T05:30:00Z  eJNfBRUfkOg  Who Has More Bones: A Baby Or An Adult  PENDING (publishAt set on YouTube for this time, 23 Dec: YouTube makes it public itself; do not switch or reschedule it, only mark DONE once it is public)
+2026-12-24T04:30:00Z  wBnfOCus58Q  Why Your Stomach Drops On A Roller Coaster  PENDING (publishAt set on YouTube for this time, 23 Dec: YouTube makes it public itself; do not switch or reschedule it, only mark DONE once it is public)
