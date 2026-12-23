@@ -1,5 +1,5 @@
 {
- "duration": 23.881,
+ "duration": 23.168,
  "lines": [
   {
    "i": 0,
@@ -27,39 +27,39 @@
   },
   {
    "i": 4,
-   "text": "The same yawn also shuts the tiny drains that carry tears away.",
+   "text": "The same yawn may also squeeze the tiny drains that carry tears away.",
    "start": 8.607,
-   "end": 10.884
+   "end": 11.141
   },
   {
    "i": 5,
    "text": "That is why a huge yawn can leave your whole face wet.",
-   "start": 11.084,
-   "end": 13.728
+   "start": 11.341,
+   "end": 13.799
   },
   {
    "i": 6,
-   "text": "Extra tears, blocked drains, and they spill over.",
-   "start": 13.928,
-   "end": 16.055
+   "text": "Extra tears, slower drains, and they spill over.",
+   "start": 13.999,
+   "end": 16.171
   },
   {
    "i": 7,
    "text": "Scientists still argue about why we yawn at all.",
-   "start": 16.255,
-   "end": 18.982
+   "start": 16.371,
+   "end": 18.832
   },
   {
    "i": 8,
    "text": "Next yawn, feel your eyes squeeze shut.",
-   "start": 19.182,
-   "end": 21.287
+   "start": 19.032,
+   "end": 20.741
   },
   {
    "i": 9,
    "text": "Why do your eyes water when you yawn?",
-   "start": 21.487,
-   "end": 22.981
+   "start": 20.941,
+   "end": 22.268
   }
  ]
 }

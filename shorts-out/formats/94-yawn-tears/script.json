@@ -6,8 +6,8 @@
  "gap": 0.2,
  "music": "hype",
  "sources": [
-  "Live Science / Healthline: yawning contracts facial muscles around the eyes, pressing the lacrimal (tear) glands",
-  "Cleveland Clinic / Scientific American: a yawn can also narrow the tear drainage ducts, so tears overflow"
+  "Healthline (healthline.com/health/why-do-my-eyes-water-when-i-yawn): yawning contracts facial muscles around the eyes, pressing the tear glands",
+  "WSU Ask Dr. Universe (askdruniverse.wsu.edu/2020/10/16/get-tears-yawn/): yawn squeezes the face and tears; the drainage squeeze is a theory, said as 'may'"
  ],
  "lines": [
   {
@@ -48,7 +48,7 @@
    }
   },
   {
-   "text": "The same yawn also shuts the tiny drains that carry tears away.",
+   "text": "The same yawn may also squeeze the tiny drains that carry tears away.",
    "vis": {
     "k": "C",
     "items": [
@@ -58,7 +58,7 @@
      ],
      [
       "nose",
-      "DRAIN SHUT"
+      "DRAINS?"
      ]
     ],
     "fx": "hit"
@@ -74,7 +74,7 @@
    }
   },
   {
-   "text": "Extra tears, blocked drains, and they spill over.",
+   "text": "Extra tears, slower drains, and they spill over.",
    "vis": {
     "k": "S",
     "big": "SPILL OVER",

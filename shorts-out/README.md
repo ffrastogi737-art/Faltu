@@ -1406,12 +1406,12 @@ General information, not medical advice. Do not try this.
 **Experiment:** NEW STYLE timeline-rail (test 1 of 2), explorer family x-whatif (sample 1 of 3), slot to be set by slot.py --catchup after upload.
 **Status:** QUEUED: uploaded private via Composio 21 Dec ~08:15Z (https://youtu.be/7zmXyFUu-dM), goes public 21 Dec 14:35 IST (09:05Z) via timer
 
-## 94 · `94-yawn-tears.mp4` · comic-pop (control, proven style; body-science, reflex sub-family; hook shape: why-question first; 23.9 s, 10 lines)
+## 94 · `94-yawn-tears.mp4` · comic-pop (control, proven style; body-science, reflex sub-family; hook shape: why-question first; 23.2 s, 10 lines; drain line softened to 'may' on 23 Dec after fact check)
 **Title:** Why Your Eyes Water When You Yawn
 **Description:**
 ```
-Why do your eyes water when you yawn? A big yawn scrunches the muscles around your eyes and presses your tear glands, and it can also narrow the tiny drains that carry tears away, so tears spill over.
-Sources: Live Science / Healthline (yawning squeezes the tear glands); Cleveland Clinic / Scientific American (tear drainage ducts narrow during a yawn)
+Why do your eyes water when you yawn? A big yawn scrunches the muscles around your eyes and presses your tear glands, and it may also squeeze the tiny drains that carry tears away (a theory), so tears spill over.
+Sources: Healthline (healthline.com/health/why-do-my-eyes-water-when-i-yawn); WSU Ask Dr. Universe (askdruniverse.wsu.edu/2020/10/16/get-tears-yawn/)
 Next yawn, notice your eyes squeeze shut. Tell us below.
 A new Why every day. Subscribe for tomorrow's.
 General information, not medical advice.
@@ -1419,6 +1419,6 @@ General information, not medical advice.
 ```
 **Tags:** why eyes water when you yawn, yawning tears, yawn science, body facts, science facts, did you know, why do we yawn, tear glands
 **Hook:** Why do your eyes water when you yawn?
-**Length:** 23.9 s · Chatterbox · hype music · subscribe animation (+ `94-yawn-tears-ig.mp4` FOLLOW copy) · sources in formats/94-yawn-tears/script.json
+**Length:** 23.2 s · Chatterbox · hype music · subscribe animation (+ `94-yawn-tears-ig.mp4` FOLLOW copy) · sources in formats/94-yawn-tears/script.json
 **Experiment:** control in comic-pop (23 Dec catch-up run); sources to be re-checked by WebSearch before it goes public (fact written from the YouTube-quota-blocked run).
 **Status:** WAITING UPLOAD (quota: Composio and Windsor both quotaExceeded 23 Dec 05:55Z); retry after 08:00Z via the 08:11Z timer
