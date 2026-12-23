@@ -1,0 +1,115 @@
+{
+ "title": "Why Your Eyes Water When You Yawn",
+ "voice": "am_michael",
+ "lead": 0.2,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "hype",
+ "sources": [
+  "Live Science / Healthline: yawning contracts facial muscles around the eyes, pressing the lacrimal (tear) glands",
+  "Cleveland Clinic / Scientific American: a yawn can also narrow the tear drainage ducts, so tears overflow"
+ ],
+ "lines": [
+  {
+   "text": "Why do your eyes water when you yawn?",
+   "vis": {
+    "k": "Q",
+    "icon": "eye",
+    "head": "YAWN = TEARS?"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Because your face squeezes them out.",
+   "vis": {
+    "k": "S",
+    "big": "SQUEEZED OUT",
+    "label": "YOUR TEAR GLANDS",
+    "fx": "boom"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "A big yawn scrunches the muscles around your eyes.",
+   "vis": {
+    "k": "I",
+    "icon": "person",
+    "head": "FACE SCRUNCH",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Your tear glands sit right there, so they get pressed like a sponge.",
+   "vis": {
+    "k": "I",
+    "icon": "water",
+    "head": "SPONGE SQUEEZE",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "The same yawn also shuts the tiny drains that carry tears away.",
+   "vis": {
+    "k": "C",
+    "items": [
+     [
+      "eye",
+      "TEARS"
+     ],
+     [
+      "nose",
+      "DRAIN SHUT"
+     ]
+    ],
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "That is why a huge yawn can leave your whole face wet.",
+   "vis": {
+    "k": "I",
+    "icon": "person",
+    "head": "WET FACE",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Extra tears, blocked drains, and they spill over.",
+   "vis": {
+    "k": "S",
+    "big": "SPILL OVER",
+    "label": "NO WAY OUT",
+    "fx": "boom"
+   },
+   "emo": 0.85
+  },
+  {
+   "text": "Scientists still argue about why we yawn at all.",
+   "vis": {
+    "k": "I",
+    "icon": "brain",
+    "head": "STILL A MYSTERY",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Next yawn, feel your eyes squeeze shut.",
+   "vis": {
+    "k": "I",
+    "icon": "hand",
+    "head": "TRY IT NOW",
+    "sub": "FEEL THE SQUEEZE",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Why do your eyes water when you yawn?",
+   "vis": {
+    "k": "Q",
+    "icon": "eye",
+    "head": "NOW YOU KNOW"
+   },
+   "emo": 0.9
+  }
+ ]
+}
