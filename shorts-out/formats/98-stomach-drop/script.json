@@ -1,0 +1,97 @@
+{
+ "title": "Why Your Stomach Drops On A Roller Coaster",
+ "voice": "am_michael",
+ "lead": 0.2,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "hype",
+ "sources": [
+  "Science Focus (sciencefocus.com/the-human-body/this-is-what-happens-when-your-stomach-drops-on-a-rollercoaster): brief near-weightlessness, organs lag, inner ear; experts not fully sure",
+  "Perimeter Institute 'PI Kids are Asking' (perimeterinstitute.ca): you and the seat fall together so it stops supporting you; stomach floats loosely; 'we don't really know' so said as 'scientists think'"
+ ],
+ "lines": [
+  {
+   "text": "Why does your stomach drop on a roller coaster?",
+   "vis": {
+    "k": "Q",
+    "icon": "stomach",
+    "head": "STOMACH DROP?"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Because for a second, you are almost weightless.",
+   "vis": {
+    "k": "S",
+    "big": "WEIGHTLESS",
+    "label": "FOR A SPLIT SECOND",
+    "fx": "boom"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "On a fast drop, you and your seat fall together.",
+   "vis": {
+    "k": "I",
+    "icon": "plane",
+    "head": "FALLING TOGETHER",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "So the seat stops pushing up on you.",
+   "vis": {
+    "k": "I",
+    "icon": "person",
+    "head": "NO PUSH",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Your stomach and gut hang loosely inside you.",
+   "vis": {
+    "k": "I",
+    "icon": "stomach",
+    "head": "LOOSE GUT",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "So scientists think they lag a beat behind the rest of you.",
+   "vis": {
+    "k": "I",
+    "icon": "stomach",
+    "head": "LAGGING BEHIND",
+    "sub": "THEORY",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Your inner ear feels the fall too, and tells your brain.",
+   "vis": {
+    "k": "I",
+    "icon": "ear",
+    "head": "INNER EAR ALARM",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Experts still don't fully agree on every part of it.",
+   "vis": {
+    "k": "I",
+    "icon": "brain",
+    "head": "STILL DEBATED",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Why does your stomach drop on a roller coaster?",
+   "vis": {
+    "k": "Q",
+    "icon": "stomach",
+    "head": "NOW YOU KNOW"
+   },
+   "emo": 0.9
+  }
+ ]
+}

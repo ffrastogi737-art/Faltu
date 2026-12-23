@@ -1,0 +1,61 @@
+{
+ "duration": 27.252,
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why does your stomach drop on a roller coaster?",
+   "start": 0.2,
+   "end": 2.71
+  },
+  {
+   "i": 1,
+   "text": "Because for a second, you are almost weightless.",
+   "start": 2.91,
+   "end": 5.503
+  },
+  {
+   "i": 2,
+   "text": "On a fast drop, you and your seat fall together.",
+   "start": 5.703,
+   "end": 8.535
+  },
+  {
+   "i": 3,
+   "text": "So the seat stops pushing up on you.",
+   "start": 8.735,
+   "end": 10.733
+  },
+  {
+   "i": 4,
+   "text": "Your stomach and gut hang loosely inside you.",
+   "start": 10.933,
+   "end": 13.431
+  },
+  {
+   "i": 5,
+   "text": "So scientists think they lag a beat behind the rest of you.",
+   "start": 13.631,
+   "end": 16.752
+  },
+  {
+   "i": 6,
+   "text": "Your inner ear feels the fall too, and tells your brain.",
+   "start": 16.952,
+   "end": 20.21
+  },
+  {
+   "i": 7,
+   "text": "Experts still don't fully agree on every part of it.",
+   "start": 20.41,
+   "end": 23.442
+  },
+  {
+   "i": 8,
+   "text": "Why does your stomach drop on a roller coaster?",
+   "start": 23.642,
+   "end": 26.152
+  }
+ ]
+}
