@@ -15,7 +15,7 @@ def queue_lines(text):
     """publish-queue.txt -> [(utc datetime, video id, status)] for solo."""
     out = []
     for l in text.splitlines():
-        m = re.match(r'(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)\s+(\S+)\s+.*\s(PENDING|DONE)\s*$', l)
+        m = re.match(r'(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)\s+(\S+)\s+.*?\s{2}(PENDING|DONE)\b', l)          # a note may follow the status
         if m: out.append((dt.datetime.strptime(m.group(1), '%Y-%m-%dT%H:%M:%SZ'), m.group(2), m.group(3)))
     return out
 
@@ -73,6 +73,8 @@ def _test():
     assert not any('c8pO56jQCtI' in x for x in m), m                       # public and recorded public = fine
     m2, _, _ = check(live[:1], [], [('solo', 'Dgr3Jg63DpE', dt.datetime(2026, 11, 24, 13, 55))], now)
     assert not m2, m2                                                     # a future public_ist is not a mismatch
+    q3 = queue_lines('2026-12-23T10:35:00Z  V1  A Title  DONE (public, live read)\n2026-12-23T12:30:00Z  V2  B Title  PENDING\n2026-11-29T04:30:00Z  V3  C  HELD (x)')
+    assert [(v, s) for _, v, s in q3] == [('V1', 'DONE'), ('V2', 'PENDING')], q3
     print('live_check.py: self-check OK'); return 0
 
 if __name__ == '__main__':

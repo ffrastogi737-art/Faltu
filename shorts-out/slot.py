@@ -4,7 +4,7 @@
    python3 shorts-out/slot.py [solo|fin] --catchup  -> RECOVERY only (a genuinely overdue video, or a WAITING UPLOAD retry): while today is
         short of DAILY it returns mode=catchup, the earliest open IST slot today. Normal uploads never pass --catchup (owner 22 Nov 2026).
    python3 shorts-out/slot.py --test       -> self-check (asserts)
-Slot: hours 09-21 IST on the hour, >= 60 min ahead, within 3 days, >= 30 min from every taken time. Taken = solo: publish-queue.txt;
+Slot: hours 09-21 IST on the hour, >= 60 min ahead, within 5 days, >= 30 min from every taken time. Taken = solo: publish-queue.txt;
 fin (the old Kratos Playz channel, renamed Rich Habits Daily 2 Dec 2026; legacy rows keep channel=gta, both count as the same YouTube channel) and solo: every scheduled or public time in perf.csv (so the old bookings count).
 Time bins (IST): morning 09-10, midday 11-13, afternoon 14-16, evening 17-19, night 20-21. Hour 13 is never picked automatically.
 Clean rows (the only rows used for timing): a real video id, a public time, public by now, views not measured before their public day,
@@ -84,9 +84,9 @@ def taken_utc(ch, raw):
     return t
 
 def free_slots(now_utc, taken, hours):
-    """(utc, hour) candidates: the given hours, 60 min ahead, within 3 days, 30 min clear of every taken time."""
+    """(utc, hour) candidates: the given hours, 60 min ahead, within 5 days, 30 min clear of every taken time."""
     out = []; today = (now_utc + IST_OFF).date()
-    for d in range(3):
+    for d in range(5):                                          # room for the 3-4 day stock (owner 23 Dec 2026)
         for h in hours:
             utc = dt.datetime.combine(today + dt.timedelta(days=d), dt.time(h)) - IST_OFF
             if utc < now_utc + dt.timedelta(minutes=60): continue
@@ -202,7 +202,7 @@ def _test():
     cands = free_slots(dt.datetime(2026, 11, 21, 4, 0), tk, [9])
     assert all(abs((u - dt.datetime(2026, 11, 22, 3, 30)).total_seconds()) >= 1800 for u, _ in cands), cands
     # 6. lead time and window
-    for u, _ in free_slots(now, [], HOURS): assert u >= now + dt.timedelta(minutes=60) and u <= now + dt.timedelta(days=3)
+    for u, _ in free_slots(now, [], HOURS): assert u >= now + dt.timedelta(minutes=60) and u <= now + dt.timedelta(days=5)
     # 7. catch-up rows: out of the timing stats and the explore cadence, but their times block slots
     cu = row('k', '2026-11-19 10:00', 999, mode=CATCHUP)
     assert clean([cu], dt.datetime(2026, 11, 22)) == []
@@ -248,6 +248,6 @@ if __name__ == '__main__':
     if ch not in DAILY: sys.exit('channel must be solo or fin')
     raw = load_rows(ch)
     res = decide(dt.datetime.now(dt.timezone.utc).replace(tzinfo=None), raw, ch, gate='--catchup' in sys.argv)
-    if res is None: sys.exit('no free slot in 3 days: check publish-queue.txt and perf.csv')
+    if res is None: sys.exit('no free slot in 5 days: check publish-queue.txt and perf.csv')
     print(f"{res['utc']:%Y-%m-%dT%H:%M:%SZ} {res['hour']:02d}:00 IST  mode={res['mode']}  bin={res['bin']}  ({res['why']}; clean timed rows {res['n_clean']}; bins n {res['n_bin']})")
     if res['mode'] == 'explore': print('HYPOTHESIS (copy to experiments.txt): ' + res['hypothesis'])
