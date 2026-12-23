@@ -29,6 +29,7 @@ Five ticks, each wakes the Jarvis chat, which calls create_session (one run per 
 | 14:00 | AFTERNOON FACTORY ("Shorts factory run") | first every WAITING UPLOAD (oldest first, `slot.py <ch> --catchup`), P, then 3 videos: 2 solo + 1 fin, uploaded PRIVATE; Instagram is posted only for solo |
 | 15:30 | PUBLISH GUARD ("Shorts publish guard") | PRE-PUBLISH GUARD below |
 | 21:00 | ANALYTICS ("Shorts analytics run") | one retry of every WAITING UPLOAD (`--catchup`), then the perf refresh + CHANNEL CARE, only when all daily uploads are scheduled |
+The MANAGER run (MANAGER.md, one a day, 21:00 IST) checks what these runs did; once the owner has said yes to the switch it replaces both guards, the analytics run and the pivot watch.
 A factory run builds ONE video at a time: research, hook, script, template match, build, deliver, upload, write its perf.csv row (and its
 publish-queue line for solo) and IG entry, and only then start the next video, so `slot.py` sees the booking of the first when it picks the second.
 Per video the order is unchanged (DECIDE story first). Quota hit (`quotaExceeded`): do not retry in the run, mark WAITING UPLOAD, keep building.
@@ -145,11 +146,10 @@ Commit lines end with the session attribution the system gives you.
 - Instagram is not on Windsor yet: check IG state with Composio (INSTAGRAM_GET_IG_MEDIA), account instagram_osiery-fun only.
 - Report the live numbers and the mismatches; never write "PUBLIC" in a README unless the read-back said public.
 
-## YOUTUBE ROUTE (owner 24 Nov 2026: Windsor and Composio take turns for YouTube writes)
-- Writes (upload, privacy switch, reply) go through `python3 shorts-out/yt_route.py pick`: the less recently used tool that is not exhausted. Windsor = `windsor`, Composio = `composio`.
-- After each write run `yt_route.py used <tool>`. If a tool returns quotaExceeded, run `yt_route.py exhausted <tool>`: it sits out until 08:00Z (13:30 IST) and the other tool takes over. Both out = `none`: wait, mark WAITING UPLOAD.
-- Reads (live check, comments) use Windsor only, they cost nothing against this rule. Instagram stays on Composio only.
-- The owner will see from the runs whether the two share one quota; do not test it by hand.
+## YOUTUBE ROUTE (owner 23 Dec 2026: Composio is the main tool, Windsor the backup; never rest on one. Replaces taking turns, 24 Nov)
+- Writes (upload, privacy switch, reply) go through `python3 shorts-out/yt_route.py pick`: `composio`, or `windsor` while Composio is out, or `none` (both out: wait, mark WAITING UPLOAD). Publish times of private solo reels: `yt_route.py pick time` (UPLOAD).
+- After each write `yt_route.py used <tool>`. A refusal (quota, trial over, sign-in lost): `yt_route.py exhausted <tool> "<error>"`; it sits out until 13:30 IST, the other takes over, and it is tried again the next day. Windsor is on a trial that can end any day: everything above works without it.
+- Reads (live check, comments) use Windsor or Composio, they cost nothing against this rule.
 
 ## 00. FEEDBACK (every factory tick, FIRST, before P and DECIDE; the system learns from its own numbers)
 1. Refresh views: ONLY in the 21:00 ANALYTICS run, after all daily uploads are scheduled (the factory runs use the last numbers in perf.csv,
@@ -177,10 +177,10 @@ No Composio tools (ToolSearch "+composio" finds nothing): skip step P and all up
 mark it `WAITING UPLOAD (no Composio)`, and start the report with "⚠️ DIKKAT: Composio connector is routine par nahi laga".
 If /home/user/Faltu is missing: `git clone https://github.com/ffrastogi737-art/Faltu /home/user/Faltu`.
 Load Composio tools with ToolSearch "+composio", start with COMPOSIO_SEARCH_TOOLS.
-1. Solo hype timed switch: for each `PENDING` line in shorts-out/publish-queue.txt whose UTC time is <= now + 10 min:
+1. Solo hype timed switch: for each `PENDING` line in shorts-out/publish-queue.txt whose UTC time is <= now + 10 min (a `PENDING (publishAt set)` line: only when its time passed 10 min ago and YouTube still says private; public = mark it DONE):
    YOUTUBE_UPDATE_VIDEO {"video_id": <id>, "privacy_status": "public"} account `youtube_maimon-mealy`; read back with
    YOUTUBE_GET_VIDEO_DETAILS_BATCH parts ["status"]; line -> DONE, README status -> `PUBLIC <date> <time> IST`.
-2. Instagram: for each `PENDING` entry in shorts-out/ig-queue.json whose `at` <= now + 10 min (oldest first, max 3 per
+2. Instagram (STOPPED 23 Dec: skip; a PENDING entry is a mistake, set it to HELD): for each `PENDING` entry in shorts-out/ig-queue.json whose `at` <= now + 10 min (oldest first, max 3 per
    run): in COMPOSIO_REMOTE_WORKBENCH download
    https://raw.githubusercontent.com/ffrastogi737-art/Faltu/ccr-8c1babe8-9jk0db/<file>, `upload_local_file(path)` for an
    s3key, `run_composio_tool("INSTAGRAM_POST_IG_USER_MEDIA", {"ig_user_id": "me", "video_file": {"name", "mimetype":
@@ -215,6 +215,8 @@ and leave it alone. slot.py stays the only source of any new time.
 - Before each video, count today's uploads (public or scheduled for today's IST date) with slot.py's own counter:
   `python3 -c "import sys,datetime as dt;sys.path.insert(0,'shorts-out');import slot;n=dt.datetime.now(dt.timezone.utc).replace(tzinfo=None);[print(c,slot.today_count(c,slot.load_rows(c),n),'/',slot.DAILY[c]) for c in ('solo','fin')]"`
   A channel already at its daily target (a re-run, or an earlier run did its part): skip that video. Both at target: no building, only P and the report.
+- STOCK (owner 23 Dec 2026): 3 days of finished solo and fin reels wait on YouTube, private with their own publish time, so a used-up Claude limit does not stop the channel. `python3 shorts-out/manager.py stock` says how many are missing.
+  When the day's target is booked, uploads are left (about 5-6 a day, `yt_route.py pick` not `none`) and stock is short, make ONE more reel for the next open day (`slot.py` finds it, up to 5 days ahead). After a gap (limit was out) refill the stock before anything else. Quality rules stay the same: no reel is made just to fill a day.
 - After delivering append to shorts-out/factory-log.txt: `<kind>  <file name> (<YYYY-MM-DD>)`.
 
 ## TREND SCAN (every 3 days, never daily; owner 24 Nov 2026: credits and tokens are spent only when needed)
@@ -236,7 +238,9 @@ The script chooses the template; a template never forces the script.
    kind). solo = open discovery channel: any true topic or a clearly labelled skit (body/science, viral facts, history, comedy skits, stories, myths).
    gta = GTA 6 news, leaks (only as "reported"), details and comparisons. Take the best unused item from `shorts-out/trends/shortlist.md`
    (see TREND SCAN below); if the scan is due, run it first. Fresh WebSearch, 2 reliable sources for every fact (a shortlist item is a lead, never a source).
-2. Hook first. Run `python3 shorts-out/pick_style.py <ch> hooks 5` and read the title and opening line of the best and the worst counted videos
+2. **solo: run `python3 shorts-out/manager.py next` before EVERY script (owner 23 Dec 2026): it prints the measured lessons and the two hook types this topic gets.** Write both hooks, both true to the script; the first type goes out
+   (lines[0]), the other is kept in script.json `"hook": {"type", "other": {"type", "text"}}` so the manager can compare types across reels. The same reel is never uploaded twice.
+   Hook first. Run `python3 shorts-out/pick_style.py <ch> hooks 5` and read the title and opening line of the best and the worst counted videos
    (question? number? second person? conflict word? short?). Read the latest POSTMORTEM lines in discovery-log.txt (what not to repeat). Write 3
    openings for the first 3 seconds, keep the strongest, then write the whole script as script.json (optional key "demand": "<style>", see 3).
 3. Template match. `python3 shorts-out/pick_style.py <ch> match <script.json>` reads the FINISHED script (mood tags, pacing, hook) and ranks the whole
@@ -251,7 +255,7 @@ The script chooses the template; a template never forces the script.
    3rd one. If the tool says no library id fits, invent and build a NEW custom visual template on the comic-pop base (port_style.sh), and log it as NEW STYLE.
    Solo never explores this way (its own rules above).
    Port on the fly. If the winner is UNPORTED (a library id), build it now, do not settle for a weaker local style:
-   `bash .claude/skills/faceless-shorts/scripts/port_style.sh <id> comic-pop`, edit its shots.js and make_script.py, write STYLE.md, check with `estimate.py`
+   `bash .claude/skills/faceless-shorts/scripts/port_style.sh <id> <base>` (solo: a base that is not comic-pop, LOOP 7c), edit its shots.js and make_script.py, write STYLE.md, check with `estimate.py`
    + `capture.mjs check` + one contact sheet, add the id to LOCAL and PORTED in pick_style.py, note it in STYLE-LIBRARY.md. Rebuild in our own engine,
    never commit a library source file. 3D ids render slowly (render_html.mjs route): only when no 2D template fits the story.
 5. Channel routing. solo: match every script to the template that holds attention for that genre (tall-tale or comic-panels for character skits; comic-pop,
@@ -347,12 +351,15 @@ SAMENESS RISK) the hook shape, structure, characters and colours must still diff
 4. A style or idea that loses twice: stop using it, note it.
 
 ## DELIVER
+- **PREFLIGHT GATE, solo (owner 23 Dec 2026): `python3 shorts-out/manager.py preflight shorts-out/<name>.mp4`, on the draft render first (it judges the look), then on the final file.** Run `backup_project.sh` before it: it reads
+  formats/<name>/script.json. It checks length, sound, blank screen, topic (30 days), both hooks, and the LOOK against the last 5 reels. `PREFLIGHT FAILED` = do not upload: fix it and run it again. "same look" = the layout is the old one, another colour does not help:
+  another engine (inside-out, timeline-rail, stick-story, paper-atlas, deep-dive ...), other drawing and motion. A gate that cannot run (script error) never stops the day: upload, and say it in the report.
 - **GROWTH PIVOT (owner order 19 Dec 2026): read the GROWTH PIVOT block at the top of LOOP.md before DECIDE.** Pre-upload self-check for every video: length 22-32 s (`ffprobe`), hook visible and spoken in the first second, style/opening not repeated more than allowed, subscribe/follow tag present, topic and sub-family not repeated.
 - **SUBSCRIBE ANIMATION (owner order 17 Dec 2026, starts with the videos built on 18 Dec IST; nothing already made or uploaded is touched):** every NEW daily
   video (solo and fin, YouTube and the Instagram reel copy) gets the subscribe animation (red SUBSCRIBE pill + bell with a soft ding-ding sound, last 4.2 s, bottom-centre; owner approved the look and sound 17 Dec) as the very last build
   step, after QA and before the README entry, upload and commit: `python3 shorts-out/subscribe_cta.py <final.mp4>` = the YOUTUBE copy (replaces the file in place; the bell is mixed into the audio,
   voice and music stay as they were; self-check: `--test`). Applies to EVERY template and track (solo: standard, tall-tale; fin: isotype). Once per video: the tool refuses a file that already has it, so a WAITING UPLOAD retry never gets a second button. Everything else about the video stays as it is. If the tool fails, upload the video without it and note it in the report.
-  **INSTAGRAM (solo only, owner 17 Dec): the reel must NOT say SUBSCRIBE (Instagram has Follow).** Order: finished raw video first, then
+  **INSTAGRAM (STOPPED 23 Dec, skip this step; it was: solo only, owner 17 Dec): the reel must NOT say SUBSCRIBE (Instagram has Follow).** Order: finished raw video first, then
   `python3 shorts-out/subscribe_cta.py <final.mp4> --follow` (writes `<final>-ig.mp4` with a FOLLOW button and the same bell sound, raw file untouched),
   and only after that the YouTube copy in place. The ig-queue.json entry's `file` is the `-ig.mp4` path (commit it too). fin has no Instagram.
 - Videos over 20 MB: re-encode `-crf 23 -preset slow`. Commit video + README + logs, push.
@@ -368,13 +375,19 @@ SAMENESS RISK) the hook shape, structure, characters and colours must still diff
   README status `WAITING UPLOAD (quota)` and carry on (Instagram is unaffected). The 08:30 IST run is still in the previous
   Pacific day (reset 13:30 IST): mark WAITING without trying when 5 uploads already went out since the last 13:30 IST (count in factory-log).
   The 14:00 run uploads every WAITING first; the 21:00 run retries each still-WAITING entry ONCE (never a loop).
-- Stage: workbench downloads the raw GitHub URL, `upload_local_file` -> s3key. `run_composio_tool(
+- **ONE UPLOAD = ONE CALL (23 Dec 2026).** Write `<folder of script.json>/upload.json` {"channel": "solo|fin", "file": "<path under shorts-out/>", "title", "description", "tags", "publish_at": "<slot UTC, ...Z>"}, commit, push, then in COMPOSIO_REMOTE_WORKBENCH:
+  `import urllib.request as u; B='https://raw.githubusercontent.com/ffrastogi737-art/Faltu/ccr-8c1babe8-9jk0db/shorts-out/'; JOB='formats/<name>/upload.json'; exec(u.urlopen(B+'yt_upload.py').read())`
+  `DONE;id;...` = uploaded (or found: it looks for the title first, so running it again never makes a double). `QUOTA;...` = `yt_route.py exhausted composio`, then `yt_route.py pick`: windsor -> youtube_upload_video {account 119622 solo / 119632 fin, raw URL, publish_at};
+  if that call errors, run the script above again BEFORE any other try; it tells whether the reel arrived. `none` = WAITING UPLOAD. `FAILED;cannot read` = upload nothing.
+- **PUBLISH TIME, so that no Claude run is needed at the slot (owner 23 Dec 2026).** Third field `NONE` (solo): `yt_route.py pick time`. `windsor` -> youtube_update_video_details {account "119622", video_id, publish_at}, then the queue line reads `PENDING (publishAt set)` and NO send_later.
+  Refused -> `yt_route.py exhausted windsor time "<error>"` and the old way: PENDING line + one send_later at the slot. Tested 23 Dec on a private solo reel: YouTube showed the time back. Step P leaves a `publishAt set` line alone unless the slot passed 10 min ago and the reel is still private.
+- By hand, only when the script above cannot run: workbench downloads the raw GitHub URL, `upload_local_file` -> s3key. `run_composio_tool(
   "YOUTUBE_MULTIPART_UPLOAD_VIDEO", {title, description, tags, categoryId "27" (GTA "20"), privacyStatus "private",
   videoFile {name, mimetype "video/mp4", s3key}}, account=...)`. Check snippet.channelId. Upload exactly once: on an
   error list the channel's uploads before retrying.
 - SLOT (owner 21 Nov 2026: slot.py is the single source of truth; the fixed-hour lists were removed). `python3 shorts-out/slot.py solo`
   (fin: `slot.py fin`) prints the time, `mode=explore|exploit` and the bin (a normal upload never passes `--catchup`). Rules, all inside slot.py: hours 09-21 IST on the hour, 60 min
-  ahead, within 3 days, 30 min clear of every taken time (solo: publish-queue.txt; both channels: every scheduled time in perf.csv).
+  ahead, within 5 days, 30 min clear of every taken time (solo: publish-queue.txt; both channels: every scheduled time in perf.csv).
   Time bins (IST): morning 09-10, midday 11-13, afternoon 14-16, evening 17-19, night 20-21.
   - slot_mode = catchup (21 Nov 2026): a same-day catch-up upload. It counts toward today's quota and blocks its time (taken_utc, 30 min), but it is
     EXCLUDED from the timing experiment: clean() drops it, so it never enters the bin counts, fair medians, the explore cadence (explore_due) or the
@@ -396,7 +409,7 @@ SAMENESS RISK) the hook shape, structure, characters and colours must still diff
   "selfDeclaredMadeForKids": False, "embeddable": True, "license": "youtube", "publicStatsViewable": True}}; confirm with
   YOUTUBE_GET_VIDEO_DETAILS_BATCH (account youtube_volt-equal). Status `SCHEDULED <date> <time> IST (<url>)`. Else use the
   solo hype method.
-- Solo hype: stays private; append `<slot UTC>  <videoId>  <title>  PENDING` to publish-queue.txt (step P makes it public; its slot is
+- Solo hype, only when `pick time` said `timer`: stays private; append `<slot UTC>  <videoId>  <title>  PENDING` to publish-queue.txt (step P makes it public; its slot is
   slot.py's time). Status `QUEUED: goes public <date> <time> IST (<url>)`. The YouTube tool cannot set publishAt for solo and no tick
   runs between 09:30-14:00 or 15:30-21:00, so ALSO create ONE send_later at the slot time ("step P now: git pull, switch <videoId> if its line is
   still PENDING, push"): the Hanoi video once went public 5 h late with no such timer. A tick that already switched it makes the timer a no-op (line DONE).
@@ -404,7 +417,7 @@ SAMENESS RISK) the hook shape, structure, characters and colours must still diff
   line BEFORE calling `slot.py` for the next video. slot.py then counts the booking (today count, 30 min clearance); never pick or shift a time by hand.
 - Push the status changes.
 
-## INSTAGRAM (every new video)
+## INSTAGRAM (STOPPED by the owner 23 Dec 2026: "mana kar de". No Shorts reel goes to @solohype_1: no new ig-queue entry, no `-ig.mp4` copy, no post. The text below is the old way, kept for the day he asks again)
 Add to shorts-out/ig-queue.json `{"id": "ig-<slug>", "at": <its YouTube slot UTC; +15 min if taken>, "file": <repo
 path of the `-ig.mp4` FOLLOW copy (subscribe_cta.py --follow), never the SUBSCRIBE file>, "status": "PENDING", "caption": ...}`. Caption: 1-2 sentence hook, key facts, GTA: "Comment for Part 2: A = ...,
 B = ... 👇", normal: "Follow for a weird true fact every day 🧠", 6-8 plain # hashtags ending #reels #explore.

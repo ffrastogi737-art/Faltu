@@ -10,9 +10,9 @@ LOOK = where the edges sit on the screen, averaged over the reel, without colour
 shortcut: SAME_LOOK was set on our own reels of Oct-Dec 2026 (copies 0.72-0.97, truly different engines mostly under 0.65), upgrade when a
 false alarm shows up; between MAYBE and SAME_LOOK the agent decides by opening the sheet.
 HOOKS: YouTube has no A/B test for hooks and the same reel twice reads as spam, so types are compared ACROSS reels. Number used: stay = engagedViews / views
-(who did not swipe away). On 71 old reels it follows views (r = 0.51), the watch curve at 3 s does not (r = -0.38). It swings +-0.09 reel to reel, hence HOOK_N and HOOK_SE."""
+(who did not swipe away). On 69 old reels it follows views (r = 0.51), the watch curve at 3 s does not (r = -0.38). It swings +-0.09 reel to reel, hence HOOK_N and HOOK_SE."""
 import csv, datetime as dt, json, pathlib, re, statistics as st, subprocess, sys
-import perf_merge, slot
+import perf_merge, slot, yt_route
 
 D = pathlib.Path(__file__).parent
 SAME_LOOK, MAYBE, LAST = 0.72, 0.60, 5
@@ -140,7 +140,7 @@ def cmd_preflight(f):
     if not MIN_S <= dur <= MAX_S: bad.append(f'length {dur:.1f} s, rule is 22-32 s')
     if not audio and not draft: bad.append('no sound track')
     if (b := blank_seconds(f)) >= 1: bad.append(f'empty screen for {b:.1f} s')
-    if t := same_topic(title, rows('solo'), now): bad.append('topic already made in the last 30 days: ' + ' | '.join(t[:3]))
+    if t := same_topic(title, [r for r in rows('solo') if r['file'] != f.stem], now): bad.append('topic already made in the last 30 days: ' + ' | '.join(t[:3]))
     if p := hook_problem(sc): bad.append(p)
     last = [p for r in rows('solo')[-LAST - 1:] if (p := mp4(r)) and p.resolve() != f.resolve()][-LAST:]
     me = look(f); scores = [(alike(me, look(p)), p.stem) for p in last]
@@ -183,7 +183,7 @@ def publish_check(live, missing, perf, queue, now):
         if priv != 'public' and t < now - dt.timedelta(minutes=15): fix.append(f"{r['file']} {vid}: OVERDUE, still {priv}, was due {t:%d %b %H:%M}Z -> slot.py --catchup, set publish_at")
         elif priv != 'public' and not at: fix.append(f"{r['file']} {vid}: no publishAt, waits for a Claude timer -> set publish_at {t:%Y-%m-%dT%H:%M:00Z}")
         elif priv != 'public' and abs((at - t).total_seconds()) > 600: fix.append(f"{r['file']} {vid}: publishAt {at:%d %b %H:%M}Z but our record says {t:%d %b %H:%M}Z")
-        elif priv == 'public' and pub > t + dt.timedelta(minutes=30): note.append(f"{r['file']}: went public {(pub - t).total_seconds() / 3600:.1f} h late")
+        elif priv == 'public' and pub > max(t + dt.timedelta(minutes=30), now - dt.timedelta(hours=36)): note.append(f"{r['file']}: went public {(pub - t).total_seconds() / 3600:.1f} h late")
     for l in queue.splitlines():
         p = re.split(r'\s{2,}', l.strip())
         if len(p) >= 4 and p[3].startswith('PENDING') and live.get(p[1], ('',))[0] == 'public': fix.append(f'queue says PENDING but {p[1]} is public -> mark DONE')
@@ -191,7 +191,7 @@ def publish_check(live, missing, perf, queue, now):
         if title.upper().startswith('KLAYO') and (priv == 'public' or at): fix.append(f'KLAYO {vid} is {priv}, publishAt {at}: it must stay private with no date (owner 13 Dec)')
     held = {l.split()[1] for l in queue.splitlines() if '  HELD' in l and len(l.split()) > 1}
     for vid, (priv, at, pub, _, title) in live.items():
-        if vid not in known | held and pub > now - dt.timedelta(days=14) and not title.startswith('KLAYO'): note.append(f'{vid} ({priv}) "{title}" has no record here: leave it, report it')
+        if vid not in known | held and pub > now - dt.timedelta(hours=36) and not title.startswith('KLAYO'): note.append(f'{vid} ({priv}) "{title}" has no record here: leave it, report it')
     return fix, note
 
 def views_check(rs, now):
@@ -261,17 +261,20 @@ def cmd_daily(read_file):
     merge_read(text, now); live = parse_live(text); solo, fin = rows('solo'), rows('fin')
     missing = {l.split(';')[1] for l in lines if l.startswith('MISSING;')}
     fix, note = publish_check(live, missing, solo + fin, (D / 'publish-queue.txt').read_text(), now)
-    fix += [f"Instagram {e['id']}: PENDING, set it to HELD (owner 23 Dec: nothing on @solohype_1)" for e in json.loads((D / 'ig-queue.json').read_text()) if e['status'].startswith('PENDING')]
+    fix += [f"Instagram {e['id']}: PENDING, set it to HELD (owner 23 Dec: nothing on @solohype_1)" for q in json.loads((D / 'ig-queue.json').read_text()).values() if isinstance(q, list) for e in q if e['status'].startswith('PENDING')]
     pairs = compare([r for r in solo if mp4(r)][-LAST:]); top = max(pairs)
     print(f'look, last {LAST} solo reels: highest match {top[0]:.2f} ({top[1]} / {top[2]})')
     # only pairs with a reel of the last day: older repeats were reported when they were new
     new = {mp4(r).stem for r in solo if mp4(r) and r['video_id'] in live and live[r['video_id']][2] > now - dt.timedelta(hours=30)}
-    if same := [f'{a} = {b} ({x:.2f})' for x, a, b in pairs if x >= SAME_LOOK and {a, b} & new]: fix.append('SAME LOOK: ' + ', '.join(same) + ' -> leave the reels; add the cause to LOOP.md 7g MEASURED so the next run avoids it')
+    same = [(x, {a, b}) for x, a, b in pairs if x >= SAME_LOOK and {a, b} & new]
+    if same: fix.append(f"SAME LOOK: {', '.join(sorted(set().union(*(p for _, p in same))))} are one layout (match up to {max(same, key=lambda s: s[0])[0]:.2f}) -> MANAGER.md step 4")
     if maybe := [f'{a} / {b}' for x, a, b in pairs if MAYBE <= x < SAME_LOOK and {a, b} & new]: note.append(f'look unsure: {", ".join(maybe)} -> open {SHEET}')
     if alarm := views_check(solo, now)[1]: note.append(alarm)
     if m := missed_days({'solo': solo, 'fin': fin}, now, 1): note.append('yesterday short of target: ' + m[0])
     print(hook_result(hook_rows())[1]); days = cmd_stock(now)
     fresh = any(pub > now - dt.timedelta(hours=30) for _, _, pub, _, _ in live.values())
+    if hasattr(yt_route, 'status'):                                                  # both YouTube routes are watched; one out = the other works, two out = nothing can be uploaded
+        out = yt_route.status(yt_route.load(), now); note += ['route: ' + x for x in out if 'day 1:' not in x]
     log = D / 'manager-log.txt'; old = log.read_text() if log.exists() else ''; dikkat = repeats(old, fix, today)
     if days['solo'] < 1 and not fresh: dikkat.append(f"stock: only {days['solo']:.1f} days of solo reels left and nothing was uploaded in the last 30 h")
     for x in fix: print('FIX ', x)
