@@ -267,16 +267,8 @@ The script chooses the template; a template never forces the script.
    open question that the poll card shows, written so its last words flow into the first line (loop-ready). Script target 95-115 words (24-28 s); poll card held >= 2 s.
    Voice -16 LUFS, beat -28 LUFS, SFX about -19 dBFS (mix.py itself is never changed). Top progress bar + 2-frame micro-shake are built into the renderer; fonts are Anton + Montserrat ExtraBold (in the style folder), audio plays to the last frame.
    Reaction mode (`render_commentary.py --react-clip`, STYLE.md, rules in CLAUDE.md) is an extra gta format only when the owner asks for it: perf style `gta-react`, creator credit mandatory, not part of the 50/50.
-5c. **[SUSPENDED for solo 19 Dec-27 Dec 2026 by the GROWTH PIVOT: pick_style.py now returns STANDARD until 28 Dec; the old text follows] solo only (7 Dec 2026: topics = body / everyday-science 'Why ...?' questions only, see LOOP.md OWNER ORDER; the tall-tale track too, e.g. 'Why You Jerk Awake As You Fall Asleep'): 50/50 TALL-TALE <-> STANDARD** (owner 21 Nov 2026; gta keeps its own 5b and pick_style.py's gta rules are untouched).
-   The track of the next solo video is the OPPOSITE of the track of the last solo upload in perf.csv (rows with a real video id; planned rows do not count). No history: TALL-TALE.
-   `python3 shorts-out/pick_style.py solo match script.json` prints `TRACK (solo 50/50): TALL-TALE|STANDARD`. `--track tall|standard` is a dry run only (prints "simulated").
-   - TALL-TALE turn: match keeps only tall-tale. Build from a shot plan (`styles/tall-tale/STYLE.md`: section 8 pipeline). Content (owner 21 Nov 2026, the @aiwithcb formula): a true historical paradox,
-     bizarre real mystery, mind-bending science idea or "what happens if" story as a cinematic mini-movie: 45-60 s, 135-175 words, 14-18 cuts, 2+ sources, in-the-moment dialogue,
-     knee-up framing, real 3D props (no whiteboards), 3+ sets or lights, a loop-ready last line, characters dressed for THIS story (all checked by `capture.mjs check`; STYLE.md). The setting/cast line that pick_style.py prints is an old rotation hint: ignore it.
-   - STANDARD turn: tall-tale is removed from the ranking, and the last 3 STANDARD solo styles cannot win (COOLDOWN), unless fewer than 2 would remain. The rest of step 5 as before.
-   - This choice replaces the solo routing in step 5 for the track only; the template inside the track is still picked by the match.
-   - Backup: `backup_project.sh` copies `shot_plan.json` and writes `track.txt` (TALL-TALE) into formats/<project>/.
-   - Record: perf.csv style `tall-tale` on a TALL-TALE upload, the matched id on a STANDARD one. The next run reads it from there.
+5c. **solo only: the style comes from the round-robin (owner 23 Dec 2026; the 50/50 TALL-TALE track is removed).** `python3 shorts-out/pick_style.py solo match script.json` prints only the styles
+   not yet used in this round of the whole catalog (2D and 3D) and not in the last 5 reels; take one from that list, never another. `tall-tale` is one style in the round (`styles/tall-tale/STYLE.md`; `shot_plan.json` + `track.txt` as before).
 6. Record. README header names the style id exactly (pick_style reads it); on delivery add the perf.csv row with `style`, `kind`, `title`, `hook` and `slot_mode`
    (the first spoken line); first use of a template -> experiments.txt `NEW STYLE`. Verdicts are written automatically in step 00.
    EVERY gta build: one line in its gta6-channel/README.md entry, copied from the match output: `Top-3 (match): <style score> | <style score> | <style score>`
