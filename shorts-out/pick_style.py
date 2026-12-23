@@ -17,9 +17,9 @@ import re, sys, pathlib, csv, json, collections, statistics as st, datetime as d
 D = pathlib.Path(__file__).parent
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 BANNED = {'chalk-talk'}   # owner 26 Nov 2026: the blackboard theme is deleted and never used again (history rows stay)
-LOCAL = {'lux-story', 'lux-finance', 'terminal', 'stack-split', 'comic-pop', 'deep-dive', 'inside-out', 'neon-versus', 'night-file', 'paper-atlas', 'stick-story', 'tall-tale',
+LOCAL = {'storybook', 'lux-story', 'lux-finance', 'terminal', 'stack-split', 'comic-pop', 'deep-dive', 'inside-out', 'neon-versus', 'night-file', 'paper-atlas', 'stick-story', 'tall-tale',
          'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype', 'blueprint', 'glitch-pack', 'evidence-board', 'timeline-rail'}
-PORTED = {'lux-story', 'lux-finance', 'terminal', 'stack-split', 'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype', 'blueprint', 'glitch-pack', 'evidence-board', 'timeline-rail'}  # library ids rebuilt as local styles (20 Nov 2026); more via port_style.sh
+PORTED = {'lux-story', 'lux-finance', 'terminal', 'stack-split', 'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype', 'blueprint', 'glitch-pack', 'evidence-board', 'timeline-rail', 'storybook'}  # library ids rebuilt as local styles (20 Nov 2026); more via port_style.sh
 # owner 3 Dec 2026: Rich Habits Daily (`fin`) must look PREMIUM and professional, never a cartoon / kid look ("comic pop is for kids who watch GTA videos").
 # FOUNDER / MONEY STORIES (owner 3 Dec 2026): paper-atlas (the weak 'Spanx' look) is banned for fin; founder stories use `lux-story` = cinematic 3D explainer
 # (street / office world, mannequin characters, moving cars, camera moves) on the lux-finance engine.

@@ -1,0 +1,97 @@
+{
+ "title": "Why Your Mouth Waters When You Imagine A Lemon",
+ "voice": "am_michael",
+ "lead": 0.2,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "hype",
+ "sources": [
+  "Cleveland Clinic (my.clevelandclinic.org/health/articles/saliva): salivary glands make about 0.5 to 1.5 liters a day",
+  "PLOS One 2016 (via PMC5098730/Frontiers 2017 PMC5405062 discussion): perceiving food triggers simulated eating that induces salivation, cephalic-phase response; mental imagery evidence mixed, said as 'may'/'acts like'"
+ ],
+ "lines": [
+  {
+   "text": "Why does your mouth water when you just imagine a lemon?",
+   "vis": {
+    "k": "Q",
+    "icon": "lemon",
+    "head": "LEMON = DROOL?"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Because your brain is guessing.",
+   "vis": {
+    "k": "S",
+    "big": "BRAIN GUESSES",
+    "label": "FOOD IS COMING",
+    "fx": "boom"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Picture sour food, and your brain acts like a bite is next.",
+   "vis": {
+    "k": "I",
+    "icon": "brain",
+    "head": "BITE NEXT?",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "So it tells your spit glands to get ready.",
+   "vis": {
+    "k": "I",
+    "icon": "person",
+    "head": "GLANDS ON",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "They make about half a liter to one and a half liters a day.",
+   "vis": {
+    "k": "S",
+    "big": "0.5 TO 1.5 L",
+    "label": "SPIT PER DAY",
+    "fx": "boom"
+   }
+  },
+  {
+   "text": "Even a thought, or the smell of food, can switch them on.",
+   "vis": {
+    "k": "I",
+    "icon": "nose",
+    "head": "THOUGHT = DROOL",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Spit starts getting your mouth ready before food arrives.",
+   "vis": {
+    "k": "I",
+    "icon": "water",
+    "head": "PREP MODE",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Try it now: picture biting a lemon.",
+   "vis": {
+    "k": "I",
+    "icon": "hand",
+    "head": "TRY IT NOW",
+    "sub": "FEEL IT?",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Why does your mouth water when you imagine a lemon?",
+   "vis": {
+    "k": "Q",
+    "icon": "lemon",
+    "head": "NOW YOU KNOW"
+   },
+   "emo": 0.9
+  }
+ ]
+}
