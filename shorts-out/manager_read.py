@@ -3,7 +3,7 @@
 #   ch|id|privacy|publishAt|publishedAt|views|likes|title     not public, new, or views moved
 #   MISSING;id   HOOK;id;views;stay;hold3;hold6;pct;secs;subs   NEWCOMMENT;ch;commentId;text   SKIPPED;where;what   COUNT;solo;n
 # YouTube unreadable: ERROR;where;why and FEED|... lines (public feed) only. Cost: about 8 of the 10,000 daily units; uploads have their own bucket (100 a day)
-import csv, io, re, time, datetime as dt, urllib.request
+import contextlib, csv, io, re, time, datetime as dt, urllib.request
 _B = globals().get('BASE', 'https://raw.githubusercontent.com/ffrastogi737-art/Faltu/ccr-8c1babe8-9jk0db/shorts-out/')
 def _raw(name):
     try: return urllib.request.urlopen(_B + name, timeout=30).read().decode()
@@ -17,10 +17,10 @@ _ACCT, _CID = 'youtube_maimon-mealy', 'UCNtzvOyrcKhdA1HiM8frvkg'
 _bad = []                                                      # a read the check cannot do without failed
 def _run(tool, args, need=True):
     for n in range(4):                                         # Composio's quota answer comes and goes within seconds (seen 23 Dec), so ask again before giving up
-        r, e = run_composio_tool(tool, args, account=_ACCT, print_schema_for_tool=False)
+        with contextlib.redirect_stdout(io.StringIO()): r, e = run_composio_tool(tool, args, account=_ACCT, print_schema_for_tool=False)      # its error dumps would be paid for as tokens
         d = (r or {}).get('data', {}); d = d.get('data', d); err = e or (r or {}).get('error') or (d.get('message') if isinstance(d, dict) and d.get('http_error') else '') or ('' if isinstance(d, dict) else d)
         if not err: return d
-        if 'quota' not in str(err).lower() or (_bad and need): break
+        if not re.search('quota|forbidden', str(err), re.I) or (_bad and need): break        # some tools word the quota refusal as "Access forbidden"
         if n < 3: time.sleep(15)
     why = 'quota' if 'quota' in str(err).lower() else str(err)[:160].replace('\n', ' ')
     if need: _bad.append(why)
