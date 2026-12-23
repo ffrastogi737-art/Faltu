@@ -1,3 +1,7 @@
+# OWNER ORDER 23 Dec 2026 (overrides every Instagram instruction for Shorts below, in FACTORY.md and in any scheduled prompt)
+NO more Shorts reels on Instagram **@solohype_1** (0 followers after 100+ videos): publish none, queue none, build no `-ig.mp4` copy. Queued entries are HELD.
+YouTube is unchanged. Delete nothing already posted. LittleNest and the shop's Instagram are separate and not affected.
+
 # OWNER ORDER 2 Dec 2026 (overrides the Kratos Playz parts below)
 Kratos Playz: ALL GTA / gaming content is STOPPED. Make, upload, schedule or post (YouTube or Instagram) NO new Kratos Playz video
 and no GTA reel until the owner approves the new niche (money / business / personal-finance shorts, proposal sent 2 Dec).
