@@ -62,7 +62,7 @@ if 'JOB' in globals():                                            # inside the w
     import urllib.request
     _B = globals().get('BASE', 'https://raw.githubusercontent.com/ffrastogi737-art/Faltu/ccr-8c1babe8-9jk0db/shorts-out/')
     def _call(tool, args, acct):
-        r, e = run_composio_tool(tool, args, account=acct); d = (r or {}).get('data', {}); d = d.get('data', d)
+        r, e = run_composio_tool(tool, args, account=acct, print_schema_for_tool=False); d = (r or {}).get('data', {}); d = d.get('data', d)
         return (d if isinstance(d, dict) else {}), e or ((r or {}).get('error') or '')
     def _fetch(f): p = '/tmp/' + f.split('/')[-1]; urllib.request.urlretrieve(_B + f, p); r, e = upload_local_file(p); return r['s3key']
     print(upload_once(json.loads(urllib.request.urlopen(_B + JOB).read()), _call, lambda m, u, b: proxy_execute(m, u, 'youtube', **({'body': b} if b else {}))[0] or {}, _fetch))

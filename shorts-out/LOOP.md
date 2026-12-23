@@ -35,6 +35,9 @@ good targets quoted: 70%+ viewed, early swipe-away under 30-40%; 15-35 s complet
    - EDITING: no cut every 2 s, no effect pile-up, every change has a reason; each spoken line ends before the cut; an example effect he names is not a fixed recipe; voices must not sound robotic.
    - SOUND: effects about 6 dB under the voice and on a visible action; code-made effects can sound AI-made, so keep them soft, short, natural and few.
    - TRIAL, satisfying / ASMR topics (creator reports, no hard numbers): 15-34 s (exception to 22-32 s), macro view, one repeated motion, text only.
+   - MEASURED (23 Dec, 71 solo reels of 300+ views): the share of viewers who do not swipe away at the start (engagedViews / views) goes with the views (r = 0.51); how long the rest watch does not. Do: put the effort into the first second.
+   - MEASURED (23 Dec): the comic-pop family keeps 41 % of viewers (n=9), inside-out 49 % (n=34). Do: do not open a new style on the comic-pop circle + caption layout.
+   - MEASURED (23 Dec, first weeks): "Why ...?" hooks keep 48 % (n=39), statements 45 % (n=18), "you" 42 % (n=8): the gaps are inside the noise, so no hook type has won yet.
 8. BREAKOUT RULE: a solo video above 2,500 views at 48 h (twice the ~1,100 ceiling) or above 2 subscribers per 1,000 views is a breakout. The next two factory runs build 2 more videos with the same family, hook shape and style (a different topic inside it), and the report says so as good news. Log it in experiments.txt as BREAKOUT.
 Owner to-do (not for the runs): request a higher YouTube Data API quota (the form in Google Cloud Console) so that more than 5 uploads a day fit; the default branch of the repo still points to an old branch (set it to ccr-8c1babe8-9jk0db).
 

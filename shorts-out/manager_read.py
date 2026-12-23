@@ -12,7 +12,7 @@ _t = lambda s: dt.datetime.strptime(s[:16], '%Y-%m-%dT%H:%M')
 _perf = {r['video_id']: r for r in csv.DictReader(io.StringIO(_raw('perf.csv')))}
 _hooks = [r for r in csv.DictReader(io.StringIO(_raw('hooks.csv')))]
 def _run(tool, args, acct):
-    r, e = run_composio_tool(tool, args, account=acct)
+    r, e = run_composio_tool(tool, args, account=acct, print_schema_for_tool=False)
     d = (r or {}).get('data', {}); d = d.get('data', d)
     if e or not isinstance(d, dict) or d.get('http_error'): print('ERROR;' + tool + ' ' + acct + ';' + str(e or d)[:160].replace('\n', ' ')); return {}
     return d
@@ -23,13 +23,17 @@ for _ch, _acct, _cid in (('solo', 'youtube_maimon-mealy', 'UCNtzvOyrcKhdA1HiM8fr
         d = _run('YOUTUBE_LIST_PLAYLIST_ITEMS', {'playlistId': 'UU' + _cid[2:], 'maxResults': 50, 'part': 'contentDetails', **({'pageToken': tok} if tok else {})}, _acct)
         ids += [i['contentDetails']['videoId'] for i in d.get('items', [])]; tok = d.get('nextPageToken')
         if not tok: break
+    # YouTube's own upload list drops a video now and then (jmmAuqkCDrc, 23 Dec): ask for ours by id before calling one missing
+    ids += [i for i, r in _perf.items() if i not in ('', 'TBD', *ids) and (r['channel'] == 'solo') == (_ch == 'solo') and r.get('public_ist', '')[:10] > (_now - dt.timedelta(days=14)).isoformat()[:10]]
     n = 0
     for k in range(0, len(ids), 50):
         for v in _run('YOUTUBE_GET_VIDEO_DETAILS_BATCH', {'id': ids[k:k + 50], 'parts': ['snippet', 'statistics', 'status']}, _acct).get('items', []):
             s, p, x = v['statistics'], v['status'], v['snippet']; views = int(s.get('viewCount', 0)); n += 1; _seen[v['id']] = 1
             old = (_perf.get(v['id']) or {}).get('views') or ''; pub = _t(x['publishedAt'])
             moved = old.isdigit() and abs(views - int(old)) >= max(5, .03 * int(old))
-            if p['privacyStatus'] != 'public' or pub > _now - dt.timedelta(days=4) or moved or (v['id'] not in _perf and pub > _now - dt.timedelta(days=14)):
+            fresh = pub > _now - dt.timedelta(days=14); hidden = p['privacyStatus'] != 'public'
+            wrong = x['title'].upper().startswith('KLAYO') and (not hidden or p.get('publishAt'))                    # KLAYO must stay private with no date
+            if wrong or p.get('publishAt') or (hidden and fresh and not x['title'].upper().startswith('KLAYO')) or pub > _now - dt.timedelta(days=4) or moved or (v['id'] not in _perf and fresh and not hidden):
                 _out.append('|'.join([_ch, v['id'], p['privacyStatus'], p.get('publishAt', '')[:16], x['publishedAt'][:16], str(views), s.get('likeCount', '0'), x['title'][:45].replace('|', ' ')]))
     _count += [_ch, str(n)]
     for c in _run('YOUTUBE_LIST_COMMENT_THREADS2', {'allThreadsRelatedToChannelId': _cid, 'part': 'snippet', 'order': 'time', 'maxResults': 20}, _acct).get('items', []):
