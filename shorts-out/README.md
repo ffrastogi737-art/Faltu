@@ -1432,3 +1432,8 @@ General information, not medical advice.
 **Title:** Why Your Mouth Waters When You Imagine A Lemon · **Style:** storybook (NEW STYLE, comic-pop engine, new layout + page-turn) · body-science · 28.4 s (ffprobe) · subscribe animation + `96-lemon-mouth-ig.mp4`
 **Sources:** Cleveland Clinic (0.5-1.5 L saliva a day), PLOS One 2016 / Frontiers 2017 (perceiving food triggers simulated eating and salivation; said as "acts like")
 **Status:** QUEUED: uploaded private 23 Dec (https://youtu.be/A0HBPWfBtas), goes public 23 Dec 21:00 IST (15:30Z) via timer
+
+## 97-baby-bones (23 Dec 2026)
+**Title:** Who Has More Bones: A Baby Or An Adult? · **Style:** storybook (2nd use) · x-quiz (explorer, first of the family) · 28.2 s (ffprobe) · subscribe animation + `97-baby-bones-ig.mp4`
+**Sources:** Cleveland Clinic (275-300 newborn vs 206 adult), Healthline / KidsHealth (bones fuse, cartilage); said as "roughly"
+**Status:** QUEUED: uploaded private 23 Dec (https://youtu.be/eJNfBRUfkOg), goes public 24 Dec 11:00 IST (05:30Z) via timer
