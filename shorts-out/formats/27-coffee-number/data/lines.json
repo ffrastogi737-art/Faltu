@@ -1,0 +1,41 @@
+{
+ "duration": 21.637,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A four dollar coffee every workday. What does it cost in ten years?",
+   "start": 0.3,
+   "end": 2.927
+  },
+  {
+   "i": 1,
+   "text": "Four dollars, five days, fifty-two weeks, is one thousand, forty dollars a year.",
+   "start": 3.177,
+   "end": 7.305
+  },
+  {
+   "i": 2,
+   "text": "After ten years, that is ten thousand, four hundred dollars.",
+   "start": 7.555,
+   "end": 9.802
+  },
+  {
+   "i": 3,
+   "text": "Invested each year at an assumed seven percent, it could be about fourteen thousand, three hundred sixty-nine dollars.",
+   "start": 10.052,
+   "end": 15.073
+  },
+  {
+   "i": 4,
+   "text": "Returns are never guaranteed. This is maths, not a promise.",
+   "start": 15.323,
+   "end": 18.129
+  },
+  {
+   "i": 5,
+   "text": "So what does your small daily habit cost in ten years?",
+   "start": 18.379,
+   "end": 20.737
+  }
+ ]
+}
