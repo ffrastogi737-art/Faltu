@@ -1427,3 +1427,8 @@ General information, not medical advice.
 **Title:** Why Your Nose Blocks Up When You Lie Down · **Style:** comic-pop (control) · body-science · 28.5 s (ffprobe) · subscribe animation + `95-stuffy-nose-ig.mp4`
 **Sources:** Cleveland Clinic, UPMC HealthBeat (both: no gravity drainage + more blood to nasal lining)
 **Status:** QUEUED: uploaded private 23 Dec (https://youtu.be/GJMtfq2XfVM), goes public 23 Dec 20:00 IST (14:30Z) via timer
+
+## 96-lemon-mouth (23 Dec 2026)
+**Title:** Why Your Mouth Waters When You Imagine A Lemon · **Style:** storybook (NEW STYLE, comic-pop engine, new layout + page-turn) · body-science · 28.4 s (ffprobe) · subscribe animation + `96-lemon-mouth-ig.mp4`
+**Sources:** Cleveland Clinic (0.5-1.5 L saliva a day), PLOS One 2016 / Frontiers 2017 (perceiving food triggers simulated eating and salivation; said as "acts like")
+**Status:** QUEUED: uploaded private 23 Dec (https://youtu.be/A0HBPWfBtas), goes public 23 Dec 21:00 IST (15:30Z) via timer
