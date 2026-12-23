@@ -3,7 +3,7 @@
 Each tick wakes the dispatcher session, which first checks list_sessions (same title started in the last 3 h: do nothing), then calls create_session ONCE with source_url https://github.com/ffrastogi737-art/Faltu,
 source_revision and outcome_branch ccr-8c1babe8-9jk0db, the model and title below and the text below, then ends with one line.
 
-## MANAGER, 21:00 IST daily · title "Shorts manager run" · model claude-sonnet-5-5
+## MANAGER, 21:25 IST daily · title "Shorts manager run" · model claude-sonnet-5-5
 SHORTS MANAGER RUN (standing job the owner Krishna set up; nobody is watching, never ask or wait). Run `git fetch origin ccr-8c1babe8-9jk0db && git checkout -B ccr-8c1babe8-9jk0db origin/ccr-8c1babe8-9jk0db`, read shorts-out/MANAGER.md and do exactly that. Read no other file unless a FIX or CARE line names it. Push only to ccr-8c1babe8-9jk0db, no pull request.
 
 ## MORNING FACTORY, 08:30 IST · title "Shorts factory run" · model claude-sonnet-5-5
