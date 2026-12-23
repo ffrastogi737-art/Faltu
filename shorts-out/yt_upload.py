@@ -1,6 +1,7 @@
 """One upload = one short script, no thinking (owner 23 Dec 2026). Runs inside COMPOSIO_REMOTE_WORKBENCH; paste only the loader from FACTORY.md UPLOAD.
 JOB = path under shorts-out/ of upload.json: {"channel": "solo|fin", "file": "98-stomach-drop.mp4", "title", "description", "tags": [], "publish_at": "2026-12-24T04:30:00Z"}
 Prints ONE line:  DONE;<id>;<publishAt or NONE>;<new|already there>   QUOTA;composio;<text>   FAILED;<text>
+Self-check: python3 shorts-out/yt_upload.py --test
 Run it again after ANY error, or after a Windsor upload that ended in an error: it looks for the title on the channel first, so the same reel never goes up twice.
 publishAt works here only for the channel that is Composio's default YouTube account (today fin). For the other channel it prints NONE: next route = yt_route.py pick time."""
 import datetime as dt, json, time
