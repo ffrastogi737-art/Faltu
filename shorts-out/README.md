@@ -1421,4 +1421,4 @@ General information, not medical advice.
 **Hook:** Why do your eyes water when you yawn?
 **Length:** 23.2 s · Chatterbox · hype music · subscribe animation (+ `94-yawn-tears-ig.mp4` FOLLOW copy) · sources in formats/94-yawn-tears/script.json
 **Experiment:** control in comic-pop (23 Dec catch-up run); sources to be re-checked by WebSearch before it goes public (fact written from the YouTube-quota-blocked run).
-**Status:** WAITING UPLOAD (quota: Composio and Windsor both quotaExceeded 23 Dec 05:55Z); retry after 08:00Z via the 08:11Z timer
+**Status:** QUEUED: uploaded private via Composio 23 Dec 08:15Z (https://youtu.be/yovr1WS72rM), goes public 23 Dec 18:00 IST (12:30Z) via timer
