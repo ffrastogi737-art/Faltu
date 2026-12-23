@@ -141,6 +141,7 @@ Commit lines end with the session attribution the system gives you.
   overdue private solo video -> `slot.py solo --catchup` (recovery) and a timer; overdue Kratos video -> `slot.py fin --catchup`, then publishAt.
 - FIX = live public but the queue says PENDING: mark DONE. NOTE = a live video with no record: report only, never delete.
 - Going public: Windsor execute_action youtube update_video_details {"privacy_status":"public"} (account per channel), then read it back live. Uploads: Windsor upload_video with publish_at (private, scheduled). Comments: Windsor fields comment_text / comment_author / comment_video_id / comment_id, reply with reply_to_comment (max 3 per channel per run, genuine viewer comments only).
+**STOPPED 23 Dec 2026 (owner): no Shorts reels on @solohype_1, no ig-queue entries, no `-ig.mp4` copies. Every Instagram step below is history (see CLAUDE.md).**
 - Instagram is not on Windsor yet: check IG state with Composio (INSTAGRAM_GET_IG_MEDIA), account instagram_osiery-fun only.
 - Report the live numbers and the mismatches; never write "PUBLIC" in a README unless the read-back said public.
 
