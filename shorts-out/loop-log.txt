@@ -1,3 +1,12 @@
+2026-12-23 | 21:00 RUN (run at 15:35Z, Composio quotaExceeded -> Windsor only): step P: yovr1WS72rM, GJMtfq2XfVM, A0HBPWfBtas went public by themselves (Windsor live read), queue DONE; no WAITING UPLOAD entries; perf.csv views refreshed from Windsor (likes unchanged); 2 comment replies (blind-spot, cold-sleep).
+RET | AVolwZcqnlA | 15 | 896 | 1
+RET | rWAw2QXDTB4 | 14 | 1052 | 0
+RET | 1LBLDmgCj28 | 13 | 1118 | 1
+RET | Lb4wAlZTqVA | 12 | 387 | 0
+RET | iYgjZEu-Lm8 | 19 | 264 | 1
+RET | 6V7oV0SRVrs | 11 | 272 | 0
+RET | ViIcPycCQ0Y | 11 | 201 | 0
+RET | 6hCsTMY_zqI | 10 | 770 | 0
 2026-12-18 | RET (analytics 11-18 Dec, solo): avgViewSec 14-41 on ~1,100-view videos (l8VCLbTmaAU 20s/1174/0 subs, yyCdl4cJlZk 38s/1122/0, 4o1shMSQHqM 40s/1111/0, Ji4UxN5Dmjk 41s/1068/0, 1HXHBvW5kUs 19s/1079/1, wCwzTyMUMfA 14s/1039/1); 15 videos land on 1,030-1,174 views = a flat plateau, subs ~0.1 per 1,000 views.
 2026-12-18 | RET (fin): WaNi_ud9ZG4 15s/917/1 sub, XmNfEkJb_c4 19s/847/1 sub, 4XuN4sk15eM 16s/105/0, gglJwPK1Mq8 9s/27/0.
 2026-12-18 | DIAGNOSIS solo: views stop at ~1,100 for 15 of the last 20 videos while 5 others (73-music-chills 3, 60-hiccups 11, 82-sleep-talk 8, 80-wake-alarm 32, 81-leg-cramps 331 in <9 h) get less; watch time 17-40 s on a 30-40 s video and almost no subs: the Shorts feed gives each video one test batch of ~1,100 and stops. Fix lever is retention/hook, not volume.
