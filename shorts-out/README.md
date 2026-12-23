@@ -1437,3 +1437,6 @@ General information, not medical advice.
 **Title:** Who Has More Bones: A Baby Or An Adult? · **Style:** storybook (2nd use) · x-quiz (explorer, first of the family) · 28.2 s (ffprobe) · subscribe animation + `97-baby-bones-ig.mp4`
 **Sources:** Cleveland Clinic (275-300 newborn vs 206 adult), Healthline / KidsHealth (bones fuse, cartilage); said as "roughly"
 **Status:** QUEUED: uploaded private 23 Dec (https://youtu.be/eJNfBRUfkOg), goes public 24 Dec 11:00 IST (05:30Z) via timer
+
+## fin 27-coffee-number (23 Dec 2026)
+Rich Habits Daily, isotype "real number" ($4 coffee), uploaded private + publishAt 23 Dec 13:30Z (19:00 IST), https://youtu.be/iy-iSCDLtP4. Details: fin-channel/README.md.
