@@ -89,3 +89,4 @@
 2026-12-21T08:35:00Z  DiIjvRK5wz4  Why Your Voice Sounds Weird On Recordings  DONE (public, live read 23 Dec 08:12Z; went public 21 Dec 08:35Z by itself)
 2026-12-23T10:35:00Z  7zmXyFUu-dM  What If You Never Slept For 11 Days  PENDING (catch-up, was 08:35Z overdue)
 2026-12-23T12:30:00Z  yovr1WS72rM  Why Your Eyes Water When You Yawn  PENDING
+2026-12-23T14:30:00Z  GJMtfq2XfVM  Why Your Nose Blocks Up When You Lie Down  PENDING

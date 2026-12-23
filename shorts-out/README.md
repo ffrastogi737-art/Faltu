@@ -1422,3 +1422,8 @@ General information, not medical advice.
 **Length:** 23.2 s · Chatterbox · hype music · subscribe animation (+ `94-yawn-tears-ig.mp4` FOLLOW copy) · sources in formats/94-yawn-tears/script.json
 **Experiment:** control in comic-pop (23 Dec catch-up run); sources to be re-checked by WebSearch before it goes public (fact written from the YouTube-quota-blocked run).
 **Status:** QUEUED: uploaded private via Composio 23 Dec 08:15Z (https://youtu.be/yovr1WS72rM), goes public 23 Dec 18:00 IST (12:30Z) via timer
+
+## 95-stuffy-nose (23 Dec 2026)
+**Title:** Why Your Nose Blocks Up When You Lie Down · **Style:** comic-pop (control) · body-science · 28.5 s (ffprobe) · subscribe animation + `95-stuffy-nose-ig.mp4`
+**Sources:** Cleveland Clinic, UPMC HealthBeat (both: no gravity drainage + more blood to nasal lining)
+**Status:** QUEUED: uploaded private 23 Dec (https://youtu.be/GJMtfq2XfVM), goes public 23 Dec 20:00 IST (14:30Z) via timer
