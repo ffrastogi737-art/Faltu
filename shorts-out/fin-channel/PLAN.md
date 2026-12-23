@@ -1,3 +1,5 @@
+> **STOPPED by the owner, 23 Dec 2026 (CLAUDE.md top). Make and publish nothing from this plan; it is kept for a restart.**
+
 # Rich Habits Daily: channel plan (owner approved 2 Dec 2026)
 Channel key `fin` (legacy rows `gta`). YouTube account youtube_volt-equal, channel UCO8lnJFO1TLtHPkn9cCNPng. English, USD, English captions (about 65 % of views US, 13 % India, then UK / DE / PH / CA). Goal: subscribers (monetization). Instagram: none for fin yet.
 

@@ -1439,7 +1439,7 @@ General information, not medical advice.
 **Status:** QUEUED: uploaded private 23 Dec (https://youtu.be/eJNfBRUfkOg), goes public 24 Dec 11:00 IST (05:30Z) via timer
 
 ## fin 27-coffee-number (23 Dec 2026)
-Rich Habits Daily, isotype "real number" ($4 coffee), uploaded private + publishAt 23 Dec 13:30Z (19:00 IST), https://youtu.be/iy-iSCDLtP4. Details: fin-channel/README.md.
+Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channel stopped): private, no date, https://youtu.be/iy-iSCDLtP4. Details: fin-channel/README.md.
 
 ## 98-stomach-drop (23 Dec 2026)
 **Title:** Why Your Stomach Drops On A Roller Coaster · **Style:** blueprint (2nd video: verdict pending) · body-science · 27.3 s (ffprobe) · subscribe animation + `98-stomach-drop-ig.mp4`

@@ -1,3 +1,7 @@
+# OWNER ORDER 23 Dec 2026: RICH HABITS DAILY IS STOPPED (overrides every `fin` instruction below, in FACTORY.md, LOOP.md, BRAIN.md, fin-channel/ and in any scheduled prompt)
+Owner: "ye Rich Habits wale channel ko tu band karwa de, ye bekaar hai ... khaali 10 subscribers hue hain". Rich Habits Daily (channel key `fin`, the old Kratos Playz): make, upload, schedule and publish NOTHING, reply to no comments there.
+The channel, its public videos and all fin files stay: delete nothing. `slot.py` DAILY fin = 0. Finished fin videos are HELD (27-coffee-number: private, no date). Its uploads go to the solo hype stock. Only the owner's own word starts it again.
+
 # OWNER ORDER 23 Dec 2026 (overrides every Instagram instruction for Shorts below, in FACTORY.md and in any scheduled prompt)
 NO more Shorts reels on Instagram **@solohype_1** (0 followers after 100+ videos): publish none, queue none, build no `-ig.mp4` copy. Queued entries are HELD.
 YouTube is unchanged. Delete nothing already posted. LittleNest and the shop's Instagram are separate and not affected.
@@ -56,11 +60,11 @@ read, so roughly 5-6 uploads per day fit across both channels. If a call returns
 build and push the video, set its README status to `WAITING UPLOAD (quota)`, and carry on (Instagram is not affected;
 already-scheduled YouTube videos still go public on their own). The quota resets at midnight Pacific time
 (08:00 UTC = 13:30 IST in winter): the first factory run after that uploads every WAITING video first, oldest first,
-into the next free slots. Budget: about 4 solo hype + 1 Rich Habits Daily (fin) uploads a day; skip optional API writes
+into the next free slots. Budget (23 Dec 2026): 5 solo hype uploads a day, 3 go public, 2 go into the 3-day stock; skip optional API writes
 (category fixes, extra comments) when the day's uploads are not done yet.
 
 The step-by-step is shorts-out/FACTORY.md, run since 22 Nov 2026 by five ticks (DAILY PLAN there): factory 08:30 (2 videos) and 14:00
-(3 videos, after the 13:30 IST quota reset), publish guard 09:30 + 15:30, analytics 21:00; targets solo 4 + fin 1 a day, every time from
+(3 videos, after the 13:30 IST quota reset), publish guard 09:30 + 15:30, analytics 21:00, manager 21:25; target solo 3 public a day (fin stopped), every time from
 slot.py. Each run is a FRESH session to save the owner's weekly Claude usage (15 Nov 2026: the old every-4-h runs
 inside one huge session nearly used up the week). This file is the why.
 

@@ -3,16 +3,16 @@
 Each tick wakes the dispatcher session, which first checks list_sessions (same title started in the last 3 h: do nothing), then calls create_session ONCE with source_url https://github.com/ffrastogi737-art/Faltu,
 source_revision and outcome_branch ccr-8c1babe8-9jk0db, the model and title below and the text below, then ends with one line.
 
-## MANAGER, 21:00 IST daily · title "Shorts manager run" · model claude-sonnet-5-5
+## MANAGER, 21:25 IST daily · title "Shorts manager run" · model claude-sonnet-5-5
 SHORTS MANAGER RUN (standing job the owner Krishna set up; nobody is watching, never ask or wait). Run `git fetch origin ccr-8c1babe8-9jk0db && git checkout -B ccr-8c1babe8-9jk0db origin/ccr-8c1babe8-9jk0db`, read shorts-out/MANAGER.md and do exactly that. Read no other file unless a FIX or CARE line names it. Push only to ccr-8c1babe8-9jk0db, no pull request.
 
 ## MORNING FACTORY, 08:30 IST · title "Shorts factory run" · model claude-sonnet-5-5
-SHORTS FACTORY RUN, MORNING (standing job the owner Krishna set up; nobody is watching, never ask or wait). Run `git fetch origin ccr-8c1babe8-9jk0db && git checkout -B ccr-8c1babe8-9jk0db origin/ccr-8c1babe8-9jk0db`. Read CLAUDE.md, shorts-out/LOOP.md (top block first), shorts-out/FACTORY.md. The files are the only rules. Make the morning videos of FACTORY.md DAILY PLAN one at a time, then the stock reel if FACTORY.md "0. WHICH VIDEOS" asks for one, last LITTLENEST by shorts-out/nightfeed/DAILY.md. Hindi report, short, with DIKKAT first only if something needs the owner. Push only to ccr-8c1babe8-9jk0db, no pull request, never touch tools/stream-clipper/.
+SHORTS FACTORY RUN, MORNING (standing job the owner Krishna set up; nobody is watching, never ask or wait). Run `git fetch origin ccr-8c1babe8-9jk0db && git checkout -B ccr-8c1babe8-9jk0db origin/ccr-8c1babe8-9jk0db`. Read CLAUDE.md (its OWNER ORDER blocks first), shorts-out/LOOP.md (top block first) and shorts-out/FACTORY.md. The files are the only rules. First step 00 FEEDBACK and step P. Then run `python3 shorts-out/manager.py make morning` and make exactly that many solo hype reels, one at a time, as FACTORY.md says: `python3 shorts-out/manager.py next` before each script, `python3 shorts-out/manager.py preflight` before each upload. Nothing for Rich Habits Daily (fin), nothing for Instagram @solohype_1. Last, LITTLENEST by shorts-out/nightfeed/DAILY.md. Hindi report, short, with DIKKAT first only if something needs the owner. Push only to ccr-8c1babe8-9jk0db, no pull request, never touch tools/stream-clipper/.
 
 ## AFTERNOON FACTORY, 14:00 IST · title "Shorts factory run" · model claude-sonnet-5-5
-The morning text with: AFTERNOON instead of MORNING; first every WAITING UPLOAD; also read shorts-out/fin-channel/PLAN.md for the fin video; no LITTLENEST.
+SHORTS FACTORY RUN, AFTERNOON (standing job the owner Krishna set up; nobody is watching, never ask or wait). Run `git fetch origin ccr-8c1babe8-9jk0db && git checkout -B ccr-8c1babe8-9jk0db origin/ccr-8c1babe8-9jk0db`. Read CLAUDE.md (its OWNER ORDER blocks first), shorts-out/LOOP.md (top block first) and shorts-out/FACTORY.md. The files are the only rules. First upload every WAITING UPLOAD, oldest first, then step 00 FEEDBACK and step P. Then run `python3 shorts-out/manager.py make afternoon` and make exactly that many solo hype reels, one at a time, as FACTORY.md says: `python3 shorts-out/manager.py next` before each script, `python3 shorts-out/manager.py preflight` before each upload. Nothing for Rich Habits Daily (fin), nothing for Instagram @solohype_1. No LITTLENEST. Hindi report, short, with DIKKAT first only if something needs the owner. Push only to ccr-8c1babe8-9jk0db, no pull request, never touch tools/stream-clipper/.
 
-## Off once the manager runs and the owner has said yes
+## Could go off later (the owner has NOT been asked: leave them on)
 Publish guard 09:30 + 15:30, analytics 21:00, pivot watch 22:17.
 
 ## Which model does which job

@@ -12,15 +12,15 @@ good targets quoted: 70%+ viewed, early swipe-away under 30-40%; 15-35 s complet
 (5) Monetization reality: Shorts ad revenue needs 10M Shorts views in 90 days (rules from Feb 2027, existing partners grandfathered); the 500-subscriber tier needs 3M Shorts views in 90 days. We are at about 60k, so only a real breakout counts.
 **New rules (from 20 Dec, replacing the freeze for solo; `pick_style.py` solo freeze ended 19 Dec):**
 1. LENGTH: solo 22-32 s (60-85 words), not 40-55 s. Hook text on screen and spoken inside the first second. No intro, no spoken "follow/subscribe" outro (the animation and bell are the only CTA). The last line loops back to the first.
-2. NOT A TEMPLATE FARM: at most 2 of a day's 4 solo videos in the same style; never the same opening shot twice in a row; every script carries one concrete specific (a number, a named study, a date, a place) from 2 sources and its own angle. Pick the style with `pick_style.py solo match` from the WHOLE catalog (tall-tale, comic-panels, marker-board, myth-or-fact, comic-pop, inside-out; chalk-talk stays BANNED).
-3. TOPICS: 3 of the 4 daily solo videos stay body / everyday-science "Why ...?" but on a rotating sub-family (sleep, senses, pain, emotions, food reactions, brain illusions): no sub-family twice in a row and no topic repeat within 30 days (hiccups, snoring, nose were repeats).
-   1 of the 4 is the EXPLORER slot: a new family each day from this list, `kind` written as `x-<family>` in perf.csv: `x-bias` (a cognitive bias in 25 s, "Bias of the Day"), `x-whatif` ("What if you ..." body/space), `x-quiz` (A/B/C with a reveal), `x-illusion` (a trick the viewer can test right now, text on screen), `x-psych` (everyday psychology "Why do you ...").
+2. NOT A TEMPLATE FARM: never the same opening shot twice in a row; every script carries one concrete specific (a number, a named study, a date, a place) from 2 sources and its own angle. Pick the style with `pick_style.py solo match` from the WHOLE catalog (tall-tale, comic-panels, marker-board, myth-or-fact, comic-pop, inside-out; chalk-talk stays BANNED).
+3. TOPICS: of every 5 solo videos made 4 stay body / everyday-science "Why ...?" but on a rotating sub-family (sleep, senses, pain, emotions, food reactions, brain illusions): no sub-family twice in a row and no topic repeat within 30 days (hiccups, snoring, nose were repeats).
+   1 of every 5 is the EXPLORER slot (one a day): a new family each day from this list, `kind` written as `x-<family>` in perf.csv: `x-bias` (a cognitive bias in 25 s, "Bias of the Day"), `x-whatif` ("What if you ..." body/space), `x-quiz` (A/B/C with a reveal), `x-illusion` (a trick the viewer can test right now, text on screen), `x-psych` (everyday psychology "Why do you ...").
    Verdict after 3 videos of a family: ratio >= 1.5x the solo median = keep and make it a daily slot; < 0.5x = drop it. Log in experiments.txt.
 4. SUBSCRIBE REASON: description line "A new Why every day. Subscribe for tomorrow's." plus the same series name in every title suffix-free (titles stay honest, under 60 chars). The first-comment question is optional and comes last (pinning is not possible through the API).
 5. MEASURE (21:00 run, LOOP f): per video avgViewSec / video length: target >= 70 %; write `RET` lines; a video under 50 % gets a post-mortem naming hook | length | topic. Weekly (Sunday): compare explorer families, lengths and styles; keep what wins.
-6. FIN is unchanged (frozen until 5 Jan): only short "real number" snack-size numbers (vending / delivery / coffee type) and the affirmation loop, 22-32 s too.
+6. FIN IS STOPPED (owner 23 Dec 2026, CLAUDE.md top): nothing is made, uploaded or published for it. Every fin line in this file waits for a restart by the owner.
 7. NEW STYLES ONLY FOR THE TEST (owner 19 Dec, correcting the first version of this rule: "jo styles pehle se bane hain unmein se nahi chunna, naye styles jo abhi tak bane hi nahi, unmein se chun aur bana"): the owner does not like the styles we already have.
-   Each factory run builds its 2 solo videos as: video A = the usual body-science video in an existing proven style (the control), video B = a style that has NEVER been built before, so 2 brand-new styles a day.
+   Each factory run builds its solo videos in turn as: video A = the usual body-science video in an existing proven style (the control), video B = a style that has NEVER been built before, so 2 brand-new styles a day.
    How to pick the new style for B: run `python3 shorts-out/pick_style.py solo match script.json`, take the highest-scoring row tagged UNPORTED (a library id from STYLE-LIBRARY.md that is not in LOCAL/PORTED: for example blueprint, evidence-board, timeline-rail, parchment-map, storybook, zine-collage, shadow-puppets, woodcut-tale, rubber-hose-reel, sticker-pop, doc-cinema, paper-craft, clay-diorama; 2D first, 3D only when time allows; chalk-talk stays BANNED);
    if none fits the script, INVENT a new look and name it. Build it now, on a base whose layout differs from the last 5 reels, not comic-pop (7c): `bash .claude/skills/faceless-shorts/scripts/port_style.sh <id> <base>`, edit its src/shots.js and make_script.py, write STYLE.md, `capture.mjs check` + a contact sheet, add the id to LOCAL and PORTED in pick_style.py (run `python3 shorts-out/pick_style.py --test`), log `NEW STYLE <id>` in experiments.txt. Never copy a library source file into the repo; never reuse a style already built for this slot.
    Verdicts are automatic (`pick_style.py solo --verdicts`): a new style at >= 1.5x the solo median after 2 videos joins the normal rotation, < 0.5x is dropped. The existing styles are only the control and the 3 old winners stay as they are.
@@ -46,7 +46,7 @@ Owner to-do (not for the runs): request a higher YouTube Data API quota (the for
 
 ## OWNER ORDER 7 Dec 2026: FOCUS ON SOLO (overrides sections b and c where they conflict)
 Owner: "ek pe focus karna chahiye", fin barely gets views, solo grows. Changes (this week's ONE variable for solo = topic family):
-- Volume: solo 4 a day, fin 1 a day (`slot.py` DAILY). Morning run = 2 solo, afternoon run = 2 solo + 1 fin. Fin stays alive in its frozen formats, nothing is deleted.
+- Volume (23 Dec 2026): solo 3 public a day (`slot.py` DAILY), 5 made a day until the 3-day stock is full (`manager.py make`). Fin is stopped, nothing is deleted.
 - Solo topics: ONLY body / everyday-science "Why ...?" question facts (perf.csv 7 Dec: body-science median 918, n=18; history 219, n=8; psychology-myth 195, n=4; animals 278; invasive-species 110). No history, animals, invasive-species, psychology-myth, weird-jobs this week.
 - Comments: reply to up to 10 genuine viewer comments per run on solo (was 3); replies were not happening. Read them for topic requests and write the asks into loop-log.txt.
 - Instagram @solohype_1 continues for solo winners only.
@@ -64,7 +64,7 @@ No new channel, no niche change, no new style for fin or solo. Allowed: new topi
   The old lux-finance affirmations (171, 46, 34, 40 views) are the proof that look is not the only problem: hooks and topics must carry it too.
 
 ## c. Volume
-solo 4 a day, fin 1 a day (`slot.py` DAILY = {'solo': 4, 'fin': 1}, owner 7 Dec; the only source of times). Solo has the audience; fin gets fewer, frozen-format videos.
+solo 3 public a day, fin 0 (`slot.py` DAILY, owner 23 Dec; the only source of times). How many a run makes: `manager.py make`.
 
 ## d. Measure every video at 48 h
 `python3 shorts-out/loop_ratio.py` (ratio = views / channel median; solo 429, fin 46, recompute weekly from perf.csv; rows without public_ist are skipped; add `24` as 2nd arg for a provisional 24 h view).

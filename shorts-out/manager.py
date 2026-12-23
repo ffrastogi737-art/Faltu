@@ -2,6 +2,7 @@
 """The manager over the Shorts factory (owner 23 Dec 2026). It checks; the factory makes. Plain code does the counting; Claude reads only what it prints.
 How a run uses it: MANAGER.md.
   python3 shorts-out/manager.py next                before writing EVERY solo script: measured lessons + the two hook types to write
+  python3 shorts-out/manager.py make morning|afternoon   how many solo reels this factory run makes (0 when the 3-day stock is full)
   python3 shorts-out/manager.py preflight FILE.mp4  before EVERY solo upload; exit 1 = do not upload. Reads formats/<name>/script.json, logs both hooks
   python3 shorts-out/manager.py daily READ.txt      READ.txt = what manager_read.py printed: merges the numbers, checks everything, exit 1 = something to fix
   python3 shorts-out/manager.py stock | looks [N] | hooks | styles      one part of it alone
@@ -17,6 +18,7 @@ import perf_merge, slot, yt_route
 D = pathlib.Path(__file__).parent
 SAME_LOOK, MAYBE, LAST = 0.72, 0.60, 5
 STOCK_DAYS = 3
+RUN_MAX = {'morning': 2, 'afternoon': 3}                 # solo reels a factory run may make: 5 uploads a day fit (6 went through Composio on 23 Dec), 3 go public, so 2 a day fill the stock
 HOOK_TYPES = {'question': '"Why does ...?"', 'belief': 'a broken belief: "Everyone says __. They are wrong."', 'you': 'direct "you" / fear of loss: "If your __ does this ..."', 'number': 'a number or a hard fact first'}
 HOOK_N, HOOK_SE, HOOK_MIN_VIEWS = 12, 3, 300            # reels a side, standard errors, views before a reel counts. Simulated: checked daily over 160 reels, 7 % false winners; a real 8-point gap found after ~50 reels
 MIN_S, MAX_S = 20, 33                                    # LOOP.md: solo 22-32 s, one second or two of slack
@@ -159,10 +161,15 @@ def booked(ch, now): return sorted(t for r in rows(ch) if (r['video_id'] or '').
 
 def cmd_stock(now=None):
     now = now or UTC(); days = {}
-    for ch in ('solo', 'fin'):
+    for ch in (c for c in ('solo', 'fin') if slot.DAILY[c]):
         n, target = len(booked(ch, now)), slot.DAILY[ch] * STOCK_DAYS
         days[ch] = n / slot.DAILY[ch]; print(f'stock {ch}: {n} reels booked ahead = {days[ch]:.1f} days, {max(0, target - n)} short of {STOCK_DAYS} days')
     return days
+
+def to_make(run, rs, now):
+    """Solo reels this factory run makes: what the stock lacks, finished reels still waiting for their upload counted, at most RUN_MAX."""
+    have = sum(1 for r in rs if (r['video_id'] or '').strip() == 'TBD' or ((r['video_id'] or '').strip() and (t := when(r)) and t > now))
+    return max(0, min(RUN_MAX[run], slot.DAILY['solo'] * STOCK_DAYS - have))
 
 def parse_live(text):
     """perf_refresh.py lines -> {id: (privacy, publishAt or None, publishedAt, views, title)}"""
@@ -174,6 +181,10 @@ def publish_check(live, missing, perf, queue, now):
     fix, note, known = [], [], set()
     for r in perf:
         vid, t = (r['video_id'] or '').strip(), when(r)
+        if not slot.DAILY[r['channel']]:                                                 # stopped channel: nothing is missing there, but nothing may go out either
+            known.add(vid)
+            if vid in live and live[vid][1]: fix.append(f"{r['file']} {vid}: {r['channel']} is stopped (owner 23 Dec) but it has a publish time -> take it off")
+            continue
         if vid in ('', 'TBD'): fix.append(f"{r['file']}: never uploaded (video_id {vid or 'empty'})"); continue
         known.add(vid)
         if not t or t < now - dt.timedelta(days=14): continue
@@ -299,13 +310,17 @@ def _test():
     assert 'due DUE: OVERDUE' in F and 'timer TIMER: no publishAt' in F and 'off OFF: publishAt' in F and 'gone GONE: not on YouTube' in F and 'tbd: never uploaded' in F and 'LATE is public -> mark DONE' in F, F
     assert 'okay' not in F and 'old' not in F.replace('HELD', '') and 'late: went public 3.0 h late' in N and 'GHOST' in N and 'HELD1' not in N and 'KLAYO' not in N, (F, N)
     assert 'KLAYO K2 is public' in F and 'KLAYO K is' not in F and not publish_check({}, set(), [perf[0]], '', now)[0]          # not printed = public and unchanged
+    f = [R('f1', 'OKAY', '2026-12-22 19:00', ch='fin'), R('f2', 'TBD', '', ch='fin'), R('f3', 'DUE', '2026-12-22 19:00', ch='fin')]
+    fix, _ = publish_check(live, {'GONE'}, f, '', now); assert len([x for x in fix if x.startswith('f')]) == 1 and 'f1 OKAY: fin is stopped' in fix[0], fix          # a stopped channel: only a date is a fault
+    ahead = lambda n, tbd=0: [R(f'n{i}', f'N{i}', '2026-12-25 10:00') for i in range(n)] + [R('w', 'TBD', '')] * tbd + [R('p', 'P', '2026-12-20 10:00')]
+    assert [to_make('morning', ahead(n), now) for n in (0, 2, 8, 9, 11)] == [2, 2, 1, 0, 0] and [to_make('afternoon', ahead(n), now) for n in (4, 7)] == [3, 2] and to_make('afternoon', ahead(6, 2), now) == 1
     rs = [R('a', '1', '2026-12-17 14:35', 'Why Does Only One Side Of Your Nose Get Blocked'), R('b', '2', '2026-10-01 14:35', 'Why Do You Yawn'), R('c', '3', '2026-12-10 14:35', 'Why Does Your Eyelid Twitch')]
     assert same_topic('Why Your Nose Blocks Up When You Lie Down', rs, now) == [rs[0]['title']]
     assert not same_topic('Why Do You Yawn In Class', rs, now) and not same_topic('Why Your Knees Crack', rs, now)
     vs = [R(str(i), str(i), f'2026-12-{1 + i // 4:02d} 1{i % 4}:00', style='good' if i < 20 else 'bad', views='1000' if i < 20 else '200') for i in range(28)]
     t, alarm = views_check(vs, now); assert 'good' in t[0] and alarm and 'median 200' in alarm, (t, alarm)
     assert views_check(vs[:20], now)[1] is None
-    assert missed_days({'solo': [R('a', '1', '2026-12-22 10:00')]}, now)[-1] == '22 Dec: solo 1/4'
+    assert missed_days({'solo': [R('a', '1', '2026-12-22 10:00')]}, now)[-1] == '22 Dec: solo 1/3'
     H = lambda t, stay, n: [{'type': t, 'stay': str(stay + .09 * ((i % 5) - 2) / 1.5), 'views': '900'} for i in range(n)]
     assert hook_result(H('you', .6, 12) + H('question', .45, 12))[0] == 'you' and next_types(H('you', .6, 12) + H('question', .45, 12))[0] == 'you'
     assert next_types(H('question', .45, 12) + H('you', .6, 12))[0] == 'belief'                                           # after two winners in a row another type gets its turn
@@ -327,6 +342,7 @@ if __name__ == '__main__':
     if a[:1] == ['looks']: cmd_looks(int(a[1]) if len(a) > 1 else LAST); sys.exit()
     if a == ['next']: cmd_next(); sys.exit()
     if a == ['stock']: cmd_stock(); sys.exit()
+    if a[:1] == ['make'] and a[1:] and a[1] in RUN_MAX: print(f"MAKE {to_make(a[1], rows('solo'), UTC())} solo"); sys.exit()
     if a == ['hooks']: print(hook_result(hook_rows())[1]); sys.exit()
     if a == ['styles']: print(cmd_styles() or 'no alarm'); sys.exit()
     if '--test' in a: _test(); sys.exit()

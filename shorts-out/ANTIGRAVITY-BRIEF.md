@@ -17,7 +17,7 @@ Goal: **monetization** (YouTube Partner Program: subscribers first, then Shorts 
 | `shorts-out/FACTORY.md` | the step-by-step: ticks, DECIDE, BUILD, DELIVER, UPLOAD, PUBLISH, guard, channel care, report. |
 | `shorts-out/fin-channel/PLAN.md` | plan of the money channel (partly older than LOOP.md: where they conflict, LOOP.md wins). |
 | `shorts-out/perf.csv` | one row per video: channel, file, video_id, style, kind, publish time (IST), views, title, hook. The data the loop learns from. |
-| `shorts-out/slot.py` | the ONLY source of publish times (explore/exploit best-time picker, 5 uploads/day). `DAILY = solo 4, fin 1`. |
+| `shorts-out/slot.py` | the ONLY source of publish times (explore/exploit best-time picker, 5 uploads/day). `DAILY` = public per day: solo 3, fin 0 (stopped 23 Dec 2026). |
 | `shorts-out/pick_style.py` | style/template matcher, topic-kind saturation, verdicts, frozen-format enforcement. |
 | `shorts-out/ig-queue.json`, `publish-queue.txt`, `factory-log.txt`, `loop-log.txt`, `quota.json` | queues and logs written by the runs. |
 | `shorts-out/<NN>-<slug>.mp4` | finished solo videos; `shorts-out/fin-channel/<NN>-<slug>.mp4` finished fin videos. |
@@ -29,7 +29,7 @@ Goal: **monetization** (YouTube Partner Program: subscribers first, then Shorts 
 | `tools/stream-clipper/` | **never touch.** |
 
 ## 2. The channels (this is what you had wrong)
-- **solo hype** (YouTube, English). Body / everyday-science "Why ...?" question facts (e.g. "Why can't you tickle yourself?"). 4 videos a day.
+- **solo hype** (YouTube, English). Body / everyday-science "Why ...?" question facts (e.g. "Why can't you tickle yourself?"). 3 public a day (owner 23 Dec 2026).
   Also posts each video as an Instagram Reel on **@solohype_1** (solo only).
 - **Rich Habits Daily** = channel key **`fin`**. This was a GTA gaming channel called *Kratos Playz* until **2 Dec 2026**. The owner turned it
   into a **money / personal-finance education channel for an English (US) audience** (USD, English voice and captions).
@@ -52,7 +52,7 @@ Goal: **monetization** (YouTube Partner Program: subscribers first, then Shorts 
 8. **MEASURE**: the 21:00 run refreshes views, writes WIN/LOSE verdicts (>= 2x / < 0.5x the channel median at 48 h) and one-line post-mortems; the loop changes ONE variable a week.
 
 ## 4. Who runs what (so you do not collide with it)
-Five scheduled ticks a day (IST): 08:30 factory (2 solo), 09:30 publish guard, 14:00 factory (2 solo + 1 fin), 15:30 publish guard, 21:00 analytics + channel care.
+Five scheduled ticks a day (IST): 08:30 factory (up to 2 solo), 09:30 publish guard, 14:00 factory (up to 3 solo), 15:30 publish guard, 21:00 analytics + channel care, 21:25 manager. Rich Habits Daily (fin) is stopped since 23 Dec 2026.
 Each tick starts a fresh Claude Code session in the cloud. They use Composio / Windsor connectors for YouTube and Instagram. YouTube has a daily API quota
 (about 5 uploads; resets 13:30 IST); on `quotaExceeded` the video is marked `WAITING UPLOAD` and retried by a later run.
 Because of this, **if you also upload, schedule or post, you can double-post or burn the quota and break the schedule.**

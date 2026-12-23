@@ -446,4 +446,4 @@ For education only. Not financial advice.
 ## 27 · `27-coffee-number.mp4` · isotype · "the real number" (kind fin-compound; 21.6 s, 75 words; frozen format i)
 **Title:** A $4 Coffee Every Workday: The Real 10-Year Number
 **Maths (code-checked):** $4 x 5 x 52 = $1,040 a year; 10 years = $10,400; about $14,369 at an assumed 7 % a year (illustration). Sources: SEC Investor.gov calculator, Investopedia. The $4 coffee is an example price.
-**Status:** SCHEDULED 23 Dec 2026 19:00 IST (13:30Z) via publishAt, read back (https://youtu.be/iy-iSCDLtP4); not added to a playlist yet; subscribe animation; no Instagram (fin).
+**Status:** HELD (owner 23 Dec 2026: Rich Habits Daily stopped): publishAt taken off, read back private with no date (https://youtu.be/iy-iSCDLtP4); not added to a playlist yet; subscribe animation; no Instagram (fin).

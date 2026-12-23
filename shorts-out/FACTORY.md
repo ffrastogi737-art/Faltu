@@ -1,8 +1,9 @@
 # Shorts factory: step by step
 
+> **RICH HABITS DAILY (`fin`) IS STOPPED (owner 23 Dec 2026, CLAUDE.md top): make, upload, schedule, publish and answer NOTHING there; every fin / Kratos line below is kept only for a restart by the owner. SOLO: 3 go public a day, 5 are made and uploaded a day until the 3-day stock is full (WHICH VIDEOS).**
 > **SUPERSEDED FOR SOLO (owner 19 Dec 2026): read LOOP.md 'GROWTH PIVOT' first.** For solo the freeze, 'body-science only', the 40-55 s length, the one-variable-per-week rule and the tall-tale 50/50 track are all SUSPENDED until the 27 Dec review (solo 22-32 s, video A = proven style, video B = a NEVER-BUILT style, 1 explorer topic a day, subscribe/follow animation). Fin is unchanged (frozen until 5 Jan).
-> **OWNER ORDER 7 Dec 2026: FOCUS ON SOLO (see LOOP.md): solo 4 + fin 1 a day, morning = 2 solo, afternoon = 2 solo + 1 fin, solo topics body/everyday-science "Why ...?" only, reply to up to 10 solo comments per run.**
-> **30-DAY FREEZE until 5 Jan 2027: read `shorts-out/LOOP.md` first (owner 6 Dec 2026).** Frozen formats, daily targets solo 4 + fin 1 (owner 7 Dec), hook rule, one-variable-per-week. Where this file says solo 2 / fin 3 or solo 3 / fin 2, read solo 4 / fin 1; fin uses the `isotype` template only; morning run = 2 solo, afternoon run = 2 solo + 1 fin (slot.py gives the times).
+> **OWNER ORDER 7 Dec 2026: FOCUS ON SOLO (see LOOP.md): solo topics body/everyday-science "Why ...?" only, reply to up to 10 solo comments per run.**
+> **30-DAY FREEZE until 5 Jan 2027: read `shorts-out/LOOP.md` first (owner 6 Dec 2026).** Hook rule. Any older daily target in this file (solo 2, 3 or 4, fin 1 to 3) is replaced: slot.py DAILY and `manager.py make` are the only numbers.
 
 > **FIN OVERRIDE (owner, 2 Dec 2026): read this before anything below.** The old Kratos Playz YouTube channel (account `youtube_volt-equal`, Windsor 119632, channel id UCO8lnJFO1TLtHPkn9cCNPng) is now **Rich Habits Daily**, a MONEY / BUSINESS / PERSONAL-FINANCE shorts channel for an ENGLISH audience (USD, English voice and captions). Its channel key in perf.csv, slot.py and pick_style.py is **`fin`** (legacy rows keep `gta`; slot.py treats gta + fin as the same YouTube channel so old bookings still block slots). Wherever this file says Kratos / Kratos Playz / gta / GTA, read **fin / Rich Habits Daily**; **NO GTA or gaming videos, no gta-commentary, no react clips, no Instagram entries for fin** (Instagram @solohype_1 is solo only). Daily targets: **solo 4, fin 1** (owner 7 Dec; LOOP.md decides); morning run = 2 solo, afternoon run = 2 solo + 1 fin. Channel plan, series and formats: `shorts-out/fin-channel/PLAN.md`; README of finished videos: `shorts-out/fin-channel/README.md`.
 > **FIN LOOK (owner 3 Dec 2026):** fin videos are PREMIUM, never cartoon: `pick_style.py` bans comic-pop / comic-panels / myth-or-fact / tall-tale / neon-versus / pixel-quest / stick-story / isotype / stack-split ... for fin; the template is `lux-finance` (`bash .claude/skills/faceless-shorts/scripts/new_video.sh lux-finance <name>`; read its STYLE.md; Chatterbox voice via tools/voice.py, words.py, `capture.mjs check|cues`, `tools/mix.py`, `tools/loudness.py`, `SOFTWARE_GL=1 QS='&res=0.8&aa=0&shadow=1024' FPS=24 node tools/capture.mjs video`). Manifestation format: fin-channel/PLAN.md `manifest` + affirmations.md (no income promises).
@@ -17,19 +18,19 @@
 > daily quota (resets 13:30 IST); a timed retry via send_later at 13:35 IST handles a missed public switch.
 
 ## DAILY PLAN (owner, 22 Nov 2026; replaces saver mode, "ONE video per run", the 08:55 / 16:55 factory and the 11:25 / 19:25 publisher)
-Daily targets (IST day, LOOP.md 6 Dec 2026): **solo hype 4, fin (Rich Habits Daily) 1** (fin: the two frozen formats only, 'the real number' habit + affirmation loop, template `isotype` only, until 5 Jan 2027) = 5 uploads (the whole quota: no optional API writes before these are done), split around the YouTube quota reset (13:30 IST) so each Pacific day holds
-about 5 uploads (afternoon 3 + next morning 2). Every publish time comes from `slot.py` (see SLOT): never a fixed hour, never hand-picked. A NORMAL new upload calls `slot.py solo|fin` (no flag): the explore/exploit best-time picker, spread over the day.
+Daily targets (IST day, owner 23 Dec 2026): **solo hype 3 public, fin 0 (stopped)**; 5 solo uploads a day (the 2 extra fill the 3-day stock; no optional API writes before these are done), split around the YouTube quota reset (13:30 IST) so each Pacific day holds
+about 5 uploads (afternoon 3 + next morning 2). Every publish time comes from `slot.py` (see SLOT): never a fixed hour, never hand-picked. A NORMAL new upload calls `slot.py solo` (no flag): the explore/exploit best-time picker, spread over the day.
 `slot.py <ch> --catchup` is for recovery only: a genuinely overdue video (guard) or a WAITING UPLOAD retry.
 Five ticks, each wakes the Jarvis chat, which calls create_session (one run per tick, skip a tick if the same kind of run started in the last
 3 h; guard ticks: last 45 min):
 | IST | run (session title) | does |
 |---|---|---|
-| 08:30 | MORNING FACTORY ("Shorts factory run") | 00 verdicts + post-mortems (no perf refresh), P, then 2 solo videos one after the other, uploaded PRIVATE |
+| 08:30 | MORNING FACTORY ("Shorts factory run") | 00 verdicts + post-mortems (no perf refresh), P, then the solo videos `manager.py make morning` says (at most 2), one after the other, uploaded PRIVATE |
 | 09:30 | PUBLISH GUARD ("Shorts publish guard") | PRE-PUBLISH GUARD below |
-| 14:00 | AFTERNOON FACTORY ("Shorts factory run") | first every WAITING UPLOAD (oldest first, `slot.py <ch> --catchup`), P, then 3 videos: 2 solo + 1 fin, uploaded PRIVATE; Instagram is posted only for solo |
+| 14:00 | AFTERNOON FACTORY ("Shorts factory run") | first every WAITING UPLOAD (oldest first, `slot.py <ch> --catchup`), P, then the solo videos `manager.py make afternoon` says (at most 3), uploaded PRIVATE; no Instagram |
 | 15:30 | PUBLISH GUARD ("Shorts publish guard") | PRE-PUBLISH GUARD below |
 | 21:00 | ANALYTICS ("Shorts analytics run") | one retry of every WAITING UPLOAD (`--catchup`), then the perf refresh + CHANNEL CARE, only when all daily uploads are scheduled |
-The MANAGER run (MANAGER.md, one a day, 21:00 IST) checks what these runs did; once the owner has said yes to the switch it replaces both guards, the analytics run and the pivot watch.
+The MANAGER run (MANAGER.md, one a day, 21:25 IST) checks what these runs did; the guards, the analytics run and the pivot watch keep running beside it.
 A factory run builds ONE video at a time: research, hook, script, template match, build, deliver, upload, write its perf.csv row (and its
 publish-queue line for solo) and IG entry, and only then start the next video, so `slot.py` sees the booking of the first when it picks the second.
 Per video the order is unchanged (DECIDE story first). Quota hit (`quotaExceeded`): do not retry in the run, mark WAITING UPLOAD, keep building.
@@ -37,15 +38,15 @@ Tokens: one sub-agent at a time, Haiku for upload and queue edits, 2D styles onl
 
 ## RUN ORDER (owner, 19 Nov 2026: check first, then research, then comments, then new videos)
 Every factory run does these in this order. Stop a step if the tokens or the time are tight; never skip CHECK.
-1. CHECK (Haiku, light): today's live count per channel (IST day): Rich Habits Daily (fin) target 1, solo hype target 4 (owner 7 Dec), plus the
+1. CHECK (Haiku, light): today's live count per channel (IST day): solo hype target 3 public (owner 23 Dec), plus the
    weekly long video. Check what is due (step P), what is private with no publishAt (fix it or report it), duplicates,
    and the Instagram reels that are due. Fix what the records say is wrong. Keep tool output small.
 2. RESEARCH + HOOK + SCRIPT (Sonnet, heavy): only after CHECK. Fresh WebSearch for the strongest topic, then the hook and the script (DECIDE 1-2),
    THEN the template match (DECIDE 3). Never the other way round.
-3. COMMENTS (Haiku): read new comments on the last 4 days of videos on both channels; reply to at most 10 on solo and 3 on fin per run (owner 7 Dec 2026).
+3. COMMENTS (Haiku): read new comments on the last 4 days of videos on solo; reply to at most 10 per run, none on fin.
 4. BUILD + UPLOAD (Sonnet for build and QA, Haiku for upload, Instagram posts and logs).
 - Target shortfall (SAME-DAY QUOTA GUARANTEE, 21 Nov 2026): `slot.py <ch> --catchup` checks today's count (videos public or scheduled
-  for today's IST date, catch-up rows included) against DAILY (solo 4, fin 1). Only with `slot.py <ch> --catchup` (recovery: a genuinely overdue video or a WAITING UPLOAD retry; NEVER for a normal new
+  for today's IST date, catch-up rows included) against DAILY (solo 3). Only with `slot.py <ch> --catchup` (recovery: a genuinely overdue video or a WAITING UPLOAD retry; NEVER for a normal new
   upload, owner 22 Nov 2026) and while today is short it returns `mode=catchup`: the earliest
   open IST slot today (>= now + 20 min, rounded to 5 min, 30 min clear of every taken time, before 23:30 IST). Tomorrow's explore/exploit
   bins are used only when today is full, or after 23:30 IST (then the note `catchup: none ...` is printed; the shortfall stays visible).
@@ -211,12 +212,9 @@ and leave it alone. slot.py stays the only source of any new time.
 6. Then step P for anything else due, commit, push, one Hindi line (start with ⚠️ DIKKAT only for a failure, an unverified draft or a conflict).
 
 ## 0. WHICH VIDEOS (factory runs; saver mode and "one video per run" are retired, 22 Nov 2026)
-- The run's list is fixed by DAILY PLAN: MORNING = 2 solo; AFTERNOON = 2 solo + 1 fin (LOOP.md: solo 4, fin 1).
-- Before each video, count today's uploads (public or scheduled for today's IST date) with slot.py's own counter:
-  `python3 -c "import sys,datetime as dt;sys.path.insert(0,'shorts-out');import slot;n=dt.datetime.now(dt.timezone.utc).replace(tzinfo=None);[print(c,slot.today_count(c,slot.load_rows(c),n),'/',slot.DAILY[c]) for c in ('solo','fin')]"`
-  A channel already at its daily target (a re-run, or an earlier run did its part): skip that video. Both at target: no building, only P and the report.
-- STOCK (owner 23 Dec 2026): 3 days of finished solo and fin reels wait on YouTube, private with their own publish time, so a used-up Claude limit does not stop the channel. `python3 shorts-out/manager.py stock` says how many are missing.
-  When the day's target is booked, uploads are left (about 5-6 a day, `yt_route.py pick` not `none`) and stock is short, make ONE more reel for the next open day (`slot.py` finds it, up to 5 days ahead). After a gap (limit was out) refill the stock before anything else. Quality rules stay the same: no reel is made just to fill a day.
+- How many: `python3 shorts-out/manager.py make morning` (or `afternoon`) prints `MAKE <n> solo`. Make exactly that many, one at a time; ask once, at the start of the run, after the WAITING uploads. 0 = no building, only P and the report.
+- WHY (owner 23 Dec 2026): 3 solo reels go public a day; the runs make up to 5 (2 + 3), so about 2 a day join the stock until 3 days (9 reels) wait on YouTube, private with their own publish time. Then a used-up Claude limit does not stop the channel. With a full stock the runs make only what went public.
+  `slot.py solo` gives each new reel the next open day by itself (3 a day, up to 5 days ahead). Never move or hold a reel that is already booked to make room. Quality rules stay the same: no reel is made just to fill a day.
 - After delivering append to shorts-out/factory-log.txt: `<kind>  <file name> (<YYYY-MM-DD>)`.
 
 ## TREND SCAN (every 3 days, never daily; owner 24 Nov 2026: credits and tokens are spent only when needed)
@@ -373,7 +371,7 @@ SAMENESS RISK) the hook shape, structure, characters and colours must still diff
   (Kratos Playz, UCO8lnJFO1TLtHPkn9cCNPng). COMPOSIO_MANAGE_CONNECTIONS "list": ACTIVE, else do not upload, say so.
 - Upload every `WAITING UPLOAD` entry first (oldest first), then the new video. On `quotaExceeded`: do not retry; set
   README status `WAITING UPLOAD (quota)` and carry on (Instagram is unaffected). The 08:30 IST run is still in the previous
-  Pacific day (reset 13:30 IST): mark WAITING without trying when 5 uploads already went out since the last 13:30 IST (count in factory-log).
+  Pacific day (reset 13:30 IST): try the upload once on the tool `yt_route.py pick` names; both tools out = WAITING (6 uploads went through Composio on 23 Dec, Windsor gives 1 more).
   The 14:00 run uploads every WAITING first; the 21:00 run retries each still-WAITING entry ONCE (never a loop).
 - **ONE UPLOAD = ONE CALL (23 Dec 2026).** Write `<folder of script.json>/upload.json` {"channel": "solo|fin", "file": "<path under shorts-out/>", "title", "description", "tags", "publish_at": "<slot UTC, ...Z>"}, commit, push, then in COMPOSIO_REMOTE_WORKBENCH:
   `import urllib.request as u; B='https://raw.githubusercontent.com/ffrastogi737-art/Faltu/ccr-8c1babe8-9jk0db/shorts-out/'; JOB='formats/<name>/upload.json'; exec(u.urlopen(B+'yt_upload.py').read())`

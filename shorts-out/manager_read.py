@@ -36,6 +36,7 @@ for _ch, _acct, _cid in (('solo', 'youtube_maimon-mealy', 'UCNtzvOyrcKhdA1HiM8fr
             if wrong or p.get('publishAt') or (hidden and fresh and not x['title'].upper().startswith('KLAYO')) or pub > _now - dt.timedelta(days=4) or moved or (v['id'] not in _perf and fresh and not hidden):
                 _out.append('|'.join([_ch, v['id'], p['privacyStatus'], p.get('publishAt', '')[:16], x['publishedAt'][:16], str(views), s.get('likeCount', '0'), x['title'][:45].replace('|', ' ')]))
     _count += [_ch, str(n)]
+    if _ch == 'fin': continue                                                    # stopped channel (owner 23 Dec): only its privacy and dates are read
     for c in _run('YOUTUBE_LIST_COMMENT_THREADS2', {'allThreadsRelatedToChannelId': _cid, 'part': 'snippet', 'order': 'time', 'maxResults': 20}, _acct).get('items', []):
         top = c['snippet']['topLevelComment']; cs = top['snippet']
         if c['snippet'].get('totalReplyCount', 0) == 0 and _t(cs['publishedAt']) > _now - dt.timedelta(hours=26) and (cs.get('authorChannelId') or {}).get('value') != _cid:

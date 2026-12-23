@@ -22,7 +22,7 @@ BINS = {'morning': (9, 10), 'midday': (11, 12, 13), 'afternoon': (14, 15, 16), '
 ORDER = list(BINS)
 AUTO_AVOID = {13}                                                # 13:00-13:59: quota-reset publishes land there; never picked automatically
 EXPLORE_EVERY, PROVEN_N, PROMOTE = 3, 3, 1.5
-DAILY = {'solo': 4, 'fin': 1, 'gta': 0}                                    # owner 7 Dec 2026: focus on solo (was solo 3 / fin 2): daily upload target per channel (FACTORY CHECK), IST calendar day
+DAILY = {'solo': 3, 'fin': 0, 'gta': 0}                                    # reels that go PUBLIC per IST day. Owner 23 Dec 2026: solo 3 (was 4), the rest of the uploads fill the stock (manager.py make); fin stopped. 0 = stopped channel
 CATCHUP = 'catchup'                                              # slot_mode of a same-day catch-up upload
 CATCHUP_LEAD = dt.timedelta(minutes=20)                          # a catch-up slot is at least this far ahead
 CATCHUP_END = dt.time(23, 30)                                    # IST: no catch-up at or after this time (rollover to tomorrow)
@@ -210,7 +210,7 @@ def _test():
     gtr = lambda file, pub, mode='', vid='g1': {'channel': 'gta', 'file': file, 'video_id': vid, 'public_ist': pub, 'views': '', 'views_72h': '', 'slot_mode': mode, 'checked': ''}
     assert dt.datetime(2026, 11, 21, 13, 0) in taken_utc('fin', [gtr('c', '2026-11-21 18:30', CATCHUP, 'g2')])
     # 8. today's quota full: the gate does nothing, normal explore/exploit for the upcoming days
-    today_full = [row('t1', '2026-11-21 09:49', 0, vid='t1'), row('t2', '2026-11-21 09:50', 0, vid='t2'), row('t3', '2026-11-21 10:20', 0, vid='t3'), row('t4', '2026-11-21 10:40', 0, vid='t4')]   # DAILY solo 4
+    today_full = [row('t1', '2026-11-21 09:49', 0, vid='t1'), row('t2', '2026-11-21 09:50', 0, vid='t2'), row('t3', '2026-11-21 10:20', 0, vid='t3'), row('t4', '2026-11-21 10:40', 0, vid='t4')]   # today full
     now21 = dt.datetime(2026, 11, 21, 10, 0)                                    # 15:30 IST
     d = decide(now21, today_full, 'solo'); assert d['mode'] in ('explore', 'exploit') and d['today'] == 4, d
     gtoday = [gtr(f'g{i}', '2026-11-21 09:00', '', f'gx{i}') for i in range(2)]
@@ -246,6 +246,7 @@ if __name__ == '__main__':
     ch = args[0] if args else 'solo'
     if ch == 'gta': sys.exit('gta is retired: use fin (Rich Habits Daily)')
     if ch not in DAILY: sys.exit('channel must be solo or fin')
+    if not DAILY[ch]: sys.exit(f'{ch} is STOPPED (owner 23 Dec 2026, CLAUDE.md): make, upload and date nothing for it')
     raw = load_rows(ch)
     res = decide(dt.datetime.now(dt.timezone.utc).replace(tzinfo=None), raw, ch, gate='--catchup' in sys.argv)
     if res is None: sys.exit('no free slot in 5 days: check publish-queue.txt and perf.csv')
