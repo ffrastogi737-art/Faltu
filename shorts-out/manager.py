@@ -181,10 +181,6 @@ def publish_check(live, missing, perf, queue, now):
     fix, note, known = [], [], set()
     for r in perf:
         vid, t = (r['video_id'] or '').strip(), when(r)
-        if not slot.DAILY[r['channel']]:                                                 # stopped channel: nothing is missing there, but nothing may go out either
-            known.add(vid)
-            if vid in live and live[vid][1]: fix.append(f"{r['file']} {vid}: {r['channel']} is stopped (owner 23 Dec) but it has a publish time -> take it off")
-            continue
         if vid in ('', 'TBD'): fix.append(f"{r['file']}: never uploaded (video_id {vid or 'empty'})"); continue
         known.add(vid)
         if not t or t < now - dt.timedelta(days=14): continue
@@ -264,14 +260,29 @@ def repeats(log, fix, today):
     y = (today - dt.timedelta(days=1)).isoformat(); old = next((l for l in log.splitlines() if l.startswith(y)), '')
     return [x for x in fix if f'[{key(x)}]' in old]
 
+UNREAD = 'could not read YouTube'
+def cmd_unread(err, lines, now):
+    """YouTube did not answer: nothing is judged missing, overdue or wrong, and nothing is repaired. Only the views the public feed shows are written."""
+    today = (now + slot.IST_OFF).date(); why = err[0].split(';', 2)[-1][:80] if err else 'the read printed no COUNT line'
+    feed = {p[1]: ['solo'] + p[1:] for l in lines if l.startswith('FEED|') and len(p := l.strip().split('|')) >= 8}
+    print(f'{UNREAD}, {why}. Repair nothing, upload nothing, move nothing: the next run looks again.')
+    if feed:
+        merge_read('\n'.join('|'.join(p) for p in feed.values()), now)
+        due = [r for r in rows('solo') if (t := when(r)) and now - dt.timedelta(hours=36) < t < now - dt.timedelta(minutes=30)]
+        print(f"NOTE public feed: {sum(r['video_id'] in feed for r in due)} of the {len(due)} reels due in the last 36 h are out" + ''.join(f"; not seen there: {r['file']}" for r in due if r['video_id'] not in feed))
+    log = D / 'manager-log.txt'; old = log.read_text() if log.exists() else ''; y = (today - dt.timedelta(days=1)).isoformat(); cmd_stock(now)
+    if why != 'quota' and re.search('expired|not connected|no connected|no active|unauthori|invalid_grant|401', why, re.I): print('DIKKAT the YouTube sign-in of solo hype is lost: ' + why)
+    elif any(l.startswith(y) and UNREAD in l for l in old.splitlines()): print('DIKKAT YouTube could not be read two days running: ' + why)
+    log.write_text('\n'.join(([l for l in old.splitlines() if not l.startswith(today.isoformat())] + [f'{today} | {UNREAD}, {why} | feed {len(feed)}'])[-60:]) + '\n')
+    print('MANAGER: not checked today'); return False
+
 def cmd_daily(read_file):
     now = UTC(); today = (now + slot.IST_OFF).date(); text = pathlib.Path(read_file).read_text(); lines = text.splitlines()
     err = [l for l in lines if l.startswith('ERROR;')]
-    if err or not any(l.startswith('COUNT;') for l in lines):
-        print('\n'.join(['READ FAILED, nothing was checked or written. Quota (403): try once more after 13:30 IST; sign-in lost: DIKKAT.'] + err[:4])); return True
-    merge_read(text, now); live = parse_live(text); solo, fin = rows('solo'), rows('fin')
+    if err or not any(l.startswith('COUNT;') for l in lines): return cmd_unread(err, lines, now)
+    merge_read(text, now); live = parse_live(text); solo = rows('solo')
     missing = {l.split(';')[1] for l in lines if l.startswith('MISSING;')}
-    fix, note = publish_check(live, missing, solo + fin, (D / 'publish-queue.txt').read_text(), now)
+    fix, note = publish_check(live, missing, solo, (D / 'publish-queue.txt').read_text(), now)
     fix += [f"Instagram {e['id']}: PENDING, set it to HELD (owner 23 Dec: nothing on @solohype_1)" for q in json.loads((D / 'ig-queue.json').read_text()).values() if isinstance(q, list) for e in q if e['status'].startswith('PENDING')]
     pairs = compare([r for r in solo if mp4(r)][-LAST:]); top = max(pairs)
     print(f'look, last {LAST} solo reels: highest match {top[0]:.2f} ({top[1]} / {top[2]})')
@@ -281,13 +292,14 @@ def cmd_daily(read_file):
     if same: fix.append(f"SAME LOOK: {', '.join(sorted(set().union(*(p for _, p in same))))} are one layout (match up to {max(same, key=lambda s: s[0])[0]:.2f}) -> MANAGER.md step 4")
     if maybe := [f'{a} / {b}' for x, a, b in pairs if MAYBE <= x < SAME_LOOK and {a, b} & new]: note.append(f'look unsure: {", ".join(maybe)} -> open {SHEET}')
     if alarm := views_check(solo, now)[1]: note.append(alarm)
-    if m := missed_days({'solo': solo, 'fin': fin}, now, 1): note.append('yesterday short of target: ' + m[0])
+    if m := missed_days({'solo': solo}, now, 1): note.append('yesterday short of target: ' + m[0])
     print(hook_result(hook_rows())[1]); days = cmd_stock(now)
     fresh = any(pub > now - dt.timedelta(hours=30) for _, _, pub, _, _ in live.values())
     if hasattr(yt_route, 'status'):                                                  # both YouTube routes are watched; one out = the other works, two out = nothing can be uploaded
         out = yt_route.status(yt_route.load(), now); note += ['route: ' + x for x in out if 'day 1:' not in x]
     log = D / 'manager-log.txt'; old = log.read_text() if log.exists() else ''; dikkat = repeats(old, fix, today)
     if days['solo'] < 1 and not fresh: dikkat.append(f"stock: only {days['solo']:.1f} days of solo reels left and nothing was uploaded in the last 30 h")
+    note += ['not read today: ' + l[8:] for l in lines if l.startswith('SKIPPED;')]
     for x in fix: print('FIX ', x)
     for x in note: print('NOTE', x)
     for x in care(solo, now, today.weekday() == 6): print('CARE', x)
@@ -310,8 +322,6 @@ def _test():
     assert 'due DUE: OVERDUE' in F and 'timer TIMER: no publishAt' in F and 'off OFF: publishAt' in F and 'gone GONE: not on YouTube' in F and 'tbd: never uploaded' in F and 'LATE is public -> mark DONE' in F, F
     assert 'okay' not in F and 'old' not in F.replace('HELD', '') and 'late: went public 3.0 h late' in N and 'GHOST' in N and 'HELD1' not in N and 'KLAYO' not in N, (F, N)
     assert 'KLAYO K2 is public' in F and 'KLAYO K is' not in F and not publish_check({}, set(), [perf[0]], '', now)[0]          # not printed = public and unchanged
-    f = [R('f1', 'OKAY', '2026-12-22 19:00', ch='fin'), R('f2', 'TBD', '', ch='fin'), R('f3', 'DUE', '2026-12-22 19:00', ch='fin')]
-    fix, _ = publish_check(live, {'GONE'}, f, '', now); assert len([x for x in fix if x.startswith('f')]) == 1 and 'f1 OKAY: fin is stopped' in fix[0], fix          # a stopped channel: only a date is a fault
     ahead = lambda n, tbd=0: [R(f'n{i}', f'N{i}', '2026-12-25 10:00') for i in range(n)] + [R('w', 'TBD', '')] * tbd + [R('p', 'P', '2026-12-20 10:00')]
     assert [to_make('morning', ahead(n), now) for n in (0, 2, 8, 9, 11)] == [2, 2, 1, 0, 0] and [to_make('afternoon', ahead(n), now) for n in (4, 7)] == [3, 2] and to_make('afternoon', ahead(6, 2), now) == 1
     rs = [R('a', '1', '2026-12-17 14:35', 'Why Does Only One Side Of Your Nose Get Blocked'), R('b', '2', '2026-10-01 14:35', 'Why Do You Yawn'), R('c', '3', '2026-12-10 14:35', 'Why Does Your Eyelid Twitch')]
@@ -333,6 +343,23 @@ def _test():
     import numpy as np
     a = np.random.default_rng(1).random((62, 53)); a -= a.mean(); a /= (a * a).sum() ** .5
     assert alike(a, a) > .99 and verdict(.9) == 'SAME LOOK' and verdict(.3) == 'different'
+    global D; keep = D                                                             # YouTube unreadable: one line, no FIX, only views from the public feed
+    import contextlib, io, tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        D = pathlib.Path(tmp); (D / 'hooks.csv').write_text(','.join(HOOK_COLS) + '\n'); (D / 'manager-log.txt').write_text(''); t0 = UTC() + slot.IST_OFF
+        head = 'channel,file,video_id,style,kind,public_ist,views,likes,checked,title,hook,slot_mode,views_24h,views_72h'
+        at = lambda h: f'{t0 - dt.timedelta(hours=h):%Y-%m-%d %H:%M}'
+        (D / 'perf.csv').write_text('\n'.join([head, f'solo,out,OUT,x,k,{at(5)},1,0,,Out,,,,', f'solo,late,LATE,x,k,{at(3)},0,0,,Late,,,,', f'solo,next,NEXT,x,k,{at(-20)},0,0,,Next,,,,']) + '\n')
+        rd = D / 'read.txt'
+        for text in ('ERROR;YOUTUBE_LIST_PLAYLIST_ITEMS;quota\nFEED|OUT|public||2026-12-23T10:38|18|2|Out\nMISSING;LATE\nsolo|LATE|private||2026-12-22T10:00|0|0|Late', 'ERROR;YOUTUBE_GET_VIDEO_DETAILS_BATCH;quota', '', 'ERROR;X;connected account expired'):
+            rd.write_text(text); buf = io.StringIO()
+            with contextlib.redirect_stdout(buf): r = cmd_daily(rd)
+            o = buf.getvalue(); perf = (D / 'perf.csv').read_text()
+            assert r is False and UNREAD in o and not re.search(r'FIX|OVERDUE|MISSING|never uploaded|CARE', o) and ('DIKKAT' in o) == ('expired' in text), o
+            assert at(3) in perf and at(-20) in perf and ',OUT,x,k,' + at(5) + ',18,2,' in perf, perf                                    # times untouched, the feed's views kept
+            if 'FEED' in text: assert '1 of the 2 reels' in o and 'not seen there: late' in o, o
+        assert (D / 'manager-log.txt').read_text().count('\n') == 1
+    D = keep
     print('manager.py: self-check OK')
 
 if __name__ == '__main__':

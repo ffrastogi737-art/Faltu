@@ -1,3 +1,7 @@
+# YOUTUBE ACCOUNTS, 23 Dec 2026 (overrides every account named below, in the shorts-out files and in any scheduled prompt)
+Composio now holds two: `youtube_maimon-mealy` = solo hype, the ONLY one this repo uses, named in every call. `youtube_amelia-swirl` = the owner's shop channel Shri Radha Krishna Jewellers, now the DEFAULT account: never read, upload, comment or change anything there.
+So no `proxy_execute` for YouTube (it goes to the default account) and no call without an account. Rich Habits Daily is disconnected from Composio; do not reconnect it, and a missing Rich Habits number is no fault. Windsor: 119622 (solo hype) only.
+
 # OWNER ORDER 23 Dec 2026: RICH HABITS DAILY IS STOPPED (overrides every `fin` instruction below, in FACTORY.md, LOOP.md, BRAIN.md, fin-channel/ and in any scheduled prompt)
 Owner: "ye Rich Habits wale channel ko tu band karwa de, ye bekaar hai ... khaali 10 subscribers hue hain". Rich Habits Daily (channel key `fin`, the old Kratos Playz): make, upload, schedule and publish NOTHING, reply to no comments there.
 The channel, its public videos and all fin files stay: delete nothing. `slot.py` DAILY fin = 0. Finished fin videos are HELD (27-coffee-number: private, no date). Its uploads go to the solo hype stock. Only the owner's own word starts it again.
@@ -55,8 +59,8 @@ repost. House rules added to keep it defensible: the clip's creator is credited 
 cropped, blurred or covered (the crop is for framing only); the clip is never added to `pool.json` (the pool holds only the owner's own clips). On a claim or strike: drop that
 video and carry on. Fair Use is a defence, not a guarantee.
 
-YouTube API quota (learned 15 Nov 2026): the YouTube Data API has a daily quota and an upload costs far more than a
-read, so roughly 5-6 uploads per day fit across both channels. If a call returns `quotaExceeded`: do not retry, still
+YouTube API quota (corrected 23 Dec 2026 from Google's quota page): 10,000 units a day; a read costs 1, a change or a reply 50; uploads have their own bucket of 100 a day. Our reads use far under 1 % of it.
+Yet Composio answers `quotaExceeded` on some days after 5-6 uploads, and it comes and goes within seconds: most likely its app is shared with other users, so it cannot be counted, only tried. If a call returns `quotaExceeded`: do not retry, still
 build and push the video, set its README status to `WAITING UPLOAD (quota)`, and carry on (Instagram is not affected;
 already-scheduled YouTube videos still go public on their own). The quota resets at midnight Pacific time
 (08:00 UTC = 13:30 IST in winter): the first factory run after that uploads every WAITING video first, oldest first,

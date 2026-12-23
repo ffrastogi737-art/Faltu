@@ -5,7 +5,7 @@
 > **OWNER ORDER 7 Dec 2026: FOCUS ON SOLO (see LOOP.md): solo topics body/everyday-science "Why ...?" only, reply to up to 10 solo comments per run.**
 > **30-DAY FREEZE until 5 Jan 2027: read `shorts-out/LOOP.md` first (owner 6 Dec 2026).** Hook rule. Any older daily target in this file (solo 2, 3 or 4, fin 1 to 3) is replaced: slot.py DAILY and `manager.py make` are the only numbers.
 
-> **FIN OVERRIDE (owner, 2 Dec 2026): read this before anything below.** The old Kratos Playz YouTube channel (account `youtube_volt-equal`, Windsor 119632, channel id UCO8lnJFO1TLtHPkn9cCNPng) is now **Rich Habits Daily**, a MONEY / BUSINESS / PERSONAL-FINANCE shorts channel for an ENGLISH audience (USD, English voice and captions). Its channel key in perf.csv, slot.py and pick_style.py is **`fin`** (legacy rows keep `gta`; slot.py treats gta + fin as the same YouTube channel so old bookings still block slots). Wherever this file says Kratos / Kratos Playz / gta / GTA, read **fin / Rich Habits Daily**; **NO GTA or gaming videos, no gta-commentary, no react clips, no Instagram entries for fin** (Instagram @solohype_1 is solo only). Daily targets: **solo 4, fin 1** (owner 7 Dec; LOOP.md decides); morning run = 2 solo, afternoon run = 2 solo + 1 fin. Channel plan, series and formats: `shorts-out/fin-channel/PLAN.md`; README of finished videos: `shorts-out/fin-channel/README.md`.
+> **FIN OVERRIDE (owner, 2 Dec 2026): read this before anything below.** The old Kratos Playz YouTube channel (disconnected 23 Dec 2026, channel id UCO8lnJFO1TLtHPkn9cCNPng) is now **Rich Habits Daily**, a MONEY / BUSINESS / PERSONAL-FINANCE shorts channel for an ENGLISH audience (USD, English voice and captions). Its channel key in perf.csv, slot.py and pick_style.py is **`fin`** (legacy rows keep `gta`; slot.py treats gta + fin as the same YouTube channel so old bookings still block slots). Wherever this file says Kratos / Kratos Playz / gta / GTA, read **fin / Rich Habits Daily**; **NO GTA or gaming videos, no gta-commentary, no react clips, no Instagram entries for fin** (Instagram @solohype_1 is solo only). Daily targets: **solo 4, fin 1** (owner 7 Dec; LOOP.md decides); morning run = 2 solo, afternoon run = 2 solo + 1 fin. Channel plan, series and formats: `shorts-out/fin-channel/PLAN.md`; README of finished videos: `shorts-out/fin-channel/README.md`.
 > **FIN LOOK (owner 3 Dec 2026):** fin videos are PREMIUM, never cartoon: `pick_style.py` bans comic-pop / comic-panels / myth-or-fact / tall-tale / neon-versus / pixel-quest / stick-story / isotype / stack-split ... for fin; the template is `lux-finance` (`bash .claude/skills/faceless-shorts/scripts/new_video.sh lux-finance <name>`; read its STYLE.md; Chatterbox voice via tools/voice.py, words.py, `capture.mjs check|cues`, `tools/mix.py`, `tools/loudness.py`, `SOFTWARE_GL=1 QS='&res=0.8&aa=0&shadow=1024' FPS=24 node tools/capture.mjs video`). Manifestation format: fin-channel/PLAN.md `manifest` + affirmations.md (no income promises).
 > **FIN HARD RULES:** no promise of returns, no "get rich quick", no advice to buy a specific stock / coin / fund, no fake income or lifestyle claims, no affiliate or course sales. Every number checked against 2 reliable sources (listed in script.json "sources" and the description); compound-interest style maths is computed in code and shown as an illustration ("if", "assuming X % a year, not a promise"). Every description ends with "For education only. Not financial advice." and also carries "Subscribe to Rich Habits Daily for one money habit every day." Titles honest. YouTube category for fin: 27 (Education) or 22. Fin topic kinds: `fin-*` in pick_style.py KINDS.
 
@@ -136,8 +136,8 @@ Commit on top, `git push -u origin ccr-8c1babe8-9jk0db` (retry network errors). 
 Commit lines end with the session attribution the system gives you.
 
 ## 000. LIVE CHECK (owner 24 Nov 2026: a record is never proof; the platform is). Every run, first, and every guard tick.
-- PRIVACY AUTHORITY = the YouTube API read (Composio YOUTUBE_GET_VIDEO_DETAILS_BATCH, parts ["status"], account youtube_maimon-mealy for solo, youtube_volt-equal for Kratos). Windsor data is CACHED (trial plan cannot force a refresh): a Windsor 'private' right after a publish time is not proof; confirm with the API before acting. Windsor is good for views, comments and the channel list.
-- Read the live state yourself. Windsor get_data (connector youtube, fields video, video_title, privacy_status, published_at, video_view_count, video_comment_count, date_from 2026-11-01), account 119622 = solo hype, 119632 = Kratos Playz. Save the rows as JSON to `shorts-out/live/<YYYY-MM-DD-HHMM>Z.json`.
+- PRIVACY AUTHORITY = the YouTube API read (Composio YOUTUBE_GET_VIDEO_DETAILS_BATCH, parts ["status"], account youtube_maimon-mealy). Windsor data is CACHED (trial plan cannot force a refresh): a Windsor 'private' right after a publish time is not proof; confirm with the API before acting. Windsor is good for views, comments and the channel list.
+- Read the live state yourself. Windsor get_data (connector youtube, fields video, video_title, privacy_status, published_at, video_view_count, video_comment_count, date_from 2026-11-01), account 119622 = solo hype. Save the rows as JSON to `shorts-out/live/<YYYY-MM-DD-HHMM>Z.json`.
 - Run `python3 shorts-out/live_check.py shorts-out/live/<file>.json`. It prints MISMATCH / FIX / NOTE lines and writes `shorts-out/live-check.txt`.
 - MISMATCH = a record says DONE or public but the video is not public, or an overdue slot is still private. Fix the RECORD to the live state (never the other way), then act:
   overdue private solo video -> `slot.py solo --catchup` (recovery) and a timer; overdue Kratos video -> `slot.py fin --catchup`, then publishAt.
@@ -201,7 +201,7 @@ and leave it alone. slot.py stays the only source of any new time.
 1. SYNC: Git section (fetch + checkout -B), then the step P push check. Re-sync (fetch + merge) right before every push: a factory run may be pushing too.
 2. LIVE CHECK: collect every `PENDING` line of publish-queue.txt, every PENDING ig-queue entry, and every Kratos row of perf.csv whose
    `public_ist` is today or earlier and not marked PUBLIC in its README. Read their real state in one batch (YOUTUBE_GET_VIDEO_DETAILS_BATCH
-   parts ["status"], solo `youtube_maimon-mealy`, Kratos `youtube_volt-equal`; Instagram: INSTAGRAM_GET_IG_MEDIA by media id if an entry has one).
+   parts ["status"], account `youtube_maimon-mealy`; Instagram: INSTAGRAM_GET_IG_MEDIA by media id if an entry has one).
 3. ALREADY LIVE: privacyStatus public (or the IG post exists) -> line/entry `DONE`, README `PUBLIC <date> <time> IST`. Nothing is posted or switched again.
 4. DUE (slot <= now + 10 min) and still private, id + title match our record: do step P exactly (solo: the owner-approved timed switch, read back; IG: post).
 5. OVERDUE (slot already passed by more than 10 min) and still private, or a private upload of ours with no valid future slot:
@@ -366,16 +366,15 @@ SAMENESS RISK) the hook shape, structure, characters and colours must still diff
   (renders and audio are not copied). Commit it, so a container reset never loses the work.
 - SendUserFile the MP4 (caption = title).
 
-## UPLOAD (YouTube Data API quota: ~5 uploads per Pacific day, resets 08:00 UTC = 13:30 IST)
-- Accounts: normal -> `youtube_maimon-mealy` (solo hype, UCNtzvOyrcKhdA1HiM8frvkg); GTA -> `youtube_volt-equal`
-  (Kratos Playz, UCO8lnJFO1TLtHPkn9cCNPng). COMPOSIO_MANAGE_CONNECTIONS "list": ACTIVE, else do not upload, say so.
+## UPLOAD (Composio's quota: 6 uploads went through on 23 Dec, some days fewer; resets 08:00 UTC = 13:30 IST)
+- Account: `youtube_maimon-mealy` (solo hype, UCNtzvOyrcKhdA1HiM8frvkg), named in EVERY call: Composio's default is the owner's shop channel, which is not ours (CLAUDE.md top). COMPOSIO_MANAGE_CONNECTIONS "list": ACTIVE, else do not upload, say so.
 - Upload every `WAITING UPLOAD` entry first (oldest first), then the new video. On `quotaExceeded`: do not retry; set
   README status `WAITING UPLOAD (quota)` and carry on (Instagram is unaffected). The 08:30 IST run is still in the previous
   Pacific day (reset 13:30 IST): try the upload once on the tool `yt_route.py pick` names; both tools out = WAITING (6 uploads went through Composio on 23 Dec, Windsor gives 1 more).
   The 14:00 run uploads every WAITING first; the 21:00 run retries each still-WAITING entry ONCE (never a loop).
-- **ONE UPLOAD = ONE CALL (23 Dec 2026).** Write `<folder of script.json>/upload.json` {"channel": "solo|fin", "file": "<path under shorts-out/>", "title", "description", "tags", "publish_at": "<slot UTC, ...Z>"}, commit, push, then in COMPOSIO_REMOTE_WORKBENCH:
+- **ONE UPLOAD = ONE CALL (23 Dec 2026).** Write `<folder of script.json>/upload.json` {"channel": "solo", "file": "<path under shorts-out/>", "title", "description", "tags", "publish_at": "<slot UTC, ...Z>"}, commit, push, then in COMPOSIO_REMOTE_WORKBENCH:
   `import urllib.request as u; B='https://raw.githubusercontent.com/ffrastogi737-art/Faltu/ccr-8c1babe8-9jk0db/shorts-out/'; JOB='formats/<name>/upload.json'; exec(u.urlopen(B+'yt_upload.py').read())`
-  `DONE;id;...` = uploaded (or found: it looks for the title first, so running it again never makes a double). `QUOTA;...` = `yt_route.py exhausted composio`, then `yt_route.py pick`: windsor -> youtube_upload_video {account 119622 solo / 119632 fin, raw URL, publish_at};
+  `DONE;id;...` = uploaded (or found: it looks for the title first, so running it again never makes a double). `QUOTA;...` = `yt_route.py exhausted composio`, then `yt_route.py pick`: windsor -> youtube_upload_video {account 119622, raw URL, publish_at}. `QUOTA;composio;cannot read` on a reel that an earlier try may have sent = WAITING UPLOAD, not Windsor (it could go up twice);
   if that call errors, run the script above again BEFORE any other try; it tells whether the reel arrived. `none` = WAITING UPLOAD. `FAILED;cannot read` = upload nothing.
 - **PUBLISH TIME, so that no Claude run is needed at the slot (owner 23 Dec 2026).** Third field `NONE` (solo): `yt_route.py pick time`. `windsor` -> youtube_update_video_details {account "119622", video_id, publish_at}, then the queue line reads `PENDING (publishAt set)` and NO send_later.
   Refused -> `yt_route.py exhausted windsor time "<error>"` and the old way: PENDING line + one send_later at the slot. Tested 23 Dec on a private solo reel: YouTube showed the time back. Step P leaves a `publishAt set` line alone unless the slot passed 10 min ago and the reel is still private.
@@ -402,11 +401,7 @@ SAMENESS RISK) the hook shape, structure, characters and colours must still diff
   - Not-yet-uploaded rows: video_id `TBD`, views and likes blank, never 0 (a 0 placeholder once dragged gta's median from 283 to 114).
   - views_24h and views_72h are filled by perf_merge.py at the first refresh 1-2 days and 3+ days after the public day. slot.py reads only views_72h.
 - **fin upload metadata (SEO system, 2 Dec 2026; full version: shorts-out/fin-channel/SEO.md):** title under 60 chars, primary keyword first, number or curiosity hook, honest, NO "#shorts" in the title. Description: line 1 hook with the keyword, line 2 summary, optional maths line, `Series: ...`, `Sources: ...` (affirm: none), comment question, `Subscribe to Rich Habits Daily for one money habit every day.`, disclaimer (`For education only. Not financial advice.` / affirm line), then `#shorts` + 3-4 topic hashtags. Tags 8-12 (primary + secondary + long-tail + `rich habits daily`), no GTA, under 450 chars total. Category 27. Add the video to its playlist right after upload (50 units): 2027 Rich Habits Challenge PLSDImBU3znAU | Money Habits PLSMVbsRiFHoY | Money Affirmations PLJ-b4O7Fs0w0 | Business Ideas PLYk1uOwWh5cI | Money Myths and Traps PLMIw4-q8BCXw | Archive GTA (old only) PLAfQQJHNItVM. Pinned comment = one question (CHANNEL CARE, after uploads). Title change only after 48 h + 3 under-performance signals, one change per video. SEO writes <= 1,500 units a day, after the uploads.
-- Kratos Playz: workbench `proxy_execute` uses the DEFAULT YouTube account. GET channels?part=id&mine=true; if it is
-  UCO8lnJFO1TLtHPkn9cCNPng, PUT videos?part=status {"id", "status": {"privacyStatus": "private", "publishAt": <UTC ISO>,
-  "selfDeclaredMadeForKids": False, "embeddable": True, "license": "youtube", "publicStatsViewable": True}}; confirm with
-  YOUTUBE_GET_VIDEO_DETAILS_BATCH (account youtube_volt-equal). Status `SCHEDULED <date> <time> IST (<url>)`. Else use the
-  solo hype method.
+- (removed 23 Dec 2026: the Kratos / Rich Habits publishAt call through `proxy_execute`. It would now hit the owner's shop channel.)
 - Solo hype, only when `pick time` said `timer`: stays private; append `<slot UTC>  <videoId>  <title>  PENDING` to publish-queue.txt (step P makes it public; its slot is
   slot.py's time). Status `QUEUED: goes public <date> <time> IST (<url>)`. The YouTube tool cannot set publishAt for solo and no tick
   runs between 09:30-14:00 or 15:30-21:00, so ALSO create ONE send_later at the slot time ("step P now: git pull, switch <videoId> if its line is
@@ -435,10 +430,6 @@ Step P of a later run posts it. No send_later. Backfill: max 1 older video a day
   (YOUTUBE_UPDATE_VIDEO title, only after the day's uploads are done: it costs quota); log old -> new title and the
   result in experiments.txt. A good title cannot save a topic nobody wants: if it still loses, drop the topic kind.
 - Timing: read the bins in `slot.py <ch>` (the bin counts are in its output). Promotions are automatic; nothing to swap by hand.
-- DEAD since 2 Dec (GTA stopped, never post a vote / 'You decide Part 2' comment): Votes: public GTA videos from the last 4 days: count A/B in YouTube (YOUTUBE_LIST_COMMENT_THREADS2, account
-  youtube_volt-equal) and Instagram comments; write counts into the gta6 README entry. If the channel has not commented
-  on a video yet, post ONE comment (YOUTUBE_POST_COMMENT channelId UCO8lnJFO1TLtHPkn9cCNPng): "You decide Part 2 👇\nA =
-  <A>\nB = <B>\nReply with just A or B, the winner gets the next video! 🔥".
 - Replies: up to 3 genuine new viewer comments per channel (YouTube: YOUTUBE_CREATE_COMMENT_REPLY; Instagram: read with
   INSTAGRAM_GET_IG_MEDIA_COMMENTS {ig_media_id}, reply with INSTAGRAM_REPLY_TO_COMMENT {ig_comment_id, message}; skip
   comments we already replied to): short, friendly, true, no

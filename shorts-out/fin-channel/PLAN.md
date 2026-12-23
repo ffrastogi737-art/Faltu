@@ -1,7 +1,7 @@
 > **STOPPED by the owner, 23 Dec 2026 (CLAUDE.md top). Make and publish nothing from this plan; it is kept for a restart.**
 
 # Rich Habits Daily: channel plan (owner approved 2 Dec 2026)
-Channel key `fin` (legacy rows `gta`). YouTube account youtube_volt-equal, channel UCO8lnJFO1TLtHPkn9cCNPng. English, USD, English captions (about 65 % of views US, 13 % India, then UK / DE / PH / CA). Goal: subscribers (monetization). Instagram: none for fin yet.
+Channel key `fin` (legacy rows `gta`). Disconnected from Composio 23 Dec 2026, channel UCO8lnJFO1TLtHPkn9cCNPng. English, USD, English captions (about 65 % of views US, 13 % India, then UK / DE / PH / CA). Goal: subscribers (monetization). Instagram: none for fin yet.
 
 **Promise:** "One money habit, one business idea, one real number, every day."
 **Flagship series:** "2027 Rich Habits Challenge: Day N": one tiny habit a day (save $1, cancel one subscription, ...), each Day ends "Day N+1 tomorrow, subscribe so you don't miss it" and a comment hook ("Comment DONE if you did Day N").

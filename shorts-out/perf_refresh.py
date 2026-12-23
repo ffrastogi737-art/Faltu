@@ -1,7 +1,7 @@
 # Paste into COMPOSIO_REMOTE_WORKBENCH (a Haiku subagent can do it). Prints one line per video: ch|id|privacy|publishAt|publishedAt|views|likes|title
 # Then save the printed lines to a file and run: python3 shorts-out/perf_merge.py < file     (CHANNEL CARE, 21:00 run)
 out=[]
-for acct,ch in (("youtube_maimon-mealy","UCNtzvOyrcKhdA1HiM8frvkg"),("youtube_volt-equal","UCO8lnJFO1TLtHPkn9cCNPng")):
+for acct,ch in (("youtube_maimon-mealy","UCNtzvOyrcKhdA1HiM8frvkg"),):      # solo hype only: Rich Habits is disconnected, the shop channel is not ours to read (owner 23 Dec)
     ids=[];tok=None
     for _ in range(3):
         a={"playlistId":"UU"+ch[2:],"maxResults":50,"part":"contentDetails"}
