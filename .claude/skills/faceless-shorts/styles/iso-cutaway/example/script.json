@@ -1,0 +1,93 @@
+{
+ "title": "Why Salty Food Makes You So Thirsty",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "hype",
+ "hook": {
+  "type": "belief",
+  "other": {
+   "type": "you",
+   "text": "If you can't stop drinking water after chips, your blood is the reason."
+  }
+ },
+ "sources": [
+  "NPR / UCSF 2019, \"Brain science explains why you are not thirsty for salt water\": thirst neurons and blood saltiness (mouse research)",
+  "NIH NHLBI 2019: your gut controls your thirst; sodium raises blood osmolality, brain osmoreceptors (hypothalamus, OVLT) trigger thirst and ADH release",
+  "PMC5957508 review of thirst / osmoreceptor cell shrinkage (textbook account)"
+ ],
+ "lines": [
+  {
+   "text": "Everyone says chips make you thirsty because they're dry. Wrong.",
+   "vis": {
+    "k": "Q",
+    "icon": "shaker",
+    "head": "NOT THE DRYNESS"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "It's the salt. It lands in your blood, and your blood gets saltier.",
+   "vis": {
+    "k": "I",
+    "icon": "drop",
+    "head": "SALTIER BLOOD",
+    "sub": "SODIUM IN"
+   }
+  },
+  {
+   "text": "Tiny sensors in your brain watch for that,",
+   "vis": {
+    "k": "I",
+    "icon": "brain",
+    "head": "BRAIN SENSORS",
+    "sub": "ALWAYS WATCHING"
+   }
+  },
+  {
+   "text": "and when the blood gets too salty, they shrink.",
+   "vis": {
+    "k": "I",
+    "icon": "sensor",
+    "head": "THEY SHRINK",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Shrunken sensors fire. That's your thirst alarm.",
+   "vis": {
+    "k": "S",
+    "big": "THIRST!",
+    "label": "THE ALARM GOES OFF",
+    "fx": "boom"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Your brain also tells your kidneys to hold on to water.",
+   "vis": {
+    "k": "I",
+    "icon": "kidney",
+    "head": "SAVE WATER"
+   }
+  },
+  {
+   "text": "Drink, and the blood thins out, and the alarm switches off.",
+   "vis": {
+    "k": "I",
+    "icon": "water",
+    "head": "ALARM OFF",
+    "sub": "BLOOD DILUTED"
+   }
+  },
+  {
+   "text": "So the chips were never dry. Your blood was just salty.",
+   "vis": {
+    "k": "Q",
+    "icon": "shaker",
+    "head": "SALTY BLOOD"
+   },
+   "emo": 0.9
+  }
+ ]
+}

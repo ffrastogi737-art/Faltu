@@ -41,3 +41,4 @@ shadow-puppets, visual-novel, rubber-hose-reel, woodcut-tale, neon-line.
   winner on the fly whenever `pick_style.py match` ranks an unported id first. `pick_style.py` reads this file's `720x1280` block as the library catalog.
 
 - pixel-quest: PORTED 28 Nov 2026 as a restyle of comic-pop (Press Start 2P, square cards, pixel sky + ground). First use: gta 32 gas stops.
+- iso-cutaway: PORTED 24 Dec 2026 as our own 2D-canvas isometric engine (no WebGL, renders in under a minute). First use: solo 101-salty-thirst-v2.

@@ -6,7 +6,7 @@ P="${1:?usage: backup_project.sh <project-name>}"
 SRC="/root/faceless-shorts/$P"
 DST="$(cd "$(dirname "$0")" && pwd)/formats/$P"
 [ -d "$SRC" ] || { echo "no project at $SRC" >&2; exit 1; }
-for f in script.json make_script.py src/shots.js src/main.js data/words.json data/lines.json shot_plan.json; do
+for f in script.json make_script.py src/shots.js src/main.js src/iso.js data/words.json data/lines.json shot_plan.json; do
   [ -f "$SRC/$f" ] || continue
   mkdir -p "$DST/$(dirname "$f")"
   cp "$SRC/$f" "$DST/$f"

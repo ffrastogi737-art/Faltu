@@ -1,0 +1,53 @@
+{
+ "duration": 20.703,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Everyone says chips make you thirsty because they're dry. Wrong.",
+   "start": 0.25,
+   "end": 2.902
+  },
+  {
+   "i": 1,
+   "text": "It's the salt. It lands in your blood, and your blood gets saltier.",
+   "start": 3.103,
+   "end": 5.824
+  },
+  {
+   "i": 2,
+   "text": "Tiny sensors in your brain watch for that,",
+   "start": 6.024,
+   "end": 7.763
+  },
+  {
+   "i": 3,
+   "text": "and when the blood gets too salty, they shrink.",
+   "start": 7.963,
+   "end": 9.691
+  },
+  {
+   "i": 4,
+   "text": "Shrunken sensors fire. That's your thirst alarm.",
+   "start": 9.89,
+   "end": 12.193
+  },
+  {
+   "i": 5,
+   "text": "Your brain also tells your kidneys to hold on to water.",
+   "start": 12.393,
+   "end": 14.164
+  },
+  {
+   "i": 6,
+   "text": "Drink, and the blood thins out, and the alarm switches off.",
+   "start": 14.364,
+   "end": 16.98
+  },
+  {
+   "i": 7,
+   "text": "So the chips were never dry. Your blood was just salty.",
+   "start": 17.18,
+   "end": 19.803
+  }
+ ]
+}
