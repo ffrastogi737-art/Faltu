@@ -25,7 +25,7 @@ MIN_S, MAX_S = 20, 33                                    # LOOP.md: solo 22-32 s
 SHEET = pathlib.Path('/tmp/looks.jpg')
 UTC = lambda: dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
 STOP = set('why what how who when does do did is are your you a an the of in on at to it so get gets feel look like has have had more after before '
-           'if and or that this with for was be can cannot cant'.split())
+           'if and or that this with for was be can cannot cant happens inside body'.split())      # the last three: the x-inside titles share them
 
 # ---------- reading a video ----------
 def probe(f):
@@ -131,6 +131,7 @@ def measured(): return [l.strip() for l in (D / 'LOOP.md').read_text().splitline
 
 def cmd_next():
     rs = hook_rows(); a, b = next_types(rs)
+    if (n := sum(r['kind'] == 'x-inside' for r in rows('solo'))) < 3: print(f'EXPLORER SLOT, owner 24 Dec: the next explorer reel is x-inside, "What happens inside your body when ..." ({n} of 3 made; LOOP.md rule 3)')
     print('\n'.join(measured())); print(hook_result(rs)[1])
     print(f'WRITE TWO HOOKS for this topic, both true to the script:\n  goes out: {a} = {HOOK_TYPES[a]}\n  other:    {b} = {HOOK_TYPES[b]}\nPut them in script.json as "hook": {{"type": "{a}", "other": {{"type": "{b}", "text": "..."}}}}; lines[0] is the one that goes out.')
 
@@ -330,6 +331,7 @@ def _test():
     rs = [R('a', '1', '2026-12-17 14:35', 'Why Does Only One Side Of Your Nose Get Blocked'), R('b', '2', '2026-10-01 14:35', 'Why Do You Yawn'), R('c', '3', '2026-12-10 14:35', 'Why Does Your Eyelid Twitch')]
     assert same_topic('Why Your Nose Blocks Up When You Lie Down', rs, now) == [rs[0]['title']]
     assert not same_topic('Why Do You Yawn In Class', rs, now) and not same_topic('Why Your Knees Crack', rs, now)
+    assert not same_topic('What Happens Inside Your Body When You Hold Your Breath', [R('d', '4', '2026-12-20 10:00', 'What Happens Inside Your Body When You Skip Water')], now)
     vs = [R(str(i), str(i), f'2026-12-{1 + i // 4:02d} 1{i % 4}:00', style='good' if i < 20 else 'bad', views='1000' if i < 20 else '200') for i in range(28)]
     t, alarm = views_check(vs, now); assert 'good' in t[0] and alarm and 'median 200' in alarm, (t, alarm)
     assert views_check(vs[:20], now)[1] is None
