@@ -1457,4 +1457,4 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Hook:** question "Why can a random number change your guess?" · other: belief
 **Sources:** Tversky & Kahneman 1974 (Science) via Univ. of Arizona course notes; Simply Psychology (25 vs 45 are medians in some sources, averages in others: said "about")
 **Description/tags:** see formats/100-anchoring/upload.json
-**Status:** WAITING UPLOAD (quota): Composio out, Windsor limit 1 upload a day reached 24 Dec; planned slot 25 Dec 11:00 IST (05:30Z, explore midday); the 14:00 run uploads it first
+**Status:** QUEUED: uploaded private 24 Dec (https://youtu.be/WjxpuA5VSJU, Composio), publishAt 25 Dec 11:00 IST (05:30Z) set via Windsor
