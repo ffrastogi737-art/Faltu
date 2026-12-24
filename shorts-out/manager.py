@@ -7,8 +7,8 @@ How a run uses it: MANAGER.md.
   python3 shorts-out/manager.py daily READ.txt      READ.txt = what manager_read.py printed: merges the numbers, checks everything, exit 1 = something to fix
   python3 shorts-out/manager.py stock | looks [N] | hooks | styles      one part of it alone
   python3 shorts-out/manager.py --test              self-check
-LOOK = where the edges sit on the screen, averaged over the reel, without colour: a recoloured copy of one layout still matches.
-shortcut: SAME_LOOK was set on our own reels of Oct-Dec 2026 (copies 0.72-0.97, truly different engines mostly under 0.65), upgrade when a
+LOOK = where the edges sit on the screen, frame by frame, without colour: a recoloured copy of one layout still matches, also with other shots in between.
+shortcut: SAME_LOOK was set on our own reels of Oct-Dec 2026 (24 Dec: one layout in new colours 0.54-0.94, truly different ones up to 0.42, a centred picture over big text up to 0.55), upgrade when a
 false alarm shows up; between MAYBE and SAME_LOOK the agent decides by opening the sheet.
 HOOKS: YouTube has no A/B test for hooks and the same reel twice reads as spam, so types are compared ACROSS reels. Number used: stay = engagedViews / views
 (who did not swipe away). On 69 old reels it follows views (r = 0.51), the watch curve at 3 s does not (r = -0.38). It swings +-0.09 reel to reel, hence HOOK_N and HOOK_SE."""
@@ -16,7 +16,7 @@ import csv, datetime as dt, json, pathlib, re, statistics as st, subprocess, sys
 import perf_merge, slot, yt_route
 
 D = pathlib.Path(__file__).parent
-SAME_LOOK, MAYBE, LAST = 0.72, 0.60, 5
+SAME_LOOK, MAYBE, LAST = 0.50, 0.42, 5
 STOCK_DAYS = 3
 RUN_MAX = {'morning': 2, 'afternoon': 3}                 # solo reels a factory run may make: 5 uploads a day fit (6 went through Composio on 23 Dec), 3 go public, so 2 a day fill the stock
 HOOK_TYPES = {'question': '"Why does ...?"', 'belief': 'a broken belief: "Everyone says __. They are wrong."', 'you': 'direct "you" / fear of loss: "If your __ does this ..."', 'number': 'a number or a hard fact first'}
@@ -44,14 +44,17 @@ def edges(f, fps):
     return e[:, :380, :212].reshape(len(a), 95, 4, 53, 4).mean((2, 4))
 
 def look(f):
-    """Layout signature: mean edge map above the caption line, blurred."""
+    """Layout signature: the blurred edge map above the caption line of 24 frames, one row each."""
     import numpy as np
-    m = np.sqrt(edges(f, 16 / probe(f)[0]).mean(0)); k = np.ones(5) / 5
-    for ax in (0, 1): m = np.apply_along_axis(lambda v: np.convolve(v, k, 'same'), ax, m)
-    m = m[:62] - m[:62].mean()
-    return m / ((m * m).sum() ** 0.5 or 1)
+    m = np.sqrt(edges(f, 24 / probe(f)[0]))[:, :62]; k = np.ones(5) / 5
+    for ax in (1, 2): m = np.apply_along_axis(lambda v: np.convolve(v, k, 'same'), ax, m)
+    m = m.reshape(len(m), -1); m = m - m.mean(1, keepdims=True)
+    return m / np.maximum((m * m).sum(1, keepdims=True) ** .5, 1e-6)
 
-def alike(a, b): return float((a * b).sum())
+def alike(a, b):
+    """Each frame against its best match in the other reel, both ways. The mean picture this replaced let 101-salty-thirst pass (0.65-0.68 of 0.72): one other shot kind blurs a mean."""
+    import numpy as np
+    s = a @ b.T; return float((np.median(s.max(1)) + np.median(s.max(0))) / 2)
 
 def blank_seconds(f):
     """Longest stretch where the picture above the captions is one flat colour (soft drawings are not blank: 66-scab-itch)."""
@@ -85,12 +88,13 @@ def same_topic(title, rs, now, days=30):
 def verdict(x): return 'SAME LOOK' if x >= SAME_LOOK else 'maybe, open the sheet' if x >= MAYBE else 'different'
 
 def sheet(files):
-    """One row of 6 frames per reel."""
-    ins, fl = [], []
+    """One row of 6 frames per reel. One ffmpeg per reel: all of them open at once crashed it (24 Dec)."""
+    from PIL import Image
+    im = Image.new('RGB', (900, 267 * len(files)))
     for i, f in enumerate(files):
-        ins += ['-i', str(f)]; fl.append(f'[{i}:v]fps=6/{probe(f)[0]},scale=150:267,setsar=1,tile=6x1[r{i}]')
-    stack = ''.join(f'[r{i}]' for i in range(len(files))) + (f'vstack=inputs={len(files)}' if len(files) > 1 else 'copy')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fl) + ';' + stack, '-frames:v', '1', str(SHEET)], check=True)
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-vf', f'fps=6/{probe(f)[0]},scale=150:267,setsar=1,tile=6x1', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
+        im.paste(Image.frombytes('RGB', (900, 267), raw), (0, 267 * i))
+    im.save(SHEET)
 
 # ---------- commands ----------
 def hook_rows(): return list(csv.DictReader((D / 'hooks.csv').open()))
@@ -149,10 +153,8 @@ def cmd_preflight(f):
     me = look(f); scores = [(alike(me, look(p)), p.stem) for p in last]
     print('look vs last reels: ' + ', '.join(f'{n} {x:.2f}' for x, n in scores))
     if hit := [n for x, n in scores if x >= SAME_LOOK]: bad.append('same look as ' + ', '.join(hit) + ': change layout, drawing and motion, not only the colours')
-    if maybe := [n for x, n in scores if MAYBE <= x < SAME_LOOK]:
-        try: sheet(last + [f])
-        except Exception as e: print('look sheet not drawn (ffmpeg crashed, 24 Dec); compare the contact sheets by eye:', type(e).__name__)
-        print(f'OPEN {SHEET} and decide yourself: the last row (this reel) may look like ' + ', '.join(maybe))
+    sheet(last + [f]); maybe = [n for x, n in scores if MAYBE <= x < SAME_LOOK]
+    print(f'OPEN {SHEET} before the upload, every time: the last row is this reel, above it the {len(last)} before it. Same picture spot, same title box, same corner art = rebuild it, whatever the score says.' + (' Look hardest at ' + ', '.join(maybe) if maybe else ''))
     for x in bad: print('FAIL', x)
     if not bad and not draft:
         rs = [r for r in hook_rows() if r['file'] != f.stem]; hk = sc['hook']
@@ -348,8 +350,10 @@ def _test():
     d = dt.date(2026, 12, 23); f = 'due DUE: OVERDUE, still private'
     assert repeats(f'2026-12-22 | fix 1 | [{key(f)}]', [f], d) == [f] and not repeats(f'2026-12-21 | [{key(f)}]', [f], d) and not repeats('', [f], d)
     import numpy as np
-    a = np.random.default_rng(1).random((62, 53)); a -= a.mean(); a /= (a * a).sum() ** .5
+    a = np.random.default_rng(1).random((24, 62 * 53)); a -= a.mean(1, keepdims=True); a /= (a * a).sum(1, keepdims=True) ** .5
     assert alike(a, a) > .99 and verdict(.9) == 'SAME LOOK' and verdict(.3) == 'different'
+    real = [D / f for f in ('96-lemon-mouth.mp4', '101-salty-thirst.mp4', '102-sunburn-delay.mp4')]                          # 24 Dec: 101 passed the old check with the layout of 96
+    if all(f.exists() for f in real): x, y, z = map(look, real); assert alike(x, y) >= SAME_LOOK and alike(z, x) < MAYBE and alike(z, y) < MAYBE
     global D; keep = D                                                             # YouTube unreadable: one line, no FIX, only views from the public feed
     import contextlib, io, tempfile
     with tempfile.TemporaryDirectory() as tmp:
