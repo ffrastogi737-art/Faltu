@@ -34,10 +34,17 @@ The MANAGER run (MANAGER.md, one a day, 21:25 IST) checks what these runs did; t
 A factory run builds ONE video at a time: research, hook, script, template match, build, deliver, upload, write its perf.csv row (and its
 publish-queue line for solo) and IG entry, and only then start the next video, so `slot.py` sees the booking of the first when it picks the second.
 Per video the order is unchanged (DECIDE story first). Quota hit (`quotaExceeded`): do not retry in the run, mark WAITING UPLOAD, keep building.
-Tokens: one sub-agent at a time, Haiku for upload and queue edits, 2D styles only when the run still has videos to build (3D renders are long).
+
+## TOKEN MODE (owner 24 Dec 2026: "tokens ki chinta mat karo, kaam poora sahi nikalna chahiye"; from about 70 % of the weekly limit: save, so that the week lasts)
+`shorts-out/TOKEN-MODE.txt` holds one word. EVERY run (factory, guard, analytics, manager) reads it first: `python3 shorts-out/manager.py mode`. No file or another word = FULL. No run changes it by itself; only the owner's Jarvis chat has it switched.
+- **FULL = quality first.** No step is shortened for tokens. Fresh research before every script, every number checked at two sources. Any style from the list, 3D and unbuilt ones included. A NEW look (layout, drawing, motion) is planned and drawn by an Opus subagent or by the session itself,
+  never as a recolour. As many frames, sheets and repeated looks as the reel needs. After the final render watch the WHOLE reel on a contact sheet (a frame every 0.33 s) and fix what is wrong, then open /tmp/looks.jpg (preflight draws it: this reel under the 5 before it) BEFORE the upload; same layout = build it again.
+- **SAVE = the week must last.** Stays: 3 public reels a day, facts from 2 sources, preflight, the look check with /tmp/looks.jpg opened once, one contact sheet a reel. Goes: 3D renders (`pick_style.py` leaves them out by itself), TREND SCAN and market research, new experiments (a new explorer family, new hypotheses;
+  what the owner has said yes to is finished), extra subagents (one at a time, Haiku for uploads and records), files and pages read twice.
+- **In both modes unchanged, because they are not about tokens:** the YouTube upload quota, real money (no paid tool or plan), 3 reels a day, one factory run at a time and one reel at a time (`slot.py` must see each booking), fetch + merge before every push, one public post = one approval of the rules in CLAUDE.md.
 
 ## RUN ORDER (owner, 19 Nov 2026: check first, then research, then comments, then new videos)
-Every factory run does these in this order. Stop a step if the tokens or the time are tight; never skip CHECK.
+Every factory run does these in this order. SAVE mode only: stop a step if the tokens are tight. Never skip CHECK.
 1. CHECK (Haiku, light): today's live count per channel (IST day): solo hype target 3 public (owner 23 Dec), plus the
    weekly long video. Check what is due (step P), what is private with no publishAt (fix it or report it), duplicates,
    and the Instagram reels that are due. Fix what the records say is wrong. Keep tool output small.
@@ -51,7 +58,7 @@ Every factory run does these in this order. Stop a step if the tokens or the tim
   open IST slot today (>= now + 20 min, rounded to 5 min, 30 min clear of every taken time, before 23:30 IST). Tomorrow's explore/exploit
   bins are used only when today is full, or after 23:30 IST (then the note `catchup: none ...` is printed; the shortfall stays visible).
   Record a catch-up upload with slot_mode = catchup. Do not switch a tomorrow video to public just to fill today unless slot.py says catch-up.
-- Tokens: Haiku for every mechanical step, Sonnet only for research, scripting, build and QA. One sub-agent at a time.
+- Who does what: Haiku for every mechanical step. SAVE: Sonnet for research, scripting, build and QA, one sub-agent at a time. FULL: TOKEN MODE above.
 
 ## CURRENT PLAN (owner, 18 Nov 2026 evening: "video bana band kar do", then this quota)
 - STOP making new videos now. Only these remain, then stop:
@@ -117,7 +124,7 @@ upload public at upload time (private, then publishAt or the timed switch).
 - GRAPHICS: bright colours, never dark/neon. GTA = comic-pop. Any style: copy the impacts block (shake, flash, confetti,
   wipe) from styles/comic-pop/example/src/main.js into the project's main.js.
 
-## TOKEN BUDGET (owner, 18 Nov 2026: weekly usage must last until next Wednesday; 17% already used)
+## TOKEN BUDGET (owner, 18 Nov 2026; since 24 Dec 2026 ONLY in SAVE mode, see TOKEN MODE)
 - Runs and chained sessions use **claude-sonnet-5-5** (never Opus). Easy, mechanical work goes to a **haiku** subagent
   (Agent tool, model "haiku"): uploads/scheduling, Instagram posting, README/log/queue edits, git commit+push, stats reads.
 - Save tokens: view ONE contact sheet per video (0.5-1 s step, small), not many full frames; short reports; no repeated
@@ -199,12 +206,13 @@ Purpose: no slot is ever missed or doubled. Hard rules: never delete anything; n
 pass; a private video this repo has no record of (no perf.csv row, no queue line) is an unverified draft or a build in progress: report its id
 and leave it alone. slot.py stays the only source of any new time.
 1. SYNC: Git section (fetch + checkout -B), then the step P push check. Re-sync (fetch + merge) right before every push: a factory run may be pushing too.
-2. LIVE CHECK: collect every `PENDING` line of publish-queue.txt, every PENDING ig-queue entry, and every Kratos row of perf.csv whose
+2. LIVE CHECK: collect every `PENDING` line of publish-queue.txt, every `HELD` line whose time is still ahead (it must read private with NO publishAt), every PENDING ig-queue entry, and every Kratos row of perf.csv whose
    `public_ist` is today or earlier and not marked PUBLIC in its README. Read their real state in one batch (YOUTUBE_GET_VIDEO_DETAILS_BATCH
    parts ["status"], account `youtube_maimon-mealy`; Instagram: INSTAGRAM_GET_IG_MEDIA by media id if an entry has one).
 3. ALREADY LIVE: privacyStatus public (or the IG post exists) -> line/entry `DONE`, README `PUBLIC <date> <time> IST`. Nothing is posted or switched again.
 4. DUE (slot <= now + 10 min) and still private, id + title match our record: do step P exactly (solo: the owner-approved timed switch, read back; IG: post).
-5. OVERDUE (slot already passed by more than 10 min) and still private, or a private upload of ours with no valid future slot:
+   A `HELD` line (24 Dec: `lX_WqWwz9NM`, replaced by a new look) is never due: it stays private, gets no time, and a publishAt on it is taken off (MANAGER.md step 4).
+5. OVERDUE (slot already passed by more than 10 min) and still private, or a private upload of ours with no valid future slot (never a HELD one):
    do NOT flip it to public on the spot. Blank that row's `public_ist` in perf.csv (so it does not count as today's upload), run `python3 shorts-out/slot.py <solo|fin> --catchup`,
    and give it the printed time (catch-up mode gives the earliest open IST slot, at least 20 min ahead, so always more than 15 min):
    solo = rewrite the PENDING line's time (keep the line) + one send_later at that time; Kratos = PUT publishAt (Kratos method in UPLOAD, read back);
@@ -217,7 +225,7 @@ and leave it alone. slot.py stays the only source of any new time.
   `slot.py solo` gives each new reel the next open day by itself (3 a day, up to 5 days ahead). Never move or hold a reel that is already booked to make room. Quality rules stay the same: no reel is made just to fill a day.
 - After delivering append to shorts-out/factory-log.txt: `<kind>  <file name> (<YYYY-MM-DD>)`.
 
-## TREND SCAN (every 3 days, never daily; owner 24 Nov 2026: credits and tokens are spent only when needed)
+## TREND SCAN (every 3 days, never daily; owner 24 Nov 2026: credits are money, spent only when needed; SAVE mode: no scan)
 - DUE = `shorts-out/trends/last-scan.txt` is missing, or its IST date is 3 or more days old. Not due: use `shorts-out/trends/shortlist.md` and make NO scan call.
   The owner will later add a trigger that starts a scan on request; until then a run checks DUE itself.
 - Calls (one Haiku subagent, Composio `scrapecreators` instant account, only its allowed tools): `SCRAPECREATORS_SEARCH_REDDIT` and
@@ -255,7 +263,7 @@ The script chooses the template; a template never forces the script.
    Port on the fly. If the winner is UNPORTED (a library id), build it now, do not settle for a weaker local style:
    `bash .claude/skills/faceless-shorts/scripts/port_style.sh <id> <base>` (solo: a base that is not comic-pop, LOOP 7c), edit its shots.js and make_script.py, write STYLE.md, check with `estimate.py`
    + `capture.mjs check` + one contact sheet, add the id to LOCAL and PORTED in pick_style.py, note it in STYLE-LIBRARY.md. Rebuild in our own engine,
-   never commit a library source file. 3D ids render slowly (render_html.mjs route): only when no 2D template fits the story.
+   never commit a library source file. 3D ids render slowly (render_html.mjs route): FULL mode takes them like any other, SAVE mode leaves them out.
 5. Channel routing. solo: match every script to the template that holds attention for that genre (tall-tale or comic-panels for character skits; comic-pop,
    myth-or-fact or comic-panels for fast facts and stories; inside-out for body science (chalk-talk is BANNED, owner 26 Nov 2026); ...). gta: the topic stays GTA 6, the template is matched
    per video from the script's angle (comic-pop; myth-or-fact for rumour checks; comic-panels for player situations; a ported library id when it fits better;
@@ -285,7 +293,7 @@ The script chooses the template; a template never forces the script.
 - 2D: `node tools/capture.mjs check` (CHECK OK), `cues`, `py tools/mix.py .`, `sheet review/all.jpg 0.5 10`, LOOK at it
   (empty frames > 1 s, anything under the captions at y ~1400, label collisions, people cut by the edge, misspellings,
   pictures not matching the line), fix, then `video`. Mean volume (ffmpeg volumedetect) above -40 dB.
-- 3D styles cost a long render: when the run still has other videos to build, prefer 2D.
+- 3D styles cost a long render: SAVE mode leaves them out; FULL mode builds them (start the render in the background and go on).
 - Facts: every fact and number agrees across 2+ reliable sources (WebSearch; WebFetch is mostly blocked). List them in
   script.json "sources". Unverifiable: drop it or change topic. Reported claims are said as reported.
 
@@ -350,7 +358,7 @@ SAMENESS RISK) the hook shape, structure, characters and colours must still diff
 
 ## DELIVER
 - **PREFLIGHT GATE, solo (owner 23 Dec 2026): `python3 shorts-out/manager.py preflight shorts-out/<name>.mp4`, on the draft render first (it judges the look), then on the final file.** Run `backup_project.sh` before it: it reads
-  formats/<name>/script.json. It checks length, sound, blank screen, topic (30 days), both hooks, and the LOOK against the last 5 reels. `PREFLIGHT FAILED` = do not upload: fix it and run it again. "same look" = the layout is the old one, another colour does not help:
+  formats/<name>/script.json. It checks length, sound, blank screen, topic (30 days), both hooks, and the LOOK against the last 5 reels. `PREFLIGHT FAILED` = do not upload: fix it and run it again. It always draws /tmp/looks.jpg (this reel under the 5 before it): OPEN it before the upload even when the gate says OK. "same look" = the layout is the old one, another colour does not help:
   another engine (inside-out, timeline-rail, stick-story, paper-atlas, deep-dive ...), other drawing and motion. A gate that cannot run (script error) never stops the day: upload, and say it in the report.
 - **GROWTH PIVOT (owner order 19 Dec 2026): read the GROWTH PIVOT block at the top of LOOP.md before DECIDE.** Pre-upload self-check for every video: length 22-32 s (`ffprobe`), hook visible and spoken in the first second, style/opening not repeated more than allowed, subscribe/follow tag present, topic and sub-family not repeated.
 - **SUBSCRIBE ANIMATION (owner order 17 Dec 2026, starts with the videos built on 18 Dec IST; nothing already made or uploaded is touched):** every NEW daily

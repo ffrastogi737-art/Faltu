@@ -1,11 +1,13 @@
 {
  "composio": {
-  "exhausted_until": "2026-12-24T08:00:00",
-  "last_used": "2026-12-24T08:58:48"
+  "exhausted_until": "2026-12-25T08:00:00",
+  "last_used": "2026-12-24T08:58:48",
+  "why": "quotaExceeded 24 Dec 17:05 IST",
+  "days": 1
  },
  "windsor": {
   "exhausted_until": "2026-12-24T08:00:00",
-  "last_used": "2026-12-24T08:58:48"
+  "last_used": "2026-12-24T11:30:15"
  },
  "windsor-time": {
   "exhausted_until": null,

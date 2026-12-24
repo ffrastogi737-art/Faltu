@@ -1,3 +1,6 @@
+# TOKEN MODE, 24 Dec 2026: every run first reads `shorts-out/TOKEN-MODE.txt`
+FULL = quality first, nothing is shortened for tokens. SAVE = the week must last: 3 reels and all checks stay, 3D, research and experiments wait. The rules: FACTORY.md, TOKEN MODE. Only the owner's Jarvis chat has it switched. Older token or budget lines in any file count only in SAVE.
+
 # YOUTUBE ACCOUNTS, 23 Dec 2026 (overrides every account named below, in the shorts-out files and in any scheduled prompt)
 Composio now holds two: `youtube_maimon-mealy` = solo hype, the ONLY one this repo uses, named in every call. `youtube_amelia-swirl` = the owner's shop channel Shri Radha Krishna Jewellers, now the DEFAULT account: never read, upload, comment or change anything there.
 So no `proxy_execute` for YouTube (it goes to the default account) and no call without an account. Rich Habits Daily is disconnected from Composio; do not reconnect it, and a missing Rich Habits number is no fault. Windsor: 119622 (solo hype) only.

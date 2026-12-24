@@ -6,6 +6,7 @@ How a run uses it: MANAGER.md.
   python3 shorts-out/manager.py preflight FILE.mp4  before EVERY solo upload; exit 1 = do not upload. Reads formats/<name>/script.json, logs both hooks
   python3 shorts-out/manager.py daily READ.txt      READ.txt = what manager_read.py printed: merges the numbers, checks everything, exit 1 = something to fix
   python3 shorts-out/manager.py stock | looks [N] | hooks | styles      one part of it alone
+  python3 shorts-out/manager.py mode                the token mode, FULL or SAVE (make, next, preflight and daily print it too)
   python3 shorts-out/manager.py --test              self-check
 LOOK = where the edges sit on the screen, frame by frame, without colour: a recoloured copy of one layout still matches, also with other shots in between.
 shortcut: SAME_LOOK was set on our own reels of Oct-Dec 2026 (24 Dec: one layout in new colours 0.54-0.94, truly different ones up to 0.42, a centred picture over big text up to 0.55), upgrade when a
@@ -203,6 +204,7 @@ def publish_check(live, missing, perf, queue, now):
     for vid, (priv, at, _, _, title) in live.items():
         if title.upper().startswith('KLAYO') and (priv == 'public' or at): fix.append(f'KLAYO {vid} is {priv}, publishAt {at}: it must stay private with no date (owner 13 Dec)')
     held = {l.split()[1] for l in queue.splitlines() if '  HELD' in l and len(l.split()) > 1}
+    fix += [f'{v} is HELD but {live[v][0]} with publishAt {live[v][1]:%d %b %H:%M}Z: take the time off (MANAGER.md step 4), it must stay private' for v in sorted(held) if v in live and live[v][1]]
     for vid, (priv, at, pub, _, title) in live.items():
         if vid not in known | held and pub > now - dt.timedelta(hours=36) and not title.startswith('KLAYO'): note.append(f'{vid} ({priv}) "{title}" has no record here: leave it, report it')
     return fix, note
@@ -319,14 +321,14 @@ def _test():
     R = lambda f, vid, ist, title='', ch='solo', style='x', views='0': {'channel': ch, 'file': f, 'video_id': vid, 'public_ist': ist, 'title': title, 'style': style, 'views': views}
     live = parse_live('\n'.join(['a|LATE|public||2026-12-22T12:00|5|0|Late', 'a|DUE|private||2026-12-21T08:12|0|0|Due', 'a|TIMER|private||2026-12-23T08:12|0|0|Timer',
                                  'a|OKAY|private|2026-12-23T13:30|2026-12-23T10:32|0|0|Okay', 'a|OFF|private|2026-12-24T13:30|2026-12-23T10:32|0|0|Off', 'a|GHOST|private||2026-12-22T10:32|0|0|Ghost',
-                                 'a|HELD1|private||2026-12-22T10:32|0|0|Held', 'a|K|private||2026-12-22T10:32|0|0|KLAYO x', 'a|K2|public||2026-12-22T10:32|0|0|KLAYO y', 'broken line']))
-    assert len(live) == 9
+                                 'a|HELD1|private||2026-12-22T10:32|0|0|Held', 'a|HELD2|private|2026-12-25T12:30|2026-12-22T10:32|0|0|Held', 'a|K|private||2026-12-22T10:32|0|0|KLAYO x', 'a|K2|public||2026-12-22T10:32|0|0|KLAYO y', 'broken line']))
+    assert len(live) == 10
     perf = [R('late', 'LATE', '2026-12-22 14:30'), R('due', 'DUE', '2026-12-23 14:05'), R('timer', 'TIMER', '2026-12-23 18:00'), R('okay', 'OKAY', '2026-12-23 19:00'),
             R('off', 'OFF', '2026-12-23 19:00'), R('gone', 'GONE', '2026-12-22 19:00'), R('tbd', 'TBD', ''), R('old', 'OLDGONE', '2026-11-01 10:00')]
-    q = '2026-12-22T09:00:00Z  LATE  Late one  PENDING (catch-up)\n2026-11-29T04:30:00Z  HELD1  Held one  HELD (old look)'
+    q = '2026-12-22T09:00:00Z  LATE  Late one  PENDING (catch-up)\n2026-11-29T04:30:00Z  HELD1  Held one  HELD (old look)\n2026-12-25T12:30:00Z  HELD2  Held two  HELD (replaced)'
     fix, note = publish_check(live, {'GONE'}, perf, q, now); F, N = '\n'.join(fix), '\n'.join(note)
     assert 'due DUE: OVERDUE' in F and 'timer TIMER: no publishAt' in F and 'off OFF: publishAt' in F and 'gone GONE: not on YouTube' in F and 'tbd: never uploaded' in F and 'LATE is public -> mark DONE' in F, F
-    assert 'okay' not in F and 'old' not in F.replace('HELD', '') and 'late: went public 3.0 h late' in N and 'GHOST' in N and 'HELD1' not in N and 'KLAYO' not in N, (F, N)
+    assert 'okay' not in F and 'old' not in F.replace('HELD', '') and 'late: went public 3.0 h late' in N and 'GHOST' in N and 'HELD1' not in F + N and 'HELD2 is HELD but private with publishAt 25 Dec 12:30Z' in F and 'KLAYO' not in N, (F, N)
     assert 'KLAYO K2 is public' in F and 'KLAYO K is' not in F and not publish_check({}, set(), [perf[0]], '', now)[0]          # not printed = public and unchanged
     ahead = lambda n, tbd=0: [R(f'n{i}', f'N{i}', '2026-12-25 10:00') for i in range(n)] + [R('w', 'TBD', '')] * tbd + [R('p', 'P', '2026-12-20 10:00')]
     assert [to_make('morning', ahead(n), now) for n in (0, 2, 8, 9, 11)] == [2, 2, 1, 0, 0] and [to_make('afternoon', ahead(n), now) for n in (4, 7)] == [3, 2] and to_make('afternoon', ahead(6, 2), now) == 1
@@ -354,7 +356,7 @@ def _test():
     assert alike(a, a) > .99 and verdict(.9) == 'SAME LOOK' and verdict(.3) == 'different'
     real = [D / f for f in ('96-lemon-mouth.mp4', '101-salty-thirst.mp4', '102-sunburn-delay.mp4')]                          # 24 Dec: 101 passed the old check with the layout of 96
     if all(f.exists() for f in real): x, y, z = map(look, real); assert alike(x, y) >= SAME_LOOK and alike(z, x) < MAYBE and alike(z, y) < MAYBE
-    global D; keep = D                                                             # YouTube unreadable: one line, no FIX, only views from the public feed
+    global D; keep = D                                                                       # YouTube unreadable: one line, no FIX, only views from the public feed
     import contextlib, io, tempfile
     with tempfile.TemporaryDirectory() as tmp:
         D = pathlib.Path(tmp); (D / 'hooks.csv').write_text(','.join(HOOK_COLS) + '\n'); (D / 'manager-log.txt').write_text(''); t0 = UTC() + slot.IST_OFF
@@ -375,6 +377,8 @@ def _test():
 
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if a and a[0] in ('mode', 'make', 'next', 'preflight', 'daily'): print(f'TOKEN MODE {slot.token_mode()} (FACTORY.md, TOKEN MODE)')
+    if a == ['mode']: sys.exit()
     if a[:1] == ['preflight'] and len(a) == 2: sys.exit(cmd_preflight(a[1]))
     if a[:1] == ['daily'] and len(a) == 2: sys.exit(cmd_daily(a[1]))
     if a[:1] == ['looks']: cmd_looks(int(a[1]) if len(a) > 1 else LAST); sys.exit()

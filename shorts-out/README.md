@@ -1463,7 +1463,12 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Title:** Why Salty Food Makes You Thirsty · **Style:** stack-split (diagonal two-panel layout, seam flips each shot, icon slides in) · body-science (food reactions) · 20.7 s + subscribe animation
 **Hook:** belief "Everyone says chips make you thirsty because they're dry. Wrong." · other: you
 **Sources:** NIH NHLBI 2019, NPR / UCSF 2019 (mouse research), PMC5957508 (osmoreceptor shrink, textbook account)
-**Status:** QUEUED: uploaded private 24 Dec (https://youtu.be/lX_WqWwz9NM, Composio), publishAt 25 Dec 18:00 IST (12:30Z) set via Windsor
+**Status:** HELD private (https://youtu.be/lX_WqWwz9NM), publish time taken off 24 Dec: same layout as 94-98, replaced by 101-salty-thirst-v2 before it went public
+
+## 101-salty-thirst-v2 (24 Dec 2026)
+**Title:** Why Salty Food Makes You So Thirsty · **Style:** iso-cutaway (NEW: one continuous camera through an isometric 3D machine: chips, salt shaft, blood channel, brain room, kidney, glass) · body-science (food reactions) · 20.7 s + subscribe animation
+**Hook, script, sources, voice, music:** those of 101-salty-thirst, unchanged
+**Status:** QUEUED: uploaded private 24 Dec (https://youtu.be/9qk2Ha77SBc, Windsor), publishAt 25 Dec 18:00 IST (12:30Z)
 
 ## 102-sunburn-delay (24 Dec 2026)
 **Title:** Why Sunburn Hurts Hours Later · **Style:** terminal (rebuilt: dark window, typed prompt lines that scroll up, ASCII progress bar; no comic-pop kit) · body-science (skin) · 20.8 s + subscribe animation

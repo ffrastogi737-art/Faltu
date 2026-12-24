@@ -37,6 +37,7 @@ def _int(s):
 # YouTube's own Shorts fault: support.google.com/youtube/thread/482113939 (posted about 20 Dec 2026, marked fixed 21 Dec) names 'sudden drops in Shorts views and impressions', no start time.
 # The window is ours: from the first reel that fell to the last one before the fix. These reels say nothing about a style, hook or hour, so they count in no median.
 FAULT = ('2026-12-19 20:00', '2026-12-22 00:00')                 # IST
+def token_mode(f=D / 'TOKEN-MODE.txt'): return 'SAVE' if f.exists() and f.read_text().split()[:1] == ['SAVE'] else 'FULL'      # the switch; rules: FACTORY.md, TOKEN MODE
 def in_fault(public_ist): return FAULT[0] <= public_ist.strip()[:16] < FAULT[1]
 
 YT_SAME = {'gta': 'fin', 'fin': 'fin'}                           # legacy gta rows and new fin rows are the same YouTube channel
@@ -169,6 +170,10 @@ def decide(now_utc, raw, ch, gate=True):
     return dict(utc=utc, hour=h, mode='exploit', bin=bin_of(h), why=why, **info)
 
 def _test():
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        f = pathlib.Path(tmp) / 'm'; assert token_mode(f) == 'FULL'
+        for text, want in (('SAVE\n', 'SAVE'), ('FULL\n', 'FULL'), ('', 'FULL')): f.write_text(text); assert token_mode(f) == want
     now = dt.datetime(2026, 11, 20, 8, 53)                                  # 14:23 IST
     row = lambda file, pub, views, v72='', mode='legacy', vid='x1', chk='2026-11-25': {'channel': 'solo', 'file': file, 'video_id': vid,
               'public_ist': pub, 'views': str(views), 'views_72h': str(v72) if v72 != '' else '', 'slot_mode': mode, 'checked': chk}

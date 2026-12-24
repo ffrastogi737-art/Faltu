@@ -65,7 +65,7 @@ low-poly-atlas: places history stat 3d
 size-lineup: stat versus list 3d
 data-city: stat data 3d
 glass-icons: tech list 3d
-iso-cutaway: body science tech 3d
+iso-cutaway: body science tech
 globe-arcs: places stat news 3d
 physics-toybox: science whatif funny 3d
 deep-layers: science whatif 3d
@@ -253,8 +253,9 @@ def apply_cooldown(res, std):
     recent = set(std[-COOLDOWN:]); alt = [r for r in res if r['style'] not in recent]
     return (alt, recent) if len(alt) >= 2 else (res, set())
 
-def rank(f, channel, hist, ok, E, demand=None):
+def rank(f, channel, hist, ok, E, demand=None, save=None):
     """Pure ranking of the whole catalog for features f. Returns dicts sorted best first."""
+    if save is None: save = slot.token_mode() == 'SAVE'
     med = st.median([r['views'] for r in ok]) if ok else 0
     by = {}
     for r in ok: by.setdefault(r['style'], []).append(r['views'])
@@ -265,6 +266,7 @@ def rank(f, channel, hist, ok, E, demand=None):
         if channel == 'fin' and s in FIN_BANNED: continue                         # owner ban (3 Dec 2026): fin never picks a cartoon / kid look
         if frozen(channel) and s not in frozen(channel) and s != demand: continue                 # LOOP.md freeze until 5 Jan 2027: only the frozen styles
         if current(s, channel, hist) == 'LOSE' and s != demand: continue          # the only hard block
+        if save and '3d' in TAGS.get(s, set()) and s != demand: continue           # token mode SAVE: no 3D render
         tags = TAGS.get(s, set()); hit = sorted(t for t in tags if f.get(t))
         sc = sum(f[t] for t in hit); why = list(hit)
         unported = s not in LOCAL and s not in PORTED
@@ -401,6 +403,7 @@ def _test():
     good = [{'style': 'x', 'views': 900}, {'style': 'x', 'views': 950}, {'style': 'y', 'views': 100}]           # x would be WIN
     assert auto_verdicts('solo', good, [('x', 'LOSE')], '2026-11-20') and not auto_verdicts('solo', good, [('x@solo', 'LOSE')], '2026-11-20', {'x@solo'})   # owner-pinned lines never flip
     assert hook_flags('Why do you sneeze in bright sunlight?') == ['question', 'second-person', 'short']
+    f0 = collections.Counter(); r3 = [{r['style'] for r in rank(f0, 'solo', [], [], [], save=x)} for x in (False, True)]; assert 'bio-glow' in r3[0] and 'bio-glow' not in r3[1] and 'iso-cutaway' in r3[1]
     assert len(library_ids() - LOCAL) >= 20 and 'tier-list' in library_ids(), len(library_ids())
     assert all(s in TAGS for s in catalog()), [s for s in catalog() if s not in TAGS]
     assert {'gaming-guide', 'gaming-reaction'} <= set(KINDS)

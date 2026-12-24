@@ -21,7 +21,7 @@ def upload_once(job, call, fetch, wait=time.sleep):
         return d, e
     def find():
         d, e = read('YOUTUBE_LIST_PLAYLIST_ITEMS', {'playlistId': 'UU' + cid[2:], 'maxResults': 50, 'part': 'snippet'})
-        if e or 'items' not in d: raise RuntimeError('cannot read the channel, so nothing is uploaded: ' + str(e or d)[:150])
+        if e or 'items' not in d: raise RuntimeError('cannot read the channel, so nothing is uploaded: ' + ('quotaExceeded ' if quota(e) else '') + str(e or d)[:150])
         return next((i['snippet']['resourceId']['videoId'] for i in d['items'] if i['snippet']['title'].strip() == job['title'].strip()), None)
     sent = False
     try:
@@ -49,7 +49,7 @@ def _test():
         def call(s, tool, a, acct):
             assert acct == 'youtube_maimon-mealy'
             if s.mode == 'dead': return {}, 'connected account expired'
-            if s.busy: s.busy -= 1; return {}, '403 quotaExceeded'
+            if s.busy: s.busy -= 1; return {}, getattr(s, 'busy_text', '403 quotaExceeded')
             if tool == 'YOUTUBE_LIST_PLAYLIST_ITEMS': return {'items': [{'snippet': {'title': t, 'resourceId': {'videoId': 'id' + t}}} for t in s.videos]}, ''
             if tool == 'YOUTUBE_GET_VIDEO_DETAILS_BATCH': return {'items': [{'status': {'privacyStatus': 'private'}}]}, ''
             s.sent += 1
@@ -63,7 +63,8 @@ def _test():
     y = YT('quota'); assert run(y).startswith('QUOTA;composio;') and y.sent == 3; y.videos.insert(0, 'T'); assert run(y) == 'DONE;idT;NONE;already there' and y.sent == 3   # Windsor took it over: Composio does not send it again
     y = YT('dead'); assert run(y).startswith('FAILED;cannot read the channel') and y.sent == 0                             # channel unreadable: never upload blind
     y = YT(busy=3); assert run(y) == 'DONE;idT;NONE;new' and y.sent == 1                                                  # quota flickers: asked again, uploaded once
-    y = YT(busy=99); assert run(y).startswith('QUOTA;composio;cannot read') and y.sent == 0                               # quota really gone: Composio sends nothing, Windsor's turn
+    y = YT(busy=99); y.busy_text = '{ error: { code: 403, message: ' + 'x' * 200 + ' quotaExceeded';                      # the word stands far into the real answer (24 Dec)
+    assert run(y).startswith('QUOTA;composio;cannot read') and y.sent == 0                               # quota really gone: Composio sends nothing, Windsor's turn
     for ch in ('fin', 'shop'): y = YT(); assert run(y, job | {'channel': ch}).startswith('FAILED;' + ch) and y.sent == 0   # never another channel
     print('yt_upload.py: self-check OK')
 

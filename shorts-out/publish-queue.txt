@@ -95,6 +95,7 @@
 2026-12-24T04:30:00Z  wBnfOCus58Q  Why Your Stomach Drops On A Roller Coaster  DONE (public, live read 24 Dec 08:46Z)
 2026-12-24T12:30:00Z  axfBhGJO6Ks  Why Does A Paper Cut Hurt So Much  PENDING (publishAt set on YouTube for this time, 24 Dec: YouTube makes it public itself; do not switch or reschedule it, only mark DONE once it is public)
 2026-12-25T05:30:00Z  WjxpuA5VSJU  Why A Random Number Changes Your Guess  PENDING (publishAt set on YouTube for this time, 24 Dec: YouTube makes it public itself; do not switch or reschedule it, only mark DONE once it is public)
-2026-12-25T12:30:00Z  lX_WqWwz9NM  Why Salty Food Makes You Thirsty  PENDING (publishAt set on YouTube for this time, 24 Dec: YouTube makes it public itself; do not switch or reschedule it, only mark DONE once it is public)
+2026-12-25T12:30:00Z  9qk2Ha77SBc  Why Salty Food Makes You So Thirsty  PENDING (publishAt set on YouTube for this time, 24 Dec: YouTube makes it public itself; do not switch or reschedule it, only mark DONE once it is public)
+2026-12-25T12:30:00Z  lX_WqWwz9NM  Why Salty Food Makes You Thirsty  HELD (24 Dec: replaced by 9qk2Ha77SBc, same script in a new look; stays private, no publish time, never deleted)
 2026-12-25T13:30:00Z  fgtMOEFoApA  Why Sunburn Hurts Hours Later  PENDING (publishAt set on YouTube for this time, 24 Dec: YouTube makes it public itself; do not switch or reschedule it, only mark DONE once it is public)
 2026-12-26T05:30:00Z  CTAXhXWU_0A  The Moon Is Not Bigger Near The Horizon  PENDING (publishAt set on YouTube for this time, 24 Dec: YouTube makes it public itself; do not switch or reschedule it, only mark DONE once it is public)
