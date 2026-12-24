@@ -1,3 +1,4 @@
 file,video_id,type,hook,other_type,other_hook,style,views,stay,hold3,hold6,pct,secs,subs
 99-paper-cut,,question,Why does a paper cut hurt so much?,belief,A tiny cut should barely hurt. It does not work that way.,,,,,,,,
 100-anchoring,,question,Why can a random number change your guess?,belief,Everyone says your guesses are your own. A spinning wheel says otherwise.,,,,,,,,
+101-salty-thirst,,belief,Everyone says chips make you thirsty because they're dry. Wrong.,you,"If you can't stop drinking water after chips, your blood is the reason.",,,,,,,,

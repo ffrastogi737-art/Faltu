@@ -148,7 +148,10 @@ def cmd_preflight(f):
     me = look(f); scores = [(alike(me, look(p)), p.stem) for p in last]
     print('look vs last reels: ' + ', '.join(f'{n} {x:.2f}' for x, n in scores))
     if hit := [n for x, n in scores if x >= SAME_LOOK]: bad.append('same look as ' + ', '.join(hit) + ': change layout, drawing and motion, not only the colours')
-    if maybe := [n for x, n in scores if MAYBE <= x < SAME_LOOK]: sheet(last + [f]); print(f'OPEN {SHEET} and decide yourself: the last row (this reel) may look like ' + ', '.join(maybe))
+    if maybe := [n for x, n in scores if MAYBE <= x < SAME_LOOK]:
+        try: sheet(last + [f])
+        except Exception as e: print('look sheet not drawn (ffmpeg crashed, 24 Dec); compare the contact sheets by eye:', type(e).__name__)
+        print(f'OPEN {SHEET} and decide yourself: the last row (this reel) may look like ' + ', '.join(maybe))
     for x in bad: print('FAIL', x)
     if not bad and not draft:
         rs = [r for r in hook_rows() if r['file'] != f.stem]; hk = sc['hook']
