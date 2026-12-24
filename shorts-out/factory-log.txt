@@ -133,3 +133,5 @@ solo  91-brain-freeze.mp4 (2026-12-20)
 fin  26-lotto-number.mp4 (2026-12-20)
 solo  92-recorded-voice (2026-12-21)
 solo  93-no-sleep (2026-12-21)
+body-science  99-paper-cut (2026-12-24)
+x-bias  100-anchoring (2026-12-24) WAITING UPLOAD

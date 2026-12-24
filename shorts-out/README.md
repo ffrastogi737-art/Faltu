@@ -1445,3 +1445,16 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Title:** Why Your Stomach Drops On A Roller Coaster · **Style:** blueprint (2nd video: verdict pending) · body-science · 27.3 s (ffprobe) · subscribe animation + `98-stomach-drop-ig.mp4`
 **Sources:** Science Focus, Perimeter Institute (theory, said as "scientists think", "experts still debate")
 **Status:** QUEUED: uploaded private 23 Dec (https://youtu.be/wBnfOCus58Q), goes public 24 Dec 10:00 IST (04:30Z) via timer
+
+## 99-paper-cut (24 Dec 2026)
+**Title:** Why Does A Paper Cut Hurt So Much · **Style:** pixel-quest (2nd layout: RPG dialog box with typewriter text, icon bleeding top-right) · body-science (pain/skin) · 21.7 s (ffprobe) · subscribe animation
+**Hook:** question "Why does a paper cut hurt so much?" · other (kept in script.json): belief
+**Sources:** Ohio State Wexner Medical Center, Live Science / Healthline (mechanism not settled, said as "scientists still debate")
+**Status:** QUEUED: uploaded private 24 Dec (https://youtu.be/axfBhGJO6Ks), goes public 24 Dec 18:00 IST (12:30Z) via publishAt (Windsor)
+
+## 100-anchoring (24 Dec 2026)
+**Title:** Why A Random Number Changes Your Guess · **Style:** punch-captions (NEW STYLE: flat colour per line, left-aligned stacked headline, shutter cut, sliding stripe; not the comic-pop circle layout) · x-bias (explorer, first of the family) · 23.7 s (ffprobe) · subscribe animation
+**Hook:** question "Why can a random number change your guess?" · other: belief
+**Sources:** Tversky & Kahneman 1974 (Science) via Univ. of Arizona course notes; Simply Psychology (25 vs 45 are medians in some sources, averages in others: said "about")
+**Description/tags:** see formats/100-anchoring/upload.json
+**Status:** WAITING UPLOAD (quota): Composio out, Windsor limit 1 upload a day reached 24 Dec; planned slot 25 Dec 11:00 IST (05:30Z, explore midday); the 14:00 run uploads it first
