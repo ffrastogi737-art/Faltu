@@ -1,0 +1,111 @@
+{
+ "title": "Why Does A Paper Cut Hurt So Much",
+ "voice": "am_michael",
+ "lead": 0.2,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "hype",
+ "hook": {
+  "type": "question",
+  "other": {
+   "type": "belief",
+   "text": "A tiny cut should barely hurt. It does not work that way."
+  }
+ },
+ "sources": [
+  "Ohio State Wexner Medical Center (wexnermedical.osu.edu): paper cut slices top skin layers, little bleeding, dense fingertip nerves, hands keep reopening it",
+  "Live Science / Healthline: paper cuts hit mechanical nociceptors; exact mechanism not fully settled, said as \"scientists still debate\""
+ ],
+ "lines": [
+  {
+   "text": "Why does a paper cut hurt so much?",
+   "vis": {
+    "k": "Q",
+    "icon": "hand",
+    "head": "PAPER CUT?!"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Because it strikes the worst place on your body.",
+   "vis": {
+    "k": "I",
+    "icon": "hand",
+    "head": "FINGERTIPS",
+    "fx": "hit"
+   },
+   "emo": 0.8
+  },
+  {
+   "text": "Your fingers are packed with nerve endings.",
+   "vis": {
+    "k": "I",
+    "icon": "nerve",
+    "head": "NERVE CITY",
+    "sub": "DENSELY PACKED"
+   }
+  },
+  {
+   "text": "Paper slices only the top layers of skin,",
+   "vis": {
+    "k": "I",
+    "icon": "skin",
+    "head": "TOP LAYERS",
+    "sub": "SHALLOW SLICE"
+   }
+  },
+  {
+   "text": "so there is almost no blood to seal it over.",
+   "vis": {
+    "k": "I",
+    "icon": "water",
+    "head": "NO CLOT",
+    "sub": "LITTLE BLEEDING"
+   }
+  },
+  {
+   "text": "The nerves stay exposed.",
+   "vis": {
+    "k": "S",
+    "big": "EXPOSED",
+    "label": "NERVES UNCOVERED",
+    "fx": "boom"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "And you use your hands all day,",
+   "vis": {
+    "k": "I",
+    "icon": "hand",
+    "head": "NEVER RESTS"
+   }
+  },
+  {
+   "text": "so the cut keeps reopening.",
+   "vis": {
+    "k": "I",
+    "icon": "skin",
+    "head": "REOPENS",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Scientists still debate the exact reason.",
+   "vis": {
+    "k": "I",
+    "icon": "brain",
+    "head": "STILL DEBATED"
+   }
+  },
+  {
+   "text": "Why does a paper cut hurt so much?",
+   "vis": {
+    "k": "Q",
+    "icon": "hand",
+    "head": "NOW YOU KNOW"
+   },
+   "emo": 0.9
+  }
+ ]
+}

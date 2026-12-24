@@ -1,0 +1,110 @@
+{
+ "title": "Why A Random Number Changes Your Guess",
+ "voice": "am_michael",
+ "lead": 0.2,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "hype",
+ "hook": {
+  "type": "question",
+  "other": {
+   "type": "belief",
+   "text": "Everyone says your guesses are your own. A spinning wheel says otherwise."
+  }
+ },
+ "sources": [
+  "Tversky & Kahneman 1974, Science, \"Judgment under Uncertainty\": rigged wheel 10 vs 65, median UN-Africa estimates 25 vs 45 (via Univ. of Arizona course notes courses.eller.arizona.edu and Simply Psychology)",
+  "Simply Psychology / LibreTexts Cognitive Psychology: anchoring and adjustment (some sources report averages, so \"about\")"
+ ],
+ "lines": [
+  {
+   "text": "Why can a random number change your guess?",
+   "vis": {
+    "k": "Q",
+    "icon": "brain",
+    "head": "RANDOM NUMBER?"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "In 1974, psychologists spun a rigged wheel.",
+   "vis": {
+    "k": "I",
+    "icon": "clock",
+    "head": "1974 RIGGED WHEEL",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "It stopped on 10, or on 65.",
+   "vis": {
+    "k": "I",
+    "icon": "clock",
+    "head": "10 OR 65"
+   }
+  },
+  {
+   "text": "Then they asked: what percent of UN members are African countries?",
+   "vis": {
+    "k": "I",
+    "icon": "person",
+    "head": "GUESS THE PERCENT",
+    "sub": "AFRICAN UN MEMBERS"
+   }
+  },
+  {
+   "text": "People who saw ten guessed about twenty five percent.",
+   "vis": {
+    "k": "I",
+    "icon": "person",
+    "head": "SAW 10 > GUESSED 25%"
+   }
+  },
+  {
+   "text": "People who saw sixty five guessed about forty five.",
+   "vis": {
+    "k": "S",
+    "big": "45%",
+    "label": "SAW 65",
+    "fx": "boom"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "The wheel meant nothing. They knew it.",
+   "vis": {
+    "k": "I",
+    "icon": "eye",
+    "head": "MEANT NOTHING",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "Your brain grabs the first number it sees, and barely lets go.",
+   "vis": {
+    "k": "I",
+    "icon": "brain",
+    "head": "THE FIRST NUMBER STICKS"
+   }
+  },
+  {
+   "text": "It's called anchoring.",
+   "vis": {
+    "k": "I",
+    "icon": "brain",
+    "head": "ANCHORING",
+    "fx": "hit"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Why can a random number change your guess?",
+   "vis": {
+    "k": "Q",
+    "icon": "brain",
+    "head": "NOW YOU KNOW"
+   },
+   "emo": 0.9
+  }
+ ]
+}
