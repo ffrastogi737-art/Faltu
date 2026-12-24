@@ -1470,3 +1470,9 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Hook:** you "If your sunburn only hurts tonight, the damage was done hours ago." · other: number
 **Sources:** MedlinePlus (pain worst 6-48 h), Healthline (appears 3-5 h, peaks about a day), SBS / Scientific American (DNA damage, inflammatory signals take hours); said "usually"
 **Status:** QUEUED: uploaded private 24 Dec (https://youtu.be/fgtMOEFoApA, Composio), publishAt 25 Dec 19:00 IST (13:30Z) set via Windsor
+
+## 103-moon-illusion (24 Dec 2026)
+**Title:** The Moon Is Not Bigger Near The Horizon · **Style:** night-sky HUD (new look: starfield, code-drawn moon, fingernail overlay, measuring brackets, horizon silhouettes; top-5-countdown slot) · x-illusion (explorer: a test the viewer can do) · 22.1 s + subscribe animation
+**Hook:** number "A fingernail at arm's length covers the whole Moon, every single time." · other: belief
+**Sources:** NASA Science (Moon Illusion; Photographing the Moon Illusion, 2017), Wikipedia / Scientific American (occurs at sea and in orbit; cause not settled, said so)
+**Status:** QUEUED: uploaded private 24 Dec (https://youtu.be/CTAXhXWU_0A, Composio), publishAt 26 Dec 11:00 IST (05:30Z) set via Windsor
