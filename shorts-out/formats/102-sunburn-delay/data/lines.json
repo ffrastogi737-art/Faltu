@@ -1,0 +1,53 @@
+{
+ "duration": 20.845,
+ "lines": [
+  {
+   "i": 0,
+   "text": "If your sunburn only hurts tonight, the damage was done hours ago.",
+   "start": 0.25,
+   "end": 2.796
+  },
+  {
+   "i": 1,
+   "text": "UV light hits your skin and breaks the DNA inside its cells.",
+   "start": 2.996,
+   "end": 6.004
+  },
+  {
+   "i": 2,
+   "text": "Right then, you feel nothing.",
+   "start": 6.204,
+   "end": 7.387
+  },
+  {
+   "i": 3,
+   "text": "But hurt cells release alarm chemicals, and those take hours to build up.",
+   "start": 7.587,
+   "end": 10.667
+  },
+  {
+   "i": 4,
+   "text": "They widen your blood vessels and call in immune cells.",
+   "start": 10.867,
+   "end": 12.638
+  },
+  {
+   "i": 5,
+   "text": "That is the redness, the heat, and the pain.",
+   "start": 12.838,
+   "end": 14.753
+  },
+  {
+   "i": 6,
+   "text": "Pain is usually worst somewhere between six hours and two days later.",
+   "start": 14.953,
+   "end": 17.458
+  },
+  {
+   "i": 7,
+   "text": "So when it finally hurts, the damage was done hours ago.",
+   "start": 17.658,
+   "end": 19.945
+  }
+ ]
+}
