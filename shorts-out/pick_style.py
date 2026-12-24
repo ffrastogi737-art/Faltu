@@ -16,6 +16,7 @@ videos gets +1 instead of +2 for being proven. Commentary and react rows are oth
 (IST) and its views were measured after it went public; skipped rows are printed with the reason.
 shortcut: script features are keyword counts, not a language model; the agent reads the ranking and overrides it when the story says so."""
 import re, sys, pathlib, csv, json, collections, statistics as st, datetime as dt
+import slot
 D = pathlib.Path(__file__).parent
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 BANNED = {'chalk-talk'}   # owner 26 Nov 2026: the blackboard theme is deleted and never used again (history rows stay)
@@ -134,6 +135,7 @@ def perf_rows(ch, now=None):
         why = ('no video id yet' if r['video_id'].strip() == 'TBD' else
                'no view count' if not v.isdigit() else
                'not public yet' if pub and pub > now_s else
+               'public during the YouTube fault, slot.py FAULT' if slot.in_fault(pub) else
                'views measured before it went public, refresh it' if pub and chk and chk < pub[:10] else None)
         if why:
             skipped.append(f"{r['file']} ({why})"); continue

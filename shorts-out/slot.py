@@ -34,6 +34,11 @@ def ist_to_utc(s): return dt.datetime.strptime(s, '%Y-%m-%d %H:%M') - IST_OFF
 def _int(s):
     s = (s or '').strip(); return int(s) if s.isdigit() else None
 
+# YouTube's own Shorts fault: support.google.com/youtube/thread/482113939 (posted about 20 Dec 2026, marked fixed 21 Dec) names 'sudden drops in Shorts views and impressions', no start time.
+# The window is ours: from the first reel that fell to the last one before the fix. These reels say nothing about a style, hook or hour, so they count in no median.
+FAULT = ('2026-12-19 20:00', '2026-12-22 00:00')                 # IST
+def in_fault(public_ist): return FAULT[0] <= public_ist.strip()[:16] < FAULT[1]
+
 YT_SAME = {'gta': 'fin', 'fin': 'fin'}                           # legacy gta rows and new fin rows are the same YouTube channel
 
 def load_rows(ch):
@@ -65,7 +70,7 @@ def clean(raw, now_ist):
         vid = (r['video_id'] or '').strip(); views = _int(r['views']); v72 = _int(r.get('views_72h'))
         mode = (r.get('slot_mode') or '').strip() or 'legacy'
         pubs = (r['public_ist'] or '').strip()
-        if vid in ('', 'TBD') or views is None or not pubs or mode in NOT_TIMING: continue
+        if vid in ('', 'TBD') or views is None or not pubs or in_fault(pubs) or mode in NOT_TIMING: continue
         pub = dt.datetime.strptime(pubs, '%Y-%m-%d %H:%M')
         if pub > now_ist: continue                                                       # not public yet
         chk = (r['checked'] or '').strip()[:10]; day = pub.date().isoformat()

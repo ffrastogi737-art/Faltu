@@ -1,3 +1,7 @@
+2026-12-24 | CAUSE of the 19-21 Dec drop, checked with fresh YouTube figures (24 Dec 08:21Z): most likely YouTube's own Shorts fault, not the new styles. YouTube posted 'sudden drops in Shorts views and impressions' about 20 Dec and marked it fixed 21 Dec (support.google.com/youtube/thread/482113939); it gives no start time and does not say our channel was hit.
+  9-19 Dec: 38 reels, median 1,066. 19 Dec 20:00 - 21 Dec: 7 reels, median 280. 23 Dec (after the fix, 17-22 h old, no verdict yet): 434, 757, 611, 823. The same comic-pop style: 1,093 before (n=3), 266 in the window (n=3), 757 and 611 so far after it.
+  Not the length: the 9-19 Dec reels were already 21-34 s (median 26), the later ones 22-28 s. Not the hour: 20:00-21:00 IST reels did about 1,090 before. Old inside-out reels fail too: 60, 67, 73, 80, 82 (5 of 32 since 9 Dec under 700).
+  Done: reels public 19 Dec 20:00 - 21 Dec 23:59 IST count in no style verdict, median, alarm or slot choice (slot.py FAULT). perf.csv keeps their real numbers.
 2026-12-23 | 21:00 RUN (run at 15:35Z, Composio quotaExceeded -> Windsor only): step P: yovr1WS72rM, GJMtfq2XfVM, A0HBPWfBtas went public by themselves (Windsor live read), queue DONE; no WAITING UPLOAD entries; perf.csv views refreshed from Windsor (likes unchanged); 2 comment replies (blind-spot, cold-sleep).
 RET | AVolwZcqnlA | 15 | 896 | 1
 RET | rWAw2QXDTB4 | 14 | 1052 | 0

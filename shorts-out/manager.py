@@ -203,7 +203,7 @@ def publish_check(live, missing, perf, queue, now):
 
 def views_check(rs, now):
     """(table lines, alarm or None): median views by style, 72 h+ old, last 45 days; alarm when the newest 8 do under 0.6x the 20 before them."""
-    ok = [(t, r['style'], int(r['views'])) for r in rs if r['views'].isdigit() and (t := when(r)) and now - dt.timedelta(days=45) < t < now - dt.timedelta(hours=72)]
+    ok = [(t, r['style'], int(r['views'])) for r in rs if r['views'].isdigit() and not slot.in_fault(r['public_ist']) and (t := when(r)) and now - dt.timedelta(days=45) < t < now - dt.timedelta(hours=72)]
     ok.sort(); by = {}
     for _, s, v in ok: by.setdefault(s, []).append(v)
     lines = [f'  {s:<16} n={len(v):<3} median {st.median(v):.0f}' for s, v in sorted(by.items(), key=lambda x: -st.median(x[1]))]
@@ -246,7 +246,7 @@ def merge_read(text, now):
 def care(solo, now, sunday):
     """Work that needs a head, only when there is some."""
     med = st.median([int(r['views']) for r in solo if r['views'].isdigit() and int(r['views'])] or [0]); out = []
-    aged = [r for r in solo if r['views'].isdigit() and (t := when(r)) and dt.timedelta(hours=48) <= now - t < dt.timedelta(hours=72) and int(r['views']) < med / 2]
+    aged = [r for r in solo if r['views'].isdigit() and not slot.in_fault(r['public_ist']) and (t := when(r)) and dt.timedelta(hours=48) <= now - t < dt.timedelta(hours=72) and int(r['views']) < med / 2]
     for r in aged: out.append(f"weak at 48 h: {r['file']} {r['views']} views, median {med:.0f} \"{r['title']}\" -> one-line post-mortem in loop-log.txt (LOOP.md d); at most ONE better title a day (FACTORY.md CHANNEL CARE)")
     nest = [l for l in (D / 'nightfeed/posted.txt').read_text().splitlines() if (p := [x.strip() for x in l.split('|')]) and len(p) >= 6 and re.match(r'20\d\d-', p[0]) and p[2].isdigit() and not p[5] and dt.datetime.strptime(p[0], '%Y-%m-%d') < now - dt.timedelta(hours=60)]
     if nest: out.append(f'LittleNest: {len(nest)} posted.txt rows wait for their reach (nightfeed/DAILY.md step 6, read-only): ' + ', '.join(l.split('|')[2].strip() for l in nest))
@@ -330,6 +330,8 @@ def _test():
     vs = [R(str(i), str(i), f'2026-12-{1 + i // 4:02d} 1{i % 4}:00', style='good' if i < 20 else 'bad', views='1000' if i < 20 else '200') for i in range(28)]
     t, alarm = views_check(vs, now); assert 'good' in t[0] and alarm and 'median 200' in alarm, (t, alarm)
     assert views_check(vs[:20], now)[1] is None
+    fault = [dict(r, public_ist='2026-12-20 10:00') for r in vs[20:]]; assert views_check(vs[:20] + fault, dt.datetime(2026, 12, 28))[1] is None, 'reels of the YouTube fault raise no alarm'
+    assert slot.in_fault('2026-12-19 20:00') and not slot.in_fault('2026-12-19 19:00') and not slot.in_fault('2026-12-23 16:00') and not slot.in_fault('')
     assert missed_days({'solo': [R('a', '1', '2026-12-22 10:00')]}, now)[-1] == '22 Dec: solo 1/3'
     H = lambda t, stay, n: [{'type': t, 'stay': str(stay + .09 * ((i % 5) - 2) / 1.5), 'views': '900'} for i in range(n)]
     assert hook_result(H('you', .6, 12) + H('question', .45, 12))[0] == 'you' and next_types(H('you', .6, 12) + H('question', .45, 12))[0] == 'you'
