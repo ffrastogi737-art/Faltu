@@ -1458,3 +1458,9 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Sources:** Tversky & Kahneman 1974 (Science) via Univ. of Arizona course notes; Simply Psychology (25 vs 45 are medians in some sources, averages in others: said "about")
 **Description/tags:** see formats/100-anchoring/upload.json
 **Status:** QUEUED: uploaded private 24 Dec (https://youtu.be/WjxpuA5VSJU, Composio), publishAt 25 Dec 11:00 IST (05:30Z) set via Windsor
+
+## 101-salty-thirst (24 Dec 2026)
+**Title:** Why Salty Food Makes You Thirsty · **Style:** stack-split (diagonal two-panel layout, seam flips each shot, icon slides in) · body-science (food reactions) · 20.7 s + subscribe animation
+**Hook:** belief "Everyone says chips make you thirsty because they're dry. Wrong." · other: you
+**Sources:** NIH NHLBI 2019, NPR / UCSF 2019 (mouse research), PMC5957508 (osmoreceptor shrink, textbook account)
+**Status:** QUEUED: uploaded private 24 Dec (https://youtu.be/lX_WqWwz9NM, Composio), publishAt 25 Dec 18:00 IST (12:30Z) set via Windsor
