@@ -41,7 +41,7 @@ Per video the order is unchanged (DECIDE story first). Quota hit (`quotaExceeded
   never as a recolour. As many frames, sheets and repeated looks as the reel needs. After the final render watch the WHOLE reel on a contact sheet (a frame every 0.33 s) and fix what is wrong, then open /tmp/looks.jpg (preflight draws it: this reel under the 5 before it) BEFORE the upload; same layout = build it again.
 - **SAVE = the week must last.** Stays: 3 public reels a day, facts from 2 sources, preflight, the look check with /tmp/looks.jpg opened once, one contact sheet a reel. Goes: 3D renders (`pick_style.py` leaves them out by itself), TREND SCAN and market research, new experiments (a new explorer family, new hypotheses;
   what the owner has said yes to is finished), extra subagents (one at a time, Haiku for uploads and records), files and pages read twice.
-- **In both modes unchanged, because they are not about tokens:** the YouTube upload quota, real money (no paid tool or plan), 3 reels a day, one factory run at a time and one reel at a time (`slot.py` must see each booking), fetch + merge before every push, one public post = one approval of the rules in CLAUDE.md.
+- **In both modes unchanged, because they are not about tokens:** the YouTube upload quota, real money (no paid tool or plan), 3 reels a day, one factory run at a time and one reel at a time (`slot.py` must see each booking), fetch + merge before every push, and every hard limit in CLAUDE.md.
 
 ## RUN ORDER (owner, 19 Nov 2026: check first, then research, then comments, then new videos)
 Every factory run does these in this order. SAVE mode only: stop a step if the tokens are tight. Never skip CHECK.
