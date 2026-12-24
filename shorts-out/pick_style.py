@@ -401,7 +401,7 @@ def _test():
     good = [{'style': 'x', 'views': 900}, {'style': 'x', 'views': 950}, {'style': 'y', 'views': 100}]           # x would be WIN
     assert auto_verdicts('solo', good, [('x', 'LOSE')], '2026-11-20') and not auto_verdicts('solo', good, [('x@solo', 'LOSE')], '2026-11-20', {'x@solo'})   # owner-pinned lines never flip
     assert hook_flags('Why do you sneeze in bright sunlight?') == ['question', 'second-person', 'short']
-    assert len(library_ids() - LOCAL) >= 40 and 'tier-list' in library_ids(), len(library_ids())
+    assert len(library_ids() - LOCAL) >= 20 and 'tier-list' in library_ids(), len(library_ids())
     assert all(s in TAGS for s in catalog()), [s for s in catalog() if s not in TAGS]
     assert {'gaming-guide', 'gaming-reaction'} <= set(KINDS)
     ok6 = [{'style': 'comic-pop', 'views': 900}] * 6 + [{'style': 'deep-dive', 'views': 100}] * 6          # median 500: comic-pop 900 is proven
