@@ -106,3 +106,5 @@ Why Do You Get Brain Freeze | 2026-12-20 19:00 IST | evening bin exploit; NEW ST
 2026-12-23 HYPOTHESIS: Testing midday bin 11:00 IST, n=4 -> target >= 1.2x channel fair median (956). 97-baby-bones x-quiz first explorer video of the family (storybook).
 NEW STYLE punch-captions | 2026-12-24 | solo 100-anchoring, flat colour + left stacked headline + shutter cut (layout and motion differ from comic-pop, preflight look <=0.42) | verdict after 2 videos
 2026-12-24 solo 99-paper-cut: pixel-quest rebuilt with RPG dialog layout (preflight rejected the circle layout as same look, 0.9). Windsor 1 upload/day limit hit after 99; 100 WAITING. HYPOTHESIS slot 25 Dec 11:00 IST: Testing midday bin 11:00 IST, n=4 -> target >= 1.2x fair median (956)
+HYPOTHESIS: Testing midday bin 11:00 IST, n=4 -> target >= 1.2x channel fair median (1009) | 103-moon-illusion | 2026-12-26 11:00 IST
+NEW STYLE terminal (rebuilt 24 Dec, 102-sunburn-delay), NEW LOOK stack-split diagonal panels (101), night-sky HUD (103); x-illusion family: moon illusion test

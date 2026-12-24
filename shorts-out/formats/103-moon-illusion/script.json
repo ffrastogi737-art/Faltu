@@ -1,0 +1,99 @@
+{
+ "title": "The Moon Is Not Bigger Near The Horizon",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "hype",
+ "hook": {
+  "type": "number",
+  "other": {
+   "type": "belief",
+   "text": "Everyone says the Moon grows near the horizon. A fingernail says it doesn't."
+  }
+ },
+ "sources": [
+  "NASA Science: \"The Moon Illusion: why does the Moon look so big sometimes\" (photos show the same width; cause not settled; fingernail / paper tube tests)",
+  "NASA Science: \"Photographing the Moon illusion\" (June 2017 photo series, same diameter)",
+  "Wikipedia Moon illusion / Scientific American: illusion occurs at sea and for astronauts, so foreground objects are not the cause"
+ ],
+ "lines": [
+  {
+   "text": "A fingernail at arm's length covers the whole Moon, every single time.",
+   "vis": {
+    "k": "M",
+    "pos": "high",
+    "nail": 1,
+    "tag": "FINGERNAIL TEST",
+    "sub": "ARM OUT"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Even the giant orange Moon sitting on the horizon.",
+   "vis": {
+    "k": "M",
+    "pos": "low",
+    "nail": 1,
+    "tag": "HORIZON MOON TOO"
+   }
+  },
+  {
+   "text": "Photos show it is the same width, low or high.",
+   "vis": {
+    "k": "M",
+    "pos": "both",
+    "nail": 0,
+    "tag": "SAME WIDTH",
+    "sub": "NASA PHOTO TESTS",
+    "fx": "hit"
+   }
+  },
+  {
+   "text": "So why does it look huge? Honestly, scientists still do not agree.",
+   "vis": {
+    "k": "T",
+    "head": "WHY SO BIG?",
+    "sub": "NASA: NOT SETTLED"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "It happens at sea, with nothing nearby to compare.",
+   "vis": {
+    "k": "M",
+    "pos": "sea",
+    "nail": 0,
+    "tag": "EVEN AT SEA"
+   }
+  },
+  {
+   "text": "So it is not the trees and the buildings.",
+   "vis": {
+    "k": "T",
+    "head": "NOT THE TREES",
+    "sub": "EMPTY HORIZON, SAME TRICK"
+   }
+  },
+  {
+   "text": "Try it tonight. Fingernail, arm out, low Moon.",
+   "vis": {
+    "k": "M",
+    "pos": "low",
+    "nail": 1,
+    "tag": "TRY IT TONIGHT",
+    "fx": "hit"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Same Moon, same size. Your fingernail will prove it.",
+   "vis": {
+    "k": "M",
+    "pos": "both",
+    "nail": 1,
+    "tag": "SAME MOON"
+   },
+   "emo": 0.9
+  }
+ ]
+}
