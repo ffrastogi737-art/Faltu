@@ -45,6 +45,8 @@ Per video the order is unchanged (DECIDE story first). Quota hit (`quotaExceeded
 
 ## RUN ORDER (owner, 19 Nov 2026: check first, then research, then comments, then new videos)
 Every factory run does these in this order. SAVE mode only: stop a step if the tokens are tight. Never skip CHECK.
+0. AFTERNOON RUN ONLY, first thing, before any upload: MANAGER.md steps 1-4 (one read, `manager.py daily`, repair its FIX lines). Why here (24 Dec 2026): Composio's YouTube limit is shared by all Composio users (its docs), is fresh at 13:30 IST and was used up
+   by 16:56 on 24 Dec and by the evening of 23 Dec, though our own reads are a few dozen of 10,000 units. The evening runs then have only the public feed: it proves which reels are out and their views, not what is private or its publish time.
 1. CHECK (Haiku, light): today's live count per channel (IST day): solo hype target 3 public (owner 23 Dec), plus the
    weekly long video. Check what is due (step P), what is private with no publishAt (fix it or report it), duplicates,
    and the Instagram reels that are due. Fix what the records say is wrong. Keep tool output small.
@@ -209,6 +211,7 @@ and leave it alone. slot.py stays the only source of any new time.
 2. LIVE CHECK: collect every `PENDING` line of publish-queue.txt, every `HELD` line whose time is still ahead (it must read private with NO publishAt), every PENDING ig-queue entry, and every Kratos row of perf.csv whose
    `public_ist` is today or earlier and not marked PUBLIC in its README. Read their real state in one batch (YOUTUBE_GET_VIDEO_DETAILS_BATCH
    parts ["status"], account `youtube_maimon-mealy`; Instagram: INSTAGRAM_GET_IG_MEDIA by media id if an entry has one).
+   Refused (quota, usual from late afternoon until 13:30 IST): no second try; run MANAGER.md steps 2 and 3 instead. The public feed in it marks what is public as DONE by itself; for the private ones say "not read, limit used up", change nothing.
 3. ALREADY LIVE: privacyStatus public (or the IG post exists) -> line/entry `DONE`, README `PUBLIC <date> <time> IST`. Nothing is posted or switched again.
 4. DUE (slot <= now + 10 min) and still private, id + title match our record: do step P exactly (solo: the owner-approved timed switch, read back; IG: post).
    A `HELD` line (24 Dec: `lX_WqWwz9NM`, replaced by a new look) is never due: it stays private, gets no time, and a publishAt on it is taken off (MANAGER.md step 4).

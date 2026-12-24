@@ -269,20 +269,26 @@ def repeats(log, fix, today):
     return [x for x in fix if f'[{key(x)}]' in old]
 
 UNREAD = 'could not read YouTube'
+EARLIER = ' | earlier today: '
 def cmd_unread(err, lines, now):
-    """YouTube did not answer: nothing is judged missing, overdue or wrong, and nothing is repaired. Only the views the public feed shows are written."""
+    """YouTube did not answer: nothing is judged missing, overdue or wrong, and nothing on YouTube is repaired. What the public feed proves (this reel is out, its views) is written."""
     today = (now + slot.IST_OFF).date(); why = err[0].split(';', 2)[-1][:80] if err else 'the read printed no COUNT line'
-    feed = {p[1]: ['solo'] + p[1:] for l in lines if l.startswith('FEED|') and len(p := l.strip().split('|')) >= 8}
+    feed = {p[1]: ['solo'] + p[1:] for l in lines if l.startswith('FEED|') and len(p := l.strip().split('|')) >= 8}; live = 'public feed not read'
     print(f'{UNREAD}, {why}. Repair nothing, upload nothing, move nothing: the next run looks again.')
     if feed:
-        merge_read('\n'.join('|'.join(p) for p in feed.values()), now)
-        due = [r for r in rows('solo') if (t := when(r)) and now - dt.timedelta(hours=36) < t < now - dt.timedelta(minutes=30)]
-        print(f"NOTE public feed: {sum(r['video_id'] in feed for r in due)} of the {len(due)} reels due in the last 36 h are out" + ''.join(f"; not seen there: {r['file']}" for r in due if r['video_id'] not in feed))
-    log = D / 'manager-log.txt'; old = log.read_text() if log.exists() else ''; y = (today - dt.timedelta(days=1)).isoformat(); cmd_stock(now)
+        merge_read('\n'.join(['|'.join(p) for p in feed.values()] + [l for l in lines if l.startswith('HOOK;')]), now)
+        due = [r for r in rows('solo') if (t := when(r)) and now - dt.timedelta(hours=36) < t < now - dt.timedelta(minutes=30)]; unseen = [r['file'] for r in due if r['video_id'] not in feed]
+        live = f"{len(due) - len(unseen)} of the {len(due)} reels due in the last 36 h are live (public feed)" + ''.join(f'; not seen there: {f}' for f in unseen)
+        q = D / 'publish-queue.txt'; old = q.read_text() if q.exists() else ''
+        new = '\n'.join(re.sub(r'  PENDING\b.*', f'  DONE (public, YouTube feed {now:%d %b %H:%M}Z)', l) if len(p := l.split()) > 1 and p[1] in feed else l for l in old.split('\n'))
+        if new != old: q.write_text(new)
+    print('NOTE ' + live)
+    log = D / 'manager-log.txt'; old = log.read_text() if log.exists() else ''; y = (today - dt.timedelta(days=1)).isoformat(); days = cmd_stock(now)
+    mine = next((l for l in old.splitlines() if l.startswith(today.isoformat())), ''); good = mine.split(EARLIER)[-1] if EARLIER in mine else mine[13:] if mine and UNREAD not in mine else ''        # the full read of the afternoon
     if why != 'quota' and re.search('expired|not connected|no connected|no active|unauthori|invalid_grant|401', why, re.I): print('DIKKAT the YouTube sign-in of solo hype is lost: ' + why)
-    elif any(l.startswith(y) and UNREAD in l for l in old.splitlines()): print('DIKKAT YouTube could not be read two days running: ' + why)
-    log.write_text('\n'.join(([l for l in old.splitlines() if not l.startswith(today.isoformat())] + [f'{today} | {UNREAD}, {why} | feed {len(feed)}'])[-60:]) + '\n')
-    print('MANAGER: not checked today'); return False
+    elif not good and any(l.startswith(y) and UNREAD in l and EARLIER not in l for l in old.splitlines()): print('DIKKAT YouTube could not be read two days running: ' + why)
+    log.write_text('\n'.join(([l for l in old.splitlines() if not l.startswith(today.isoformat())] + [f"{today} | {live} | stock solo {days['solo']:.1f} d | {UNREAD}, {why}" + (EARLIER + good if good else '')])[-60:]) + '\n')
+    print('MANAGER: ' + ('full check done earlier today, now only the public feed' if good else 'not checked today')); return False
 
 def cmd_daily(read_file):
     now = UTC(); today = (now + slot.IST_OFF).date(); text = pathlib.Path(read_file).read_text(); lines = text.splitlines()
@@ -372,6 +378,16 @@ def _test():
             assert at(3) in perf and at(-20) in perf and ',OUT,x,k,' + at(5) + ',18,2,' in perf, perf                                    # times untouched, the feed's views kept
             if 'FEED' in text: assert '1 of the 2 reels' in o and 'not seen there: late' in o, o
         assert (D / 'manager-log.txt').read_text().count('\n') == 1
+        # the afternoon read worked, the evening one is refused: its result stays in the day's line, the feed marks what is out, no two-days alarm
+        y, d0 = (t0 - dt.timedelta(days=1)).date(), t0.date()
+        (D / 'manager-log.txt').write_text(f'{y} | {UNREAD}, quota | feed 15\n{d0} | fix 1 | stock solo 1.0 d | [late LATE]\n')
+        (D / 'publish-queue.txt').write_text('2026-12-24T12:30:00Z  OUT  Out  PENDING (publishAt set)\n2026-12-25T12:30:00Z  NEXT  Next  PENDING (publishAt set)\n')
+        rd.write_text('ERROR;X;quota\nFEED|OUT|public||2026-12-23T10:38|18|2|Out')
+        for _ in range(2):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf): cmd_daily(rd)
+            l = (D / 'manager-log.txt').read_text().splitlines()[-1]; assert '1 of the 2 reels' in l and l.count(EARLIER) == 1 and l.endswith('| [late LATE]') and 'DIKKAT' not in buf.getvalue(), l
+        q = (D / 'publish-queue.txt').read_text(); assert 'OUT  Out  DONE (public' in q and 'NEXT  Next  PENDING (publishAt set)' in q, q
     D = keep
     print('manager.py: self-check OK')
 

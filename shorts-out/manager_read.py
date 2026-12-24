@@ -57,9 +57,9 @@ else:
             _out.append(';'.join(['NEWCOMMENT', 'solo', top['id'], ' '.join(cs.get('textOriginal', cs.get('textDisplay', '')).split())[:160].replace(';', ',').replace('|', ' ')]))
 for _id, r in _perf.items():
     if not _bad and r['channel'] == 'solo' and _id not in ('', 'TBD', *_seen) and r.get('public_ist', '')[:10] > (_now - dt.timedelta(days=14)).isoformat()[:10]: _out.append('MISSING;' + _id)
-# hook numbers, once per reel, 3 days after it went public
+# hook numbers, once per reel, 3 days after it went public (Analytics API: its own limit, it still answers when the Data API says quota, seen 24 Dec)
 def _an(**a): return _run('YOUTUBE_QUERY_ANALYTICS', dict(ids='channel==MINE', startDate='2026-11-01', endDate=_now.date().isoformat(), **a), need=False).get('rows') or []
-_due = [r['video_id'] for r in _hooks if r['video_id'] in _seen and not r['stay'] and (_perf.get(r['video_id'], {}).get('public_ist') or '9')[:16] < (_now + dt.timedelta(hours=5.5 - 72)).strftime('%Y-%m-%d %H:%M')]
+_due = [r['video_id'] for r in _hooks if r['video_id'] not in ('', 'TBD') and (_bad or r['video_id'] in _seen) and not r['stay'] and (_perf.get(r['video_id'], {}).get('public_ist') or '9')[:16] < (_now + dt.timedelta(hours=5.5 - 72)).strftime('%Y-%m-%d %H:%M')]
 _base = {x[0]: x[1:] for x in _an(metrics='views,engagedViews,averageViewDuration,averageViewPercentage,subscribersGained', dimensions='video', filters='video==' + ','.join(_due))} if _due else {}
 for v, (vw, en, sec, pct, sub) in _base.items():
     if vw < 100 or not pct: continue
