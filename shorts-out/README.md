@@ -1464,3 +1464,9 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Hook:** belief "Everyone says chips make you thirsty because they're dry. Wrong." · other: you
 **Sources:** NIH NHLBI 2019, NPR / UCSF 2019 (mouse research), PMC5957508 (osmoreceptor shrink, textbook account)
 **Status:** QUEUED: uploaded private 24 Dec (https://youtu.be/lX_WqWwz9NM, Composio), publishAt 25 Dec 18:00 IST (12:30Z) set via Windsor
+
+## 102-sunburn-delay (24 Dec 2026)
+**Title:** Why Sunburn Hurts Hours Later · **Style:** terminal (rebuilt: dark window, typed prompt lines that scroll up, ASCII progress bar; no comic-pop kit) · body-science (skin) · 20.8 s + subscribe animation
+**Hook:** you "If your sunburn only hurts tonight, the damage was done hours ago." · other: number
+**Sources:** MedlinePlus (pain worst 6-48 h), Healthline (appears 3-5 h, peaks about a day), SBS / Scientific American (DNA damage, inflammatory signals take hours); said "usually"
+**Status:** QUEUED: uploaded private 24 Dec (https://youtu.be/fgtMOEFoApA, Composio), publishAt 25 Dec 19:00 IST (13:30Z) set via Windsor
