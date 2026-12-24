@@ -1,6 +1,6 @@
 file,video_id,type,hook,other_type,other_hook,style,views,stay,hold3,hold6,pct,secs,subs
-99-paper-cut,,question,Why does a paper cut hurt so much?,belief,A tiny cut should barely hurt. It does not work that way.,,,,,,,,
-100-anchoring,,question,Why can a random number change your guess?,belief,Everyone says your guesses are your own. A spinning wheel says otherwise.,,,,,,,,
-101-salty-thirst-v2,,belief,Everyone says chips make you thirsty because they're dry. Wrong.,you,"If you can't stop drinking water after chips, your blood is the reason.",,,,,,,,
-102-sunburn-delay,,you,"If your sunburn only hurts tonight, the damage was done hours ago.",number,Sunburn pain is usually worst between six hours and two days after the sun.,,,,,,,,
-103-moon-illusion,,number,"A fingernail at arm's length covers the whole Moon, every single time.",belief,Everyone says the Moon grows near the horizon. A fingernail says it doesn't.,,,,,,,,
+99-paper-cut,axfBhGJO6Ks,question,Why does a paper cut hurt so much?,belief,A tiny cut should barely hurt. It does not work that way.,pixel-quest,,,,,,,
+100-anchoring,WjxpuA5VSJU,question,Why can a random number change your guess?,belief,Everyone says your guesses are your own. A spinning wheel says otherwise.,punch-captions,,,,,,,
+101-salty-thirst-v2,9qk2Ha77SBc,belief,Everyone says chips make you thirsty because they're dry. Wrong.,you,"If you can't stop drinking water after chips, your blood is the reason.",iso-cutaway,,,,,,,
+102-sunburn-delay,fgtMOEFoApA,you,"If your sunburn only hurts tonight, the damage was done hours ago.",number,Sunburn pain is usually worst between six hours and two days after the sun.,terminal,,,,,,,
+103-moon-illusion,CTAXhXWU_0A,number,"A fingernail at arm's length covers the whole Moon, every single time.",belief,Everyone says the Moon grows near the horizon. A fingernail says it doesn't.,top-5-countdown,,,,,,,
