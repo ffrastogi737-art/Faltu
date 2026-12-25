@@ -1,0 +1,70 @@
+{
+ "title": "Why Your Lips Crack In Winter",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "hook": {
+  "type": "question",
+  "other": {
+   "type": "belief",
+   "text": "You lick your lips to fix them. That is what keeps breaking them."
+  }
+ },
+ "look": {
+  "style": "doc-cinema",
+  "draws": "a vintage film gate: a pair of lips with cracks, a skin cutaway showing a thin lip layer beside a thick face layer with oil glands, a water-loss meter, cold wind streaks, a tongue licking with a drying droplet, a lip balm stick"
+ },
+ "sources": [
+  "Ohio State University Wexner Medical Center, \"Kiss chapped lips goodbye\" (lip skin has a thin barrier, no oil glands; saliva can aggravate it)",
+  "Live Science, \"Why do lips get so chapped in winter?\" (thin outer layer, cold dry air)",
+  "Cleveland Clinic / Healthline on lip licking and lip licker's dermatitis (saliva evaporates and pulls moisture, enzymes irritate)"
+ ],
+ "lines": [
+  {
+   "text": "Why do your lips crack in winter, even when you drink plenty of water?",
+   "caps": "Why do your *lips | *crack in winter | even when you *drink plenty of water",
+   "emo": 0.9
+  },
+  {
+   "text": "Because lip skin is extremely thin, with only a few layers of cells in its outer shield.",
+   "caps": "Because lip skin | is *extremely thin | with only a *few layers | of cells",
+   "emo": 0.9
+  },
+  {
+   "text": "It also has no oil glands, so it can't make its own protective coat.",
+   "caps": "It also has *no oil glands | so it can't make | its own *protective coat",
+   "emo": 0.9
+  },
+  {
+   "text": "Lips also hold fewer ceramides, the fats that help skin keep water in.",
+   "caps": "Lips also hold *fewer ceramides | the *fats that help skin | *keep water in",
+   "emo": 0.9
+  },
+  {
+   "text": "Lips lose water about three times faster than your cheeks.",
+   "caps": "Lips lose *water | about *three times faster | than your *cheeks",
+   "emo": 0.9
+  },
+  {
+   "text": "Cold, dry wind then pulls out even more.",
+   "caps": "*Cold, dry wind | then pulls out | *even more",
+   "emo": 0.9
+  },
+  {
+   "text": "Then you lick them, and the saliva dries, taking moisture with it.",
+   "caps": "Then you *lick them | the saliva *dries | taking *moisture with it",
+   "emo": 0.9
+  },
+  {
+   "text": "Saliva can also carry enzymes that irritate that thin skin.",
+   "caps": "Saliva can also carry *enzymes | that *irritate | that *thin skin",
+   "emo": 0.9
+  },
+  {
+   "text": "So the fix is a balm that seals water in, not your tongue.",
+   "caps": "So the fix is a *balm | that *seals water in | not your *tongue",
+   "emo": 0.9
+  }
+ ]
+}
