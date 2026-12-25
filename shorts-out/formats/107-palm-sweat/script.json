@@ -1,0 +1,55 @@
+{
+ "title": "Why Your Palms Sweat When You Are Nervous",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "hook": {
+  "type": "question",
+  "other": {
+   "type": "belief",
+   "text": "Everyone says sweat is there to cool you down. Your palms disagree."
+  }
+ },
+ "look": {
+  "style": "doc-cinema",
+  "draws": "a vintage film gate: a sweaty palm with glistening droplets, a skin cutaway with a coiled sweat gland and duct, a nerve signal bolt from a brain, a paw gripping a slope, droplets pooling on skin"
+ },
+ "sources": [
+  "Houston Methodist, \"How sweat works and why we sweat when we are hot as well as when we are not\" (sweating without heat; eccrine glands)",
+  "International Hyperhidrosis Society, \"Physiology of Normal Sweating\" (eccrine glands densest on palms and soles; palm and sole glands respond mainly to emotional stimuli; acetylcholine from sympathetic nerves)",
+  "PubMed 1200160, \"Sweating on paws and palms: what is its function?\" (Adelman et al., 1975: blocking paw sweat with atropine sharply reduced friction on an inclined treadmill; role of emotional sweating postulated, not tested)"
+ ],
+ "lines": [
+  {
+   "text": "Why do your palms sweat when you're nervous, even in a cold room?",
+   "caps": "Why do your *palms | *sweat when | you're *nervous | even in a *cold room",
+   "emo": 0.9
+  },
+  {
+   "text": "Because most sweat cools you, but the glands on your palms answer to emotion.",
+   "caps": "Most sweat *cools you | but the *glands | on your palms | answer to *emotion"
+  },
+  {
+   "text": "Your brain senses a threat, and nerves tell those glands to fire.",
+   "caps": "Your *brain | senses a *threat | nerves tell those *glands | to *fire"
+  },
+  {
+   "text": "Why? Nobody knows for sure, but one idea is grip.",
+   "caps": "*Why | nobody *knows for sure | one idea is *grip"
+  },
+  {
+   "text": "A 1975 study found that blocking sweat on animal paws sharply cut their grip.",
+   "caps": "A *1975 study | blocking *sweat | on animal *paws | sharply cut their *grip"
+  },
+  {
+   "text": "So a little moisture may have helped our ancestors hold on when it mattered.",
+   "caps": "A little *moisture | may have *helped | our *ancestors | hold on when it *mattered"
+  },
+  {
+   "text": "So your sweaty palms might be old grip gear, switched on by fear.",
+   "caps": "So your *sweaty palms | might be old *grip gear | switched on by *fear",
+   "emo": 0.9
+  }
+ ]
+}

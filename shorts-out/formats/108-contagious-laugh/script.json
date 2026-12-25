@@ -19,33 +19,37 @@
  "lines": [
   {
    "text": "You laugh at jokes you never heard, because someone else did.",
-   "caps": "You laugh at *jokes | you *never heard",
+   "caps": "You laugh at *jokes | you *never heard | because *someone | else *did",
    "emo": 0.9
   },
   {
    "text": "Hearing laughter switches on a part of your brain called the premotor cortex.",
-   "caps": "Hearing *laughter | switches on the *premotor cortex"
+   "caps": "Hearing *laughter | switches on a part | of your *brain | the *premotor cortex"
   },
   {
    "text": "It prepares your face muscles, so you start to smile before you decide to.",
-   "caps": "It *prepares | your *face muscles | before you *decide"
+   "caps": "It *prepares | your *face muscles | so you start to *smile | before you *decide"
   },
   {
    "text": "Happy sounds trigger it most, but other sounds, even screams, light it up too.",
-   "caps": "*Happy sounds | trigger it *most"
+   "caps": "*Happy sounds | trigger it *most | but other sounds | even *screams | light it *up"
   },
   {
    "text": "Scientists think laughter is a social signal: we are all okay here.",
-   "caps": "A social *signal | we are all *okay"
+   "caps": "*Scientists think | laughter is a *social signal | we are all *okay"
   },
   {
    "text": "That's why a laugh track works, and a giggling friend is hard to ignore.",
-   "caps": "A *laugh track | a *giggling friend | hard to *ignore"
+   "caps": "That's why a *laugh track works | and a *giggling friend | is hard to *ignore"
   },
   {
    "text": "You didn't laugh at the joke. You laughed with the room.",
-   "caps": "You didn't laugh at the *joke | you laughed with the *room",
+   "caps": "You didn't laugh | at the *joke | you laughed | with the *room",
    "emo": 0.9
   }
- ]
+ ],
+ "look": {
+  "style": "sticker-pop",
+  "draws": "die-cut sticker faces in a row laughing, a laugh wave passing from face to face, a brain sticker lighting up"
+ }
 }
