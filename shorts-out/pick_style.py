@@ -20,9 +20,9 @@ import slot
 D = pathlib.Path(__file__).parent
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 BANNED = {'chalk-talk'}   # owner 26 Nov 2026: the blackboard theme is deleted and never used again (history rows stay)
-LOCAL = {'iso-cutaway', 'storybook', 'punch-captions', 'lux-story', 'lux-finance', 'terminal', 'stack-split', 'comic-pop', 'deep-dive', 'inside-out', 'neon-versus', 'night-file', 'paper-atlas', 'stick-story', 'tall-tale',
+LOCAL = {'bio-glow', 'iso-cutaway', 'storybook', 'punch-captions', 'lux-story', 'lux-finance', 'terminal', 'stack-split', 'comic-pop', 'deep-dive', 'inside-out', 'neon-versus', 'night-file', 'paper-atlas', 'stick-story', 'tall-tale',
          'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype', 'blueprint', 'glitch-pack', 'evidence-board', 'timeline-rail'}
-PORTED = {'iso-cutaway', 'lux-story', 'lux-finance', 'terminal', 'stack-split', 'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype', 'blueprint', 'glitch-pack', 'evidence-board', 'timeline-rail', 'storybook', 'punch-captions'}  # library ids rebuilt as local styles (20 Nov 2026); more via port_style.sh
+PORTED = {'bio-glow', 'iso-cutaway', 'lux-story', 'lux-finance', 'terminal', 'stack-split', 'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype', 'blueprint', 'glitch-pack', 'evidence-board', 'timeline-rail', 'storybook', 'punch-captions'}  # library ids rebuilt as local styles (20 Nov 2026); more via port_style.sh
 # owner 3 Dec 2026: Rich Habits Daily (`fin`) must look PREMIUM and professional, never a cartoon / kid look ("comic pop is for kids who watch GTA videos").
 # FOUNDER / MONEY STORIES (owner 3 Dec 2026): paper-atlas (the weak 'Spanx' look) is banned for fin; founder stories use `lux-story` = cinematic 3D explainer
 # (street / office world, mannequin characters, moving cars, camera moves) on the lux-finance engine.
@@ -58,7 +58,7 @@ tall-tale: story skit funny dialogue 3d
 myth-or-fact: myth question quiz fast science gaming news
 comic-panels: skit funny story dialogue steps fast
 clay-diorama: story animals places 3d
-bio-glow: body science animals 3d
+bio-glow: body science animals
 cosmic-scale: space stat science 3d
 exploded-view: tech science steps 3d
 low-poly-atlas: places history stat 3d
@@ -453,7 +453,7 @@ def _test():
     good = [{'style': 'x', 'views': 900}, {'style': 'x', 'views': 950}, {'style': 'y', 'views': 100}]           # x would be WIN
     assert auto_verdicts('solo', good, [('x', 'LOSE')], '2026-11-20') and not auto_verdicts('solo', good, [('x@solo', 'LOSE')], '2026-11-20', {'x@solo'})   # owner-pinned lines never flip
     assert hook_flags('Why do you sneeze in bright sunlight?') == ['question', 'second-person', 'short']
-    f0 = collections.Counter(); r3 = [{r['style'] for r in rank(f0, 'solo', [], [], [], save=x)} for x in (False, True)]; assert 'bio-glow' in r3[0] and 'bio-glow' not in r3[1] and 'iso-cutaway' in r3[1]
+    f0 = collections.Counter(); r3 = [{r['style'] for r in rank(f0, 'solo', [], [], [], save=x)} for x in (False, True)]; assert 'cosmic-scale' in r3[0] and 'cosmic-scale' not in r3[1] and 'iso-cutaway' in r3[1]
     assert len(library_ids() - LOCAL) >= 20 and 'tier-list' in library_ids(), len(library_ids())
     assert all(s in TAGS for s in catalog()), [s for s in catalog() if s not in TAGS]
     assert {'gaming-guide', 'gaming-reaction'} <= set(KINDS)

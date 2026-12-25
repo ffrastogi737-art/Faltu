@@ -1476,6 +1476,11 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Sources:** MedlinePlus (pain worst 6-48 h), Healthline (appears 3-5 h, peaks about a day), SBS / Scientific American (DNA damage, inflammatory signals take hours); said "usually"
 **Status:** QUEUED: uploaded private 24 Dec (https://youtu.be/fgtMOEFoApA, Composio), publishAt 25 Dec 19:00 IST (13:30Z) set via Windsor
 
+## 102-sunburn-delay-v2 (25 Dec 2026)
+**Title:** Why Sunburn Only Hurts Hours Later · **Style:** bio-glow (NEW: a sunburnt person at night, back to the sun, then inside the skin: cells, DNA, vessel, immune cells, pain over two days) · body-science (skin) · 20.8 s + subscribe animation
+**Hook, script, sources, voice, music:** those of 102-sunburn-delay, unchanged
+**Status:** WAITING UPLOAD, for 25 Dec 19:00 IST (13:30Z)
+
 ## 103-moon-illusion (24 Dec 2026)
 **Title:** The Moon Is Not Bigger Near The Horizon · **Style:** night-sky HUD (new look: starfield, code-drawn moon, fingernail overlay, measuring brackets, horizon silhouettes; top-5-countdown slot) · x-illusion (explorer: a test the viewer can do) · 22.1 s + subscribe animation
 **Hook:** number "A fingernail at arm's length covers the whole Moon, every single time." · other: belief

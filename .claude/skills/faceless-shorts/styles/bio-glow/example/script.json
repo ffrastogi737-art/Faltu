@@ -1,0 +1,76 @@
+{
+ "title": "Why Sunburn Only Hurts Hours Later",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "hype",
+ "hook": {
+  "type": "you",
+  "other": {
+   "type": "number",
+   "text": "Sunburn pain is usually worst between six hours and two days after the sun."
+  }
+ },
+ "sources": [
+  "MedlinePlus (NIH): sunburn, pain is worst 6 to 48 hours after exposure",
+  "Healthline: sunburn appears 3 to 5 hours after exposure and peaks within about a day",
+  "SBS / Scientific American explainers: UV damages skin cell DNA; inflammatory signals (prostaglandins, cytokines) take hours to build and widen vessels and recruit immune cells"
+ ],
+ "lines": [
+  {
+   "text": "If your sunburn only hurts tonight, the damage was done hours ago.",
+   "vis": {
+    "k": "back, night to day"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "UV light hits your skin and breaks the DNA inside its cells.",
+   "vis": {
+    "k": "cut skin, one cell, DNA"
+   }
+  },
+  {
+   "text": "Right then, you feel nothing.",
+   "vis": {
+    "k": "face in the sun"
+   }
+  },
+  {
+   "text": "But hurt cells release alarm chemicals, and those take hours to build up.",
+   "vis": {
+    "k": "skin cells and chemicals"
+   }
+  },
+  {
+   "text": "They widen your blood vessels and call in immune cells.",
+   "vis": {
+    "k": "vessel and immune cells"
+   }
+  },
+  {
+   "text": "That is the redness, the heat, and the pain.",
+   "vis": {
+    "k": "back burns"
+   },
+   "emo": 0.9
+  },
+  {
+   "text": "Pain is usually worst somewhere between six hours and two days later.",
+   "vis": {
+    "k": "pain hill over two days"
+   }
+  },
+  {
+   "text": "So when it finally hurts, the damage was done hours ago.",
+   "vis": {
+    "k": "face, burnt, back to day"
+   },
+   "emo": 0.9
+  }
+ ],
+ "look": {
+  "style": "bio-glow",
+  "draws": "a sunburnt back and face, the sun and the night sky, UV light hitting skin cells, DNA breaking, chemicals, blood vessels and immune cells"
+ }
+}
