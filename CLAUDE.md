@@ -1,3 +1,11 @@
+# OWNER ORDER 25 Dec 2026: LOW WEEK, THEN PAUSE, until Wed 30 Dec 16:30 IST; ends by the clock (overrides every daily number, stock rule and LittleNest line below, in shorts-out/ and in any scheduled prompt)
+Solo hype: 2 public a day 26-30 Dec, 3 again from 31 Dec (`slot.py`). Build only the 4 reels for 29 and 30 Dec, in SAVE mode with every check; `manager.py make morning|afternoon` gives the number. Never build one twice.
+Then every run stops at once. First command of EVERY run: `python3 shorts-out/manager.py mode`. When it prints FACTORY PAUSED: 08:30 and 14:00 factory = upload what says WAITING UPLOAD (nothing waiting: no work), end; no comments, research or repairs.
+09:30 guard and 21:00 analytics = end. 15:30 guard and 21:25 manager (MANAGER.md steps 1-3, 8) = only check that the due reels went public. Reels already set go out by themselves; 2 a day is no fault.
+LittleNest (@LittleNest Instagram) PAUSED for the same time, from now: make nothing, publish nothing, queue nothing, read no reach; no missed post is a fault, make none up later. Only 12-sleepy-cues still goes out on 25 Dec 21:00 by its own timer (his word: "nikalne do"). Delete nothing.
+Weekly verdict timer of 27 Dec: perf.csv numbers only, no web research, change nothing in LOOP.md until the pause is over.
+From 30 Dec 16:30 IST everything above is over by itself and the rules below hold again as they were: 3 a day, FULL, normal building and stock, LittleNest.
+
 # TOKEN MODE, 24 Dec 2026: every run first reads `shorts-out/TOKEN-MODE.txt`
 FULL = quality first, nothing is shortened for tokens. SAVE = the week must last: 3 reels and all checks stay, 3D, research and experiments wait. The rules: FACTORY.md, TOKEN MODE. Only the owner's Jarvis chat has it switched. Older token or budget lines in any file count only in SAVE.
 

@@ -37,7 +37,21 @@ def _int(s):
 # YouTube's own Shorts fault: support.google.com/youtube/thread/482113939 (posted about 20 Dec 2026, marked fixed 21 Dec) names 'sudden drops in Shorts views and impressions', no start time.
 # The window is ours: from the first reel that fell to the last one before the fix. These reels say nothing about a style, hook or hour, so they count in no median.
 FAULT = ('2026-12-19 20:00', '2026-12-22 00:00')                 # IST
-def token_mode(f=D / 'TOKEN-MODE.txt'): return 'SAVE' if f.exists() and f.read_text().split()[:1] == ['SAVE'] else 'FULL'      # the switch; rules: FACTORY.md, TOKEN MODE
+# Owner 25 Dec 2026: 2 public a day until the weekly limit resets, build only what those days need, then pause the factory; all of it ends by the clock.
+LOW_FROM, LOW_TO, LOW_N = dt.date(2026, 12, 26), dt.date(2026, 12, 30), 2      # IST days
+LOW_START, LOW_END = dt.datetime(2026, 12, 25, 12, 35), dt.datetime(2026, 12, 30, 11, 0)      # UTC; the end = 16:30 IST
+def daily(ch, day): return LOW_N if ch == 'solo' and LOW_FROM <= day <= LOW_TO else DAILY[ch]
+def low(now): return LOW_START <= now < LOW_END
+def low_left(raw):
+    """Solo reels still to build for LOW_FROM..LOW_TO; a finished reel waiting for its upload (TBD) counts as built."""
+    have = sum(1 for r in raw if (r['video_id'] or '').strip() == 'TBD' or ((r['video_id'] or '').strip() and LOW_FROM.isoformat() <= (r['public_ist'] or '')[:10] <= LOW_TO.isoformat()))
+    return max(0, LOW_N * ((LOW_TO - LOW_FROM).days + 1) - have)
+def token_mode(f=D / 'TOKEN-MODE.txt', now=None):
+    """The switch; rules: FACTORY.md, TOKEN MODE. 'SAVE' or 'SAVE until 2026-12-30 16:30' (IST): after that time it is FULL by itself."""
+    w = f.read_text().split() if f.exists() else []
+    if w[:1] != ['SAVE']: return 'FULL'
+    now = now or dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+    return 'FULL' if w[1:2] == ['until'] and now >= ist_to_utc(' '.join(w[2:4])) else 'SAVE'
 def in_fault(public_ist): return FAULT[0] <= public_ist.strip()[:16] < FAULT[1]
 
 YT_SAME = {'gta': 'fin', 'fin': 'fin'}                           # legacy gta rows and new fin rows are the same YouTube channel
@@ -125,16 +139,17 @@ def decide(now_utc, raw, ch, gate=True):
     info = {'ref': ref, 'ref_kind': ref_kind, 'n_clean': len(rows), 'n_bin': dict(n_bin)}
     if gate:
         have = today_count(ch, raw, now_utc); info['today'] = have
-        if have < DAILY[ch]:
+        need = daily(ch, (now_utc + IST_OFF).date())
+        if have < need:
             t = catchup_slot(now_utc, taken)
             if t is not None:
                 h = (t + IST_OFF).hour
-                return dict(utc=t, hour=h, mode=CATCHUP, bin='catch-up', why=f"catch-up: {have}/{DAILY[ch]} today, earliest open IST slot", hypothesis=None, **info)
-            info['catchup'] = f'none: no open IST slot before 23:30 today ({have}/{DAILY[ch]}); normal scheduling for tomorrow'
+                return dict(utc=t, hour=h, mode=CATCHUP, bin='catch-up', why=f"catch-up: {have}/{need} today, earliest open IST slot", hypothesis=None, **info)
+            info['catchup'] = f'none: no open IST slot before 23:30 today ({have}/{need}); normal scheduling for tomorrow'
     # daily output first (owner 28 Nov 2026: whole days went by with no new video while uploads sat 1-2 days ahead): every slot comes from the
     # earliest IST day still short of DAILY; explore / exploit only choose the hour inside that day
     day_of = lambda c: (c[0] + IST_OFF).date()
-    open_all = [c for c in free_slots(now_utc, taken, [h for h in HOURS if h not in AUTO_AVOID]) if day_count(ch, raw, day_of(c)) < DAILY[ch]]
+    open_all = [c for c in free_slots(now_utc, taken, [h for h in HOURS if h not in AUTO_AVOID]) if sum((r['public_ist'] or '')[:10] == day_of(c).isoformat() for r in raw) < daily(ch, day_of(c))]      # a finished reel waiting for its upload holds its day too
     day0 = min((day_of(c) for c in open_all), default=None)
     first_day = lambda cs: [c for c in cs if day_of(c) == day0] if day0 else cs
     if explore_due(raw):
@@ -174,6 +189,11 @@ def _test():
     with tempfile.TemporaryDirectory() as tmp:
         f = pathlib.Path(tmp) / 'm'; assert token_mode(f) == 'FULL'
         for text, want in (('SAVE\n', 'SAVE'), ('FULL\n', 'FULL'), ('', 'FULL')): f.write_text(text); assert token_mode(f) == want
+        f.write_text('SAVE until 2026-12-30 16:30\n'); assert token_mode(f, dt.datetime(2026, 12, 30, 10, 59)) == 'SAVE' and token_mode(f, dt.datetime(2026, 12, 30, 11, 0)) == 'FULL'
+    assert [daily('solo', dt.date(2026, 12, d)) for d in (25, 26, 30, 31)] == [3, 2, 2, 3] and daily('fin', dt.date(2026, 12, 27)) == DAILY['fin']
+    lo = lambda *days: [{'video_id': 'TBD' if d is None else 'v', 'public_ist': f'2026-12-{d} 18:00' if d else ''} for d in days]
+    assert low_left(lo(25, 26, 26, 27, 27, 28, 28)) == 4 and low_left(lo(26, 26, 27, 27, 28, 28, 29, 29, None, None)) == 0 and low_left(lo(*[29] * 12)) == 0
+    assert not low(dt.datetime(2026, 12, 25, 12, 0)) and low(dt.datetime(2026, 12, 30, 10, 59)) and not low(LOW_END)
     now = dt.datetime(2026, 11, 20, 8, 53)                                  # 14:23 IST
     row = lambda file, pub, views, v72='', mode='legacy', vid='x1', chk='2026-11-25': {'channel': 'solo', 'file': file, 'video_id': vid,
               'public_ist': pub, 'views': str(views), 'views_72h': str(v72) if v72 != '' else '', 'slot_mode': mode, 'checked': chk}
@@ -247,6 +267,10 @@ def _test():
     assert (d['utc'] + IST_OFF).date() == dt.date(2026, 11, 20), d
     d = decide(now, best_am + [row('t1', '2026-11-20 09:00', 0, vid='t1', mode='exploit'), row('t2', '2026-11-20 11:00', 0, vid='t2', mode='exploit'), row('t3', '2026-11-20 16:00', 0, vid='t3', mode='exploit'), row('t4', '2026-11-20 18:00', 0, vid='t4', mode='exploit')], 'solo', gate=False)
     assert (d['utc'] + IST_OFF).date() == dt.date(2026, 11, 21), d                         # today full -> tomorrow
+    # 12. low week (owner 25 Dec 2026): 2 a day to 30 Dec, reels waiting for their upload hold their day, 3 a day from 31 Dec
+    full = [row(f'l{i}', f'2026-12-{26 + i // 2} {(12, 18)[i % 2]}:00', '', vid='TBD' if i > 5 else f'l{i}', mode='exploit') for i in range(10)]
+    got = lambda n, t: str((decide(t, full[:n], 'solo', gate=False)['utc'] + IST_OFF).date()); m26, e30 = dt.datetime(2026, 12, 26, 3, 0), dt.datetime(2026, 12, 30, 11, 20)
+    assert [got(n, m26) for n in (6, 7, 8, 9)] == ['2026-12-29'] * 2 + ['2026-12-30'] * 2 and got(10, e30) == '2026-12-31'
     print('slot.py: self-check OK')
 
 if __name__ == '__main__':

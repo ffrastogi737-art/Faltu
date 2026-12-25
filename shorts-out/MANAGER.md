@@ -1,4 +1,5 @@
 # MANAGER: the boss over the Shorts factory (owner 23 Dec 2026: "ek manager type, boss, jo sab cheezein check karta rahe")
+LOW WEEK, THEN PAUSE until 30 Dec 2026 16:30 IST: CLAUDE.md top. 2 public a day and an empty build list are no fault; while it prints FACTORY PAUSED do steps 1-3 and 8 only.
 One run a day, 21:25 IST (after the 21:00 analytics run), session title "Shorts manager run", model claude-sonnet-5-5. It checks the factory's work; it never makes a video.
 Plain code does the counting. Token mode first: `python3 shorts-out/manager.py mode` (rules: FACTORY.md, TOKEN MODE). **SAVE: on a clean day read only this file**, do steps 1-3, end; open other files only for a FIX or CARE line, and only the part it names.
 **FULL:** steps 1-3, then also open /tmp/looks.jpg with your own eyes and run `python3 shorts-out/manager.py looks 5` when it is missing: every reel of the next 48 h against the ones before it (picture spot, title box, corner art, caption). One layout in new colours = SAME LOOK, step 4, also when the score says different. Read any file you need to be sure.

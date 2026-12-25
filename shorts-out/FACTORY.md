@@ -1,5 +1,7 @@
 # Shorts factory: step by step
 
+> **LOW WEEK, THEN PAUSE until Wed 30 Dec 2026 16:30 IST (owner 25 Dec): CLAUDE.md top wins over every number, stock rule and LittleNest line here. `python3 shorts-out/manager.py mode` first; FACTORY PAUSED = end. 26 Dec 14:00 run, first thing: read RmukedxX68I and a0XSr-LPlHw back (28 Dec 12:30Z and 06:30Z); one still on its old time (26 or 27 Dec 13:30Z) = set it again by Windsor before 19:00 IST.**
+
 > **RICH HABITS DAILY (`fin`) IS STOPPED (owner 23 Dec 2026, CLAUDE.md top): make, upload, schedule, publish and answer NOTHING there; every fin / Kratos line below is kept only for a restart by the owner. SOLO: 3 go public a day, 5 are made and uploaded a day until the 3-day stock is full (WHICH VIDEOS).**
 > **SUPERSEDED FOR SOLO (owner 19 Dec 2026): read LOOP.md 'GROWTH PIVOT' first.** For solo the freeze, 'body-science only', the 40-55 s length, the one-variable-per-week rule and the tall-tale 50/50 track are all SUSPENDED until the 27 Dec review (solo 22-32 s, video A = proven style, video B = a NEVER-BUILT style, 1 explorer topic a day, subscribe/follow animation). Fin is unchanged (frozen until 5 Jan).
 > **OWNER ORDER 7 Dec 2026: FOCUS ON SOLO (see LOOP.md): solo topics body/everyday-science "Why ...?" only, reply to up to 10 solo comments per run.**
@@ -37,7 +39,7 @@ publish-queue line for solo) and IG entry, and only then start the next video, s
 Per video the order is unchanged (DECIDE story first). Quota hit (`quotaExceeded`): do not retry in the run, mark WAITING UPLOAD, keep building.
 
 ## TOKEN MODE (owner 24 Dec 2026: "tokens ki chinta mat karo, kaam poora sahi nikalna chahiye"; from about 70 % of the weekly limit: save, so that the week lasts)
-`shorts-out/TOKEN-MODE.txt` holds one word. EVERY run (factory, guard, analytics, manager) reads it first: `python3 shorts-out/manager.py mode`. No file or another word = FULL. No run changes it by itself; only the owner's Jarvis chat has it switched.
+`shorts-out/TOKEN-MODE.txt` holds one word, or `SAVE until <IST date time>` (then FULL by itself). EVERY run (factory, guard, analytics, manager) reads it first: `python3 shorts-out/manager.py mode`. No file or another word = FULL. No run changes it by itself; only the owner's Jarvis chat has it switched.
 - **FULL = quality first.** No step is shortened for tokens. Fresh research before every script, every number checked at two sources. Any style from the list, 3D and unbuilt ones included. A NEW look (layout, drawing, motion) is planned and drawn by an Opus subagent or by the session itself,
   never as a recolour. As many frames, sheets and repeated looks as the reel needs. After the final render watch the WHOLE reel on a contact sheet (a frame every 0.33 s) and fix what is wrong, then open /tmp/looks.jpg (preflight draws it: this reel under the 5 before it) BEFORE the upload; same layout = build it again.
 - **SAVE = the week must last.** Stays: 3 public reels a day, facts from 2 sources, preflight, the look check with /tmp/looks.jpg opened once, one contact sheet a reel. Goes: 3D renders (`pick_style.py` leaves them out by itself), TREND SCAN and market research, new experiments (a new explorer family, new hypotheses;
@@ -203,6 +205,7 @@ Load Composio tools with ToolSearch "+composio", start with COMPOSIO_SEARCH_TOOL
 3. Commit and push. The **publisher** run stops here and replies in one Hindi line.
 
 ## PRE-PUBLISH GUARD (22 Nov 2026; the 09:30 and 15:30 IST "Shorts publish guard" runs; replaces the old publisher)
+First `python3 shorts-out/manager.py mode`. FACTORY PAUSED (owner, to 30 Dec 2026 16:30 IST): the 09:30 run ends here; the 15:30 run only checks that the reels due so far are public. 2 a day is no fault, no catch-up for a third.
 
 > **KLAYO (owner order 13 Dec 2026): NEVER publish, schedule, catch-up-schedule or post any KLAYO video on our channels. Private uploads on solo hype with a title starting "KLAYO" (known ids tMHNaTgA29Q, 1yt2ODyYdFw, H9QabyiA0qw) stay PRIVATE with no publishAt, whatever perf.csv or the queue says; never delete them. Report in the guard line if one is found with a publishAt or public.**
 Purpose: no slot is ever missed or doubled. Hard rules: never delete anything; never switch a video to public unless step P's own checks below

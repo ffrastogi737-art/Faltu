@@ -1,3 +1,5 @@
+> **PAUSED from 25 Dec 2026 to Wed 30 Dec 16:30 IST (owner 25 Dec, CLAUDE.md top). `nest_slot.py` prints SKIP by itself and starts again by itself. 12-sleepy-cues still goes out on 25 Dec 21:00.**
+
 # LittleNest daily run (owner 9 Dec 2026): ONE post a day (carousel and reel alternate), low volume, run by the 08:30 IST morning tick; the run picks the post time itself
 Account: instagram_elapse-ramous (@littlenest.studioo, ig_user_id 29746155301647259) ONLY. Never instagram_osiery-fun (that is solo hype). Never touch the other accounts.
 Comments / DMs on LittleNest ("Comment NIGHT -> free guide") are handled BY THE OWNER BY HAND. Never reply to, DM or auto-send anything for LittleNest.

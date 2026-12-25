@@ -1499,7 +1499,7 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Hook:** you "Your pillow is turning your own blood into sound." · other: belief
 **Sources:** Penn Medicine (pulsatile tinnitus, more noticeable at night with fewer masking sounds), Healthline (pulsatile tinnitus when lying down, blood flow near the ear), Harvard Health (pulse in the ear, when to get checked); said "usually", no medical advice beyond "ask a doctor if it is all day"
 **Description/tags:** see formats/105-pillow-heartbeat/upload.json
-**Status:** QUEUED: uploaded private 25 Dec (https://youtu.be/RmukedxX68I, Composio), publishAt 26 Dec 19:00 IST (13:30Z) set via Windsor, read back
+**Status:** QUEUED: uploaded private 25 Dec (https://youtu.be/RmukedxX68I, Composio), publishAt moved to 28 Dec 18:00 IST (12:30Z) via Windsor 25 Dec (2 a day), not read back yet
 
 ## 106-spicy-alarm (25 Dec 2026)
 **Title:** What Happens Inside Your Body When You Eat Something Spicy · **Style:** clay-diorama (NEW: plasticine blobs with thumbprint dents, mustard clay wall, 8 fps stop-motion wobble; ported from the paper-craft engine with its own kit) · x-inside (explorer 2 of 3) · 24.9 s + subscribe animation
@@ -1520,4 +1520,4 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Hook:** question "Why do your lips crack in winter, even when you drink plenty of water?" · other: belief
 **Sources:** Ohio State Wexner Medical Center (thin lip barrier, no oil glands); Live Science (thin outer layer, cold dry air); Cleveland Clinic / Healthline (licking: saliva evaporates, enzymes irritate)
 **Description/tags:** see formats/109-lip-chap/upload.json
-**Status:** QUEUED: uploaded private 25 Dec (https://youtu.be/a0XSr-LPlHw, Composio), publishAt 27 Dec 19:00 IST (13:30Z) set via Windsor, read back OK
+**Status:** QUEUED: uploaded private 25 Dec (https://youtu.be/a0XSr-LPlHw, Composio), publishAt moved to 28 Dec 12:00 IST (06:30Z) via Windsor 25 Dec (2 a day), not read back yet

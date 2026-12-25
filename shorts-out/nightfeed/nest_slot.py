@@ -2,6 +2,7 @@
 One post a day (IST date); type alternates; hour: explore the least-tested candidate hour (2 posts each), then exploit the best median reach.
 shortcut: reach comes from posted.txt column 6 (filled by the 21:00 analytics tick, 48 h old posts only); with no reach yet it keeps exploring."""
 import sys, pathlib, statistics as st, datetime as dt
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent)); import slot
 P = pathlib.Path(__file__).parent / 'posted.txt'
 CANDS = [10, 12, 15, 18, 21, 23]   # IST, all after the 08:30 morning tick; 12-15 = US night feeds, 18-21 = UK afternoon/evening, 23 = US midday
 TESTS, LEAD, IST = 2, dt.timedelta(minutes=30), dt.timedelta(hours=5, minutes=30)
@@ -15,6 +16,7 @@ def rows(text):
 
 def decide(now_utc, rs):
     now = now_utc + IST
+    if slot.low(now_utc): return 'SKIP LittleNest is paused until 30 Dec 2026 16:30 IST (owner 25 Dec)'
     if any(r['date'] == now.date().isoformat() for r in rs): return 'SKIP already posted today (IST)'
     kind = 'reel' if rs and rs[-1]['kind'] == 'carousel' else 'carousel'
     left = [h for h in CANDS if dt.datetime.combine(now.date(), dt.time(h)) >= now + LEAD]
@@ -33,7 +35,7 @@ if __name__ == '__main__':
         a = lambda d, k, h, r='': f'{d} | s | 1 | {k} | {h} | {r}'
         assert decide(t(8), rows(a('2026-12-09', 'carousel', 15))).endswith('TYPE=reel MODE=explore')
         assert decide(t(8), rows(a('2026-12-10', 'reel', 12))).startswith('SKIP')
-        assert decide(t(23), []).startswith('NONE')
+        assert decide(t(23), []).startswith('NONE') and decide(dt.datetime(2026, 12, 27, 3, 0), []).startswith('SKIP') and decide(slot.LOW_END, []).startswith('HOUR')
         rs = [dict(date='2026-11-%02d' % (i + 1), kind='reel', hour=h, reach=r) for i, (h, r) in enumerate([(10, 10), (10, 12), (23, 5), (23, 6), (12, 90), (12, 80), (15, 20), (15, 30), (18, 40), (18, 50), (21, 1), (21, 2)])]
         assert decide(t(6), rs) == 'HOUR=12 TYPE=carousel MODE=exploit', decide(t(6), rs)
         print('nest_slot.py: self-check OK')

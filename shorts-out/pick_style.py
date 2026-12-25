@@ -440,6 +440,7 @@ def cmd_postmortem(channel):
         print(f"{dt.date.today()} | POSTMORTEM {r['file']} | {r['views']} views vs median {med:.0f} | cause: weak-hook|pacing|topic-saturation|voiceover|style-look|slot|other | evidence (hook \"{r['hook'][:40]}\", style {r['style']}, hour {r['hour'] or '?'}) | fix for next time")
 
 def _test():
+    slot.token_mode = lambda *a: 'FULL'                                            # the asserts test the whole catalog, also while the switch says SAVE
     global FREEZE_END; _fe, FREEZE_END = FREEZE_END, dt.date(2000, 1, 1)         # the pre-freeze asserts below test the unfrozen catalog
     f, _ = features(['Think you know the truth? Lets test three claims.', 'Lightning never strikes twice. Myth! Tall buildings get hit.', 'Honey never goes bad. Fact! Sealed honey lasts.', 'Goldfish remember for three seconds. Myth! Weeks.', 'Which one surprised you? Comment!'], 'solo')
     assert f['myth'] >= 2 and f['question'] >= 2, f
