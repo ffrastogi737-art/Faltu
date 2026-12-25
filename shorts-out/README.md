@@ -1514,3 +1514,10 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Sources:** UCL/Imperial (Warren, Scott et al., J. Neuroscience 2006); Scott et al., Trends in Cognitive Sciences 2014; UCL impact case study 2022
 **Description/tags:** see formats/108-contagious-laugh/upload.json
 **Status:** QUEUED: uploaded private 25 Dec (https://youtu.be/2XZujzW8SoQ, Composio), publishAt 27 Dec 18:00 IST (12:30Z) set via Windsor, read back OK
+
+## 109-lip-chap (25 Dec 2026)
+**Title:** Why Your Lips Crack In Winter · **Style:** doc-cinema (NEW: vintage film gate, black caption band, amber tags) · body-science · 25.8 s + subscribe animation
+**Hook:** question "Why do your lips crack in winter, even when you drink plenty of water?" · other: belief
+**Sources:** Ohio State Wexner Medical Center (thin lip barrier, no oil glands); Live Science (thin outer layer, cold dry air); Cleveland Clinic / Healthline (licking: saliva evaporates, enzymes irritate)
+**Description/tags:** see formats/109-lip-chap/upload.json
+**Status:** QUEUED: uploaded private 25 Dec (https://youtu.be/a0XSr-LPlHw, Composio), publishAt 27 Dec 19:00 IST (13:30Z) set via Windsor, read back OK
