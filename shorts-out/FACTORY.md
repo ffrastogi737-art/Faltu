@@ -30,7 +30,6 @@ Five ticks, each wakes the Jarvis chat, which calls create_session (one run per 
 | 14:00 | AFTERNOON FACTORY ("Shorts factory run") | first every WAITING UPLOAD (oldest first, `slot.py <ch> --catchup`), P, then the solo videos `manager.py make afternoon` says (at most 3), uploaded PRIVATE; no Instagram |
 | 15:30 | PUBLISH GUARD ("Shorts publish guard") | PRE-PUBLISH GUARD below |
 | 21:00 | ANALYTICS ("Shorts analytics run") | one retry of every WAITING UPLOAD (`--catchup`), then the perf refresh + CHANNEL CARE, only when all daily uploads are scheduled |
-**ONE-OFF, 25 Dec 2026, first thing in the 14:00 run (delete this line when done):** `shorts-out/formats/102-sunburn-delay-v2/SWAP.md`, before any other upload, unless its last line says DONE. The 08:30 run leaves it alone: both upload routes are out until 13:30 IST.
 
 The MANAGER run (MANAGER.md, one a day, 21:25 IST) checks what these runs did; the guards, the analytics run and the pivot watch keep running beside it.
 A factory run builds ONE video at a time: research, hook, script, template match, build, deliver, upload, write its perf.csv row (and its

@@ -1474,12 +1474,12 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Title:** Why Sunburn Hurts Hours Later · **Style:** terminal (rebuilt: dark window, typed prompt lines that scroll up, ASCII progress bar; no comic-pop kit) · body-science (skin) · 20.8 s + subscribe animation
 **Hook:** you "If your sunburn only hurts tonight, the damage was done hours ago." · other: number
 **Sources:** MedlinePlus (pain worst 6-48 h), Healthline (appears 3-5 h, peaks about a day), SBS / Scientific American (DNA damage, inflammatory signals take hours); said "usually"
-**Status:** QUEUED: uploaded private 24 Dec (https://youtu.be/fgtMOEFoApA, Composio), publishAt 25 Dec 19:00 IST (13:30Z) set via Windsor
+**Status:** HELD 25 Dec: replaced by 102-sunburn-delay-v2 (fgtMOEFoApA stays private, no publish time, never deleted)
 
 ## 102-sunburn-delay-v2 (25 Dec 2026)
 **Title:** Why Sunburn Only Hurts Hours Later · **Style:** bio-glow (NEW: a sunburnt person at night, back to the sun, then inside the skin: cells, DNA, vessel, immune cells, pain over two days) · body-science (skin) · 20.8 s + subscribe animation
 **Hook, script, sources, voice, music:** those of 102-sunburn-delay, unchanged
-**Status:** WAITING UPLOAD, for 25 Dec 19:00 IST (13:30Z) and no other slot. Both upload routes are out until 13:30 IST: do it by formats/102-sunburn-delay-v2/SWAP.md. Until then the old fgtMOEFoApA holds the slot (perf.csv carries its id so no other reel is put there)
+**Status:** QUEUED: uploaded private 25 Dec (https://youtu.be/FeWORl5EGnw, Composio), publishAt 25 Dec 19:00 IST (13:30Z) set via Windsor, read back
 
 ## 103-moon-illusion (24 Dec 2026)
 **Title:** The Moon Is Not Bigger Near The Horizon · **Style:** night-sky HUD (new look: starfield, code-drawn moon, fingernail overlay, measuring brackets, horizon silhouettes; top-5-countdown slot) · x-illusion (explorer: a test the viewer can do) · 22.1 s + subscribe animation
@@ -1492,11 +1492,11 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Hook:** belief "Everyone says you gasp because you run out of oxygen. You don't." · other: you
 **Sources:** Ohio State Wexner Medical Center (CO2 drives the urge, diaphragm spasms, hyperventilation risk), PMC breath-hold physiology reviews (CO2 and O2 chemoreceptors, diving bradycardia, hyperventilation and hypoxic blackout), UBC Science Creative Quarterly (Waiting to inhale)
 **Description/tags:** see formats/104-hold-breath/upload.json
-**Status:** WAITING UPLOAD (both routes out before 13:30 IST), for 26 Dec 18:00 IST (12:30Z)
+**Status:** QUEUED: uploaded private 25 Dec (https://youtu.be/wabaaroVmaw, Composio), publishAt 26 Dec 18:00 IST (12:30Z) set via Windsor, read back
 
 ## 105-pillow-heartbeat (25 Dec 2026)
 **Title:** Why You Hear Your Heartbeat On The Pillow · **Style:** paper-craft (NEW: cut paper on kraft table, stitched pillow, drop-shadow layers, 8 fps stop-motion wobble; ported from inside-out engine, own drawing) · body-science (senses) · 25.2 s + subscribe animation
 **Hook:** you "Your pillow is turning your own blood into sound." · other: belief
 **Sources:** Penn Medicine (pulsatile tinnitus, more noticeable at night with fewer masking sounds), Healthline (pulsatile tinnitus when lying down, blood flow near the ear), Harvard Health (pulse in the ear, when to get checked); said "usually", no medical advice beyond "ask a doctor if it is all day"
 **Description/tags:** see formats/105-pillow-heartbeat/upload.json
-**Status:** WAITING UPLOAD (both routes out before 13:30 IST), for 26 Dec 19:00 IST (13:30Z)
+**Status:** QUEUED: uploaded private 25 Dec (https://youtu.be/RmukedxX68I, Composio), publishAt 26 Dec 19:00 IST (13:30Z) set via Windsor, read back
