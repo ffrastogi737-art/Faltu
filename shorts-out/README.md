@@ -1506,4 +1506,4 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Hook:** number/hard fact "Spicy is not a taste. It's a false fire alarm." · other: question
 **Sources:** NIH PMC reviews on capsaicin and TRPV1 (capsaicin binds the heat receptor; repeated exposure lowers its activity), Pfizer "Spicy Food Reaction" (mucous membranes, sweating as a cooling response), Live Science / Mental Floss (casein binds capsaicin, water does little)
 **Description/tags:** see formats/106-spicy-alarm/upload.json
-**Status:** BUILT, uploading (publishAt 27 Dec 12:00 IST, 06:30Z)
+**Status:** QUEUED: uploaded private 25 Dec (https://youtu.be/jX1lpdD12SY, Composio), publishAt 27 Dec 12:00 IST (06:30Z) set via Windsor
