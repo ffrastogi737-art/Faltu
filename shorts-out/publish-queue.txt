@@ -94,7 +94,7 @@
 2026-12-24T05:30:00Z  eJNfBRUfkOg  Who Has More Bones: A Baby Or An Adult  DONE (public, live read 24 Dec 08:46Z)
 2026-12-24T04:30:00Z  wBnfOCus58Q  Why Your Stomach Drops On A Roller Coaster  DONE (public, live read 24 Dec 08:46Z)
 2026-12-24T12:30:00Z  axfBhGJO6Ks  Why Does A Paper Cut Hurt So Much  DONE (public, YouTube feed 24 Dec 16:28Z)
-2026-12-25T05:30:00Z  WjxpuA5VSJU  Why A Random Number Changes Your Guess  PENDING (publishAt set on YouTube for this time, 24 Dec: YouTube makes it public itself; do not switch or reschedule it, only mark DONE once it is public)
+2026-12-25T05:30:00Z  WjxpuA5VSJU  Why A Random Number Changes Your Guess  DONE (public, live read 25 Dec 08:40Z)
 2026-12-25T12:30:00Z  9qk2Ha77SBc  Why Salty Food Makes You So Thirsty  PENDING (publishAt set on YouTube for this time, 24 Dec: YouTube makes it public itself; do not switch or reschedule it, only mark DONE once it is public)
 2026-12-25T12:30:00Z  lX_WqWwz9NM  Why Salty Food Makes You Thirsty  HELD (24 Dec: replaced by 9qk2Ha77SBc, same script in a new look; stays private, no publish time, never deleted)
 2026-12-25T13:30:00Z  fgtMOEFoApA  Why Sunburn Hurts Hours Later  HELD (25 Dec: replaced by FeWORl5EGnw, 102-sunburn-delay-v2; stays private, no publish time, never deleted)
