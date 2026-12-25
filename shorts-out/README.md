@@ -1479,7 +1479,7 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 ## 102-sunburn-delay-v2 (25 Dec 2026)
 **Title:** Why Sunburn Only Hurts Hours Later · **Style:** bio-glow (NEW: a sunburnt person at night, back to the sun, then inside the skin: cells, DNA, vessel, immune cells, pain over two days) · body-science (skin) · 20.8 s + subscribe animation
 **Hook, script, sources, voice, music:** those of 102-sunburn-delay, unchanged
-**Status:** WAITING UPLOAD, for 25 Dec 19:00 IST (13:30Z)
+**Status:** WAITING UPLOAD, for 25 Dec 19:00 IST (13:30Z) and no other slot. Both upload routes are out until 13:30 IST: do it by formats/102-sunburn-delay-v2/SWAP.md. Until then the old fgtMOEFoApA holds the slot (perf.csv carries its id so no other reel is put there)
 
 ## 103-moon-illusion (24 Dec 2026)
 **Title:** The Moon Is Not Bigger Near The Horizon · **Style:** night-sky HUD (new look: starfield, code-drawn moon, fingernail overlay, measuring brackets, horizon silhouettes; top-5-countdown slot) · x-illusion (explorer: a test the viewer can do) · 22.1 s + subscribe animation
