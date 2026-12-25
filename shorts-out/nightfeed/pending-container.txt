@@ -16,3 +16,4 @@
 2026-12-24 | reel-05-daynight | creation_id 17973950771998525 (REELS, account instagram_elapse-ramous, ig_user_id 29746155301647259) | publish 18:00 IST = 12:30Z | video reels/05-daynight/final.mp4
 17973950771998525 | reel-05-daynight | DONE live 24 Dec 12:31Z (media 18114311972363813, https://www.instagram.com/reel/DhUedFmBTx8/)
 17974227113998525 | 12-sleepy-cues | PENDING container built 25 Dec 03:55Z, publish at 15:30Z (21:00 IST) by send_later via INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH account instagram_elapse-ramous ig_user_id 29746155301647259 (per-slide image_file items); on failure do not loop
+17974227113998525 | 12-sleepy-cues | FAILED 25 Dec: publish code 4 at 15:31Z, retry 15:37Z container ERROR. Not retried.
