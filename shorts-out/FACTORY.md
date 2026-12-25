@@ -282,7 +282,12 @@ The script chooses the template; a template never forces the script.
    Voice -16 LUFS, beat -28 LUFS, SFX about -19 dBFS (mix.py itself is never changed). Top progress bar + 2-frame micro-shake are built into the renderer; fonts are Anton + Montserrat ExtraBold (in the style folder), audio plays to the last frame.
    Reaction mode (`render_commentary.py --react-clip`, STYLE.md, rules in CLAUDE.md) is an extra gta format only when the owner asks for it: perf style `gta-react`, creator credit mandatory, not part of the 50/50.
 5c. **solo only: the style comes from the round-robin (owner 23 Dec 2026; the 50/50 TALL-TALE track is removed).** `python3 shorts-out/pick_style.py solo match script.json` prints only the styles
-   not yet used in this round of the whole catalog (2D and 3D) and not in the last 5 reels; take one from that list, never another. `tall-tale` is one style in the round (`styles/tall-tale/STYLE.md`; `shot_plan.json` + `track.txt` as before).
+   not yet used in this round of the whole catalog (2D and 3D) and not in the last 5 reels; take one from that list, never another.
+   **LOOK SUITS THE TOPIC, checked before anything is built (owner 24 Dec 2026: "terminal jaisi reel, sunburn ka topic, ye sahi hai?").** The list already leaves out looks that draw another subject
+   (`TOPIC_BOUND`: a coding window only for coding, computer or AI, a game screen only for games, a news desk only for news ...). Then, BEFORE port_style.sh, code, voice or render: write
+   `"look": {"style": "<id>", "draws": "<what is on screen with the sound off>"}` into script.json and run `python3 shorts-out/pick_style.py solo fit <script.json>`; no `LOOK OK` = no build. `draws` names the
+   script's own objects (skin, sun, cells), not boxes, icons or windows. Ask once: would someone with no sound guess the topic from the first frame? If not, take the next look. Better a lower place on the list than a
+   look that does not suit; if nothing left suits, invent one that does (LOOP.md 7). `manager.py preflight` repeats the check, but by then the tokens are spent. `tall-tale` is one style in the round (`styles/tall-tale/STYLE.md`; `shot_plan.json` + `track.txt` as before).
 6. Record. README header names the style id exactly (pick_style reads it); on delivery add the perf.csv row with `style`, `kind`, `title`, `hook` and `slot_mode`
    (the first spoken line); first use of a template -> experiments.txt `NEW STYLE`. Verdicts are written automatically in step 00.
    EVERY gta build: one line in its gta6-channel/README.md entry, copied from the match output: `Top-3 (match): <style score> | <style score> | <style score>`

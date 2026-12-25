@@ -81,7 +81,7 @@ isotype: stat data list
 evidence-board: mystery story question
 storybook: story history animals calm
 pixel-quest: gaming list funny story
-terminal: tech list dark
+terminal: code list dark
 swiss-grid: stat data news calm
 math-canvas: science stat steps
 tactics-board: gaming versus steps
@@ -193,7 +193,7 @@ PAT = {  # tag -> regex counted over the whole script; weight = hits capped at 3
     'stat': r'\d|percent|million|billion|thousand|\b(twice|double)\b',
     'news': r'\b(reportedly|reports?|announced|confirmed|launch(ed)?|released?|reviews?|trailer|leaks?|patch)\b',
     'gaming': r'\b(gta|games?|rockstar|playstation|ps5|xbox|players?|console|fps|missions?|leonida)\b',
-    'body': r'\b(body|brain|heart|blood|nerves?|skin|stomach|sneez\w*|muscles?|bones?|sleep|eyes?|ears?|fingers?|foot)\b',
+    'body': r'\b(body|brain|heart|blood|nerves?|skin|stomach|sneez\w*|muscles?|bones?|sleep|eyes?|ears?|fingers?|foot|mouth|nose|lungs?|throat|teeth|tears?|pain|hurts?|breath\w*|immune)\b',
     'science': r'\b(scientists?|stud(y|ies)|research|experiment|cells?|pressure|temperature|theory|nerve)\b',
     'whatif': r'\bwhat (if|happens|would)\b|\bimagine\b|\bwould you\b',
     'history': r'\b(1[0-9]{3}|century|ancient|war|emperor|king|empire|history|centuries)\b',
@@ -205,6 +205,10 @@ PAT = {  # tag -> regex counted over the whole script; weight = hits capped at 3
     'tech': r'\b(phone|app|computer|ai|robot|machine|engine|battery|internet|software|charger)\b',
     'founder': r'\b(founder|founded|started|bought|opened|store|company|business|startup|built|lease|landlord|bankrupt)\b',
     'space': r'\b(space|planets?|galaxy|moon|universe|nasa)\b',
+    'code': r'\b(cod(e|ing|er|ers)|programm\w*|computers?|laptops?|software|apps?|ai|chatgpt|chatbots?|algorithms?|hack(ed|ers?|ing)|websites?|internet)\b',
+    'money': r'\b(money|cash|salary|bank|prices?|stocks?|dollars?|rupees?)\b|\$\d',
+    'food': r'\b(cook\w*|recipe|kitchen|bak(e|ed|ing)|ingredients?)\b',
+    'sport': r'\b(football|soccer|cricket|basketball|coach|tournament|sports?)\b',
     'animals': r'\b(animals?|dog|cat|bird|fish|shark|bees?|ants?|snake|whale|lion|goldfish)\b',
 }
 PAST = r'\b\w+ed\b|\b(was|were|had|went|got|took|saw|came|made|ran|fell|stole|said)\b'
@@ -217,6 +221,50 @@ def hook_flags(t):
     if re.search(r'\b(stole|never|just|worst|dramatic|killed|banned|hidden|secret|shock|lost|warn\w*|not)\b', t): fl.append('conflict-word')
     if len(t.split()) <= 10: fl.append('short')
     return fl
+
+# Looks that DRAW a subject of their own: allowed only when the script is about it (owner 24 Dec 2026: a coding window on the sunburn reel).
+# A look that is not here (captions, lists, hand-drawn, 3D scene...) takes its objects from the script; fit() checks that through look.draws.
+TOPIC_BOUND = {k: set(v.split()) for k, v in (l.split(': ') for l in '''terminal: code
+glitch-pack: code tech gaming
+synth-grid: code tech gaming
+pixel-quest: gaming
+tactics-board: sport gaming
+market-tape: money
+lux-finance: money
+lux-story: money founder
+data-city: money stat places
+product-turntable: tech money
+glass-icons: tech code
+exploded-view: tech
+chat-story: dialogue skit code
+breaking-desk: news
+headline-backdrop: news history
+lower-thirds: news
+recipe-steps: food
+evidence-board: mystery history
+globe-arcs: places history
+low-poly-atlas: places history
+paper-atlas: places history
+parchment-map: places history
+woodcut-tale: history story mystery
+cosmic-scale: space
+bio-glow: body animals
+deep-dive: body
+inside-out: body'''.splitlines())}
+
+def texts_of(script): return [l['text'] if isinstance(l, dict) else str(l) for l in script['lines']]
+def suits(style, f): return style not in TOPIC_BOUND or any(f.get(t, 0) >= 2 for t in TOPIC_BOUND[style])   # 2 = about 3 mentions: one stray word is not the topic
+
+def fit(script, style=None):
+    """Problems with the look a script chose; [] = it suits the topic. script['look'] = {'style': id, 'draws': 'what the viewer sees with no sound'}."""
+    look = script.get('look') or {}; style = style or look.get('style', ''); texts = texts_of(script); bad = []
+    if not style or look.get('style', style) != style: return [f"script.json look.style is '{look.get('style', '')}', the reel uses '{style}': write look = {{style, draws}} first"]
+    if style not in catalog(): bad.append(f'{style} is not in the catalog')
+    if not suits(style, features(texts, 'solo')[0]): bad.append(f"{style} draws {' / '.join(sorted(TOPIC_BOUND[style]))}, this script is about something else: take another look")
+    stem = lambda t: {w[:5] for w in re.findall(r'[a-z]{3,}', t.lower())} - {w[:5] for w in 'the and with that from into you your for are was then this word words text caption'.split()}
+    same = stem(look.get('draws', '')) & stem(' '.join(texts + [script.get('title', '')]))
+    if len(same) < 2: bad.append(f"look.draws names {len(same)} things from the script, needs 2: say which of the script's own objects are on screen (skin, sun, cells...)")
+    return bad
 
 def features(texts, channel):
     """(tag weights, notes). Weights come from keyword hits, pacing from words per line, narration from past tense."""
@@ -323,8 +371,7 @@ def tall_suggestion():
     return setting, cast
 
 def cmd_match(channel, path):
-    script = json.load(open(path)); lines = script['lines']
-    texts = [l['text'] if isinstance(l, dict) else str(l) for l in lines]
+    script = json.load(open(path)); texts = texts_of(script)
     f, info = features(texts, channel)
     ok, skipped = perf_rows(channel); hist = verdict_hist()
     E = entries('README.md' if channel == 'solo' else 'fin-channel/README.md' if channel == 'fin' else 'gta6-channel/README.md')
@@ -333,11 +380,14 @@ def cmd_match(channel, path):
     std = gta_standard_styles(channel); recent = set()
     if channel in ('gta', 'fin'): res, recent = apply_cooldown(res, std)
     if channel == 'solo':
+        off = [r['style'] for r in res if not suits(r['style'], f)]; res = [r for r in res if r['style'] not in off]    # before the round: a look that cannot fit never blocks it
         res, solo_notes = solo_filter(res, list(csv.DictReader((D / 'perf.csv').open())), st.median([r['views'] for r in ok]) if ok else 0)
     print(f"SCRIPT: {info['lines']} lines, {info['avg_words']} words/line ({'fast' if f['fast'] else 'calm' if f['calm'] else 'medium'} pacing)")
     print(f"HOOK: \"{texts[0]}\"  flags: {', '.join(hook_flags(texts[0])) or 'none'}")
     if channel == 'solo':
         for n in solo_notes: print('  ' + n)
+        print('  NOT FOR THIS TOPIC (left out):', ', '.join(off) or 'none')
+        print("  BEFORE ANY BUILD: write look = {style, draws} into script.json, then `pick_style.py solo fit <script.json>` must say LOOK OK.")
     print('MOOD tags:', ', '.join(f'{t}={w}' for t, w in f.most_common() if w) or 'none')
     if channel == 'gta' and not re.search(PAT['gaming'], ' '.join(texts).lower()): print('!! gta channel: this script has no GTA / gaming content (topic focus is GTA 6 news, leaks, details, comparisons).')
     print(f"CATALOG: {len(res)} templates ranked ({len(LOCAL)} local styles + the library ids; LOSE-blocked ones are left out)")
@@ -434,6 +484,13 @@ def _test():
     big = {x['style']: x for x in rank({'stat': 1}, 'solo', [], [], [], None)}
     assert not any('(-1' in w for r in big.values() for w in r['why']), 'solo: no 3D / unbuilt penalty'
     setting, cast = tall_suggestion(); assert setting in SOLO_SETTINGS and len(cast) == 3 and all(c in SOLO_CASTS for c in cast)
+    burn = ['UV light hits your skin and breaks the DNA inside its cells.', 'They widen your blood vessels and call in immune cells.']
+    code = ['Your computer runs a million lines of code before the login screen.', 'One bug in the software and it stops.']
+    sc_ = lambda t, s, d: {'title': '', 'lines': [{'text': x} for x in t], 'look': {'style': s, 'draws': d}}
+    assert fit(sc_(burn, 'terminal', 'skin cells and light')) and fit(sc_(burn, 'pixel-quest', 'skin cells and light')), 'a coding or game screen never fits a body topic'
+    assert not fit(sc_(code, 'terminal', 'a login screen and the code lines')) and not fit(sc_(burn, 'bio-glow', 'skin cells hit by UV light'))
+    assert fit(sc_(burn, 'marker-board', 'boxes and icons')) and fit({'title': '', 'lines': burn}), 'a free look still has to draw the topic; no look written = fail'
+    assert set(TOPIC_BOUND) <= catalog() | {'lux-story'} and all(t in PAT or t in ('skit', 'story') for v in TOPIC_BOUND.values() for t in v)
     print('pick_style.py: self-check OK')
 
 def main():
@@ -445,9 +502,11 @@ def main():
             with (D / 'style-verdicts.txt').open('a') as f: f.write('\n'.join(lines) + '\n')
         print('\n'.join(lines) or 'verdicts: no change')
     elif mode == 'match': cmd_match(channel, sys.argv[3])
+    elif mode == 'fit':
+        bad = fit(json.load(open(sys.argv[3]))); print('\n'.join('FAIL ' + b for b in bad) or 'LOOK OK'); return bool(bad)
     elif mode == 'hooks': cmd_hooks(channel, int(sys.argv[3]) if len(sys.argv) > 3 else 5)
     elif mode == 'postmortem': cmd_postmortem(channel)
     else: cmd_kinds(channel, (sys.argv[3] if len(sys.argv) > 3 else '') if mode == 'kinds' else mode)   # old form still works: pick_style.py solo <kind>
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

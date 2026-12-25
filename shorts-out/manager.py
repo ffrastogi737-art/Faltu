@@ -14,7 +14,7 @@ false alarm shows up; between MAYBE and SAME_LOOK the agent decides by opening t
 HOOKS: YouTube has no A/B test for hooks and the same reel twice reads as spam, so types are compared ACROSS reels. Number used: stay = engagedViews / views
 (who did not swipe away). On 69 old reels it follows views (r = 0.51), the watch curve at 3 s does not (r = -0.38). It swings +-0.09 reel to reel, hence HOOK_N and HOOK_SE."""
 import csv, datetime as dt, json, pathlib, re, statistics as st, subprocess, sys
-import perf_merge, slot, yt_route
+import perf_merge, pick_style, slot, yt_route
 
 D = pathlib.Path(__file__).parent
 SAME_LOOK, MAYBE, LAST = 0.50, 0.42, 5
@@ -150,6 +150,7 @@ def cmd_preflight(f):
     if (b := blank_seconds(f)) >= 1: bad.append(f'empty screen for {b:.1f} s')
     if t := same_topic(title, [r for r in rows('solo') if r['file'] != f.stem], now): bad.append('topic already made in the last 30 days: ' + ' | '.join(t[:3]))
     if p := hook_problem(sc): bad.append(p)
+    bad += pick_style.fit(sc, next((r['style'] for r in rows('solo') if r['file'] == f.stem), None))
     last = [p for r in rows('solo')[-LAST - 1:] if (p := mp4(r)) and p.resolve() != f.resolve()][-LAST:]
     me = look(f); scores = [(alike(me, look(p)), p.stem) for p in last]
     print('look vs last reels: ' + ', '.join(f'{n} {x:.2f}' for x, n in scores))
