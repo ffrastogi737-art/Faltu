@@ -115,3 +115,5 @@ NEW STYLE deep-dive (first solo use) | 2026-12-25 | 104-hold-breath | 3D person 
 NEW STYLE paper-craft | 2026-12-25 | 105-pillow-heartbeat | cut-paper layers on kraft, stitched pillow, paper artery with pulsing blood, 8 fps wobble; port from inside-out engine with fully new drawing
 NEW STYLE clay-diorama | 2026-12-25 | 106-spicy-alarm | plasticine clay blobs, thumbprint dents, 8 fps wobble, mustard wall; on the x-inside explorer topic (a false fire alarm metaphor: bell + chili) | prediction
 HYPOTHESIS: Testing midday bin 12:00 IST, n=4 -> target >= 1.2x channel fair median (1009) | 106-spicy-alarm
+NEW STYLE sticker-pop | 2026-12-25 | 108-contagious-laugh | die-cut sticker faces, halftone gradient backgrounds, sticker-strip captions; on the body-science laughter topic | prediction
+NEW STYLE doc-cinema | 2026-12-25 | 107-palm-sweat | vintage film gate, black caption band, amber tags; on the body-science palm sweat topic | prediction
