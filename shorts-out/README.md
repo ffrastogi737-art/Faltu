@@ -1486,3 +1486,10 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Hook:** number "A fingernail at arm's length covers the whole Moon, every single time." · other: belief
 **Sources:** NASA Science (Moon Illusion; Photographing the Moon Illusion, 2017), Wikipedia / Scientific American (occurs at sea and in orbit; cause not settled, said so)
 **Status:** QUEUED: uploaded private 24 Dec (https://youtu.be/CTAXhXWU_0A, Composio), publishAt 26 Dec 11:00 IST (05:30Z) set via Windsor
+
+## 104-hold-breath (25 Dec 2026)
+**Title:** What Happens Inside Your Body When You Hold Your Breath · **Style:** deep-dive (3D: sculpted person in a kitchen, x-ray body, blood-vessel macro; first use for solo, round-robin) · x-inside (explorer 1 of 3, "What happens inside your body when ...") · 26.2 s + subscribe animation
+**Hook:** belief "Everyone says you gasp because you run out of oxygen. You don't." · other: you
+**Sources:** Ohio State Wexner Medical Center (CO2 drives the urge, diaphragm spasms, hyperventilation risk), PMC breath-hold physiology reviews (CO2 and O2 chemoreceptors, diving bradycardia, hyperventilation and hypoxic blackout), UBC Science Creative Quarterly (Waiting to inhale)
+**Description/tags:** see formats/104-hold-breath/upload.json
+**Status:** WAITING UPLOAD (both routes out before 13:30 IST), for 26 Dec 18:00 IST (12:30Z)

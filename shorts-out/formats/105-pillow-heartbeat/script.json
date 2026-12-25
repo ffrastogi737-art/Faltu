@@ -1,0 +1,60 @@
+{
+ "title": "Why You Hear Your Heartbeat On The Pillow",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "hook": {
+  "type": "you",
+  "other": {
+   "type": "belief",
+   "text": "Everyone says a quiet night means silence. Your own heartbeat disagrees."
+  }
+ },
+ "look": {
+  "style": "paper-craft",
+  "draws": "cut-paper head on a paper pillow, an ear, a red artery beside it with pulsing blood drops, a paper moon and wavy sound lines"
+ },
+ "sources": [
+  "Penn Medicine: \"What is pulsatile tinnitus?\" (symptoms more noticeable at night in bed because fewer external sounds mask the beat)",
+  "Healthline: \"Pulsatile tinnitus when lying down\" (blood flow in vessels around the ear; position changes)",
+  "Harvard Health: \"Is it worrisome to hear a pulse in my ear?\" (rhythmic pulsing in time with the heartbeat; when to get checked)"
+ ],
+ "lines": [
+  {
+   "text": "Your pillow is turning your own blood into sound.",
+   "caps": "Your *pillow | turns *blood | into *sound",
+   "emo": 0.9
+  },
+  {
+   "text": "Big arteries run right beside your ear, and every heartbeat pushes a pulse past them.",
+   "caps": "Big *arteries | beside your *ear | every *heartbeat | a *pulse"
+  },
+  {
+   "text": "Press that ear into a pillow, and the soft mass carries the throb straight to your hearing.",
+   "caps": "Ear in the *pillow | carries the *throb | to your *hearing"
+  },
+  {
+   "text": "That pulse is there all day, but traffic and talking drown it out.",
+   "caps": "There *all day | *drowned out | by *noise"
+  },
+  {
+   "text": "At night the room goes quiet, so your brain finally hears what was always there.",
+   "caps": "At *night | the room goes *quiet | you *finally hear it",
+   "emo": 0.9
+  },
+  {
+   "text": "Earwax or a blocked ear can turn it up even more.",
+   "caps": "*Earwax | or a *blocked ear | turns it *up"
+  },
+  {
+   "text": "If it follows you all day, even standing up, ask a doctor to check.",
+   "caps": "All *day | even *standing | ask a *doctor"
+  },
+  {
+   "text": "So your pillow makes no sound. It just turns the volume up.",
+   "caps": "The pillow | makes *no sound | it turns *volume up",
+   "emo": 0.9
+  }
+ ]
+}

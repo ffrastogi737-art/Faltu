@@ -1,0 +1,61 @@
+{
+ "title": "What Happens Inside Your Body When You Hold Your Breath",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "tension",
+ "hook": {
+  "type": "belief",
+  "other": {
+   "type": "you",
+   "text": "If you hold your breath until it hurts, your body is not running out of air."
+  }
+ },
+ "look": {
+  "style": "deep-dive",
+  "draws": "a person holding their breath, glowing x-ray chest with lungs and diaphragm, a blood vessel filling with carbon dioxide bubbles, a heart slowing"
+ },
+ "sources": [
+  "Ohio State Wexner Medical Center: \"What happens when you hold your breath?\" (CO2 drives the urge, diaphragm spasms, hyperventilation risk)",
+  "PMC breath-hold diving physiology reviews (breaking point driven by CO2 and O2 chemoreceptors; diving bradycardia and vasoconstriction; hyperventilation delays breaking point and risks hypoxic blackout)",
+  "University of British Columbia SCQ: \"Waiting to inhale: why it hurts to hold your breath\""
+ ],
+ "lines": [
+  {
+   "text": "Everyone says you gasp because you run out of oxygen. You don't.",
+   "caps": "Everyone says | you *gasp | *no oxygen | you *don't",
+   "emo": 0.9
+  },
+  {
+   "text": "Your cells burn oxygen and dump carbon dioxide into your blood.",
+   "caps": "Cells *burn oxygen | dump *carbon dioxide | into *blood"
+  },
+  {
+   "text": "Sensors in your brain and arteries watch that carbon dioxide closely.",
+   "caps": "*Sensors | watch *carbon dioxide | *closely"
+  },
+  {
+   "text": "When it climbs, your diaphragm starts to spasm, and willpower can't stop it.",
+   "caps": "It *climbs | *diaphragm | starts to *spasm | *can't stop it",
+   "emo": 0.9
+  },
+  {
+   "text": "Your heart slows a little, and blood vessels tighten to protect your brain.",
+   "caps": "Your *heart | slows *down | vessels *tighten"
+  },
+  {
+   "text": "Breathe fast first, and the alarm stays quiet while oxygen keeps falling.",
+   "caps": "Breathe *fast first | *alarm stays quiet | oxygen *keeps falling"
+  },
+  {
+   "text": "That is how swimmers black out, so never try this in water.",
+   "caps": "That is how | swimmers *black out | *never in water",
+   "emo": 0.9
+  },
+  {
+   "text": "The urge to breathe is a carbon dioxide alarm, not an oxygen one.",
+   "caps": "An *alarm | for *carbon dioxide | *not oxygen",
+   "emo": 0.9
+  }
+ ]
+}

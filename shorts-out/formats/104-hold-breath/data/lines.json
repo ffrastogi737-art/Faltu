@@ -1,0 +1,53 @@
+{
+ "duration": 26.169,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Everyone says you gasp because you run out of oxygen. You don't.",
+   "start": 0.25,
+   "end": 2.942
+  },
+  {
+   "i": 1,
+   "text": "Your cells burn oxygen and dump carbon dioxide into your blood.",
+   "start": 3.142,
+   "end": 6.187
+  },
+  {
+   "i": 2,
+   "text": "Sensors in your brain and arteries watch that carbon dioxide closely.",
+   "start": 6.387,
+   "end": 9.264
+  },
+  {
+   "i": 3,
+   "text": "When it climbs, your diaphragm starts to spasm, and willpower can't stop it.",
+   "start": 9.464,
+   "end": 13.017
+  },
+  {
+   "i": 4,
+   "text": "Your heart slows a little, and blood vessels tighten to protect your brain.",
+   "start": 13.217,
+   "end": 16.17
+  },
+  {
+   "i": 5,
+   "text": "Breathe fast first, and the alarm stays quiet while oxygen keeps falling.",
+   "start": 16.37,
+   "end": 19.375
+  },
+  {
+   "i": 6,
+   "text": "That is how swimmers black out, so never try this in water.",
+   "start": 19.575,
+   "end": 22.273
+  },
+  {
+   "i": 7,
+   "text": "The urge to breathe is a carbon dioxide alarm, not an oxygen one.",
+   "start": 22.473,
+   "end": 25.269
+  }
+ ]
+}
