@@ -1,0 +1,59 @@
+{
+ "title": "What Happens Inside Your Body When You Eat Something Spicy",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "hook": {
+  "type": "number",
+  "other": {
+   "type": "question",
+   "text": "Why does a chili make your mouth feel like it's on fire?"
+  }
+ },
+ "sources": [
+  "NIH PMC reviews on capsaicin and TRPV1 (capsaicin binds TRPV1, the receptor that senses heat; repeated exposure reduces TRPV1 activity)",
+  "Pfizer 'Bodily Functions Explained: Spicy Food Reaction' (mucous membrane irritation, runny nose, sweating as a cooling response)",
+  "Live Science 'Why does your nose run when you eat spicy food' and Mental Floss (casein in milk binds capsaicin, water does little because capsaicin is oily)"
+ ],
+ "lines": [
+  {
+   "text": "Spicy is not a taste. It's a false fire alarm.",
+   "caps": "Spicy is *not | a *taste | a false *fire alarm",
+   "emo": 0.9
+  },
+  {
+   "text": "A chili's capsaicin locks onto a sensor called TRPV1, which normally warns you about real heat.",
+   "caps": "*Capsaicin | locks onto *TRPV1 | a real *heat sensor"
+  },
+  {
+   "text": "Your nerves fire, and your brain decides your mouth is burning.",
+   "caps": "Nerves *fire | brain says *burning"
+  },
+  {
+   "text": "So it cools you down: you sweat, your face flushes, and your nose runs.",
+   "caps": "You *sweat | face *flushes | nose *runs"
+  },
+  {
+   "text": "Water barely helps, because capsaicin is oily.",
+   "caps": "*Water barely | helps because | capsaicin is *oily"
+  },
+  {
+   "text": "Milk works better, since its protein, casein, binds to it and pulls it off.",
+   "caps": "*Milk works | better | its protein *casein | binds and *pulls"
+  },
+  {
+   "text": "Eat chili often, and the sensor quiets down.",
+   "caps": "Eat it *often | the sensor *quiets"
+  },
+  {
+   "text": "Nothing is burning. It's just a false fire alarm.",
+   "caps": "*Nothing | is burning | a false *fire alarm",
+   "emo": 0.9
+  }
+ ],
+ "look": {
+  "style": "clay-diorama",
+  "draws": "a red clay chili on a plasticine table under a clay fire-alarm bell, a pink clay tongue with green sensors, clay nerve and brain, sweat drops, glasses of water and milk with orange oil blobs"
+ }
+}

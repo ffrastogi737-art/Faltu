@@ -1,0 +1,47 @@
+{
+ "title": "Why Hair Turns Gray",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "hook": {
+  "type": "belief",
+  "other": {
+   "type": "number",
+   "text": "Every hair follicle holds a small stash of colour cells, and when it runs out your hair turns gray."
+  }
+ },
+ "sources": [
+  "Harvard Gazette: \"New findings suggest how stress may trigger gray hair\" (Hsu lab, Nature 2020; mice; sympathetic nerves exhaust pigment stem cells within days)",
+  "NIH PMC (Zhang et al., Nature 2020, PMC7184936): melanocyte stem cells in the follicle supply pigment each hair cycle; stress-driven loss was permanent in mice",
+  "NIH NCCIH research spotlight on the same study (sympathetic nervous system and hair pigment stem cells)"
+ ],
+ "lines": [
+  {
+   "text": "Gray hair isn't dyed by age. Your hair just ran out of paint.",
+   "caps": "Gray hair is *not | dyed by *age | it ran out of *paint",
+   "emo": 0.9
+  },
+  {
+   "text": "Every follicle keeps a stash of pigment stem cells, and each new hair draws colour from it.",
+   "caps": "Each *follicle | keeps a *stash | of *colour cells"
+  },
+  {
+   "text": "Over the years that stash shrinks, until hairs grow in with no pigment, and look gray.",
+   "caps": "The stash *shrinks | no *pigment | look *gray"
+  },
+  {
+   "text": "Stress may speed it up: in mice, stress signals used up that stash within days.",
+   "caps": "*Stress | may speed it *up | in *mice"
+  },
+  {
+   "text": "That was mice, so nobody can promise your bad week did it.",
+   "caps": "That was *mice | no *promise"
+  },
+  {
+   "text": "So gray isn't a colour you gain. It's paint you ran out of.",
+   "caps": "Not a colour *gained | *paint | you ran *out of",
+   "emo": 0.9
+  }
+ ]
+}

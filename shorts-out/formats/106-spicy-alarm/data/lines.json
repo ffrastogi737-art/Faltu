@@ -1,0 +1,53 @@
+{
+ "duration": 24.869,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Spicy is not a taste. It's a false fire alarm.",
+   "start": 0.25,
+   "end": 2.51
+  },
+  {
+   "i": 1,
+   "text": "A chili's capsaicin locks onto a sensor called TRPV1, which normally warns you about real heat.",
+   "start": 2.71,
+   "end": 6.849
+  },
+  {
+   "i": 2,
+   "text": "Your nerves fire, and your brain decides your mouth is burning.",
+   "start": 7.049,
+   "end": 9.826
+  },
+  {
+   "i": 3,
+   "text": "So it cools you down: you sweat, your face flushes, and your nose runs.",
+   "start": 10.026,
+   "end": 13.46
+  },
+  {
+   "i": 4,
+   "text": "Water barely helps, because capsaicin is oily.",
+   "start": 13.66,
+   "end": 15.66
+  },
+  {
+   "i": 5,
+   "text": "Milk works better, since its protein, casein, binds to it and pulls it off.",
+   "start": 15.86,
+   "end": 19.29
+  },
+  {
+   "i": 6,
+   "text": "Eat chili often, and the sensor quiets down.",
+   "start": 19.49,
+   "end": 21.509
+  },
+  {
+   "i": 7,
+   "text": "Nothing is burning. It's just a false fire alarm.",
+   "start": 21.709,
+   "end": 23.969
+  }
+ ]
+}

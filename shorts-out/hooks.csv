@@ -6,3 +6,4 @@ file,video_id,type,hook,other_type,other_hook,style,views,stay,hold3,hold6,pct,s
 102-sunburn-delay-v2,,you,"If your sunburn only hurts tonight, the damage was done hours ago.",number,Sunburn pain is usually worst between six hours and two days after the sun.,,,,,,,,
 104-hold-breath,,belief,Everyone says you gasp because you run out of oxygen. You don't.,you,"If you hold your breath until it hurts, your body is not running out of air.",,,,,,,,
 105-pillow-heartbeat,,you,Your pillow is turning your own blood into sound.,belief,Everyone says a quiet night means silence. Your own heartbeat disagrees.,,,,,,,,
+106-spicy-alarm,,number,Spicy is not a taste. It's a false fire alarm.,question,Why does a chili make your mouth feel like it's on fire?,,,,,,,,

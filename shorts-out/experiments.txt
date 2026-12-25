@@ -113,3 +113,5 @@ NEW STYLE iso-cutaway | 2026-12-24 | 101-salty-thirst-v2 | one continuous camera
 NEW STYLE bio-glow | 2026-12-25 | 102-sunburn-delay-v2 | the person with the burn, then inside their skin: cells, DNA, vessels, a pain curve over two days; replaces the terminal 102 before it went public (owner: a coding look on a sunburn reel) | prediction >= 1.0x solo median
 NEW STYLE deep-dive (first solo use) | 2026-12-25 | 104-hold-breath | 3D person + x-ray + vessel macro on the x-inside explorer topic; Chatterbox 0.7 x1.05, tension music, render res 0.8 (11 min)
 NEW STYLE paper-craft | 2026-12-25 | 105-pillow-heartbeat | cut-paper layers on kraft, stitched pillow, paper artery with pulsing blood, 8 fps wobble; port from inside-out engine with fully new drawing
+NEW STYLE clay-diorama | 2026-12-25 | 106-spicy-alarm | plasticine clay blobs, thumbprint dents, 8 fps wobble, mustard wall; on the x-inside explorer topic (a false fire alarm metaphor: bell + chili) | prediction
+HYPOTHESIS: Testing midday bin 12:00 IST, n=4 -> target >= 1.2x channel fair median (1009) | 106-spicy-alarm

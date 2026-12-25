@@ -1,0 +1,51 @@
+{
+ "title": "Why You Laugh Just Because Someone Else Does",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "hook": {
+  "type": "you",
+  "other": {
+   "type": "question",
+   "text": "Why does hearing someone laugh make you laugh too?"
+  }
+ },
+ "sources": [
+  "UCL / Imperial College (Warren, Scott et al., J. Neuroscience 2006): hearing laughter and other positive sounds triggered the listener's premotor cortex, which prepares the face muscles to respond",
+  "Scott, Lavan, Chen, McGettigan, Trends in Cognitive Sciences 2014 (PMC4255480): laughter is a social signal; premotor regions involved in regulating spontaneous laughter",
+  "UCL research impact case study \"Uncovering the neurobiology of laughter\" (2022)"
+ ],
+ "lines": [
+  {
+   "text": "You laugh at jokes you never heard, because someone else did.",
+   "caps": "You laugh at *jokes | you *never heard",
+   "emo": 0.9
+  },
+  {
+   "text": "Hearing laughter switches on a part of your brain called the premotor cortex.",
+   "caps": "Hearing *laughter | switches on the *premotor cortex"
+  },
+  {
+   "text": "It prepares your face muscles, so you start to smile before you decide to.",
+   "caps": "It *prepares | your *face muscles | before you *decide"
+  },
+  {
+   "text": "Happy sounds trigger it most, but other sounds, even screams, light it up too.",
+   "caps": "*Happy sounds | trigger it *most"
+  },
+  {
+   "text": "Scientists think laughter is a social signal: we are all okay here.",
+   "caps": "A social *signal | we are all *okay"
+  },
+  {
+   "text": "That's why a laugh track works, and a giggling friend is hard to ignore.",
+   "caps": "A *laugh track | a *giggling friend | hard to *ignore"
+  },
+  {
+   "text": "You didn't laugh at the joke. You laughed with the room.",
+   "caps": "You didn't laugh at the *joke | you laughed with the *room",
+   "emo": 0.9
+  }
+ ]
+}
