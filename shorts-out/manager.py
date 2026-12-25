@@ -134,8 +134,12 @@ def next_types(rs):
 
 def measured(): return [l.strip() for l in (D / 'LOOP.md').read_text().splitlines() if l.strip().startswith('- MEASURED')]
 
+def new_year_line(rs, now):
+    n = 3 - sum((r['public_ist'] or '')[:10] == '2026-12-31' for r in rs)
+    return f'NEW YEAR SPECIAL (owner 25 Dec, CLAUDE.md top): {n} of 3 for 31 Dec still to make, before any other topic\n' if n > 0 and slot.LOW_END <= now < dt.datetime(2026, 12, 31, 18, 30) else ''
+
 def cmd_next():
-    rs = hook_rows(); a, b = next_types(rs)
+    rs = hook_rows(); a, b = next_types(rs); print(new_year_line(rows('solo'), UTC()), end='')
     if (n := sum(r['kind'] == 'x-inside' for r in rows('solo'))) < 3: print(f'EXPLORER SLOT, owner 24 Dec: the next explorer reel is x-inside, "What happens inside your body when ..." ({n} of 3 made; LOOP.md rule 3)')
     print('\n'.join(measured())); print(hook_result(rs)[1])
     print(f'WRITE TWO HOOKS for this topic, both true to the script:\n  goes out: {a} = {HOOK_TYPES[a]}\n  other:    {b} = {HOOK_TYPES[b]}\nPut them in script.json as "hook": {{"type": "{a}", "other": {{"type": "{b}", "text": "..."}}}}; lines[0] is the one that goes out.')
@@ -349,6 +353,7 @@ def _test():
     wk, lw = dt.datetime(2026, 12, 26, 3, 0), lambda k: [R(f'l{i}', f'L{i}', f'2026-12-{26 + i // 2} 18:00') for i in range(k)]
     assert [to_make('morning', lw(k), wk) for k in (6, 9, 10)] == [2, 1, 0] and to_make('afternoon', lw(8), wk) == 2 and to_make('afternoon', lw(10), slot.LOW_END) == 3
     assert 'PAUSED until' in pause_line(lw(10), wk) and 'left to build' in pause_line(lw(8), wk) and not pause_line(lw(10), slot.LOW_END)
+    ny = [R('n', 'N', '2026-12-31 12:00')]; assert '2 of 3' in new_year_line(ny, slot.LOW_END) and not new_year_line(ny * 3, slot.LOW_END) and not new_year_line([], wk) and not new_year_line([], dt.datetime(2026, 12, 31, 18, 30))
     assert missed_days({'solo': lw(2)}, dt.datetime(2026, 12, 27, 10, 0), 1) == [], 'a day of the low week is full with 2'
     rs = [R('a', '1', '2026-12-17 14:35', 'Why Does Only One Side Of Your Nose Get Blocked'), R('b', '2', '2026-10-01 14:35', 'Why Do You Yawn'), R('c', '3', '2026-12-10 14:35', 'Why Does Your Eyelid Twitch')]
     assert same_topic('Why Your Nose Blocks Up When You Lie Down', rs, now) == [rs[0]['title']]
