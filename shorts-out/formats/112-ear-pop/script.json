@@ -1,0 +1,66 @@
+{
+ "title": "Why Your Ears Pop When A Tiny Door Opens",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "hook": {
+  "type": "belief",
+  "other": {
+   "type": "number",
+   "text": "A tube 3 millimetres wide decides whether your ears pop."
+  }
+ },
+ "sources": [
+  "Science Focus, 'Why do your ears pop?' (tube opens, pressure equalises)",
+  "Mayo Clinic, airplane ear (cabin pressure changes faster than the Eustachian tube reacts)",
+  "Stanford Ear Institute, Eustachian tube dysfunction (descent harder; swallowing or yawning equalises)",
+  "StatPearls / NCBI NBK532284, Eustachian tube anatomy (about 35 mm long, about 3 mm wide; palate muscles open it)"
+ ],
+ "lines": [
+  {
+   "text": "Your ears don't pop from the air. They pop because a tiny door opens.",
+   "caps": "Your ears don't *pop from the air | they pop because | a *tiny door opens",
+   "emo": 0.9
+  },
+  {
+   "text": "That door is the Eustachian tube, about 35 millimetres long and 3 wide.",
+   "caps": "That door is the *Eustachian tube | about *35 millimetres long | and *3 wide",
+   "emo": 0.9
+  },
+  {
+   "text": "It links your middle ear to your throat, and it sits shut.",
+   "caps": "It links your *middle ear | to your *throat | and it sits *shut",
+   "emo": 0.9
+  },
+  {
+   "text": "On a plane, the air outside changes, but the air behind your eardrum stays put.",
+   "caps": "On a *plane | the air *outside changes | the air *behind your eardrum stays put",
+   "emo": 0.9
+  },
+  {
+   "text": "Your eardrum bends, and that full, muffled feeling is the pressure gap.",
+   "caps": "Your *eardrum bends | that *muffled feeling | is the *pressure gap",
+   "emo": 0.9
+  },
+  {
+   "text": "Then you swallow or yawn, and muscles in your soft palate pull the door open.",
+   "caps": "Then you *swallow or yawn | muscles in your *soft palate | pull the *door open",
+   "emo": 0.9
+  },
+  {
+   "text": "Air rushes through, and that pop is the pressure evening out.",
+   "caps": "Air *rushes through | that *pop | is the pressure *evening out",
+   "emo": 0.9
+  },
+  {
+   "text": "So your ears don't pop from the air. They pop from one tiny door.",
+   "caps": "So your ears don't pop *from the air | they pop from *one tiny door",
+   "emo": 0.9
+  }
+ ],
+ "look": {
+  "style": "swiss-grid",
+  "draws": "a flat side-on ear diagram: ear canal, a bending eardrum line, a round middle-ear chamber, a long thin tube with a red door that swings open, blue air dots, two pressure gauges"
+ }
+}

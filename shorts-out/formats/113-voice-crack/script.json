@@ -1,0 +1,65 @@
+{
+ "title": "Why Does Your Voice Crack",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "hook": {
+  "type": "number",
+  "other": {
+   "type": "question",
+   "text": "Why does your voice crack in the middle of a sentence?"
+  }
+ },
+ "sources": [
+  "KidsHealth, 'Your Changing Voice' (puberty, larynx grows, vocal folds longer and thicker, starts about 11-14)",
+  "Washington State University, Dr. Universe: 'Why do people get voice cracks?' (two muscles out of sync for a fraction of a second; lasts a few months)",
+  "Fatherly, why boys' voices crack during puberty (larynx growth)"
+ ],
+ "lines": [
+  {
+   "text": "Between eleven and fourteen, your voice cracks because two muscles lose step.",
+   "caps": "Between *eleven and fourteen | your voice *cracks | because two *muscles lose step",
+   "emo": 0.9
+  },
+  {
+   "text": "At puberty, testosterone makes your larynx grow, and your vocal folds get longer and thicker.",
+   "caps": "At *puberty | *testosterone makes your *larynx grow | folds get *longer and thicker",
+   "emo": 0.9
+  },
+  {
+   "text": "Longer, thicker folds vibrate slower, which lowers your voice.",
+   "caps": "*Longer, thicker folds | vibrate *slower | which *lowers your voice",
+   "emo": 0.9
+  },
+  {
+   "text": "But the muscles that steer them are still learning the new size.",
+   "caps": "But the *muscles that steer them | are still *learning | the new size",
+   "emo": 0.9
+  },
+  {
+   "text": "One tightens a little too early, the other a little too late.",
+   "caps": "One tightens *too early | the other *too late",
+   "emo": 0.9
+  },
+  {
+   "text": "For a split second the pitch jumps, and that is the crack.",
+   "caps": "For a *split second | the *pitch jumps | and that is the *crack",
+   "emo": 0.9
+  },
+  {
+   "text": "It fades within months, and then your voice settles lower.",
+   "caps": "It *fades | within *months | then your voice *settles lower",
+   "emo": 0.9
+  },
+  {
+   "text": "So your voice isn't breaking. Your muscles are learning a new instrument.",
+   "caps": "So your voice isn't *breaking | your *muscles | are learning a *new instrument",
+   "emo": 0.9
+  }
+ ],
+ "look": {
+  "style": "math-canvas",
+  "draws": "graph paper with two sine waves (two muscles) that drift out of sync, a pitch curve that suddenly jumps, a larynx drawn as two vocal folds that open and close, a growing fold length bar"
+ }
+}
