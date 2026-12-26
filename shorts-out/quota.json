@@ -6,8 +6,10 @@
   "days": 1
  },
  "windsor": {
-  "exhausted_until": "2026-12-25T08:00:00",
-  "last_used": "2026-12-26T03:17:36"
+  "exhausted_until": "2026-12-26T08:00:00",
+  "last_used": "2026-12-26T03:17:36",
+  "why": "1 upload a day limit (26 Dec)",
+  "days": 1
  },
  "windsor-time": {
   "exhausted_until": null,

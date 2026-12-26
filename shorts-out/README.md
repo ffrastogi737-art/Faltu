@@ -1534,4 +1534,4 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Hook:** belief "Your eyes don't glow red in photos. That's your own blood." · other: number "One flash is faster than one pupil, and it lights up the blood behind your eye."
 **Sources:** All About Vision (flash faster than pupil, choroid blood); Indiana Public Media A Moment of Science (2019); Wikipedia Red-eye effect (choroid, flash near lens axis, pre-flash)
 **Description/tags:** see formats/111-red-eye/upload.json
-**Status:** WAITING UPLOAD (not yet sent), publish 29 Dec 18:00 IST (12:30Z)
+**Status:** WAITING UPLOAD (quota: Windsor 1 a day used by 110, Composio out until 13:30 IST), publish 29 Dec 18:00 IST (12:30Z)
