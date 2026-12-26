@@ -1541,4 +1541,4 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Hook:** belief "Your ears don't pop from the air. They pop because a tiny door opens." · other: number "A tube 3 millimetres wide decides whether your ears pop."
 **Sources:** Science Focus; Mayo Clinic (airplane ear); Stanford Ear Institute (Eustachian tube dysfunction); StatPearls NBK532284 (about 35 mm long, 3 mm wide)
 **Description/tags:** see formats/112-ear-pop/upload.json
-**Status:** WAITING UPLOAD, publish 30 Dec 18:00 IST (12:30Z)
+**Status:** QUEUED: uploaded private 26 Dec via Composio (https://youtu.be/w7qtflafcfc), publishAt 30 Dec 18:00 IST (12:30Z) set via Windsor
