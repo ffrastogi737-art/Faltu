@@ -1,0 +1,53 @@
+{
+ "duration": 22.767,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Between eleven and fourteen, your voice cracks because two muscles lose step.",
+   "start": 0.25,
+   "end": 3.423
+  },
+  {
+   "i": 1,
+   "text": "At puberty, testosterone makes your larynx grow, and your vocal folds get longer and thicker.",
+   "start": 3.623,
+   "end": 7.243
+  },
+  {
+   "i": 2,
+   "text": "Longer, thicker folds vibrate slower, which lowers your voice.",
+   "start": 7.443,
+   "end": 10.106
+  },
+  {
+   "i": 3,
+   "text": "But the muscles that steer them are still learning the new size.",
+   "start": 10.306,
+   "end": 12.341
+  },
+  {
+   "i": 4,
+   "text": "One tightens a little too early, the other a little too late.",
+   "start": 12.541,
+   "end": 14.643
+  },
+  {
+   "i": 5,
+   "text": "For a split second the pitch jumps, and that is the crack.",
+   "start": 14.843,
+   "end": 16.963
+  },
+  {
+   "i": 6,
+   "text": "It fades within months, and then your voice settles lower.",
+   "start": 17.163,
+   "end": 19.172
+  },
+  {
+   "i": 7,
+   "text": "So your voice isn't breaking. Your muscles are learning a new instrument.",
+   "start": 19.372,
+   "end": 21.867
+  }
+ ]
+}

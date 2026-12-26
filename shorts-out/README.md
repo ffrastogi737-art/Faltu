@@ -1542,3 +1542,10 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Sources:** Science Focus; Mayo Clinic (airplane ear); Stanford Ear Institute (Eustachian tube dysfunction); StatPearls NBK532284 (about 35 mm long, 3 mm wide)
 **Description/tags:** see formats/112-ear-pop/upload.json
 **Status:** QUEUED: uploaded private 26 Dec via Composio (https://youtu.be/w7qtflafcfc), publishAt 30 Dec 18:00 IST (12:30Z) set via Windsor
+
+## 113-voice-crack (26 Dec 2026)
+**Title:** Why Does Your Voice Crack · **Style:** math-canvas (NEW: blue graph paper, navy ink, orange pencil curves, sine waves drifting out of sync, pitch curve that jumps) · body-science · 22.8 s + subscribe animation
+**Hook:** number "Between eleven and fourteen, your voice cracks because two muscles lose step." · other: question "Why does your voice crack in the middle of a sentence?"
+**Sources:** KidsHealth 'Your Changing Voice'; WSU Dr. Universe (two muscles out of sync, lasts months); Fatherly (larynx growth)
+**Description/tags:** see formats/113-voice-crack/upload.json
+**Status:** WAITING UPLOAD, publish 30 Dec 12:00 IST (06:30Z)

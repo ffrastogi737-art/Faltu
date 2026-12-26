@@ -121,3 +121,5 @@ HYPOTHESIS: Testing midday bin 12:00 IST, n=4 -> target >= 1.2x channel fair med
 NEW STYLE rubber-hose-reel | 2026-12-26 | 110-sneeze-brain | 1930s ink cartoon, cream sunburst, animation on twos, iris wipes, grain; on the x-inside sneeze topic | prediction
 NEW STYLE zine-collage | 2026-12-26 | 111-red-eye | newsprint halftone, torn-paper pieces, tape, stop-motion jitter, paper-strip cuts; on the body-science red-eye topic | prediction
 NEW STYLE swiss-grid | 2026-12-26 | 112-ear-pop | off-white Swiss grid, black rules, one red, flat geometric ear diagram with gauges and a red door; on the body-science ear-pop topic (new angle: the door) | prediction
+NEW STYLE math-canvas | 2026-12-26 | 113-voice-crack | blue graph paper, navy ink, orange curves, sine waves out of sync, pitch curve that jumps; on the body-science voice-crack topic | prediction
+HYPOTHESIS 113-voice-crack | 30 Dec 12:00 IST | Testing midday bin 12:00 IST, n=4 -> target >= 1.2x channel fair median (1009) | |

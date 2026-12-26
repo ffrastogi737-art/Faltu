@@ -12,3 +12,4 @@ file,video_id,type,hook,other_type,other_hook,style,views,stay,hold3,hold6,pct,s
 110-sneeze-brain,,belief,Everyone says a sneeze starts in your nose. It doesn't.,number,"A sneeze can throw a mist six feet or more, and your brainstem fires it.",,,,,,,,
 111-red-eye,,belief,Your eyes don't glow red in photos. That's your own blood.,number,"One flash is faster than one pupil, and it lights up the blood behind your eye.",,,,,,,,
 112-ear-pop,,belief,Your ears don't pop from the air. They pop because a tiny door opens.,number,A tube 3 millimetres wide decides whether your ears pop.,,,,,,,,
+113-voice-crack,,number,"Between eleven and fourteen, your voice cracks because two muscles lose step.",question,Why does your voice crack in the middle of a sentence?,,,,,,,,
