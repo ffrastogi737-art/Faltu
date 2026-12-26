@@ -1,3 +1,4 @@
 2026-12-23 | could not read YouTube, quota | feed 15
 2026-12-24 | 7 of the 7 reels due in the last 36 h are live (public feed) | stock solo 1.3 d | could not read YouTube, quota
 2026-12-25 | 6 of the 6 reels due in the last 36 h are live (public feed) | stock solo 3.0 d | could not read YouTube, quota
+- 26 Dec 14:00 run: read back RmukedxX68I (28 Dec 12:30Z) and a0XSr-LPlHw (28 Dec 06:30Z) OK; CTAXhXWU_0A already public. Built+uploaded 111 (gtNK2RFswWY), 112 (w7qtflafcfc), 113 (FJbOt9bjSF0); all 4 reels for 29-30 Dec done: no more building.
