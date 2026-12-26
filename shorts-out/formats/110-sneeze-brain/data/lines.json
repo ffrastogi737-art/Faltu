@@ -1,0 +1,53 @@
+{
+ "duration": 20.947,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Everyone says a sneeze starts in your nose. It doesn't.",
+   "start": 0.25,
+   "end": 2.389
+  },
+  {
+   "i": 1,
+   "text": "Dust tickles the lining, and that wakes your trigeminal nerve, the biggest sensor on your face.",
+   "start": 2.589,
+   "end": 6.182
+  },
+  {
+   "i": 2,
+   "text": "It sends one alarm down to a sneeze centre in your brainstem.",
+   "start": 6.382,
+   "end": 8.642
+  },
+  {
+   "i": 3,
+   "text": "Now your brain runs the whole show.",
+   "start": 8.842,
+   "end": 10.117
+  },
+  {
+   "i": 4,
+   "text": "Your diaphragm and chest muscles haul in a huge breath.",
+   "start": 10.317,
+   "end": 12.594
+  },
+  {
+   "i": 5,
+   "text": "Your eyelids close too, because the same signal reaches them.",
+   "start": 12.794,
+   "end": 15.323
+  },
+  {
+   "i": 6,
+   "text": "Then it all fires at once, and the mist can fly six feet or more.",
+   "start": 15.523,
+   "end": 18.162
+  },
+  {
+   "i": 7,
+   "text": "So a sneeze isn't really your nose's job.",
+   "start": 18.362,
+   "end": 20.047
+  }
+ ]
+}

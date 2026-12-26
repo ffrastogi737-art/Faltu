@@ -1521,3 +1521,10 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Sources:** Ohio State Wexner Medical Center (thin lip barrier, no oil glands); Live Science (thin outer layer, cold dry air); Cleveland Clinic / Healthline (licking: saliva evaporates, enzymes irritate)
 **Description/tags:** see formats/109-lip-chap/upload.json
 **Status:** QUEUED: uploaded private 25 Dec (https://youtu.be/a0XSr-LPlHw, Composio), publishAt moved to 28 Dec 12:00 IST (06:30Z) via Windsor 25 Dec (2 a day), not read back yet
+
+## 110-sneeze-brain (26 Dec 2026)
+**Title:** What Happens Inside Your Body When You Sneeze · **Style:** rubber-hose-reel (NEW: 1930s ink cartoon on cream sunburst, animation on twos, iris wipes, film grain) · x-inside · 20.9 s + subscribe animation
+**Hook:** belief "Everyone says a sneeze starts in your nose. It doesn't." · other: number "A sneeze can throw a mist six feet or more, and your brainstem fires it."
+**Sources:** Science Focus (trigeminal nerve, medulla, diaphragm, eyelids, spray); Future Neurology 2019 review; PMC 7185637
+**Description/tags:** see formats/110-sneeze-brain/upload.json
+**Status:** WAITING UPLOAD (not yet sent), publish 29 Dec 12:00 IST (06:30Z)

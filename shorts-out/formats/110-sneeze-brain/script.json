@@ -1,0 +1,65 @@
+{
+ "title": "What Happens Inside Your Body When You Sneeze",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "hook": {
+  "type": "belief",
+  "other": {
+   "type": "number",
+   "text": "A sneeze can throw a mist six feet or more, and your brainstem fires it."
+  }
+ },
+ "sources": [
+  "Science Focus, \"What happens in my body when I sneeze?\" (trigeminal nerve, medulla, diaphragm and chest muscles, eyelids, spray travel)",
+  "Future Neurology 2019 review of the sneeze reflex (trigeminal afferents, brainstem sneeze centre) doi 10.2217/fnl-2019-0007",
+  "PMC 7185637 sneeze reflex figure and text (nasal irritation to brainstem)"
+ ],
+ "lines": [
+  {
+   "text": "Everyone says a sneeze starts in your nose. It doesn't.",
+   "caps": "Everyone says a *sneeze | starts in your nose | it *doesn't",
+   "emo": 0.9
+  },
+  {
+   "text": "Dust tickles the lining, and that wakes your trigeminal nerve, the biggest sensor on your face.",
+   "caps": "Dust *tickles the lining | wakes your *trigeminal nerve | the biggest *sensor on your face",
+   "emo": 0.9
+  },
+  {
+   "text": "It sends one alarm down to a sneeze centre in your brainstem.",
+   "caps": "It sends *one alarm | down to a *sneeze centre | in your *brainstem",
+   "emo": 0.9
+  },
+  {
+   "text": "Now your brain runs the whole show.",
+   "caps": "Now your *brain | runs the *whole show",
+   "emo": 0.9
+  },
+  {
+   "text": "Your diaphragm and chest muscles haul in a huge breath.",
+   "caps": "Your *diaphragm | and chest muscles | haul in a *huge breath",
+   "emo": 0.9
+  },
+  {
+   "text": "Your eyelids close too, because the same signal reaches them.",
+   "caps": "Your *eyelids close too | because the *same signal | reaches them",
+   "emo": 0.9
+  },
+  {
+   "text": "Then it all fires at once, and the mist can fly six feet or more.",
+   "caps": "Then it *all fires at once | the *mist can fly | *six feet or more",
+   "emo": 0.9
+  },
+  {
+   "text": "So a sneeze isn't really your nose's job.",
+   "caps": "So a sneeze | isn't *really | your *nose's job",
+   "emo": 0.9
+  }
+ ],
+ "look": {
+  "style": "rubber-hose-reel",
+  "draws": "a 1930s ink-and-paper cartoon: a big nose with dust, a nerve line lighting up to a brain with white gloves pulling levers, lungs inflating, eyes squeezing shut, a spray of droplets flying across a ruler"
+ }
+}

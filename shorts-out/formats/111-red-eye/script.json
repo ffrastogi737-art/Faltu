@@ -1,0 +1,65 @@
+{
+ "title": "Why Do Your Eyes Glow Red In Photos",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "hook": {
+  "type": "belief",
+  "other": {
+   "type": "fact",
+   "text": "A camera flash is faster than your pupil, so it lights up the blood behind your eye."
+  }
+ },
+ "sources": [
+  "All About Vision, \"What causes red eyes in photos?\" (flash faster than pupil can close, light reflects off the blood-rich choroid)",
+  "Indiana Public Media, A Moment of Science, \"Why red eye\" (2019)",
+  "Wikipedia, Red-eye effect (choroid blood supply, flash close to lens axis, pre-flash reduction)"
+ ],
+ "lines": [
+  {
+   "text": "Your eyes don't glow red in photos. That's your own blood.",
+   "caps": "Your eyes don't *glow red | in photos | that's your *own blood",
+   "emo": 0.9
+  },
+  {
+   "text": "Behind your retina sits the choroid, a layer packed with blood vessels.",
+   "caps": "Behind your *retina | sits the *choroid | packed with *blood vessels",
+   "emo": 0.9
+  },
+  {
+   "text": "In the dark, your pupils open wide to catch every bit of light.",
+   "caps": "In the *dark | your *pupils open wide | to catch *every bit of light",
+   "emo": 0.9
+  },
+  {
+   "text": "Then the flash fires faster than your pupil can shrink.",
+   "caps": "Then the *flash fires | *faster | than your pupil can shrink",
+   "emo": 0.9
+  },
+  {
+   "text": "The light bounces off that blood-rich layer and returns to the lens.",
+   "caps": "The light *bounces | off that *blood-rich layer | and returns to the *lens",
+   "emo": 0.9
+  },
+  {
+   "text": "The flash sits close to the lens, so the camera sees it all.",
+   "caps": "The flash sits *close | to the lens | so the camera *sees it all",
+   "emo": 0.9
+  },
+  {
+   "text": "Red-eye reduction fires a pre-flash to shrink your pupils first.",
+   "caps": "Red-eye reduction | fires a *pre-flash | to *shrink your pupils",
+   "emo": 0.9
+  },
+  {
+   "text": "So red-eye is really a photo of the blood behind your eye.",
+   "caps": "So red-eye is | really a *photo | of the *blood | behind your eye",
+   "emo": 0.9
+  }
+ ],
+ "look": {
+  "style": "zine-collage",
+  "draws": "a cut-and-paste paper zine: a big paper eye with a wide black pupil, a cross-section of the eye with a red blood-vessel layer, a camera with a flash burst, torn-paper strips with the red glow"
+ }
+}

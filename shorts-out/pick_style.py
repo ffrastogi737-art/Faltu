@@ -20,9 +20,9 @@ import slot
 D = pathlib.Path(__file__).parent
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 BANNED = {'chalk-talk'}   # owner 26 Nov 2026: the blackboard theme is deleted and never used again (history rows stay)
-LOCAL = {'clay-diorama', 'doc-cinema', 'sticker-pop', 'bio-glow', 'paper-craft', 'iso-cutaway', 'storybook', 'punch-captions', 'lux-story', 'lux-finance', 'terminal', 'stack-split', 'comic-pop', 'deep-dive', 'inside-out', 'neon-versus', 'night-file', 'paper-atlas', 'stick-story', 'tall-tale',
+LOCAL = {'rubber-hose-reel', 'zine-collage', 'clay-diorama', 'doc-cinema', 'sticker-pop', 'bio-glow', 'paper-craft', 'iso-cutaway', 'storybook', 'punch-captions', 'lux-story', 'lux-finance', 'terminal', 'stack-split', 'comic-pop', 'deep-dive', 'inside-out', 'neon-versus', 'night-file', 'paper-atlas', 'stick-story', 'tall-tale',
          'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype', 'blueprint', 'glitch-pack', 'evidence-board', 'timeline-rail'}
-PORTED = {'clay-diorama', 'doc-cinema', 'sticker-pop', 'bio-glow', 'paper-craft', 'iso-cutaway', 'lux-story', 'lux-finance', 'terminal', 'stack-split', 'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype', 'blueprint', 'glitch-pack', 'evidence-board', 'timeline-rail', 'storybook', 'punch-captions'}  # library ids rebuilt as local styles (20 Nov 2026); more via port_style.sh
+PORTED = {'rubber-hose-reel', 'zine-collage', 'clay-diorama', 'doc-cinema', 'sticker-pop', 'bio-glow', 'paper-craft', 'iso-cutaway', 'lux-story', 'lux-finance', 'terminal', 'stack-split', 'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype', 'blueprint', 'glitch-pack', 'evidence-board', 'timeline-rail', 'storybook', 'punch-captions'}  # library ids rebuilt as local styles (20 Nov 2026); more via port_style.sh
 # owner 3 Dec 2026: Rich Habits Daily (`fin`) must look PREMIUM and professional, never a cartoon / kid look ("comic pop is for kids who watch GTA videos").
 # FOUNDER / MONEY STORIES (owner 3 Dec 2026): paper-atlas (the weak 'Spanx' look) is banned for fin; founder stories use `lux-story` = cinematic 3D explainer
 # (street / office world, mannequin characters, moving cars, camera moves) on the lux-finance engine.
