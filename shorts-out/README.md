@@ -1527,4 +1527,4 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Hook:** belief "Everyone says a sneeze starts in your nose. It doesn't." · other: number "A sneeze can throw a mist six feet or more, and your brainstem fires it."
 **Sources:** Science Focus (trigeminal nerve, medulla, diaphragm, eyelids, spray); Future Neurology 2019 review; PMC 7185637
 **Description/tags:** see formats/110-sneeze-brain/upload.json
-**Status:** WAITING UPLOAD (not yet sent), publish 29 Dec 12:00 IST (06:30Z)
+**Status:** QUEUED: uploaded private 26 Dec via Windsor (https://youtu.be/L_fFKZrfRmo), publishAt 29 Dec 12:00 IST (06:30Z), not read back
