@@ -1,195 +1,95 @@
-// WHAT IF YOU SWALLOW GUM?: the shot list (the only file that changes per video, with script.json).
-// A shot: { id, at, cam: [cx, cy], zoom, note, draw(lt, d, t) }  · lt = time in shot, d = shot length, t = film time.
-// It runs until the next shot's `at`; the last one ends at T.dur. Cut = L(i) - 0.08 (picture changes just before the line).
-// Sound: cue(t, type, { gain, dur }): types tools/mix.py knows are listed in STYLE.md.
-import { ctx, C, W, H, clamp, lerp, seg, eo, eio, eob, rnd, bigText } from './core/lib.js';
-import { L, Le, Wd, T } from './core/timing.js';
+// WHY DO YOUR EYES GLOW RED IN PHOTOS: zine-collage shot list (newsprint, cut-out paper pieces, tape, stop-motion jitter).
+import { ctx, C, W, H, clamp, lerp, seg, eo, eio, eob, rnd, TAU, circle, line, fillAll } from './core/lib.js';
+import { L, Le, Wd } from './core/timing.js';
 import * as K from './core/kit.js';
+const BK = '#111', NEWS = '#F1EBDD', RED = '#E63946', YEL = '#F4D35E', BLU = '#2A9D8F', PINK = '#F08CAE';
+
+function news(t, tint = NEWS) { fillAll(tint); ctx.fillStyle = 'rgba(17,17,17,0.10)'; for (let y = 0; y < H; y += 26) for (let x = (y / 26) % 2 ? 13 : 0; x < W; x += 26) { ctx.beginPath(); ctx.arc(x, y, 3.2, 0, TAU); ctx.fill(); } }
+const jit = (t, i) => ({ r: Math.sin(Math.floor(t * 8) * 12.9 + i * 7.1) * 0.018, x: Math.sin(Math.floor(t * 8) * 7.3 + i) * 5, y: Math.cos(Math.floor(t * 8) * 5.1 + i * 2) * 5 });
+/** torn-paper piece: draws path fn at (x,y), rotation, with hard offset shadow */
+function piece(x, y, rot, t, i, fn, fill = '#fff') { const j = jit(t, i); ctx.save(); ctx.translate(x + j.x, y + j.y); ctx.rotate(rot + j.r); ctx.save(); ctx.translate(12, 14); ctx.globalAlpha = 0.35; ctx.fillStyle = BK; fn(); ctx.fill(); ctx.restore(); fn(); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = BK; ctx.lineJoin = 'round'; ctx.stroke(); ctx.restore(); }
+function torn(w, h, seed = 0) { return () => { ctx.beginPath(); const n = 14; for (let k = 0; k <= n; k++) ctx.lineTo(-w / 2 + w * k / n, -h / 2 + (rnd(seed + k) - 0.5) * 16); for (let k = 0; k <= 6; k++) ctx.lineTo(w / 2 + (rnd(seed + 30 + k) - 0.5) * 14, -h / 2 + h * k / 6); for (let k = n; k >= 0; k--) ctx.lineTo(-w / 2 + w * k / n, h / 2 + (rnd(seed + 60 + k) - 0.5) * 16); for (let k = 6; k >= 0; k--) ctx.lineTo(-w / 2 + (rnd(seed + 90 + k) - 0.5) * 14, -h / 2 + h * k / 6); ctx.closePath(); }; }
+function tape(x, y, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = 'rgba(244,211,94,0.85)'; ctx.fillRect(-60, -22, 120, 44); ctx.strokeStyle = 'rgba(17,17,17,0.4)'; ctx.lineWidth = 3; ctx.strokeRect(-60, -22, 120, 44); ctx.restore(); }
+function label(text, x, y, rot, size, fill, fg, sc = 1) { if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc); ctx.font = `900 ${size}px Inter`; const w = ctx.measureText(text).width + size * 0.9, h = size * 1.5; ctx.fillStyle = BK; ctx.fillRect(-w / 2 + 8, -h / 2 + 8, w, h); ctx.fillStyle = fill; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.lineWidth = 6; ctx.strokeStyle = BK; ctx.strokeRect(-w / 2, -h / 2, w, h); ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, size * 0.04); ctx.restore(); }
+/** front-view eye: sclera, iris, pupil radius pr, red glow g 0..1 */
+function eyeF(x, y, s, pr, g = 0, t = 0, i = 0) { const j = jit(t, i); ctx.save(); ctx.translate(x + j.x, y + j.y); ctx.rotate(j.r); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(-330, 0); ctx.quadraticCurveTo(0, -260, 330, 0); ctx.quadraticCurveTo(0, 260, -330, 0); ctx.closePath(); ctx.save(); ctx.translate(12, 14); ctx.globalAlpha = 0.35; ctx.fillStyle = BK; ctx.fill(); ctx.restore(); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = BK; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.save(); ctx.clip(); circle(0, 0, 150, '#7A5230'); ctx.beginPath(); ctx.arc(0, 0, 150, 0, TAU); ctx.lineWidth = 8; ctx.strokeStyle = BK; ctx.stroke(); circle(0, 0, pr, g > 0.5 ? RED : BK); if (g > 0.5) { ctx.beginPath(); ctx.arc(0, 0, pr, 0, TAU); ctx.lineWidth = 8; ctx.strokeStyle = BK; ctx.stroke(); }
+  circle(-50, -55, 22, '#fff'); ctx.restore(); if (g > 0) { ctx.globalAlpha = g * 0.5; for (let k = 0; k < 14; k++) { const a = k * TAU / 14; ctx.beginPath(); ctx.moveTo(Math.cos(a) * (pr + 20), Math.sin(a) * (pr + 20)); ctx.lineTo(Math.cos(a) * (pr + 110), Math.sin(a) * (pr + 110)); ctx.lineWidth = 12; ctx.strokeStyle = RED; ctx.stroke(); } ctx.globalAlpha = 1; } ctx.restore(); }
+function camera(x, y, s, flash = 0, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.beginPath(); ctx.roundRect(-190, -110, 380, 220, 24); ctx.fillStyle = '#2B2B2B'; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = BK; ctx.stroke(); ctx.fillStyle = '#9A9A9A'; ctx.fillRect(-190, -110, 380, 50); ctx.beginPath(); ctx.roundRect(-190, -110, 380, 220, 24); ctx.stroke(); circle(0, 20, 78, '#fff'); circle(0, 20, 58, '#1B2A41'); circle(-18, 2, 14, '#fff'); ctx.beginPath(); ctx.arc(0, 20, 78, 0, TAU); ctx.lineWidth = 10; ctx.stroke(); ctx.fillStyle = flash > 0 ? '#fff' : YEL; ctx.fillRect(100, -96, 60, 36); ctx.strokeRect(100, -96, 60, 36);
+  if (flash > 0) { ctx.globalAlpha = flash; for (let k = 0; k < 10; k++) { const a = -0.9 + k * 0.22 - 1.6; ctx.beginPath(); ctx.moveTo(130 + Math.cos(a) * 50, -78 + Math.sin(a) * 50); ctx.lineTo(130 + Math.cos(a) * 130, -78 + Math.sin(a) * 130); ctx.lineWidth = 12; ctx.strokeStyle = YEL; ctx.stroke(); } ctx.globalAlpha = 1; } ctx.restore(); }
+function vessels(x, y, w, t) { ctx.strokeStyle = '#8B0F1C'; ctx.lineWidth = 7; ctx.lineCap = 'round'; for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.moveTo(x - w / 2, y - 25 + k * 8); for (let m = 1; m <= 8; m++) ctx.lineTo(x - w / 2 + m * w / 8, y - 25 + k * 8 + Math.sin(m * 1.7 + k) * 9); ctx.stroke(); } }
+const pop = (lt, a, d = 0.22) => (lt > a ? eob(seg(lt, a, a + d)) : 0);
 
 export function buildShots() {
   const S = [], CUES = [];
   const add = (o) => (S.push(o), o);
   const cue = (t, type, o = {}) => CUES.push({ t: +t.toFixed(3), type, ...o });
   const cut = (i) => (i === 0 ? 0 : L(i) - 0.08);
+  const wd = (w, i, f = 0.5) => { try { const v = Wd(w, i); if (Number.isFinite(v)) return v; } catch (e) {} return L(i) + f * (Le(i) - L(i)); };
 
-  // ── 1 · HOOK: he pops the gum, chews, gulps ─────────────────────────────
-  {
-    const st = cut(0), gulp = Wd('swallow', 0) - st, shock = Wd('gum', 0) - st;
-    add({ id: 'S01', at: st, cam: [540, 820], note: 'room, gum to mouth, gulp, shock',
-      draw(lt) {
-        K.room();
-        const arm = K.armPose(K.armPose(K.armPose(K.ARM.down, K.ARM.mouth, 0.55), K.ARM.mouth, eio(seg(lt, 0, 0.3))), K.ARM.down, eio(seg(lt, 0.4, 0.8)));
-        const shocked = lt > shock;
-        const shake = shocked ? Math.sin(lt * 70) * 6 * Math.max(0, 1 - (lt - shock) * 2) : 0;
-        K.man({ x: 540 + shake, y: 1180, s: 1.6, arm, holding: lt < 0.32 ? (x, y) => K.gum(x, y, 0.55, 0.3) : null,
-          mouth: shocked ? 'o' : lt < 0.32 ? 'smile' : 'chew', chew: Math.abs(Math.sin(lt * 14)), eyes: shocked ? 'wide' : 'n', brow: shocked ? 1 : 0 });
-        if (lt > gulp && lt < gulp + 0.75) bigText('GULP!', 830, 560, 92, C.white, -0.18, eob(seg(lt, gulp, gulp + 0.15)));
-        K.shockLines(540, 625, 300, shocked ? clamp((lt - shock) * 5) : 0);
-      } });
-    cue(st + 0.3, 'pop', { gain: 0.6 }); cue(st + gulp, 'gulp'); cue(st + shock, 'boing', { gain: 0.5 });
-  }
+  // 1 HOOK
+  { const st = 0, gl = wd('glow', 0, 0.4) - st, bl = wd('blood', 0, 0.6) - st;
+    add({ id: 'S01', at: st, cam: [540, 700], zoom: 0.05, note: 'huge paper eye, pupil goes red on glow, OWN BLOOD label',
+      draw(lt, d, t) { news(t); eyeF(540, 700, 1.4, 70, lt > gl ? 1 : 0, t, 1); tape(220, 380, -0.5); tape(870, 380, 0.5); label('IT IS NOT THE EYE', 540, 250, -0.04, 54, YEL, BK, pop(lt, 0.3)); label('YOUR OWN BLOOD', 560, 1060, 0.03, 64, RED, '#fff', pop(lt, bl)); } });
+    cue(st + 0.1, 'whoosh', { gain: 0.4 }); cue(st + gl, 'pop', { gain: 0.5 }); cue(st + bl, 'slam', { gain: 0.5 }); }
 
-  // ── 2 · X-RAY: it slides down into the stomach ──────────────────────────
-  {
-    const st = cut(1), arrive = Wd('stomach', 1) - st + 0.15;
-    add({ id: 'S02', at: st, cam: [540, 1050], zoom: 0.3, note: 'x-ray body, gum travels mouth to stomach',
-      draw(lt, d, t) {
-        K.xray(t);
-        const [gx, gy] = K.foodAt(eio(seg(lt, 0.15, arrive)));
-        const pulse = lt > arrive ? Math.max(0, Math.sin((lt - arrive) * 8)) * Math.exp(-(lt - arrive) * 1.5) : 0;
-        K.man({ x: 540, y: 1120, s: 1.5, xray: true, mouth: 'o', eyes: 'wide', brow: 1, inside: [gx, gy, lt * 2], pulse });
-      } });
-    cue(st, 'whoosh'); cue(st + 0.2, 'slide', { dur: arrive - 0.2 }); cue(st + arrive, 'plop');
-  }
+  // 2 CHOROID
+  { const st = cut(1), re = wd('retina', 1, 0.3) - st, ch = wd('choroid', 1, 0.4) - st, bv = wd('vessels', 1, 0.5) - st;
+    add({ id: 'S02', at: st, cam: [540, 740], zoom: 0.05, note: 'eye cross-section: retina strip, choroid red layer with vessels',
+      draw(lt, d, t) { news(t); piece(540, 720, -0.02, t, 2, () => { ctx.beginPath(); ctx.arc(0, 0, 330, 0, TAU); }, '#fff'); ctx.save(); ctx.beginPath(); ctx.arc(540, 720, 330, 0, TAU); ctx.clip();
+        ctx.fillStyle = RED; ctx.fillRect(540 - 330, 720 - 330, 660, 660); circle(540, 720, 270, '#fff'); circle(540, 720, 236, '#cfe9f2'); ctx.restore(); ctx.beginPath(); ctx.arc(540, 720, 330, 0, TAU); ctx.lineWidth = 10; ctx.strokeStyle = BK; ctx.stroke();
+        ctx.save(); ctx.beginPath(); ctx.arc(540, 720, 300, 0, TAU); ctx.arc(540, 720, 262, 0, TAU, true); ctx.clip('evenodd'); ctx.fillStyle = '#8B0F1C'; ctx.fillRect(100, 300, 900, 900); ctx.restore();
+        ctx.beginPath(); ctx.arc(540, 720, 250, -0.5, 0.5); ctx.lineWidth = 26; ctx.strokeStyle = YEL; ctx.stroke(); ctx.beginPath(); ctx.arc(540, 720, 250, -0.5, 0.5); ctx.lineWidth = 8; ctx.strokeStyle = BK; ctx.stroke();
+        label('RETINA', 880, 560, 0.05, 48, YEL, BK, pop(lt, re)); label('CHOROID', 230, 1000, -0.05, 52, RED, '#fff', pop(lt, ch)); label('BLOOD VESSELS', 540, 1090, 0.02, 48, BK, '#fff', pop(lt, bv)); } });
+    cue(st + re, 'pop', { gain: 0.4 }); cue(st + ch, 'pop', { gain: 0.5 }); cue(st + bv, 'ding', { gain: 0.4 }); }
 
-  // ── 3 · STOMACH: acid gets to work ──────────────────────────────────────
-  {
-    const st = cut(2), work = Wd('work', 2) - st;
-    add({ id: 'S03', at: st, cam: [540, 900], note: 'inside stomach, acid bubbles, sizzle on "work"',
-      draw(lt, d, t) {
-        K.insideStomach(t);
-        const bob = Math.sin(lt * 2.4) * 18;
-        K.gum(540, 820 + bob, 3.4, Math.sin(lt * 1.7) * 0.12);
-        if (lt > work) { ctx.save(); ctx.globalAlpha = clamp((lt - work) * 4);
-          for (let i = 0; i < 10; i++) { const an = i / 10 * Math.PI * 2 + lt, r1 = 190 + Math.sin(lt * 12 + i) * 12;
-            ctx.strokeStyle = C.yellow; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath();
-            ctx.moveTo(540 + Math.cos(an) * r1, 820 + bob + Math.sin(an) * r1 * 0.7); ctx.lineTo(540 + Math.cos(an) * (r1 + 50), 820 + bob + Math.sin(an) * (r1 + 50) * 0.7); ctx.stroke(); }
-          ctx.restore(); }
-      } });
-    cue(st, 'whoosh'); cue(st, 'bubbles', { dur: L(3) - st }); cue(st + work, 'sizzle', { dur: 1.0 });
-  }
+  // 3 DARK, PUPILS OPEN
+  { const st = cut(2), dk = wd('dark', 2, 0.3) - st, wi = wd('wide', 2, 0.5) - st;
+    add({ id: 'S03', at: st, cam: [540, 700], zoom: 0.05, note: 'dark panel, pupil opens wide',
+      draw(lt, d, t) { news(t, '#1D2433'); const pr = lerp(60, 135, eo(seg(lt, dk, wi + 0.6))); eyeF(540, 700, 1.4, pr, 0, t, 3); ctx.fillStyle = 'rgba(244,211,94,0.9)'; for (let k = 0; k < 12; k++) { const x = 90 + rnd(k) * 900, y = 130 + rnd(k + 5) * 500; ctx.beginPath(); ctx.arc(x, y, 5, 0, TAU); ctx.fill(); }
+        label('IN THE DARK', 540, 260, -0.03, 56, YEL, BK, pop(lt, dk)); label('PUPILS WIDE OPEN', 540, 1070, 0.03, 58, '#fff', BK, pop(lt, wi)); } });
+    cue(st + dk, 'whoosh', { gain: 0.35, dur: 0.5 }); cue(st + wi, 'pop', { gain: 0.4 }); }
 
-  // ── 4 · sugar dissolves, the base stays ─────────────────────────────────
-  {
-    const st = cut(3), sugar = Wd('sugar', 3) - st, base = Wd('base', 3) - st;
-    add({ id: 'S04', at: st, cam: [540, 820], note: 'sugar specks fly off, GUM BASE tag on "base"',
-      draw(lt, d, t) {
-        K.insideStomach(t + 3);
-        const bob = Math.sin(lt * 2.4) * 14;
-        for (let i = 0; i < 26; i++) {
-          const s0 = sugar + rnd(i) * 1.0, p = seg(lt, s0, s0 + 1.1); if (p <= 0 || p >= 1) continue;
-          const an = rnd(i + 40) * Math.PI * 2, dd = 120 + eo(p) * 380;
-          ctx.save(); ctx.globalAlpha = 1 - p; ctx.translate(540 + Math.cos(an) * dd, 820 + Math.sin(an) * dd * 0.8); ctx.rotate(p * 4 + i);
-          if (i % 2) { ctx.fillStyle = C.white; ctx.fillRect(-14, -14, 28, 28); } else { ctx.beginPath(); ctx.arc(0, 0, 13, 0, 7); ctx.fillStyle = C.yellow; ctx.fill(); }
-          ctx.restore();
-        }
-        K.gum(540, 820 + bob, 3.4, Math.sin(lt * 1.7) * 0.12);
-        K.tag('GUM BASE', 540, 500, 540, 700 + bob, 66, lt > base ? eob(seg(lt, base, base + 0.3)) : 0);
-      } });
-    cue(st, 'whoosh'); cue(st + sugar, 'sparkle', { dur: 1.2 }); cue(st + base, 'pop');
-  }
+  // 4 FLASH FASTER THAN PUPIL
+  { const st = cut(3), fl = wd('flash', 3, 0.4) - st, fa = wd('faster', 3, 0.3) - st;
+    add({ id: 'S04', at: st, cam: [540, 720], zoom: 0.04, note: 'camera flashes, flash bar full at once, pupil bar creeps',
+      draw(lt, d, t) { news(t); camera(300, 380, 1.0, lt > fl && lt < fl + 0.35 ? 1 - seg(lt, fl, fl + 0.35) : 0, -0.08);
+        const a = lt > fl ? 1 : 0, b = lt > fl ? eo(seg(lt, fl, fl + 1.6)) * 0.35 : 0;
+        ctx.fillStyle = BK; ctx.fillRect(160, 780, 760, 100); ctx.fillRect(160, 960, 760, 100); ctx.fillStyle = YEL; ctx.fillRect(166, 786, 748 * a, 88); ctx.fillStyle = RED; ctx.fillRect(166, 966, 748 * b, 88); ctx.lineWidth = 8; ctx.strokeStyle = BK; ctx.strokeRect(160, 780, 760, 100); ctx.strokeRect(160, 960, 760, 100);
+        label('FLASH', 270, 730, -0.03, 44, YEL, BK, pop(lt, fl)); label('PUPIL CLOSING', 360, 910, 0.02, 44, RED, '#fff', pop(lt, fa)); } });
+    cue(st + fl, 'slam', { gain: 0.5 }); cue(st + fl, 'whoosh', { gain: 0.35 }); }
 
-  // ── 5 · your body can't break it down (enzymes bounce off) ──────────────
-  {
-    const st = cut(4), end = cut(5), P = 1.05;
-    add({ id: 'S05', at: st, cam: [540, 800], note: 'enzyme chompers bounce off stretchy gum',
-      draw(lt) {
-        ctx.fillStyle = C.bg; ctx.fillRect(-300, -300, W + 600, H + 600);
-        const sx = Math.abs(Math.sin(lt * 3.2));
-        K.gum(540, 780, 4.4, 0, 1 + 0.32 * sx, 1 - 0.16 * sx);
-        K.pill('GUM BASE', 540, 430, 52, C.ink, C.white, eob(seg(lt, 0.1, 0.4)));
-        for (const sd of [-1, 1]) {
-          const cyc = lt % P, first = lt < P, contact = 540 + sd * (250 + sx * 70);
-          const x = cyc < 0.45 ? lerp(first ? 540 + sd * 720 : 540 + sd * 430, contact + sd * 85, eio(cyc / 0.45)) : lerp(contact + sd * 85, 540 + sd * 430, eo((cyc - 0.45) / 0.6));
-          K.chomper(x, 800, 92, 0.12 + 0.5 * Math.abs(Math.sin(lt * 16)), sd > 0);
-          if (cyc > 0.43 && cyc < 0.65) K.burst(contact, 790, 1, 1 - (cyc - 0.43) / 0.22);
-          if (lt > 0.5) K.redX(x, 640, 0.17, Math.min(1, clamp((cyc - 0.45) * 6) * clamp((1 - cyc) * 8)));
-        }
-      } });
-    cue(st, 'whoosh'); for (let k = 0; st + k * P + 0.45 < end; k++) cue(st + k * P + 0.45, 'boing', { gain: 0.7 });
-  }
+  // 5 LIGHT BOUNCES BACK
+  { const st = cut(4), bo = wd('bounces', 4, 0.3) - st, bl = wd('blood-rich', 4, 0.3) - st, le = wd('lens', 4, 0.4) - st;
+    add({ id: 'S05', at: st, cam: [540, 700], zoom: 0.04, note: 'light ray goes in through the pupil, hits the red layer, bounces back to the camera',
+      draw(lt, d, t) { news(t); const ex = 700, ey = 760; ctx.beginPath(); ctx.arc(ex, ey, 230, 0, TAU); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = BK; ctx.stroke(); ctx.beginPath(); ctx.arc(ex, ey, 230, 2.2, 4.08); ctx.lineWidth = 32; ctx.strokeStyle = RED; ctx.stroke(); ctx.beginPath(); ctx.arc(ex, ey, 230, 2.2, 4.08); ctx.lineWidth = 8; ctx.strokeStyle = BK; ctx.stroke();
+        camera(250, 760, 0.8, 0, 0); const p = eo(seg(lt, 0.1, bo + 0.2)), q = lt > bo ? eo(seg(lt, bo, le + 0.2)) : 0;
+        ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.strokeStyle = YEL; ctx.beginPath(); ctx.moveTo(360, 740); ctx.lineTo(lerp(360, 555, p), lerp(740, 700, p)); ctx.stroke(); if (q > 0) { ctx.strokeStyle = RED; ctx.beginPath(); ctx.moveTo(555, 700); ctx.lineTo(lerp(555, 360, q), lerp(700, 790, q)); ctx.stroke(); }
+        label('LIGHT IN', 400, 560, -0.05, 44, YEL, BK, pop(lt, 0.2)); label('BOUNCES BACK', 700, 1070, 0.03, 50, RED, '#fff', pop(lt, bo)); label('BLOOD-RICH LAYER', 800, 420, 0.04, 40, BK, '#fff', pop(lt, bl)); } });
+    cue(st + 0.1, 'whoosh', { gain: 0.35 }); cue(st + bo, 'pop', { gain: 0.5 }); cue(st + le, 'ding', { gain: 0.4 }); }
 
-  // ── 6 · seven years? total myth (X slams on "myth") ─────────────────────
-  {
-    const st = cut(5), slam = Wd('myth', 5) - st - 0.05;
-    add({ id: 'S06', at: st, cam: [540, 800], note: 'calendar 7 YEARS drops, red X slams on "myth"',
-      draw(lt) {
-        ctx.fillStyle = C.bg; ctx.fillRect(-300, -300, W + 600, H + 600);
-        const shake = lt > slam ? Math.sin(lt * 90) * 18 * Math.max(0, 1 - (lt - slam) * 4) : 0;
-        ctx.save(); ctx.translate(shake, 0);
-        const drop = eob(seg(lt, 0, 0.45));
-        K.calendar(540, lerp(-400, 780, drop), 1, '7', 'YEARS', lerp(-0.25, -0.04, drop));
-        if (lt > slam) { const p = seg(lt, slam, slam + 0.2); K.redX(540, 780, lerp(1.9, 1, eo(p)), clamp(p * 3)); }
-        ctx.restore();
-      } });
-    cue(st, 'whoosh'); cue(st + 0.4, 'thud'); cue(st + slam + 0.1, 'slam');
-  }
+  // 6 FLASH CLOSE TO LENS
+  { const st = cut(5), cl = wd('close', 5, 0.3) - st, al = wd('all', 5, 0.5) - st;
+    add({ id: 'S06', at: st, cam: [540, 740], zoom: 0.05, note: 'camera very close up: flash and lens side by side, ruler arrow shows tiny gap',
+      draw(lt, d, t) { news(t); camera(540, 680, 1.6, 0, 0); const g = pop(lt, cl); if (g > 0) { ctx.save(); ctx.translate(540, 1010); ctx.scale(g, g); ctx.strokeStyle = BK; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-150, 0); ctx.lineTo(150, 0); ctx.moveTo(-150, -24); ctx.lineTo(-150, 24); ctx.moveTo(150, -24); ctx.lineTo(150, 24); ctx.stroke(); ctx.restore(); }
+        label('FLASH', 760, 290, 0.06, 46, YEL, BK, pop(lt, 0.2)); label('SO CLOSE', 540, 1060, -0.03, 60, RED, '#fff', g); label('CAMERA SEES IT ALL', 540, 250, -0.03, 46, BK, '#fff', pop(lt, al)); } });
+    cue(st + cl, 'pop', { gain: 0.5 }); cue(st + al, 'ding', { gain: 0.4 }); }
 
-  // ── 7 · it moves through your gut ───────────────────────────────────────
-  {
-    const st = cut(6), gut = K.makeGut();
-    add({ id: 'S07', at: st, cam: [540, 760], note: 'gum travels the whole x-ray intestine',
-      draw(lt, d, t) {
-        K.xray(t); gut.draw();
-        const u = eio(seg(lt, 0.1, d - 0.1)), [x, y, a] = gut.at(u);
-        ctx.save(); ctx.globalAlpha = 0.35; for (let i = 1; i < 6; i++) { const q = gut.at(Math.max(0, u - i * 0.012)); ctx.beginPath(); ctx.arc(q[0], q[1], 10 - i, 0, 7); ctx.fillStyle = C.cyan; ctx.fill(); } ctx.restore();
-        K.gum(x, y, 1.25, a);
-      } });
-    cue(st, 'whoosh'); cue(st + 0.1, 'slide', { dur: L(7) - st - 0.2, gain: 0.6 });
-  }
+  // 7 PRE-FLASH
+  { const st = cut(6), pr = wd('pre-flash', 6, 0.3) - st, sh = wd('shrink', 6, 0.3) - st;
+    add({ id: 'S07', at: st, cam: [540, 720], zoom: 0.05, note: 'camera blinks a small pre-flash, pupil shrinks',
+      draw(lt, d, t) { news(t); camera(300, 330, 0.8, lt > pr && lt < pr + 0.3 ? 1 - seg(lt, pr, pr + 0.3) : 0, -0.06); const r = lerp(130, 48, eo(seg(lt, pr + 0.3, sh + 0.9))); eyeF(560, 860, 1.15, r, 0, t, 7);
+        label('PRE-FLASH', 330, 570, -0.04, 48, YEL, BK, pop(lt, pr)); label('PUPILS SHRINK', 540, 1100, 0.03, 54, BK, '#fff', pop(lt, sh)); } });
+    cue(st + pr, 'pop', { gain: 0.45 }); cue(st + sh, 'ding', { gain: 0.4 }); }
 
-  // ── 8 · a few days, and it's out ────────────────────────────────────────
-  {
-    const st = cut(7), out = Wd('out', 7) - st - 0.1, shrink = Math.max(0.6, out - 0.45);
-    add({ id: 'S08', at: st, cam: [540, 760], note: 'stopwatch spins DAY 1-3, gum zips out on "out"',
-      draw(lt) {
-        ctx.fillStyle = C.bg; ctx.fillRect(-300, -300, W + 600, H + 600);
-        const k = eio(seg(lt, shrink, shrink + 0.35));
-        K.stopwatch(lerp(540, 250, k), lerp(720, 560, k), lerp(1, 0.55, k), lt * 14);
-        const day = Math.min(3, 1 + Math.floor(lt / (shrink / 3)));
-        K.pill('DAY ' + day, lerp(540, 250, k), lerp(1130, 820, k), lerp(70, 48, k), C.ink, C.white, lt < 0.25 ? eob(seg(lt, 0, 0.25)) : 1);
-        if (lt > out) { const p = seg(lt, out, out + 0.75), gx = lerp(380, 1300, eio(p)); K.gum(gx, 1010, 2.2, 0, 1.25, 0.85); K.speedLines(gx - 60, 1010, 1 - p * 0.6); }
-      } });
-    cue(st, 'whoosh'); for (let i = 1; i < 3; i++) cue(st + i * shrink / 3, 'tock'); cue(st + out, 'zip');
-  }
-
-  // ── 9 · swallow tons? (gums pile up) ────────────────────────────────────
-  {
-    const st = cut(8), d0 = cut(9) - st;
-    add({ id: 'S09', at: st, cam: [540, 820], note: 'many gums rain into the x-ray stomach',
-      draw(lt, d, t) {
-        K.xray(t);
-        const top = K.stomachTop(560, 780, 3.0);
-        ctx.strokeStyle = C.pink; ctx.lineWidth = 70; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(top[0] + 10, -100); ctx.lineTo(top[0], top[1] + 30); ctx.stroke();
-        K.stomach(560, 780, 3.0);
-        const step = Math.min(0.08, (d0 - 0.6) / 14);
-        for (let i = 0; i < 14; i++) {
-          const p = seg(lt, i * step, i * step + 0.45); if (p <= 0) continue;
-          const tx = 470 + (rnd(i) - 0.5) * 260 + (i > 7 ? 40 : 0), ty = 990 - Math.floor(i / 5) * 55 - rnd(i + 3) * 20;
-          K.gum(lerp(470, tx, eo(p)), lerp(-80, ty, eob(p)), 1.1, rnd(i + 7) * 3 + p);
-        }
-      } });
-    const step = Math.min(0.08, (d0 - 0.6) / 14);
-    cue(st, 'whoosh'); for (let i = 0; i < 14; i += 2) cue(st + i * step + 0.4, 'plop', { gain: 0.5 });
-  }
-
-  // ── 10 · bigger problem: blockage ───────────────────────────────────────
-  {
-    const st = cut(9), warn = Wd('block', 9) - st - 0.1;
-    add({ id: 'S10', at: st, cam: [540, 820], note: 'gum clump blocks the gut, warning pulses',
-      draw(lt, d, t) {
-        K.xray(t); K.gutTube(820, t);
-        for (let i = 0; i < 14; i++) { ctx.beginPath(); ctx.arc(120 + i * 24 + Math.sin(t * 3 + i) * 4, 760 + rnd(i) * 120, 16 + rnd(i + 2) * 10, 0, 7); ctx.fillStyle = C.yellow; ctx.fill(); }
-        const pr = Math.sin(lt * 7) * 0.5 + 0.5;
-        ctx.beginPath(); ctx.arc(560, 820, 190 + pr * 30, 0, 7); ctx.strokeStyle = C.red; ctx.globalAlpha = 0.35 + 0.5 * pr; ctx.lineWidth = 18; ctx.stroke(); ctx.globalAlpha = 1;
-        for (let i = 0; i < 7; i++) { const an = i / 7 * Math.PI * 2; K.gum(560 + Math.cos(an) * 60 + Math.sin(t * 20 + i) * 3, 820 + Math.sin(an) * 50, 1.25, an); }
-        K.gum(560, 820, 1.3, 0.4);
-        K.warning(560, 450, lt > warn ? eob(seg(lt, warn, warn + 0.3)) * (1 + pr * 0.06) : 0);
-      } });
-    cue(st, 'whoosh'); cue(st + warn, 'alarm', { dur: cut(10) - st - warn });
-  }
-
-  // ── 11 · so maybe… spit it out ──────────────────────────────────────────
-  {
-    const st = cut(10), spit = Wd('spit', 10) - st;
-    add({ id: 'S11', at: st, cam: [540, 760], note: 'hero wags his finger at camera',
-      draw(lt) {
-        K.room();
-        const p = eio(seg(lt, 0, 0.5));
-        K.man({ x: 540, y: 1290, s: 2.0, arm: K.armPose(K.ARM.down, K.ARM.point, p), finger: lt > 0.35 ? Math.sin(lt * 11) * 0.35 : 0, mouth: lt > spit ? 'grin' : 'smirk', brow: 0.3, smirk: true });
-      } });
-    cue(st, 'whoosh'); cue(st + spit, 'pop', { gain: 0.6 });
-  }
+  // 8 LOOP
+  { const st = cut(7), ph = wd('photo', 7, 0.4) - st, bd = wd('blood', 7, 0.5) - st;
+    add({ id: 'S08', at: st, cam: [540, 700], zoom: 0.05, note: 'photo frame with a red eye, blood drops',
+      draw(lt, d, t) { news(t); piece(540, 700, -0.04, t, 8, () => { ctx.beginPath(); ctx.rect(-390, -420, 780, 840); }, '#fff'); ctx.fillStyle = '#C9B99A'; ctx.fillRect(160, 330, 760, 680); eyeF(540, 700, 1.0, 62, 1, t, 9); tape(190, 300, -0.6); tape(890, 300, 0.6);
+        label('PHOTO', 540, 220, -0.03, 52, YEL, BK, pop(lt, ph)); for (let k = 0; k < 3 && lt > bd; k++) { const p = ((lt - bd) * 0.8 + k / 3) % 1; ctx.beginPath(); ctx.moveTo(540 + (k - 1) * 150, 1060 + p * 100 - 36); ctx.quadraticCurveTo(540 + (k - 1) * 150 + 26, 1060 + p * 100, 540 + (k - 1) * 150, 1060 + p * 100 + 22); ctx.quadraticCurveTo(540 + (k - 1) * 150 - 26, 1060 + p * 100, 540 + (k - 1) * 150, 1060 + p * 100 - 36); ctx.fillStyle = RED; ctx.globalAlpha = 1 - p * 0.7; ctx.fill(); ctx.globalAlpha = 1; }
+        label('YOUR OWN BLOOD', 540, 1120, 0.03, 52, RED, '#fff', pop(lt, bd)); } });
+    cue(st + ph, 'pop', { gain: 0.4 }); cue(st + bd, 'slam', { gain: 0.45 }); }
 
   return { shots: S, cues: CUES };
 }

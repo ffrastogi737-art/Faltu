@@ -7,8 +7,8 @@
  "hook": {
   "type": "belief",
   "other": {
-   "type": "fact",
-   "text": "A camera flash is faster than your pupil, so it lights up the blood behind your eye."
+   "type": "number",
+   "text": "One flash is faster than one pupil, and it lights up the blood behind your eye."
   }
  },
  "sources": [

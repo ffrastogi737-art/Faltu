@@ -1,0 +1,53 @@
+{
+ "duration": 22.421,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Your eyes don't glow red in photos. That's your own blood.",
+   "start": 0.25,
+   "end": 3.224
+  },
+  {
+   "i": 1,
+   "text": "Behind your retina sits the choroid, a layer packed with blood vessels.",
+   "start": 3.424,
+   "end": 6.055
+  },
+  {
+   "i": 2,
+   "text": "In the dark, your pupils open wide to catch every bit of light.",
+   "start": 6.255,
+   "end": 8.746
+  },
+  {
+   "i": 3,
+   "text": "Then the flash fires faster than your pupil can shrink.",
+   "start": 8.946,
+   "end": 11.035
+  },
+  {
+   "i": 4,
+   "text": "The light bounces off that blood-rich layer and returns to the lens.",
+   "start": 11.235,
+   "end": 13.791
+  },
+  {
+   "i": 5,
+   "text": "The flash sits close to the lens, so the camera sees it all.",
+   "start": 13.991,
+   "end": 16.113
+  },
+  {
+   "i": 6,
+   "text": "Red-eye reduction fires a pre-flash to shrink your pupils first.",
+   "start": 16.313,
+   "end": 19.042
+  },
+  {
+   "i": 7,
+   "text": "So red-eye is really a photo of the blood behind your eye.",
+   "start": 19.242,
+   "end": 21.521
+  }
+ ]
+}

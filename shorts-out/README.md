@@ -1528,3 +1528,10 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Sources:** Science Focus (trigeminal nerve, medulla, diaphragm, eyelids, spray); Future Neurology 2019 review; PMC 7185637
 **Description/tags:** see formats/110-sneeze-brain/upload.json
 **Status:** QUEUED: uploaded private 26 Dec via Windsor (https://youtu.be/L_fFKZrfRmo), publishAt 29 Dec 12:00 IST (06:30Z), not read back
+
+## 111-red-eye (26 Dec 2026)
+**Title:** Why Do Your Eyes Glow Red In Photos · **Style:** zine-collage (NEW: newsprint halftone, torn-paper pieces with tape and hard shadows, stop-motion jitter, coloured paper strip rips on each cut) · body-science · 22.4 s + subscribe animation
+**Hook:** belief "Your eyes don't glow red in photos. That's your own blood." · other: number "One flash is faster than one pupil, and it lights up the blood behind your eye."
+**Sources:** All About Vision (flash faster than pupil, choroid blood); Indiana Public Media A Moment of Science (2019); Wikipedia Red-eye effect (choroid, flash near lens axis, pre-flash)
+**Description/tags:** see formats/111-red-eye/upload.json
+**Status:** WAITING UPLOAD (not yet sent), publish 29 Dec 18:00 IST (12:30Z)

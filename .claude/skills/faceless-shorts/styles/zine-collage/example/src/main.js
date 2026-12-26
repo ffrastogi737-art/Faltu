@@ -13,6 +13,7 @@ function draw(t) {
   t = clamp(t, 0, T.dur - 1e-4);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const rt = t;
   const S = OP._shots; let i = S.length - 1; while (i > 0 && S[i].at > t) i--;
   const sh = S[i], end = i < S.length - 1 ? S[i + 1].at : T.dur, d = end - sh.at, lt = t - sh.at;
   // camera: punch-in on the cut + a slow push across the shot ("camera always moving")
@@ -23,7 +24,7 @@ function draw(t) {
   sh.draw(lt, d, t);
   ctx.restore();
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
-  if (i > 0 && lt < 0.12) { ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha = 0.55 * (1 - lt / 0.12); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+  if (i > 0 && lt < 0.22) { const k = lt / 0.22; ctx.fillStyle = i % 2 ? '#E63946' : '#F4D35E'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W * (1 - k) + 140, 0); ctx.lineTo(W * (1 - k) - 100, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = '#111'; ctx.stroke(); } // paper strip rips across on every cut
   // fade from / to black on the first and last 0.25 s
   const fade = Math.min(clamp(t / 0.25), clamp((T.dur - t) / 0.35));
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
