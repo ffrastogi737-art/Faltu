@@ -14,6 +14,8 @@ From 30 Dec 16:30 IST everything above is over by itself and the rules below hol
 All 3 public solo reels of 31 Dec are New Year specials. Build them after the reset (30 Dec 16:30 IST), before any other reel, never earlier: the first factory run after it starts, the 31 Dec 08:30 run finishes what is left, then normal topics again. `manager.py next` says how many are missing.
 Usual kind of topic (body, everyday science, psychology) and all usual checks: 2 sources, `pick_style.py solo fit`, a different look each, different from the last 5. Times from `slot.py`; when uploads run short, the reel with the EARLIEST time goes up first.
 30 Dec, 17:05 IST: all three are written, fact-checked and drawn (114-short-year 12:00, 115-firework-chest 18:00, 116-fresh-start 19:00); only the voice is missing. Per reel: `bash shorts-out/ny_finish.sh <name>`, then DELIVER and UPLOAD, 114 first. Write or draw nothing new for them.
+Uploads on 31 Dec: at 08:30 Composio is out until 13:30 IST, so `yt_route.py pick` says windsor: its READS are paused (2 accounts on the free plan), its UPLOAD worked all the same on 24-26 Dec, one a day. So 114 goes up there with its publish_at for 12:00; 115 is built and waits for the 14:00 run, then 116.
+If Windsor refuses 114: WAITING UPLOAD, the 14:00 run uploads it first with a time from `slot.py solo --catchup` (write it into upload.json too). None of the three is dropped.
 Topics (swap one whose facts do not hold at 2 sources): why this year felt so short; why you feel fireworks in your chest; why January 1 feels like a fresh start.
 
 # TOKEN MODE, 24 Dec 2026: every run first reads `shorts-out/TOKEN-MODE.txt`
