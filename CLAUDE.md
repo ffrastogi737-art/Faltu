@@ -1,3 +1,7 @@
+# OWNER ORDER 30 Dec 2026: NEW TOPIC STRATEGY, solo hype ("channel wahin atka hua hai ... strategy ko change kar, research karke"; goal: 100 subscribers by 31 Jan 2027)
+From the first reel after the three New Year specials: topics and first line by shorts-out/LOOP.md rules 3, 3b, 3c, and `manager.py next` names the family. This overrides every older topic rule ("Why ...?" body questions, explorer slot) in any file. Number of reels, length and looks stay as they are.
+No songs of any kind in a reel (owner 30 Dec: YouTube copyright). Voice, our own quiet bed and effects with a free licence are fine.
+
 # OWNER ORDER 25 Dec 2026: LOW WEEK, THEN PAUSE, until Wed 30 Dec 16:30 IST; ends by the clock (overrides every daily number, stock rule and LittleNest line below, in shorts-out/ and in any scheduled prompt)
 Solo hype: 2 public a day 26-30 Dec, 3 again from 31 Dec (`slot.py`). Build only the 4 reels for 29 and 30 Dec, in SAVE mode with every check; `manager.py make morning|afternoon` gives the number. Never build one twice.
 Then every run stops at once. First command of EVERY run: `python3 shorts-out/manager.py mode`. When it prints FACTORY PAUSED: 08:30 and 14:00 factory = upload what says WAITING UPLOAD (nothing waiting: no work), end; no comments, research or repairs.

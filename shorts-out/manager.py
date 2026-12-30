@@ -20,7 +20,7 @@ D = pathlib.Path(__file__).parent
 SAME_LOOK, MAYBE, LAST = 0.50, 0.42, 5
 STOCK_DAYS = 3
 RUN_MAX = {'morning': 2, 'afternoon': 3}                 # solo reels a factory run may make: 5 uploads a day fit (6 went through Composio on 23 Dec), 3 go public, so 2 a day fill the stock
-HOOK_TYPES = {'question': '"Why does ...?"', 'belief': 'a broken belief: "Everyone says __. They are wrong."', 'you': 'direct "you" / fear of loss: "If your __ does this ..."', 'number': 'a number or a hard fact first'}
+HOOK_TYPES = {'question': 'a question that already holds the odd part: "What happens if you ...?"', 'belief': 'a broken belief: "Everyone says __. They are wrong."', 'you': 'direct "you" / fear of loss: "If your __ does this ..."', 'number': 'a number or a hard fact first'}
 HOOK_N, HOOK_SE, HOOK_MIN_VIEWS = 12, 3, 300            # reels a side, standard errors, views before a reel counts. Simulated: checked daily over 160 reels, 7 % false winners; a real 8-point gap found after ~50 reels
 MIN_S, MAX_S = 20, 33                                    # LOOP.md: solo 22-32 s, one second or two of slack
 SHEET = pathlib.Path('/tmp/looks.jpg')
@@ -139,9 +139,24 @@ def new_year_line(rs, now):
     n = 3 - sum((r['public_ist'] or '')[:10] == '2026-12-31' for r in rs)
     return f'NEW YEAR SPECIAL (owner 25 Dec, CLAUDE.md top): {n} of 3 for 31 Dec still to make, before any other topic\nSCRIPTS, PICTURES AND upload.json ARE READY, build nothing new: ' + ''.join(f'bash shorts-out/ny_finish.sh {x}\n' for x in NY if x not in {r['file'] for r in rs}) if n > 0 and slot.LOW_END <= now < dt.datetime(2026, 12, 31, 18, 30) else ''
 
+# 30 Dec 2026, LOOP.md rule 3: which part of 979 recent Shorts of other channels passed 5,000 views, by topic
+FAMILIES = {
+    's-doit': ('something people do to their body every day, and what it does inside', 'name the act and the surprise: "Swallowed gum does not stay in you for seven years."',
+               'rubbing your eyes, holding in a fart, swallowing gum, holding your pee, pulling out a nose hair, scratching a mosquito bite, picking a scab, tilting your head back in a nosebleed, biting your nails, swallowing a bug'),
+    's-hidden': ('a small part, hole or mark in your body or in an everyday thing that nobody looks at', 'send the eye to it now: "Look at the corner of your eyelid. That dot is a hole."',
+                 'the tear hole in your eyelid, the wrist muscle some people lack, the groove under your nose, the extra hole in sneakers, the tiny hole in a padlock, brushes on escalators, ridges on coins, the hole in a pen cap'),
+    's-myth': ('a thing everybody believes about their body or an everyday object, and it is not so', 'say flatly what it is not: "Blue eyes have no blue in them."',
+               'blue eyes, blue veins, being taller in the morning, what an eraser does, shaving and thick hair, the tongue map, heat lost through the head, a camel hump')}
+
+def next_family(rs):
+    """The family used least so far; a tie goes to the one that waited longest."""
+    used = [r['kind'] for r in rs if r['kind'] in FAMILIES]
+    return min(FAMILIES, key=lambda k: (used.count(k), used[::-1].index(k) * -1 if k in used else -999))
+
 def cmd_next():
     rs = hook_rows(); a, b = next_types(rs); print(new_year_line(rows('solo'), UTC()), end='')
-    if (n := sum(r['kind'] == 'x-inside' for r in rows('solo'))) < 3: print(f'EXPLORER SLOT, owner 24 Dec: the next explorer reel is x-inside, "What happens inside your body when ..." ({n} of 3 made; LOOP.md rule 3)')
+    k = next_family(rows('solo')); what, line, bank = FAMILIES[k]
+    print(f'TOPIC FAMILY (LOOP.md rule 3): {k} = {what}\n  first line: {line}\n  proven demand, facts still need 2 sources and a script of our own: {bank}\n  perf.csv kind: {k}. No plain "Why do you <feel>" topic any more.')
     print('\n'.join(measured())); print(hook_result(rs)[1])
     print(f'WRITE TWO HOOKS for this topic, both true to the script:\n  goes out: {a} = {HOOK_TYPES[a]}\n  other:    {b} = {HOOK_TYPES[b]}\nPut them in script.json as "hook": {{"type": "{a}", "other": {{"type": "{b}", "text": "..."}}}}; lines[0] is the one that goes out.')
 
@@ -370,6 +385,9 @@ def _test():
     assert hook_result(H('you', .6, 12) + H('question', .45, 12))[0] == 'you' and next_types(H('you', .6, 12) + H('question', .45, 12))[0] == 'you'
     assert next_types(H('question', .45, 12) + H('you', .6, 12))[0] == 'belief'                                           # after two winners in a row another type gets its turn
     assert hook_result(H('you', .6, 11) + H('question', .45, 30))[0] is None and hook_result(H('you', .47, 20) + H('question', .45, 20))[0] is None  # few reels or a small gap: no call
+    F = lambda *k: [{'kind': x} for x in k]
+    assert next_family([]) == 's-doit' and next_family(F('s-doit', 'body-science')) == 's-hidden' and next_family(F('s-doit', 's-hidden')) == 's-myth'
+    assert next_family(F('s-hidden', 's-myth', 's-doit')) == 's-hidden' and next_family(F('s-doit', 's-doit', 's-myth', 's-hidden')) == 's-myth'
     assert next_types([]) == ('question', 'belief') and next_types([{'type': 'question', 'stay': '', 'views': ''}])[0] == 'belief'
     ok = {'type': 'you', 'other': {'type': 'belief', 'text': 'x'}}
     assert not hook_problem({'hook': ok}) and hook_problem({}) and hook_problem({'hook': 'old text'}) and hook_problem({'hook': {'type': 'you', 'other': {'type': 'you', 'text': 'x'}}})
