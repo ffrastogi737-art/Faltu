@@ -1,7 +1,9 @@
 {
  "composio": {
-  "exhausted_until": "2026-12-26T08:00:00",
-  "last_used": "2026-12-26T08:52:09"
+  "exhausted_until": "2026-12-31T08:00:00",
+  "last_used": "2026-12-26T08:52:09",
+  "why": "quotaExceeded on read, 30 Dec 21:10 IST",
+  "days": 1
  },
  "windsor": {
   "exhausted_until": "2026-12-26T08:00:00",
