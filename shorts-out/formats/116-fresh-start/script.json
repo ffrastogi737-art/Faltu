@@ -1,0 +1,56 @@
+{
+ "title": "Why January 1 Feels Like A Fresh Start",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "hype",
+ "hook": {
+  "type": "question",
+  "other": {
+   "type": "belief",
+   "text": "January first doesn't change you. It's just another Friday."
+  }
+ },
+ "sources": [
+  "Dai, Milkman, Riis 2014, Management Science, 'The Fresh Start Effect': Google searches for diet +82.1 % at the start of a new year, gym visits +33.4 % at the start of a new week; landmarks open new mental periods and leave past imperfections in the old one",
+  "Knowledge at Wharton, 'Need a Fresh Start?': fresh starts separate us from our past selves and past failures; gym visits rise at the start of a new week"
+ ],
+ "lines": [
+  {
+   "text": "January first is just another Friday. So why does it feel like a new you?",
+   "emo": 0.9
+  },
+  {
+   "text": "Because your brain cuts life into chapters, and a new year opens a fresh one.",
+   "emo": 0.75
+  },
+  {
+   "text": "Last year's mistakes stay behind with last year's you.",
+   "emo": 0.75
+  },
+  {
+   "text": "Scientists call it the fresh start effect.",
+   "emo": 0.9
+  },
+  {
+   "text": "In one study, Google searches for diet jumped 82 percent as the year began.",
+   "emo": 0.75
+  },
+  {
+   "text": "But gym visits jumped 33 percent at the start of every plain week too.",
+   "emo": 0.75
+  },
+  {
+   "text": "So if you slip on January fifth, you haven't lost the year.",
+   "emo": 0.75
+  },
+  {
+   "text": "Your next fresh start is Monday.",
+   "emo": 0.9
+  }
+ ],
+ "look": {
+  "style": "versus-split",
+  "draws": "the screen cut in two: last year's tired you on the left and the new you on the right, a wall calendar tearing from December 31 to January 1 between them, a book of life with a new chapter, a bar for diet searches, a bar for gym visits, a run of Mondays"
+ }
+}

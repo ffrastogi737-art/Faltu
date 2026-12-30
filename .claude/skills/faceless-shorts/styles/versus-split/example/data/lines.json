@@ -1,0 +1,54 @@
+{
+ "duration": 23.35,
+ "estimated": true,
+ "lines": [
+  {
+   "i": 0,
+   "text": "January first is just another Friday. So why does it feel like a new you?",
+   "start": 0.25,
+   "end": 3.831
+  },
+  {
+   "i": 1,
+   "text": "Because your brain cuts life into chapters, and a new year opens a fresh one.",
+   "start": 4.031,
+   "end": 7.452
+  },
+  {
+   "i": 2,
+   "text": "Last year's mistakes stay behind with last year's you.",
+   "start": 7.652,
+   "end": 9.608
+  },
+  {
+   "i": 3,
+   "text": "Scientists call it the fresh start effect.",
+   "start": 9.808,
+   "end": 11.33
+  },
+  {
+   "i": 4,
+   "text": "In one study, Google searches for diet jumped 82 percent as the year began.",
+   "start": 11.53,
+   "end": 14.733
+  },
+  {
+   "i": 5,
+   "text": "But gym visits jumped 33 percent at the start of every plain week too.",
+   "start": 14.933,
+   "end": 17.977
+  },
+  {
+   "i": 6,
+   "text": "So if you slip on January fifth, you haven't lost the year.",
+   "start": 18.177,
+   "end": 20.946
+  },
+  {
+   "i": 7,
+   "text": "Your next fresh start is Monday.",
+   "start": 21.146,
+   "end": 22.45
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "duration": 26.049,
+ "estimated": true,
+ "lines": [
+  {
+   "i": 0,
+   "text": "If fireworks thump in your chest, that's not your heartbeat.",
+   "start": 0.25,
+   "end": 2.584
+  },
+  {
+   "i": 1,
+   "text": "When a shell bursts, it shoves the air out in a wave of pressure.",
+   "start": 2.784,
+   "end": 5.987
+  },
+  {
+   "i": 2,
+   "text": "You see the flash first. The boom takes about three seconds to cross one kilometre.",
+   "start": 6.187,
+   "end": 9.768
+  },
+  {
+   "i": 3,
+   "text": "Then that deep boom hits you, and it doesn't stop at your ears.",
+   "start": 9.968,
+   "end": 12.954
+  },
+  {
+   "i": 4,
+   "text": "Your lungs are full of air, so your chest shakes along like a drum.",
+   "start": 13.154,
+   "end": 16.358
+  },
+  {
+   "i": 5,
+   "text": "It shakes most at low notes, around fifty to eighty hertz.",
+   "start": 16.558,
+   "end": 19.109
+  },
+  {
+   "i": 6,
+   "text": "So your ears hear the bang, and your body feels it.",
+   "start": 19.309,
+   "end": 21.86
+  },
+  {
+   "i": 7,
+   "text": "Tonight, count from flash to boom. Three seconds means one kilometre away.",
+   "start": 22.06,
+   "end": 25.149
+  }
+ ]
+}

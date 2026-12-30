@@ -1,0 +1,10 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Why January 1 Feels Like A Fresh Start</title>
+<style>
+@font-face { font-family: 'Anton'; src: url('fonts/Anton-Regular.ttf'); }
+html, body { margin: 0; background: #111; height: 100%; } body { display: flex; align-items: center; justify-content: center; }
+canvas { display: block; height: 100vh; width: auto; } body.capture canvas { height: auto; }
+</style></head>
+<body><canvas id="cv" width="1080" height="1920"></canvas>
+<script>if (location.search.includes('capture')) document.body.className = 'capture';</script>
+<script type="module" src="src/main.js"></script></body></html>

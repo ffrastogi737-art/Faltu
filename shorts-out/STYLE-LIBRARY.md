@@ -43,3 +43,4 @@ shadow-puppets, visual-novel, rubber-hose-reel, woodcut-tale, neon-line.
 - pixel-quest: PORTED 28 Nov 2026 as a restyle of comic-pop (Press Start 2P, square cards, pixel sky + ground). First use: gta 32 gas stops.
 - iso-cutaway: PORTED 24 Dec 2026 as our own 2D-canvas isometric engine (no WebGL, renders in under a minute). First use: solo 101-salty-thirst-v2.
 - bio-glow: PORTED 25 Dec 2026 as our own 2D canvas (no WebGL, renders in under a minute): a person outside, their glowing cells inside. First use: solo 102-sunburn-delay-v2.
+- vhs-camcorder, shadow-puppets, versus-split: PORTED 30 Dec 2026 as our own 2D canvas (each its own engine, renders in about 30 s). First use: the New Year specials 114, 115, 116.

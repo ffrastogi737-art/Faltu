@@ -9,6 +9,7 @@ From 30 Dec 16:30 IST everything above is over by itself and the rules below hol
 # OWNER ORDER 25 Dec 2026: NEW YEAR SPECIALS for Thu 31 Dec; ends by itself after 31 Dec ("kuch special New Year type ke ... 31 tareekh ke")
 All 3 public solo reels of 31 Dec are New Year specials. Build them after the reset (30 Dec 16:30 IST), before any other reel, never earlier: the first factory run after it starts, the 31 Dec 08:30 run finishes what is left, then normal topics again. `manager.py next` says how many are missing.
 Usual kind of topic (body, everyday science, psychology) and all usual checks: 2 sources, `pick_style.py solo fit`, a different look each, different from the last 5. Times from `slot.py`; when uploads run short, the reel with the EARLIEST time goes up first.
+30 Dec, 17:45 IST: all three are written, fact-checked and drawn (114-short-year 12:00, 115-firework-chest 18:00, 116-fresh-start 19:00); only the voice is missing. Per reel: `bash shorts-out/ny_finish.sh <name>`, then DELIVER and UPLOAD, 114 first. Write or draw nothing new for them.
 Topics (swap one whose facts do not hold at 2 sources): why this year felt so short; why you feel fireworks in your chest; why January 1 feels like a fresh start.
 
 # TOKEN MODE, 24 Dec 2026: every run first reads `shorts-out/TOKEN-MODE.txt`

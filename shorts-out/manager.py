@@ -134,9 +134,10 @@ def next_types(rs):
 
 def measured(): return [l.strip() for l in (D / 'LOOP.md').read_text().splitlines() if l.strip().startswith('- MEASURED')]
 
+NY = ['114-short-year', '115-firework-chest', '116-fresh-start']   # drawn on 30 Dec, only the voice is missing: ny_finish.sh
 def new_year_line(rs, now):
     n = 3 - sum((r['public_ist'] or '')[:10] == '2026-12-31' for r in rs)
-    return f'NEW YEAR SPECIAL (owner 25 Dec, CLAUDE.md top): {n} of 3 for 31 Dec still to make, before any other topic\n' if n > 0 and slot.LOW_END <= now < dt.datetime(2026, 12, 31, 18, 30) else ''
+    return f'NEW YEAR SPECIAL (owner 25 Dec, CLAUDE.md top): {n} of 3 for 31 Dec still to make, before any other topic\nSCRIPTS, PICTURES AND upload.json ARE READY, build nothing new: ' + ''.join(f'bash shorts-out/ny_finish.sh {x}\n' for x in NY if x not in {r['file'] for r in rs}) if n > 0 and slot.LOW_END <= now < dt.datetime(2026, 12, 31, 18, 30) else ''
 
 def cmd_next():
     rs = hook_rows(); a, b = next_types(rs); print(new_year_line(rows('solo'), UTC()), end='')

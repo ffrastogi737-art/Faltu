@@ -1,0 +1,56 @@
+{
+ "title": "Why This Year Felt So Short",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "hype",
+ "hook": {
+  "type": "question",
+  "other": {
+   "type": "you",
+   "text": "Your brain barely saved most of this year. That's why it felt so short."
+  }
+ },
+ "sources": [
+  "Scientific American, 'Why does time seem to speed up with age?': the brain encodes new experiences into memory, not familiar ones; looking back, we judge time by how many new memories were made; early years hold many firsts (holiday paradox, C. Hammond)",
+  "Mental Floss, 'Why Time Feels Faster as You Get Older': University of Michigan psychology, less new information means fewer new memories and shorter-feeling time; routine blurs days together"
+ ],
+ "lines": [
+  {
+   "text": "Why did this year feel so short? Your brain barely saved most of it.",
+   "emo": 0.9
+  },
+  {
+   "text": "Looking back, it measures a year by the new memories inside.",
+   "emo": 0.75
+  },
+  {
+   "text": "A first trip, a new friend, a strange city. Those get saved.",
+   "emo": 0.75
+  },
+  {
+   "text": "But the same road, the same desk, the same phone blur into one day.",
+   "emo": 0.9
+  },
+  {
+   "text": "So in December you rewind, and most of the tape is empty.",
+   "emo": 0.75
+  },
+  {
+   "text": "That's why childhood summers felt endless. Almost everything was a first.",
+   "emo": 0.75
+  },
+  {
+   "text": "You can't slow the clock. But one new thing a week fills the tape.",
+   "emo": 0.75
+  },
+  {
+   "text": "So what was your first this year?",
+   "emo": 0.9
+  }
+ ],
+ "look": {
+  "style": "vhs-camcorder",
+  "draws": "a home-video tape of the year: a house and tree racing through the seasons, a train trip in the hills, a friend waving, a city at night, the same road, desk and phone copied over and over, blank blue tape, a child with a kite in summer, the date stamp running from January to December"
+ }
+}

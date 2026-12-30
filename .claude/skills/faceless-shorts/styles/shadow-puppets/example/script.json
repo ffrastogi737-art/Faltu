@@ -1,0 +1,57 @@
+{
+ "title": "Why You Feel Fireworks In Your Chest",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "hype",
+ "hook": {
+  "type": "you",
+  "other": {
+   "type": "question",
+   "text": "Why do fireworks thump in your chest and not just in your ears?"
+  }
+ },
+ "sources": [
+  "Reybrouck, Podlipniak, Welch 2019, Frontiers in Psychology (PMC6603256): loud low-frequency sound makes the chest vibrate, the chest region resonates at about 50 to 80 Hz",
+  "Audioholics, 'Bass: the Physical Sensation of Sound': the chest is most sensitive to low bass (31.5 to 80 Hz band), the lung is like a balloon linked to the outside air",
+  "NOAA JetStream: sound covers about one kilometre every 3 seconds, light arrives first"
+ ],
+ "lines": [
+  {
+   "text": "If fireworks thump in your chest, that's not your heartbeat.",
+   "emo": 0.9
+  },
+  {
+   "text": "When a shell bursts, it shoves the air out in a wave of pressure.",
+   "emo": 0.75
+  },
+  {
+   "text": "You see the flash first. The boom takes about three seconds to cross one kilometre.",
+   "emo": 0.75
+  },
+  {
+   "text": "Then that deep boom hits you, and it doesn't stop at your ears.",
+   "emo": 0.9
+  },
+  {
+   "text": "Your lungs are full of air, so your chest shakes along like a drum.",
+   "emo": 0.75
+  },
+  {
+   "text": "It shakes most at low notes, around fifty to eighty hertz.",
+   "emo": 0.75
+  },
+  {
+   "text": "So your ears hear the bang, and your body feels it.",
+   "emo": 0.75
+  },
+  {
+   "text": "Tonight, count from flash to boom. Three seconds means one kilometre away.",
+   "emo": 0.9
+  }
+ ],
+ "look": {
+  "style": "shadow-puppets",
+  "draws": "fireworks bursting in a glowing night sky, black silhouettes of a person and a rooftop crowd, a ring of pressure crossing the sky, ribs and air-filled lungs glowing inside the chest and shaking, a drum"
+ }
+}
