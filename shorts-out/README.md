@@ -1554,9 +1554,9 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Title:** Why This Year Felt So Short · **Style:** vhs-camcorder (camcorder frame, 12 months of houses, tape rewind) · psychology · 23.5 s + subscribe animation
 **Sources:** Scientific American 'Why does time seem to speed up with age?'; Mental Floss 'Why Time Feels Faster as You Get Older'
 **Description/tags:** see formats/114-short-year/upload.json
-**Status:** WAITING UPLOAD (Windsor daily upload capacity used up 31 Dec 08:45 IST, Composio out until 13:30 IST); the 14:00 run uploads it first with a time from `slot.py solo --catchup` and writes it into upload.json
+**Status:** PUBLIC 31 Dec 14:30 IST, https://youtu.be/udynSsvFDq8 (uploaded via Composio, publishAt 09:00Z)
 
 ## 115-firework-chest (31 Dec 2026, New Year special 2 of 3)
 **Title:** Why You Feel Fireworks In Your Chest · **Style:** shadow-puppets · body science · 23.2 s + subscribe animation
 **Description/tags:** see formats/115-firework-chest/upload.json
-**Status:** WAITING UPLOAD (Windsor capacity used up, Composio out until 13:30 IST); the 14:00 run uploads it after 114 with a time from `slot.py solo --catchup`
+**Status:** QUEUED, https://youtu.be/WbuTNct0LWw uploaded private, publishAt 31 Dec 18:00 IST (12:30Z) set via Windsor
