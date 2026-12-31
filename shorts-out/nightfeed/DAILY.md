@@ -1,4 +1,4 @@
-> **PAUSED from 31 Dec 2026, no end date (owner, CLAUDE.md top). `nest_slot.py` prints SKIP by itself.**
+> **STOPPED FOR GOOD (owner 31 Dec 2026, CLAUDE.md top). Do nothing from this file. Delete nothing.**
 
 # LittleNest daily run (owner 9 Dec 2026): ONE post a day (carousel and reel alternate), low volume, run by the 08:30 IST morning tick; the run picks the post time itself
 Account: instagram_elapse-ramous (@littlenest.studioo, ig_user_id 29746155301647259) ONLY. Never instagram_osiery-fun (that is solo hype). Never touch the other accounts.

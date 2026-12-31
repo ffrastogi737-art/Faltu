@@ -192,8 +192,8 @@ def cmd_stock(now=None):
 def pause_line(rs, now):
     if not slot.low(now): return ''
     n = slot.low_left(rs)
-    return (f'LAST REELS BEFORE THE PAUSE: 3 public a day on 1 and 2 Jan, {n} solo reels left to build, then the factory pauses. LittleNest is PAUSED. CLAUDE.md top.\n' if n else
-            'FACTORY PAUSED until the owner decides on 3 Jan (owner 31 Dec, CLAUDE.md top): build nothing. Only WAITING UPLOAD reels go up. LittleNest is PAUSED too. End this run now.\n')
+    return (f'LAST REELS BEFORE THE PAUSE: 3 public a day on 1 and 2 Jan, {n} solo reels left to build, then the factory pauses. LittleNest is stopped for good. CLAUDE.md top.\n' if n else
+            'FACTORY PAUSED until the owner decides on 3 Jan (owner 31 Dec, CLAUDE.md top): build nothing. Only WAITING UPLOAD reels go up. LittleNest is stopped for good. End this run now.\n')
 
 def to_make(run, rs, now):
     """Solo reels this factory run makes: what the stock lacks, finished reels still waiting for their upload counted, at most RUN_MAX."""
@@ -279,8 +279,6 @@ def care(solo, now, sunday):
     med = st.median([int(r['views']) for r in solo if r['views'].isdigit() and int(r['views'])] or [0]); out = []
     aged = [r for r in solo if r['views'].isdigit() and not slot.in_fault(r['public_ist']) and (t := when(r)) and dt.timedelta(hours=48) <= now - t < dt.timedelta(hours=72) and int(r['views']) < med / 2]
     for r in aged: out.append(f"weak at 48 h: {r['file']} {r['views']} views, median {med:.0f} \"{r['title']}\" -> one-line post-mortem in loop-log.txt (LOOP.md d); at most ONE better title a day (FACTORY.md CHANNEL CARE)")
-    nest = [l for l in (D / 'nightfeed/posted.txt').read_text().splitlines() if (p := [x.strip() for x in l.split('|')]) and len(p) >= 6 and re.match(r'20\d\d-', p[0]) and p[2].isdigit() and not p[5] and dt.datetime.strptime(p[0], '%Y-%m-%d') < now - dt.timedelta(hours=60)]
-    if nest: out.append(f'LittleNest: {len(nest)} posted.txt rows wait for their reach (nightfeed/DAILY.md step 6, read-only): ' + ', '.join(l.split('|')[2].strip() for l in nest))
     if sunday: out.append('Sunday: weekly review (BRAIN.md, LOOP.md g) and one growth-log.txt block; `manager.py styles` and `manager.py hooks` give the numbers')
     return out
 

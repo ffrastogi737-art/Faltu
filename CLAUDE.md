@@ -1,9 +1,12 @@
+# OWNER ORDER 31 Dec 2026: LITTLENEST IS STOPPED FOR GOOD ("isko to tu apni taraf se deactivate hi kar de, ab isko hamein chalana hi nahi hai")
+LittleNest (@LittleNest / @littlenest.studioo Instagram): make, build, upload, queue and publish NOTHING, check nothing, read no reach, reply to nothing. Overrides every LittleNest line in any file and in any scheduled prompt (the 08:30 and 21:00 ticks still name it: skip that part).
+No reset, no end of a pause and no "all back on" starts it again, only the owner's own word that names LittleNest. Delete nothing: the account, its posts and all files stay.
+
 # OWNER ORDER 31 Dec 2026: SIX MORE REELS, THEN PAUSE, to save the weekly limit ("jaisa tujhe sahi lage woh kaam karwa le"; "abhi ki limit se hi banwa de")
 Overrides every daily number, stock rule and LittleNest line below, in shorts-out/ and in any scheduled prompt. The numbers live in `slot.py` (LOW_*), no end by the clock.
 Solo hype: 3 public on 1 Jan and 3 on 2 Jan on the new topics (next block), length and look rules unchanged, FULL quality, every check. Build only these 6, may start on 31 Dec: `manager.py make morning|afternoon` gives the number left. Never build one twice.
 First command of EVERY run: `python3 shorts-out/manager.py mode`. When it prints FACTORY PAUSED: 08:30 and 14:00 factory = upload what says WAITING UPLOAD (nothing waiting: no work), end; no comments, research or repairs. 09:30 guard and 21:00 analytics = end. 15:30 guard and 21:25 manager (MANAGER.md steps 1-3, 8) = only check that the due reels went public.
 No reel on 3 Jan or later is no fault, no catch-up. On 3 Jan the owner's Jarvis chat looks at the views and decides what follows; no run starts building again by itself.
-LittleNest is PAUSED from now, no end date: make, publish, queue nothing, read no reach. Delete nothing.
 The three New Year specials of 31 Dec (114, 115, 116) are done and uploaded.
 
 # OWNER ORDER 30 Dec 2026: NEW TOPIC STRATEGY, solo hype ("channel wahin atka hua hai ... strategy ko change kar, research karke"; goal: 100 subscribers by 31 Jan 2027)
@@ -23,7 +26,7 @@ The channel, its public videos and all fin files stay: delete nothing. `slot.py`
 
 # OWNER ORDER 23 Dec 2026 (overrides every Instagram instruction for Shorts below, in FACTORY.md and in any scheduled prompt)
 NO more Shorts reels on Instagram **@solohype_1** (0 followers after 100+ videos): publish none, queue none, build no `-ig.mp4` copy. Queued entries are HELD.
-YouTube is unchanged. Delete nothing already posted. LittleNest and the shop's Instagram are separate and not affected.
+YouTube is unchanged. Delete nothing already posted. The shop's Instagram is separate and not affected.
 
 # OWNER ORDER 2 Dec 2026 (overrides the Kratos Playz parts below)
 Kratos Playz: ALL GTA / gaming content is STOPPED. Make, upload, schedule or post (YouTube or Instagram) NO new Kratos Playz video
