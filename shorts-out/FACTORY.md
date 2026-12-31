@@ -388,9 +388,10 @@ SAMENESS RISK) the hook shape, structure, characters and colours must still diff
 
 ## UPLOAD (Composio's quota: 6 uploads went through on 23 Dec, some days fewer; resets 08:00 UTC = 13:30 IST)
 - Account: `youtube_maimon-mealy` (solo hype, UCNtzvOyrcKhdA1HiM8frvkg), named in EVERY call: Composio's default is the owner's shop channel, which is not ours (CLAUDE.md top). COMPOSIO_MANAGE_CONNECTIONS "list": ACTIVE, else do not upload, say so.
-- Upload every `WAITING UPLOAD` entry first (oldest first), then the new video. On `quotaExceeded`: do not retry; set
+- Upload every `WAITING UPLOAD` entry first (oldest first), then the new video. A WAITING reel keeps the publish_at in its upload.json while that is still 20 min ahead; `slot.py --catchup` is only for one whose time has passed.
+  Both tools share their YouTube limit with other customers (31 Dec, 08:42: Windsor "daily upload capacity is used up", though we had sent nothing that day), so a morning upload can never be counted on: a reel for a slot before 14:30 has to be on YouTube the afternoon before. `slot.py solo` fills tomorrow first; upload the day's stock reels in the 14:00 run, do not leave them for the morning. On `quotaExceeded`: do not retry; set
   README status `WAITING UPLOAD (quota)` and carry on (Instagram is unaffected). The 08:30 IST run is still in the previous
-  Pacific day (reset 13:30 IST): try the upload once on the tool `yt_route.py pick` names; both tools out = WAITING (6 uploads went through Composio on 23 Dec, Windsor gives 1 more).
+  Pacific day (reset 13:30 IST): try the upload once on the tool `yt_route.py pick` names; both tools out = WAITING (6 uploads went through Composio on 23 Dec, Windsor gives 1 more on days when its shared limit is not used up).
   The 14:00 run uploads every WAITING first; the 21:00 run retries each still-WAITING entry ONCE (never a loop).
 - **ONE UPLOAD = ONE CALL (23 Dec 2026).** Write `<folder of script.json>/upload.json` {"channel": "solo", "file": "<path under shorts-out/>", "title", "description", "tags", "publish_at": "<slot UTC, ...Z>"}, commit, push, then in COMPOSIO_REMOTE_WORKBENCH:
   `import urllib.request as u; B='https://raw.githubusercontent.com/ffrastogi737-art/Faltu/ccr-8c1babe8-9jk0db/shorts-out/'; JOB='formats/<name>/upload.json'; exec(u.urlopen(B+'yt_upload.py').read())`
