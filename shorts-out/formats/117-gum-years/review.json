@@ -1,0 +1,14 @@
+{
+ "verdict": "PASS",
+ "reason": "",
+ "sha256": "581197e92fa74a7195ae117442618ff6c13843252c584d090b46841c75c83e80",
+ "at": "2026-12-31 10:37Z",
+ "fails": 0,
+ "answer": {
+  "suits": true,
+  "suits_why": "cartoon man with gum, gum-base candy with Pac-Man mouths, glowing skeleton with stomach, stomach close-ups, stopwatches 10 HRS and 40 HRS, gut with clumps; every scene is gum going through the body",
+  "hook_sharp": true,
+  "hook_why": "first line contradicts a well-known myth; first 3 seconds show a man with gum, SWALLOWED GUM?, GULP!, NOT 7 YEARS"
+ },
+ "note": ""
+}
