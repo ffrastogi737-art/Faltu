@@ -6,6 +6,7 @@ No reset, no end of a pause and no "all back on" starts it again, only the owner
 Overrides every daily number, stock rule and LittleNest line below, in shorts-out/ and in any scheduled prompt. The numbers live in `slot.py` (LOW_*), no end by the clock.
 Solo hype: 3 public on 1 Jan and 3 on 2 Jan on the new topics (next block), length and look rules unchanged, FULL quality, every check. Build only these 6, may start on 31 Dec: `manager.py make morning|afternoon` gives the number left. Never build one twice.
 First command of EVERY run: `python3 shorts-out/manager.py mode`. When it prints FACTORY PAUSED: 08:30 and 14:00 factory = upload what says WAITING UPLOAD (nothing waiting: no work), end; no comments, research or repairs. 09:30 guard and 21:00 analytics = end. 15:30 guard and 21:25 manager (MANAGER.md steps 1-3, 8) = only check that the due reels went public.
+Saving the limit (his yes, 31 Dec): (1) from 3 Jan only the 21:25 manager timer runs; the crons are in shorts-out/TICKS.md, FEWER TIMERS. (2) When the factory starts again: ONE factory run a day, 14:00; the 08:30 timer stays off (`manager.py make morning` = 0). (3) The long dispatcher chat is kept short: the rules live in these files, never only in that chat.
 No reel on 3 Jan or later is no fault, no catch-up. On 3 Jan the owner's Jarvis chat looks at the views and decides what follows; no run starts building again by itself.
 The three New Year specials of 31 Dec (114, 115, 116) are done and uploaded.
 

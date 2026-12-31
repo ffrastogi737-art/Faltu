@@ -19,7 +19,8 @@ import perf_merge, pick_style, slot, yt_route
 D = pathlib.Path(__file__).parent
 SAME_LOOK, MAYBE, LAST = 0.50, 0.42, 5
 STOCK_DAYS = 3
-RUN_MAX = {'morning': 2, 'afternoon': 3}                 # solo reels a factory run may make: 5 uploads a day fit (6 went through Composio on 23 Dec), 3 go public, so 2 a day fill the stock
+RUN_MAX = {'morning': 0, 'afternoon': 3}                 # solo reels a factory run may make. Owner 31 Dec 2026: one factory run a day, the 14:00 one (after the 13:30 upload reset), to save the weekly limit
+LOW_MAX = {'morning': 2, 'afternoon': 3}                 # the same for the last 6 reels before the pause (1 and 2 Jan)
 HOOK_TYPES = {'question': 'a question that already holds the odd part: "What happens if you ...?"', 'belief': 'a broken belief: "Everyone says __. They are wrong."', 'you': 'direct "you" / fear of loss: "If your __ does this ..."', 'number': 'a number or a hard fact first'}
 HOOK_N, HOOK_SE, HOOK_MIN_VIEWS = 12, 3, 300            # reels a side, standard errors, views before a reel counts. Simulated: checked daily over 160 reels, 7 % false winners; a real 8-point gap found after ~50 reels
 MIN_S, MAX_S = 20, 33                                    # LOOP.md: solo 22-32 s, one second or two of slack
@@ -197,7 +198,7 @@ def pause_line(rs, now):
 
 def to_make(run, rs, now):
     """Solo reels this factory run makes: what the stock lacks, finished reels still waiting for their upload counted, at most RUN_MAX."""
-    if slot.low(now): return min(RUN_MAX[run], slot.low_left(rs))
+    if slot.low(now): return min(LOW_MAX[run], slot.low_left(rs))
     have = sum(1 for r in rs if (r['video_id'] or '').strip() == 'TBD' or ((r['video_id'] or '').strip() and (t := when(r)) and t > now))
     return max(0, min(RUN_MAX[run], slot.DAILY['solo'] * STOCK_DAYS - have))
 
@@ -358,9 +359,9 @@ def _test():
     assert 'okay' not in F and 'old' not in F.replace('HELD', '') and 'late: went public 3.0 h late' in N and 'GHOST' in N and 'HELD1' not in F + N and 'HELD2 is HELD but private with publishAt 25 Dec 12:30Z' in F and 'KLAYO' not in N, (F, N)
     assert 'KLAYO K2 is public' in F and 'KLAYO K is' not in F and not publish_check({}, set(), [perf[0]], '', now)[0]          # not printed = public and unchanged
     ahead = lambda n, tbd=0: [R(f'n{i}', f'N{i}', '2026-12-25 10:00') for i in range(n)] + [R('w', 'TBD', '')] * tbd + [R('p', 'P', '2026-12-20 10:00')]
-    assert [to_make('morning', ahead(n), now) for n in (0, 2, 8, 9, 11)] == [2, 2, 1, 0, 0] and [to_make('afternoon', ahead(n), now) for n in (4, 7)] == [3, 2] and to_make('afternoon', ahead(6, 2), now) == 1
+    assert [to_make('morning', ahead(n), now) for n in (0, 8)] == [0, 0] and [to_make('afternoon', ahead(n), now) for n in (4, 7)] == [3, 2] and to_make('afternoon', ahead(6, 2), now) == 1
     wk, lw = dt.datetime(2027, 1, 1, 3, 0), lambda k: [R(f'l{i}', f'L{i}', f'2027-01-0{1 + i // 3} 18:00') for i in range(k)]
-    assert [to_make('morning', lw(k), wk) for k in (0, 5, 6)] == [2, 1, 0] and to_make('afternoon', lw(2), wk) == 3 and to_make('afternoon', [], slot.LOW_END) == 3
+    assert [to_make('morning', lw(k), wk) for k in (0, 5, 6)] == [2, 1, 0] and to_make('afternoon', lw(2), wk) == 3 and to_make('afternoon', [], slot.LOW_END) == 3 and to_make('morning', [], slot.LOW_END) == 0
     assert 'PAUSED until' in pause_line(lw(6), wk) and 'left to build' in pause_line(lw(4), wk) and not pause_line(lw(6), slot.LOW_END)
     assert missed_days({'solo': []}, dt.datetime(2027, 1, 4, 10, 0), 1) == [], 'a paused day is not short'
     rs = [R('a', '1', '2026-12-17 14:35', 'Why Does Only One Side Of Your Nose Get Blocked'), R('b', '2', '2026-10-01 14:35', 'Why Do You Yawn'), R('c', '3', '2026-12-10 14:35', 'Why Does Your Eyelid Twitch')]
