@@ -1,6 +1,6 @@
 # Shorts factory: step by step
 
-> **LOW WEEK, THEN PAUSE until Wed 30 Dec 2026 16:30 IST (owner 25 Dec): CLAUDE.md top wins over every number, stock rule and LittleNest line here. `python3 shorts-out/manager.py mode` first; FACTORY PAUSED = end. 26 Dec 14:00 run, first thing: read RmukedxX68I and a0XSr-LPlHw back (28 Dec 12:30Z and 06:30Z); one still on its old time (26 or 27 Dec 13:30Z) = set it again by Windsor before 19:00 IST.**
+> **SIX MORE REELS, THEN PAUSE (owner 31 Dec 2026): CLAUDE.md top wins over every number, stock rule and LittleNest line here. `python3 shorts-out/manager.py mode` first; FACTORY PAUSED = end.**
 
 > **RICH HABITS DAILY (`fin`) IS STOPPED (owner 23 Dec 2026, CLAUDE.md top): make, upload, schedule, publish and answer NOTHING there; every fin / Kratos line below is kept only for a restart by the owner. SOLO: 3 go public a day, 5 are made and uploaded a day until the 3-day stock is full (WHICH VIDEOS).**
 > **SUPERSEDED FOR SOLO (owner 19 Dec 2026): read LOOP.md 'GROWTH PIVOT' first.** For solo the freeze, 'body-science only', the 40-55 s length, the one-variable-per-week rule and the tall-tale 50/50 track are all SUSPENDED until the 27 Dec review (solo 22-32 s, video A = proven style, video B = a NEVER-BUILT style, 1 explorer topic a day, subscribe/follow animation). Fin is unchanged (frozen until 5 Jan).
@@ -205,7 +205,7 @@ Load Composio tools with ToolSearch "+composio", start with COMPOSIO_SEARCH_TOOL
 3. Commit and push. The **publisher** run stops here and replies in one Hindi line.
 
 ## PRE-PUBLISH GUARD (22 Nov 2026; the 09:30 and 15:30 IST "Shorts publish guard" runs; replaces the old publisher)
-First `python3 shorts-out/manager.py mode`. FACTORY PAUSED (owner, to 30 Dec 2026 16:30 IST): the 09:30 run ends here; the 15:30 run only checks that the reels due so far are public. 2 a day is no fault, no catch-up for a third.
+First `python3 shorts-out/manager.py mode`. FACTORY PAUSED (owner 31 Dec 2026): the 09:30 run ends here; the 15:30 run only checks that the reels due so far are public. No reel from 3 Jan on is no fault, no catch-up.
 
 > **KLAYO (owner order 13 Dec 2026): NEVER publish, schedule, catch-up-schedule or post any KLAYO video on our channels. Private uploads on solo hype with a title starting "KLAYO" (known ids tMHNaTgA29Q, 1yt2ODyYdFw, H9QabyiA0qw) stay PRIVATE with no publishAt, whatever perf.csv or the queue says; never delete them. Report in the guard line if one is found with a publishAt or public.**
 Purpose: no slot is ever missed or doubled. Hard rules: never delete anything; never switch a video to public unless step P's own checks below
