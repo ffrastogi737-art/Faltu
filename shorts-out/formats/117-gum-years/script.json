@@ -1,0 +1,68 @@
+{
+ "title": "Swallowed Gum Does Not Stay Seven Years",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "hook": {
+  "type": "number",
+  "other": {
+   "type": "you",
+   "text": "If you swallowed gum as a kid, it left you within days."
+  }
+ },
+ "kind": "s-myth",
+ "sources": [
+  "Scientific American, 'Fact or Fiction?: Chewing Gum Takes Seven Years to Digest': the gum base is largely indigestible but passes through, little basis for seven years",
+  "Duke Health, 'Myth or fact: it takes seven years to digest chewing gum': stomach empties 30 to 120 minutes after eating, gum included; gum is not seen lying in stomachs at endoscopy",
+  "Healthline, 'How long does gum take to digest': passes out in stool about 40 hours later, usually in under seven days"
+ ],
+ "lines": [
+  {
+   "text": "Swallowed gum does not stay in you for seven years.",
+   "emo": 0.9,
+   "caps": "SWALLOWED *GUM? | NOT 7 *YEARS"
+  },
+  {
+   "text": "Gum has a base that your body cannot break down.",
+   "emo": 0.75,
+   "caps": "A GUM *BASE | YOU CAN'T *BREAK"
+  },
+  {
+   "text": "So it does not dissolve. It just rides along.",
+   "emo": 0.75,
+   "caps": "IT JUST *RIDES | *ALONG"
+  },
+  {
+   "text": "Your stomach empties within about two hours, gum included.",
+   "emo": 0.75,
+   "caps": "STOMACH EMPTIES | IN *2 HOURS"
+  },
+  {
+   "text": "Doctors who look inside stomachs have never found a wad sitting there.",
+   "emo": 0.75,
+   "caps": "NEVER *FOUND | SITTING *THERE"
+  },
+  {
+   "text": "The whole trip takes about forty hours, and it leaves unchanged.",
+   "emo": 0.75,
+   "caps": "ABOUT *40 HOURS | LEAVES *UNCHANGED"
+  },
+  {
+   "text": "The one real risk is swallowing lots of it, again and again.",
+   "emo": 0.75,
+   "caps": "THE ONE *RISK | LOTS, AGAIN AND *AGAIN"
+  },
+  {
+   "text": "So swallowed gum does not stay seven years.",
+   "emo": 0.9,
+   "caps": "NOT SEVEN *YEARS"
+  }
+ ],
+ "look": {
+  "style": "deep-layers",
+  "draws": "a friendly flat figure chewing a pink gum, then an x-ray cyan body with the gum sliding down mouth, stomach and gut, gum base bouncing off enzyme chompers, a stopwatch counting 40 hours"
+ },
+ "voice": "am_michael",
+ "speed": 1.0
+}
