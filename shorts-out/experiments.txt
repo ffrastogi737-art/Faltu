@@ -126,3 +126,4 @@ HYPOTHESIS 113-voice-crack | 30 Dec 12:00 IST | Testing midday bin 12:00 IST, n=
 NEW STYLE vhs-camcorder | 2026-12-31 | 114-short-year | camcorder viewfinder, REC/PLAY labels, date stamp, month houses, tape rewind | prediction
 NEW STYLE shadow-puppets | 2026-12-31 | 115-firework-chest | night-sky fireworks silhouettes, drum | prediction
 NEW STYLE versus-split | 2026-12-31 | 116-fresh-start | screen cut in two, last year against the new you | prediction
+NEW STYLE deep-layers | 2026-12-31 | 117-gum-years | x-ray cutaway body, gum base, stopwatch (inside-out engine skin; honest: same engine as inside-out) | prediction

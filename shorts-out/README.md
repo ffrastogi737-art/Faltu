@@ -1566,3 +1566,10 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Sources:** Dai, Milkman, Riis 2014, Management Science 'The Fresh Start Effect'; Knowledge at Wharton 'Need a Fresh Start?'
 **Description/tags:** see formats/116-fresh-start/upload.json
 **Status:** QUEUED, https://youtu.be/hBdmou_TwKc uploaded private via Composio, publishAt 31 Dec 19:00 IST (13:30Z) set via Windsor
+
+## 117-gum-years (31 Dec 2026, topic family s-myth, 1 of 6 reels for 1-2 Jan)
+**Title:** Swallowed Gum Does Not Stay Seven Years · **Style:** deep-layers (inside-out engine, x-ray cutaway) · s-myth · 20.9 s + subscribe animation
+**Hook:** number "Swallowed gum does not stay in you for seven years." · other: you "If you swallowed gum as a kid, it left you within days."
+**Sources:** Scientific American (fact or fiction, seven years); Duke Health (myth or fact); Healthline (about 40 h, under 7 days)
+**Description/tags:** see formats/117-gum-years/upload.json
+**Status:** QUEUED: uploaded private via Composio (https://youtu.be/NvHb2xgrGzk), publishAt 1 Jan 12:00 IST (06:30Z) set via Windsor; review PASS, preflight OK
