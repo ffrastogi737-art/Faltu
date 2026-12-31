@@ -124,3 +124,4 @@ NEW STYLE swiss-grid | 2026-12-26 | 112-ear-pop | off-white Swiss grid, black ru
 NEW STYLE math-canvas | 2026-12-26 | 113-voice-crack | blue graph paper, navy ink, orange curves, sine waves out of sync, pitch curve that jumps; on the body-science voice-crack topic | prediction
 HYPOTHESIS 113-voice-crack | 30 Dec 12:00 IST | Testing midday bin 12:00 IST, n=4 -> target >= 1.2x channel fair median (1009) | |
 NEW STYLE vhs-camcorder | 2026-12-31 | 114-short-year | camcorder viewfinder, REC/PLAY labels, date stamp, month houses, tape rewind | prediction
+NEW STYLE shadow-puppets | 2026-12-31 | 115-firework-chest | night-sky fireworks silhouettes, drum | prediction
