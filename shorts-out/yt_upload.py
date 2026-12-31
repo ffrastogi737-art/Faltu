@@ -8,6 +8,12 @@ import datetime as dt, json, time
 CHANNELS = {'solo': ('youtube_maimon-mealy', 'UCNtzvOyrcKhdA1HiM8frvkg')}                       # the only channel this system may write to
 QUOTA_WORDS = ('quota', 'uploadlimit', 'upload limit', 'rate-limit', 'ratelimit')
 
+def review_problem(review, sha):
+    """'' = a separate viewer passed this exact file. review = formats/<name>/review.json, written by manager.py review (owner 31 Dec 2026: no reel goes up before its frames passed)."""
+    if review and review.get('verdict') == 'PASS' and review.get('sha256') == sha: return ''
+    why = 'has no review' if not review else 'was changed after its review' if review.get('sha256') != sha else 'got FAIL: ' + str(review.get('reason'))[:80]
+    return f'NOT REVIEWED: this file {why}. git pull, then FACTORY.md REVIEW GATE (manager.py frames, separate viewer, manager.py review), push, upload again'
+
 def upload_once(job, call, fetch, wait=time.sleep):
     """call(tool, args, account) -> (data dict, error text); fetch(file) -> s3key."""
     if job['channel'] not in CHANNELS: return f"FAILED;{job['channel']} is stopped or not ours (CLAUDE.md): nothing uploaded"
@@ -65,15 +71,26 @@ def _test():
     y = YT(busy=3); assert run(y) == 'DONE;idT;NONE;new' and y.sent == 1                                                  # quota flickers: asked again, uploaded once
     y = YT(busy=99); y.busy_text = '{ error: { code: 403, message: ' + 'x' * 200 + ' quotaExceeded';                      # the word stands far into the real answer (24 Dec)
     assert run(y).startswith('QUOTA;composio;cannot read') and y.sent == 0                               # quota really gone: Composio sends nothing, Windsor's turn
+    ok = {'verdict': 'PASS', 'sha256': 'a'}
+    assert not review_problem(ok, 'a') and 'changed after' in review_problem(ok, 'b') and 'has no review' in review_problem(None, 'a') and 'got FAIL' in review_problem(ok | {'verdict': 'FAIL', 'reason': 'x'}, 'a')
+    def unreviewed(f): raise RuntimeError(review_problem(None, 'a'))
+    y = YT(); assert upload_once(job, y.call, unreviewed, lambda s: None).startswith('FAILED;NOT REVIEWED') and y.sent == 0                # no PASS: nothing is sent
     for ch in ('fin', 'shop'): y = YT(); assert run(y, job | {'channel': ch}).startswith('FAILED;' + ch) and y.sent == 0   # never another channel
     print('yt_upload.py: self-check OK')
 
 if 'JOB' in globals():                                            # inside the workbench
-    import urllib.request
+    import hashlib, urllib.error, urllib.request
     _B = globals().get('BASE', 'https://raw.githubusercontent.com/ffrastogi737-art/Faltu/ccr-8c1babe8-9jk0db/shorts-out/')
     def _call(tool, args, acct):
         r, e = run_composio_tool(tool, args, account=acct, print_schema_for_tool=False); d = (r or {}).get('data', {}); d = d.get('data', d)
         return (d if isinstance(d, dict) else {}), e or ((r or {}).get('error') or '')
-    def _fetch(f): p = '/tmp/' + f.split('/')[-1]; urllib.request.urlretrieve(_B + f, p); r, e = upload_local_file(p); return r['s3key']
+    def _fetch(f):
+        p = '/tmp/' + f.split('/')[-1]; urllib.request.urlretrieve(_B + f, p)
+        try: rev = json.loads(urllib.request.urlopen(_B + 'formats/' + f.split('/')[-1][:-4] + '/review.json').read())
+        except urllib.error.HTTPError as x:
+            if x.code != 404: raise
+            rev = None
+        if bad := review_problem(rev, hashlib.sha256(open(p, 'rb').read()).hexdigest()): raise RuntimeError(bad)
+        r, e = upload_local_file(p); return r['s3key']
     print(upload_once(json.loads(urllib.request.urlopen(_B + JOB).read()), _call, _fetch))
 elif __name__ == '__main__': _test()
