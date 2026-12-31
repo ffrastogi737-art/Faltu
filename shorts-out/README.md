@@ -1549,3 +1549,9 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Sources:** KidsHealth 'Your Changing Voice'; WSU Dr. Universe (two muscles out of sync, lasts months); Fatherly (larynx growth)
 **Description/tags:** see formats/113-voice-crack/upload.json
 **Status:** QUEUED: uploaded private 26 Dec via Composio (https://youtu.be/FJbOt9bjSF0), publishAt 30 Dec 12:00 IST (06:30Z) set via Windsor, read back
+
+## 114-short-year (31 Dec 2026, New Year special 1 of 3)
+**Title:** Why This Year Felt So Short · **Style:** vhs-camcorder (camcorder frame, 12 months of houses, tape rewind) · psychology · 23.5 s + subscribe animation
+**Sources:** Scientific American 'Why does time seem to speed up with age?'; Mental Floss 'Why Time Feels Faster as You Get Older'
+**Description/tags:** see formats/114-short-year/upload.json
+**Status:** WAITING UPLOAD (Windsor daily upload capacity used up 31 Dec 08:45 IST, Composio out until 13:30 IST); the 14:00 run uploads it first with a time from `slot.py solo --catchup` and writes it into upload.json
