@@ -225,6 +225,8 @@ def hook_flags(t):
 # Looks that DRAW a subject of their own: allowed only when the script is about it (owner 24 Dec 2026: a coding window on the sunburn reel).
 # A look that is not here (captions, lists, hand-drawn, 3D scene...) takes its objects from the script; fit() checks that through look.draws.
 TOPIC_BOUND = {k: set(v.split()) for k, v in (l.split(': ') for l in '''terminal: code
+math-canvas: money
+swiss-grid: news money places
 glitch-pack: code tech gaming
 synth-grid: code tech gaming
 pixel-quest: gaming
