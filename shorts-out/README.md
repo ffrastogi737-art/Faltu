@@ -1565,4 +1565,4 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Title:** Why January 1 Feels Like A Fresh Start · **Style:** versus-split · psychology · 23.1 s (subscribe animation included)
 **Sources:** Dai, Milkman, Riis 2014, Management Science 'The Fresh Start Effect'; Knowledge at Wharton 'Need a Fresh Start?'
 **Description/tags:** see formats/116-fresh-start/upload.json
-**Status:** built 31 Dec 15:47 IST, uploading for 19:00 IST
+**Status:** QUEUED, https://youtu.be/hBdmou_TwKc uploaded private via Composio, publishAt 31 Dec 19:00 IST (13:30Z) set via Windsor

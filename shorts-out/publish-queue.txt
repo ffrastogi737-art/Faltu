@@ -111,3 +111,4 @@
 2026-12-30T06:30:00Z  FJbOt9bjSF0  Why Does Your Voice Crack  DONE (public, live check 31 Dec)
 2026-12-31T09:00:00Z  udynSsvFDq8  Why This Year Felt So Short  DONE (public, live check 31 Dec)
 2026-12-31T12:30:00Z  WbuTNct0LWw  Why You Feel Fireworks In Your Chest  PENDING (publishAt set)
+2026-12-31T13:30:00Z  hBdmou_TwKc  Why January 1 Feels Like A Fresh Start  PENDING (publishAt set)
