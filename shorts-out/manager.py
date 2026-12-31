@@ -19,7 +19,8 @@ import perf_merge, pick_style, slot, yt_route
 D = pathlib.Path(__file__).parent
 SAME_LOOK, MAYBE, LAST = 0.50, 0.42, 5
 STOCK_DAYS = 3
-RUN_MAX = {'morning': 2, 'afternoon': 3}                 # solo reels a factory run may make: 5 uploads a day fit (6 went through Composio on 23 Dec), 3 go public, so 2 a day fill the stock
+RUN_MAX = {'morning': 0, 'afternoon': 3}                 # solo reels a factory run may make. Owner 31 Dec 2026: one factory run a day, the 14:00 one (after the 13:30 upload reset), to save the weekly limit
+LOW_MAX = {'morning': 2, 'afternoon': 3}                 # the same for the last 6 reels before the pause (1 and 2 Jan)
 HOOK_TYPES = {'question': 'a question that already holds the odd part: "What happens if you ...?"', 'belief': 'a broken belief: "Everyone says __. They are wrong."', 'you': 'direct "you" / fear of loss: "If your __ does this ..."', 'number': 'a number or a hard fact first'}
 HOOK_N, HOOK_SE, HOOK_MIN_VIEWS = 12, 3, 300            # reels a side, standard errors, views before a reel counts. Simulated: checked daily over 160 reels, 7 % false winners; a real 8-point gap found after ~50 reels
 MIN_S, MAX_S = 20, 33                                    # LOOP.md: solo 22-32 s, one second or two of slack
@@ -134,11 +135,6 @@ def next_types(rs):
 
 def measured(): return [l.strip() for l in (D / 'LOOP.md').read_text().splitlines() if l.strip().startswith('- MEASURED')]
 
-NY = ['114-short-year', '115-firework-chest', '116-fresh-start']   # drawn on 30 Dec, only the voice is missing: ny_finish.sh
-def new_year_line(rs, now):
-    n = 3 - sum((r['public_ist'] or '')[:10] == '2026-12-31' for r in rs)
-    return f'NEW YEAR SPECIAL (owner 25 Dec, CLAUDE.md top): {n} of 3 for 31 Dec still to make, before any other topic\nSCRIPTS, PICTURES AND upload.json ARE READY, build nothing new: ' + ''.join(f'bash shorts-out/ny_finish.sh {x}\n' for x in NY if x not in {r['file'] for r in rs}) if n > 0 and slot.LOW_END <= now < dt.datetime(2026, 12, 31, 18, 30) else ''
-
 # 30 Dec 2026, LOOP.md rule 3: which part of 979 recent Shorts of other channels passed 5,000 views, by topic
 FAMILIES = {
     's-doit': ('something people do to their body every day, and what it does inside', 'name the act and the surprise: "Swallowed gum does not stay in you for seven years."',
@@ -154,7 +150,7 @@ def next_family(rs):
     return min(FAMILIES, key=lambda k: (used.count(k), used[::-1].index(k) * -1 if k in used else -999))
 
 def cmd_next():
-    rs = hook_rows(); a, b = next_types(rs); print(new_year_line(rows('solo'), UTC()), end='')
+    rs = hook_rows(); a, b = next_types(rs)
     k = next_family(rows('solo')); what, line, bank = FAMILIES[k]
     print(f'TOPIC FAMILY (LOOP.md rule 3): {k} = {what}\n  first line: {line}\n  proven demand, facts still need 2 sources and a script of our own: {bank}\n  perf.csv kind: {k}. No plain "Why do you <feel>" topic any more.')
     print('\n'.join(measured())); print(hook_result(rs)[1])
@@ -190,19 +186,19 @@ def booked(ch, now): return sorted(t for r in rows(ch) if (r['video_id'] or '').
 def cmd_stock(now=None):
     now = now or UTC(); days = {}
     for ch in (c for c in ('solo', 'fin') if slot.DAILY[c]):
-        n = len(booked(ch, now)); per = slot.LOW_N if ch == 'solo' and slot.low(now) else slot.DAILY[ch]; days[ch] = n / per
-        print(f'stock {ch}: {n} reels booked ahead = {days[ch]:.1f} days, ' + (f'{slot.low_left(rows(ch))} still to build until 30 Dec (owner 25 Dec), then pause' if per != slot.DAILY[ch] else f'{max(0, per * STOCK_DAYS - n)} short of {STOCK_DAYS} days'))
+        n = len(booked(ch, now)); per = slot.DAILY[ch]; days[ch] = n / per
+        print(f'stock {ch}: {n} reels booked ahead = {days[ch]:.1f} days, ' + (f'{slot.low_left(rows(ch))} still to build for 1 and 2 Jan (owner 31 Dec), then pause' if ch == 'solo' and slot.low(now) else f'{max(0, per * STOCK_DAYS - n)} short of {STOCK_DAYS} days'))
     return days
 
 def pause_line(rs, now):
     if not slot.low(now): return ''
     n = slot.low_left(rs)
-    return (f'LOW WEEK until 30 Dec 16:30 IST: 2 public a day, {n} solo reels left to build, then the factory pauses. LittleNest is PAUSED. CLAUDE.md top.\n' if n else
-            'FACTORY PAUSED until 30 Dec 16:30 IST (owner 25 Dec, CLAUDE.md top): build nothing. Only WAITING UPLOAD reels go up. LittleNest is PAUSED too. End this run now.\n')
+    return (f'LAST REELS BEFORE THE PAUSE: 3 public a day on 1 and 2 Jan, {n} solo reels left to build, then the factory pauses. LittleNest is stopped for good. CLAUDE.md top.\n' if n else
+            'FACTORY PAUSED until the owner decides on 3 Jan (owner 31 Dec, CLAUDE.md top): build nothing. Only WAITING UPLOAD reels go up. LittleNest is stopped for good. End this run now.\n')
 
 def to_make(run, rs, now):
     """Solo reels this factory run makes: what the stock lacks, finished reels still waiting for their upload counted, at most RUN_MAX."""
-    if slot.low(now): return min(RUN_MAX[run], slot.low_left(rs))
+    if slot.low(now): return min(LOW_MAX[run], slot.low_left(rs))
     have = sum(1 for r in rs if (r['video_id'] or '').strip() == 'TBD' or ((r['video_id'] or '').strip() and (t := when(r)) and t > now))
     return max(0, min(RUN_MAX[run], slot.DAILY['solo'] * STOCK_DAYS - have))
 
@@ -284,8 +280,6 @@ def care(solo, now, sunday):
     med = st.median([int(r['views']) for r in solo if r['views'].isdigit() and int(r['views'])] or [0]); out = []
     aged = [r for r in solo if r['views'].isdigit() and not slot.in_fault(r['public_ist']) and (t := when(r)) and dt.timedelta(hours=48) <= now - t < dt.timedelta(hours=72) and int(r['views']) < med / 2]
     for r in aged: out.append(f"weak at 48 h: {r['file']} {r['views']} views, median {med:.0f} \"{r['title']}\" -> one-line post-mortem in loop-log.txt (LOOP.md d); at most ONE better title a day (FACTORY.md CHANNEL CARE)")
-    nest = [l for l in (D / 'nightfeed/posted.txt').read_text().splitlines() if (p := [x.strip() for x in l.split('|')]) and len(p) >= 6 and re.match(r'20\d\d-', p[0]) and p[2].isdigit() and not p[5] and dt.datetime.strptime(p[0], '%Y-%m-%d') < now - dt.timedelta(hours=60)]
-    if nest: out.append(f'LittleNest: {len(nest)} posted.txt rows wait for their reach (nightfeed/DAILY.md step 6, read-only): ' + ', '.join(l.split('|')[2].strip() for l in nest))
     if sunday: out.append('Sunday: weekly review (BRAIN.md, LOOP.md g) and one growth-log.txt block; `manager.py styles` and `manager.py hooks` give the numbers')
     return out
 
@@ -365,12 +359,11 @@ def _test():
     assert 'okay' not in F and 'old' not in F.replace('HELD', '') and 'late: went public 3.0 h late' in N and 'GHOST' in N and 'HELD1' not in F + N and 'HELD2 is HELD but private with publishAt 25 Dec 12:30Z' in F and 'KLAYO' not in N, (F, N)
     assert 'KLAYO K2 is public' in F and 'KLAYO K is' not in F and not publish_check({}, set(), [perf[0]], '', now)[0]          # not printed = public and unchanged
     ahead = lambda n, tbd=0: [R(f'n{i}', f'N{i}', '2026-12-25 10:00') for i in range(n)] + [R('w', 'TBD', '')] * tbd + [R('p', 'P', '2026-12-20 10:00')]
-    assert [to_make('morning', ahead(n), now) for n in (0, 2, 8, 9, 11)] == [2, 2, 1, 0, 0] and [to_make('afternoon', ahead(n), now) for n in (4, 7)] == [3, 2] and to_make('afternoon', ahead(6, 2), now) == 1
-    wk, lw = dt.datetime(2026, 12, 26, 3, 0), lambda k: [R(f'l{i}', f'L{i}', f'2026-12-{26 + i // 2} 18:00') for i in range(k)]
-    assert [to_make('morning', lw(k), wk) for k in (6, 9, 10)] == [2, 1, 0] and to_make('afternoon', lw(8), wk) == 2 and to_make('afternoon', lw(10), slot.LOW_END) == 3
-    assert 'PAUSED until' in pause_line(lw(10), wk) and 'left to build' in pause_line(lw(8), wk) and not pause_line(lw(10), slot.LOW_END)
-    ny = [R('n', 'N', '2026-12-31 12:00')]; assert '2 of 3' in new_year_line(ny, slot.LOW_END) and not new_year_line(ny * 3, slot.LOW_END) and not new_year_line([], wk) and not new_year_line([], dt.datetime(2026, 12, 31, 18, 30))
-    assert missed_days({'solo': lw(2)}, dt.datetime(2026, 12, 27, 10, 0), 1) == [], 'a day of the low week is full with 2'
+    assert [to_make('morning', ahead(n), now) for n in (0, 8)] == [0, 0] and [to_make('afternoon', ahead(n), now) for n in (4, 7)] == [3, 2] and to_make('afternoon', ahead(6, 2), now) == 1
+    wk, lw = dt.datetime(2027, 1, 1, 3, 0), lambda k: [R(f'l{i}', f'L{i}', f'2027-01-0{1 + i // 3} 18:00') for i in range(k)]
+    assert [to_make('morning', lw(k), wk) for k in (0, 5, 6)] == [2, 1, 0] and to_make('afternoon', lw(2), wk) == 3 and to_make('afternoon', [], slot.LOW_END) == 3 and to_make('morning', [], slot.LOW_END) == 0
+    assert 'PAUSED until' in pause_line(lw(6), wk) and 'left to build' in pause_line(lw(4), wk) and not pause_line(lw(6), slot.LOW_END)
+    assert missed_days({'solo': []}, dt.datetime(2027, 1, 4, 10, 0), 1) == [], 'a paused day is not short'
     rs = [R('a', '1', '2026-12-17 14:35', 'Why Does Only One Side Of Your Nose Get Blocked'), R('b', '2', '2026-10-01 14:35', 'Why Do You Yawn'), R('c', '3', '2026-12-10 14:35', 'Why Does Your Eyelid Twitch')]
     assert same_topic('Why Your Nose Blocks Up When You Lie Down', rs, now) == [rs[0]['title']]
     assert not same_topic('Why Do You Yawn In Class', rs, now) and not same_topic('Why Your Knees Crack', rs, now)

@@ -1,23 +1,18 @@
+# OWNER ORDER 31 Dec 2026: LITTLENEST IS STOPPED FOR GOOD ("isko to tu apni taraf se deactivate hi kar de, ab isko hamein chalana hi nahi hai")
+LittleNest (@LittleNest / @littlenest.studioo Instagram): make, build, upload, queue and publish NOTHING, check nothing, read no reach, reply to nothing. Overrides every LittleNest line in any file and in any scheduled prompt (the 08:30 and 21:00 ticks still name it: skip that part).
+No reset, no end of a pause and no "all back on" starts it again, only the owner's own word that names LittleNest. Delete nothing: the account, its posts and all files stay.
+
+# OWNER ORDER 31 Dec 2026: SIX MORE REELS, THEN PAUSE, to save the weekly limit ("jaisa tujhe sahi lage woh kaam karwa le"; "abhi ki limit se hi banwa de")
+Overrides every daily number, stock rule and LittleNest line below, in shorts-out/ and in any scheduled prompt. The numbers live in `slot.py` (LOW_*), no end by the clock.
+Solo hype: 3 public on 1 Jan and 3 on 2 Jan on the new topics (next block), length and look rules unchanged, FULL quality, every check. Build only these 6, may start on 31 Dec: `manager.py make morning|afternoon` gives the number left. Never build one twice.
+First command of EVERY run: `python3 shorts-out/manager.py mode`. When it prints FACTORY PAUSED: 08:30 and 14:00 factory = upload what says WAITING UPLOAD (nothing waiting: no work), end; no comments, research or repairs. 09:30 guard and 21:00 analytics = end. 15:30 guard and 21:25 manager (MANAGER.md steps 1-3, 8) = only check that the due reels went public.
+Saving the limit (his yes, 31 Dec): (1) from 3 Jan only the 21:25 manager timer runs; the crons are in shorts-out/TICKS.md, FEWER TIMERS. (2) When the factory starts again: ONE factory run a day, 14:00; the 08:30 timer stays off (`manager.py make morning` = 0). (3) The long dispatcher chat is kept short: the rules live in these files, never only in that chat.
+No reel on 3 Jan or later is no fault, no catch-up. On 3 Jan the owner's Jarvis chat looks at the views and decides what follows; no run starts building again by itself.
+The three New Year specials of 31 Dec (114, 115, 116) are done and uploaded.
+
 # OWNER ORDER 30 Dec 2026: NEW TOPIC STRATEGY, solo hype ("channel wahin atka hua hai ... strategy ko change kar, research karke"; goal: 100 subscribers by 31 Jan 2027)
 From the first reel after the three New Year specials: topics and first line by shorts-out/LOOP.md rules 3, 3b, 3c, and `manager.py next` names the family. This overrides every older topic rule ("Why ...?" body questions, explorer slot) in any file. Number of reels, length and looks stay as they are.
 No songs of any kind in a reel (owner 30 Dec: YouTube copyright). Voice, our own quiet bed and effects with a free licence are fine.
-
-# OWNER ORDER 25 Dec 2026: LOW WEEK, THEN PAUSE, until Wed 30 Dec 16:30 IST; ends by the clock (overrides every daily number, stock rule and LittleNest line below, in shorts-out/ and in any scheduled prompt)
-Solo hype: 2 public a day 26-30 Dec, 3 again from 31 Dec (`slot.py`). Build only the 4 reels for 29 and 30 Dec, in SAVE mode with every check; `manager.py make morning|afternoon` gives the number. Never build one twice.
-Then every run stops at once. First command of EVERY run: `python3 shorts-out/manager.py mode`. When it prints FACTORY PAUSED: 08:30 and 14:00 factory = upload what says WAITING UPLOAD (nothing waiting: no work), end; no comments, research or repairs.
-09:30 guard and 21:00 analytics = end. 15:30 guard and 21:25 manager (MANAGER.md steps 1-3, 8) = only check that the due reels went public. Reels already set go out by themselves; 2 a day is no fault.
-LittleNest (@LittleNest Instagram) PAUSED for the same time, from now: make nothing, publish nothing, queue nothing, read no reach; no missed post is a fault, make none up later. Only 12-sleepy-cues still goes out on 25 Dec 21:00 by its own timer (his word: "nikalne do"). Delete nothing.
-Weekly verdict timer of 27 Dec: perf.csv numbers only, no web research, change nothing in LOOP.md until the pause is over.
-From 30 Dec 16:30 IST everything above is over by itself and the rules below hold again as they were: 3 a day, FULL, normal building and stock, LittleNest.
-
-# OWNER ORDER 25 Dec 2026: NEW YEAR SPECIALS for Thu 31 Dec; ends by itself after 31 Dec ("kuch special New Year type ke ... 31 tareekh ke")
-All 3 public solo reels of 31 Dec are New Year specials. Build them after the reset (30 Dec 16:30 IST), before any other reel, never earlier: the first factory run after it starts, the 31 Dec 08:30 run finishes what is left, then normal topics again. `manager.py next` says how many are missing.
-Usual kind of topic (body, everyday science, psychology) and all usual checks: 2 sources, `pick_style.py solo fit`, a different look each, different from the last 5. Times from `slot.py`; when uploads run short, the reel with the EARLIEST time goes up first.
-30 Dec, 17:05 IST: all three are written, fact-checked and drawn (114-short-year 12:00, 115-firework-chest 18:00, 116-fresh-start 19:00); only the voice is missing. Per reel: `bash shorts-out/ny_finish.sh <name>`, then DELIVER and UPLOAD, 114 first. Write or draw nothing new for them.
-Uploads on 31 Dec (checked 09:25 IST: 114 and 115 are built, neither is on YouTube; Windsor refused 114 at 08:42, Composio is out until 13:30 IST). The 14:00 run, in this order:
-1. 114: new time from `slot.py solo --catchup` (about 14:35), write it into upload.json and perf.csv, upload. 2. 115 KEEPS 18:00 (upload.json as it is, never --catchup). 3. 116: `ny_finish.sh`, upload, KEEPS 19:00.
-Only then the other reels of the run; their time from `slot.py solo` (tomorrow's slots first). All three go public today, 31 Dec; none is dropped.
-Topics (swap one whose facts do not hold at 2 sources): why this year felt so short; why you feel fireworks in your chest; why January 1 feels like a fresh start.
 
 # TOKEN MODE, 24 Dec 2026: every run first reads `shorts-out/TOKEN-MODE.txt`
 FULL = quality first, nothing is shortened for tokens. SAVE = the week must last: 3 reels and all checks stay, 3D, research and experiments wait. The rules: FACTORY.md, TOKEN MODE. Only the owner's Jarvis chat has it switched. Older token or budget lines in any file count only in SAVE.
@@ -32,7 +27,7 @@ The channel, its public videos and all fin files stay: delete nothing. `slot.py`
 
 # OWNER ORDER 23 Dec 2026 (overrides every Instagram instruction for Shorts below, in FACTORY.md and in any scheduled prompt)
 NO more Shorts reels on Instagram **@solohype_1** (0 followers after 100+ videos): publish none, queue none, build no `-ig.mp4` copy. Queued entries are HELD.
-YouTube is unchanged. Delete nothing already posted. LittleNest and the shop's Instagram are separate and not affected.
+YouTube is unchanged. Delete nothing already posted. The shop's Instagram is separate and not affected.
 
 # OWNER ORDER 2 Dec 2026 (overrides the Kratos Playz parts below)
 Kratos Playz: ALL GTA / gaming content is STOPPED. Make, upload, schedule or post (YouTube or Instagram) NO new Kratos Playz video

@@ -37,10 +37,16 @@ def _int(s):
 # YouTube's own Shorts fault: support.google.com/youtube/thread/482113939 (posted about 20 Dec 2026, marked fixed 21 Dec) names 'sudden drops in Shorts views and impressions', no start time.
 # The window is ours: from the first reel that fell to the last one before the fix. These reels say nothing about a style, hook or hour, so they count in no median.
 FAULT = ('2026-12-19 20:00', '2026-12-22 00:00')                 # IST
-# Owner 25 Dec 2026: 2 public a day until the weekly limit resets, build only what those days need, then pause the factory; all of it ends by the clock.
-LOW_FROM, LOW_TO, LOW_N = dt.date(2026, 12, 26), dt.date(2026, 12, 30), 2      # IST days
-LOW_START, LOW_END = dt.datetime(2026, 12, 25, 12, 35), dt.datetime(2026, 12, 30, 11, 0)      # UTC; the end = 16:30 IST
-def daily(ch, day): return LOW_N if ch == 'solo' and LOW_FROM <= day <= LOW_TO else DAILY[ch]
+# Owner 31 Dec 2026: build only the reels for LOW_FROM..LOW_TO, then pause the factory to save the weekly limit. No end by the clock: it is decided with the owner on 3 Jan.
+# To start again: set LOW_END to that moment (UTC).
+LOW_FROM, LOW_TO, LOW_N = dt.date(2027, 1, 1), dt.date(2027, 1, 2), 3      # IST days
+LOW_START, LOW_END = dt.datetime(2026, 12, 31, 10, 25), dt.datetime.max      # UTC
+OLD_LOW = (dt.date(2026, 12, 26), dt.date(2026, 12, 30), 2)      # the first low week (owner 25 Dec), kept so its days do not read as short
+def daily(ch, day):
+    if ch != 'solo': return DAILY[ch]
+    if OLD_LOW[0] <= day <= OLD_LOW[1]: return OLD_LOW[2]
+    if LOW_FROM <= day <= LOW_TO: return LOW_N
+    return 0 if LOW_TO < day < LOW_END.date() else DAILY[ch]
 def low(now): return LOW_START <= now < LOW_END
 def low_left(raw):
     """Solo reels still to build for LOW_FROM..LOW_TO; a finished reel waiting for its upload (TBD) counts as built."""
@@ -190,10 +196,10 @@ def _test():
         f = pathlib.Path(tmp) / 'm'; assert token_mode(f) == 'FULL'
         for text, want in (('SAVE\n', 'SAVE'), ('FULL\n', 'FULL'), ('', 'FULL')): f.write_text(text); assert token_mode(f) == want
         f.write_text('SAVE until 2026-12-30 16:30\n'); assert token_mode(f, dt.datetime(2026, 12, 30, 10, 59)) == 'SAVE' and token_mode(f, dt.datetime(2026, 12, 30, 11, 0)) == 'FULL'
-    assert [daily('solo', dt.date(2026, 12, d)) for d in (25, 26, 30, 31)] == [3, 2, 2, 3] and daily('fin', dt.date(2026, 12, 27)) == DAILY['fin']
-    lo = lambda *days: [{'video_id': 'TBD' if d is None else 'v', 'public_ist': f'2026-12-{d} 18:00' if d else ''} for d in days]
-    assert low_left(lo(25, 26, 26, 27, 27, 28, 28)) == 4 and low_left(lo(26, 26, 27, 27, 28, 28, 29, 29, None, None)) == 0 and low_left(lo(*[29] * 12)) == 0
-    assert not low(dt.datetime(2026, 12, 25, 12, 0)) and low(dt.datetime(2026, 12, 30, 10, 59)) and not low(LOW_END)
+    assert [daily('solo', dt.date(2026, 12, d)) for d in (25, 26, 30, 31)] == [3, 2, 2, 3] and [daily('solo', dt.date(2027, 1, d)) for d in (1, 2, 3)] == [3, 3, 0] and daily('fin', dt.date(2026, 12, 27)) == DAILY['fin']
+    lo = lambda *days: [{'video_id': 'TBD' if d is None else 'v', 'public_ist': f'2027-01-{d:02d} 18:00' if d else ''} for d in days]
+    assert low_left(lo(3)) == 6 and low_left(lo(1, 1, None)) == 3 and low_left(lo(1, 1, 1, 2, 2, None)) == 0 and low_left(lo(*[2] * 8)) == 0
+    assert not low(dt.datetime(2026, 12, 31, 10, 0)) and low(dt.datetime(2027, 1, 5, 3, 0)) and not low(LOW_END)
     now = dt.datetime(2026, 11, 20, 8, 53)                                  # 14:23 IST
     row = lambda file, pub, views, v72='', mode='legacy', vid='x1', chk='2026-11-25': {'channel': 'solo', 'file': file, 'video_id': vid,
               'public_ist': pub, 'views': str(views), 'views_72h': str(v72) if v72 != '' else '', 'slot_mode': mode, 'checked': chk}
