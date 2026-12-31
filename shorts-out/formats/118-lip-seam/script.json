@@ -1,0 +1,21 @@
+{
+ "title": "The Groove Above Your Lip Is A Seam",
+ "lead": 0.25, "outro": 0.9, "gap": 0.2, "music": "hype",
+ "kind": "s-hidden",
+ "hook": {"type": "you", "other": {"type": "question", "text": "What is the groove above your lip, and why does everyone have one?"}},
+ "sources": [
+  "StatPearls (NCBI), embryology of the face: the maxillary processes grow toward the midline and merge with the medial nasal processes, forming the philtrum",
+  "UNSW Embryology, 'Human Embryology and Morphology': the facial processes unite by the end of the second month of development; failed fusion gives a cleft lip"
+ ],
+ "lines": [
+  {"text": "Touch the groove above your lip. That is a seam.", "emo": 0.9},
+  {"text": "Before you were born, your face was not one piece.", "emo": 0.75},
+  {"text": "It grew as separate lumps around a mouth.", "emo": 0.75},
+  {"text": "Two side lumps grew toward the middle.", "emo": 0.75},
+  {"text": "And they joined the centre lump under your nose.", "emo": 0.75},
+  {"text": "The groove is where they met.", "emo": 0.9},
+  {"text": "When that join does not finish, it is called a cleft lip.", "emo": 0.75},
+  {"text": "So everyone you know has a seam above their lip.", "emo": 0.9}
+ ],
+ "look": {"style": "TBD", "draws": "a flat cartoon face in close-up with the philtrum groove marked, then three soft skin lumps sliding together around a mouth and zipping into a seam"}
+}
