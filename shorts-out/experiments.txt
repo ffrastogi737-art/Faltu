@@ -125,3 +125,4 @@ NEW STYLE math-canvas | 2026-12-26 | 113-voice-crack | blue graph paper, navy in
 HYPOTHESIS 113-voice-crack | 30 Dec 12:00 IST | Testing midday bin 12:00 IST, n=4 -> target >= 1.2x channel fair median (1009) | |
 NEW STYLE vhs-camcorder | 2026-12-31 | 114-short-year | camcorder viewfinder, REC/PLAY labels, date stamp, month houses, tape rewind | prediction
 NEW STYLE shadow-puppets | 2026-12-31 | 115-firework-chest | night-sky fireworks silhouettes, drum | prediction
+NEW STYLE versus-split | 2026-12-31 | 116-fresh-start | screen cut in two, last year against the new you | prediction

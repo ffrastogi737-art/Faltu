@@ -1560,3 +1560,9 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Title:** Why You Feel Fireworks In Your Chest · **Style:** shadow-puppets · body science · 23.2 s + subscribe animation
 **Description/tags:** see formats/115-firework-chest/upload.json
 **Status:** QUEUED, https://youtu.be/WbuTNct0LWw uploaded private, publishAt 31 Dec 18:00 IST (12:30Z) set via Windsor
+
+## 116-fresh-start (31 Dec 2026, New Year special 3 of 3)
+**Title:** Why January 1 Feels Like A Fresh Start · **Style:** versus-split · psychology · 23.1 s (subscribe animation included)
+**Sources:** Dai, Milkman, Riis 2014, Management Science 'The Fresh Start Effect'; Knowledge at Wharton 'Need a Fresh Start?'
+**Description/tags:** see formats/116-fresh-start/upload.json
+**Status:** built 31 Dec 15:47 IST, uploading for 19:00 IST
