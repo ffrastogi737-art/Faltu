@@ -130,3 +130,4 @@ NEW STYLE deep-layers | 2026-12-31 | 117-gum-years | x-ray cutaway body, gum bas
 2027-01-01 NEW STYLE physics-toybox (118) and pastel-lens (119): new drawings and motion on the inside-out engine core, captions moved (physics-toybox 1470, pastel-lens top). Test: s-hidden and s-doit families (LOOP 3).
 2027-01-01 NEW STYLE iris-prism (120): navy macro eye + glass cutaway with light rays, captions bottom. Test: s-myth.
 2027-01-01 NEW STYLE nail-sticker (121): cream dotted paper, thick outlines, caption mid-frame. Test: s-hidden.
+2027-01-01 NEW STYLE sun-profile (122): sunrise gradient, huge sun, profile head, nerves. Test: s-doit. HYPOTHESIS: Testing afternoon bin 14:00 IST, n=1 -> target >= 1.2x channel fair median (948)

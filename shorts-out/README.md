@@ -1601,3 +1601,10 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Sources:** J Am Acad Dermatol 1996 'The lunula' (PubMed 8647987); Cleveland Clinic half moon nails / nail anatomy; GoodRx
 **Description/tags:** see formats/121-nail-moon/upload.json
 **Status:** QUEUED: uploaded private via Composio (https://youtu.be/L_AH1u_6Tro), publishAt 2 Jan 09:00 IST (03:30Z) set via Windsor; review PASS, preflight OK
+
+## 122-light-sneeze (1 Jan 2027, topic family s-doit, 6 of 6 reels for 1-2 Jan)
+**Title:** Bright Light Can Make You Sneeze · **Style:** sun-profile (new look: sunrise gradient, huge sun, side-profile head, glowing nerve lines, caption low) · s-doit · 26.3 s incl. subscribe animation
+**Hook:** you "Stepping into bright sunlight can make you sneeze." · other: number "Up to 30 percent of people sneeze when they step into bright light."
+**Sources:** PBS NewsHour 'Does the sun make you sneeze'; Cleveland Clinic J Med 1987 (ACHOO); PubMed 16525923 (crossed-wiring theory, said as an idea)
+**Description/tags:** see formats/122-light-sneeze/upload.json
+**Status:** HELD (1 Jan 2027): review PASS, but preflight FAILED 'topic already made in the last 30 days' (same_topic: one shared word 'sneeze' with 'What Happens Inside Your Body When You Sneeze'). Not uploaded, no publish time. The facts differ (photic reflex vs the normal sneeze), so the owner's Jarvis chat can lift it by hand; the six-reel limit is used up, no replacement was built.

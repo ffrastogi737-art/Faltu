@@ -1,0 +1,80 @@
+{
+ "title": "Bright Light Can Make You Sneeze",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "kind": "s-doit",
+ "hook": {
+  "type": "you",
+  "other": {
+   "type": "number",
+   "text": "Up to 30 percent of people sneeze when they step into bright light."
+  }
+ },
+ "sources": [
+  "PBS NewsHour, 'Does the sun make you sneeze': photic sneeze reflex spurs light-induced sneezes in 10 to 30 percent of people",
+  "Cleveland Clinic Journal of Medicine 1987 (ccjm.org) and PubMed 16525923 / Wikipedia summary: ACHOO syndrome, inherited autosomal dominant; leading explanation is crossed wiring between the optic nerve and the trigeminal nerve (a theory, not proven)"
+ ],
+ "lines": [
+  {
+   "text": "Stepping into bright sunlight can make you sneeze.",
+   "emo": 0.9,
+   "caps": "LIGHT *MAKES | YOU *SNEEZE"
+  },
+  {
+   "text": "It is a reflex, so you cannot talk yourself out of it.",
+   "emo": 0.75,
+   "caps": "A *REFLEX"
+  },
+  {
+   "text": "It is called the photic sneeze reflex. Photic means light.",
+   "emo": 0.8,
+   "caps": "THE *PHOTIC | SNEEZE"
+  },
+  {
+   "text": "Estimates say ten to thirty percent of people have it.",
+   "emo": 0.85,
+   "caps": "*10 TO 30 | PERCENT"
+  },
+  {
+   "text": "Light enters your eyes and travels along the optic nerve.",
+   "emo": 0.75,
+   "caps": "THE *OPTIC | NERVE"
+  },
+  {
+   "text": "Your nose is wired to a different nerve, the trigeminal nerve.",
+   "emo": 0.75,
+   "caps": "THE *TRIGEMINAL | NERVE"
+  },
+  {
+   "text": "One idea is that the two nerves cross their wires.",
+   "emo": 0.85,
+   "caps": "*CROSSED | WIRES?"
+  },
+  {
+   "text": "So a signal for light gets read as an itch in your nose.",
+   "emo": 0.85,
+   "caps": "READ AS AN *ITCH"
+  },
+  {
+   "text": "And you sneeze, sometimes more than once.",
+   "emo": 0.9,
+   "caps": "*SNEEZE | AND AGAIN"
+  },
+  {
+   "text": "It also tends to run in families.",
+   "emo": 0.75,
+   "caps": "*RUNS IN | FAMILIES"
+  },
+  {
+   "text": "So bright light can make you sneeze.",
+   "emo": 0.9,
+   "caps": "LIGHT *MAKES | YOU *SNEEZE"
+  }
+ ],
+ "look": {
+  "style": "sun-profile",
+  "draws": "a big side profile of a head with an eye and nose, a huge sun with rays, glowing optic and trigeminal nerve lines from eye to brain to nose, sneeze bursts"
+ }
+}
