@@ -1573,3 +1573,17 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Sources:** Scientific American (fact or fiction, seven years); Duke Health (myth or fact); Healthline (about 40 h, under 7 days)
 **Description/tags:** see formats/117-gum-years/upload.json
 **Status:** QUEUED: uploaded private via Composio (https://youtu.be/NvHb2xgrGzk), publishAt 1 Jan 12:00 IST (06:30Z) set via Windsor; review PASS, preflight OK
+
+## 118-lip-seam (1 Jan 2027, topic family s-hidden, 2 of 6 reels for 1-2 Jan)
+**Title:** The Dent Above Your Lip Is Where Your Face Joined · **Style:** physics-toybox (new look: mint plush toy lumps, spring motion) · s-hidden · 24.3 s incl. subscribe animation
+**Hook:** you "The dent above your lip is where your face joined." · other: question "What is the dent above your lip, and why does everyone have one?"
+**Sources:** Columbia University embryology notes (face development); Developmental Dynamics 2006 abstract + medical lecture on face development
+**Description/tags:** see formats/118-lip-seam/upload.json
+**Status:** WAITING UPLOAD (quota): Composio and Windsor both out at 08:55 IST; review PASS, preflight OK
+
+## 119-eye-heart (1 Jan 2027, topic family s-doit, 3 of 6 reels for 1-2 Jan)
+**Title:** Pressing Your Eye Can Slow Your Heart · **Style:** pastel-lens (new look: peach lab-poster, giant flat eye, nerve diagram, ECG) · s-doit · 22.9 s incl. subscribe animation
+**Hook:** you "Pressing on your eyeball can slow your heart." · other: number "Pressing on an eyeball can slow the heart by a fifth."
+**Sources:** EyeWiki (AAO) Oculocardiac Reflex; Review of Optometry 'Heart to Heart'; Cleveland Clinic
+**Description/tags:** see formats/119-eye-heart/upload.json
+**Status:** WAITING UPLOAD (quota): same; review PASS, preflight OK

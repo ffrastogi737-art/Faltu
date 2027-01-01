@@ -149,3 +149,5 @@ body-science  111-red-eye.mp4 (2026-12-26)
 body-science  112-ear-pop.mp4 (2026-12-26)
 body-science  113-voice-crack.mp4 (2026-12-26)
 2026-12-30 17:05 IST | New Year specials 114, 115, 116: scripts (2 sources each), looks (vhs-camcorder, shadow-puppets, versus-split, all new) and upload.json done in the owner chat; the voice needs the factory computer, so NOT built, NOT uploaded: ny_finish.sh, 114 first
+body-hidden  118-lip-seam.mp4 (2027-01-01) WAITING UPLOAD
+body-doit  119-eye-heart.mp4 (2027-01-01) WAITING UPLOAD

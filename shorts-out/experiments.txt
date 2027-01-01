@@ -127,3 +127,4 @@ NEW STYLE vhs-camcorder | 2026-12-31 | 114-short-year | camcorder viewfinder, RE
 NEW STYLE shadow-puppets | 2026-12-31 | 115-firework-chest | night-sky fireworks silhouettes, drum | prediction
 NEW STYLE versus-split | 2026-12-31 | 116-fresh-start | screen cut in two, last year against the new you | prediction
 NEW STYLE deep-layers | 2026-12-31 | 117-gum-years | x-ray cutaway body, gum base, stopwatch (inside-out engine skin; honest: same engine as inside-out) | prediction
+2027-01-01 NEW STYLE physics-toybox (118) and pastel-lens (119): new drawings and motion on the inside-out engine core, captions moved (physics-toybox 1470, pastel-lens top). Test: s-hidden and s-doit families (LOOP 3).
