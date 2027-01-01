@@ -2,6 +2,7 @@
 """The manager over the Shorts factory (owner 23 Dec 2026). It checks; the factory makes. Plain code does the counting; Claude reads only what it prints.
 How a run uses it: MANAGER.md.
   python3 shorts-out/manager.py next                before writing EVERY solo script: measured lessons + the two hook types to write
+  python3 shorts-out/manager.py topic "TITLE"       before the script: the 30-day topic check of preflight; exit 1 = take another topic
   python3 shorts-out/manager.py make morning|afternoon   how many solo reels this factory run makes (0 when the 3-day stock is full)
   python3 shorts-out/manager.py preflight FILE.mp4  before EVERY solo upload; exit 1 = do not upload. Reads formats/<name>/script.json, logs both hooks
   python3 shorts-out/manager.py frames FILE.mp4     the two pictures and the question for the separate viewer (FACTORY.md, REVIEW GATE)
@@ -487,6 +488,7 @@ if __name__ == '__main__':
     if a[:1] == ['looks']: cmd_looks(int(a[1]) if len(a) > 1 else LAST); sys.exit()
     if a == ['next']: cmd_next(); sys.exit()
     if a == ['stock']: cmd_stock(); sys.exit()
+    if a[:1] == ['topic'] and len(a) == 2: t = same_topic(a[1], rows('solo'), UTC()); print('TOPIC ALREADY MADE in the last 30 days: ' + ' | '.join(t[:3]) if t else 'TOPIC OK'); sys.exit(bool(t))
     if a[:1] == ['make'] and a[1:] and a[1] in RUN_MAX: print(f"MAKE {to_make(a[1], rows('solo'), UTC())} solo"); sys.exit()
     if a == ['hooks']: print(hook_result(hook_rows())[1]); sys.exit()
     if a == ['styles']: print(cmd_styles() or 'no alarm'); sys.exit()

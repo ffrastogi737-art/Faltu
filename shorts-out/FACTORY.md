@@ -251,7 +251,7 @@ The script chooses the template; a template never forces the script.
    kind). solo = open discovery channel: any true topic or a clearly labelled skit (body/science, viral facts, history, comedy skits, stories, myths).
    gta = GTA 6 news, leaks (only as "reported"), details and comparisons. Take the best unused item from `shorts-out/trends/shortlist.md`
    (see TREND SCAN below); if the scan is due, run it first. Fresh WebSearch, 2 reliable sources for every fact (a shortlist item is a lead, never a source).
-2. **solo: run `python3 shorts-out/manager.py next` before EVERY script (owner 23 Dec 2026): it prints the measured lessons and the two hook types this topic gets.** Write both hooks, both true to the script; the first type goes out
+2. **solo: run `python3 shorts-out/manager.py next` before EVERY script (owner 23 Dec 2026): it prints the measured lessons and the two hook types this topic gets.** Then, BEFORE research, script or voice: `python3 shorts-out/manager.py topic "<planned title>"`; no `TOPIC OK` = another topic (122, 1 Jan: a finished reel was held at preflight). Write both hooks, both true to the script; the first type goes out
    (lines[0]), the other is kept in script.json `"hook": {"type", "other": {"type", "text"}}` so the manager can compare types across reels. The same reel is never uploaded twice.
    Hook first. Run `python3 shorts-out/pick_style.py <ch> hooks 5` and read the title and opening line of the best and the worst counted videos
    (question? number? second person? conflict word? short?). Read the latest POSTMORTEM lines in discovery-log.txt (what not to repeat). Write 3
