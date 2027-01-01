@@ -1579,11 +1579,11 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Hook:** you "The dent above your lip is where your face joined." · other: question "What is the dent above your lip, and why does everyone have one?"
 **Sources:** Columbia University embryology notes (face development); Developmental Dynamics 2006 abstract + medical lecture on face development
 **Description/tags:** see formats/118-lip-seam/upload.json
-**Status:** WAITING UPLOAD (quota): Composio and Windsor both out at 08:55 IST; review PASS, preflight OK
+**Status:** QUEUED: uploaded private via Composio (https://youtu.be/bJKPyR6iKOQ), publishAt 1 Jan 15:00 IST (09:30Z) set via Windsor; review PASS, preflight OK
 
 ## 119-eye-heart (1 Jan 2027, topic family s-doit, 3 of 6 reels for 1-2 Jan)
 **Title:** Pressing Your Eye Can Slow Your Heart · **Style:** pastel-lens (new look: peach lab-poster, giant flat eye, nerve diagram, ECG) · s-doit · 22.9 s incl. subscribe animation
 **Hook:** you "Pressing on your eyeball can slow your heart." · other: number "Pressing on an eyeball can slow the heart by a fifth."
 **Sources:** EyeWiki (AAO) Oculocardiac Reflex; Review of Optometry 'Heart to Heart'; Cleveland Clinic
 **Description/tags:** see formats/119-eye-heart/upload.json
-**Status:** WAITING UPLOAD (quota): same; review PASS, preflight OK
+**Status:** QUEUED: uploaded private via Composio (https://youtu.be/KtfCx54CzMk), publishAt 1 Jan 18:00 IST (12:30Z) set via Windsor; review PASS, preflight OK
