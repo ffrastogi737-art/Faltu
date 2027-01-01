@@ -1,0 +1,14 @@
+{
+ "verdict": "PASS",
+ "reason": "",
+ "sha256": "452fa0996371656453b8654895ab4855a6582adc3573de45e2b63f18abc9549a",
+ "at": "2027-01-01 09:02Z",
+ "fails": 0,
+ "answer": {
+  "suits": true,
+  "suits_why": "Every scene is a thumb or nail drawing with the white half moon (lunula), new cells, and growth from the nail matrix, plus a moon icon.",
+  "hook_sharp": true,
+  "hook_why": "That white half moon is part of a factory is an odd claim; the first 3 seconds show a nail close-up with LOOK HERE and THAT HALF MOON text."
+ },
+ "note": "The factory payoff arrives late; the moon icon sits apart from the nail."
+}

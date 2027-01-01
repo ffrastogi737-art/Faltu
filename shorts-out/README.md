@@ -1594,3 +1594,10 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Sources:** American Academy of Ophthalmology 'Your Blue Eyes Aren't Really Blue'; Healio Optometry 2024 (structural colour)
 **Description/tags:** see formats/120-blue-eyes/upload.json
 **Status:** QUEUED: uploaded private via Composio (https://youtu.be/kWViExm9aRw), publishAt 2 Jan 10:00 IST (04:30Z) set via Windsor; review PASS, preflight OK
+
+## 121-nail-moon (1 Jan 2027, topic family s-hidden, 5 of 6 reels for 1-2 Jan)
+**Title:** The White Half Moon On Your Nail Is A Factory · **Style:** nail-sticker (new look: cream dotted paper, thick brown outlines, caption band mid-frame, thumbnail above, fingertip cutaway below) · s-hidden · 25.6 s incl. subscribe animation
+**Hook:** you "Look at the base of your thumbnail. That white half moon is part of a factory." · other: question "What is the white half moon at the base of your nail?"
+**Sources:** J Am Acad Dermatol 1996 'The lunula' (PubMed 8647987); Cleveland Clinic half moon nails / nail anatomy; GoodRx
+**Description/tags:** see formats/121-nail-moon/upload.json
+**Status:** BUILT, review pending

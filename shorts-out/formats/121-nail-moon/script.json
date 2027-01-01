@@ -1,0 +1,75 @@
+{
+ "title": "The White Half Moon On Your Nail Is A Factory",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "kind": "s-hidden",
+ "hook": {
+  "type": "you",
+  "other": {
+   "type": "question",
+   "text": "What is the white half moon at the base of your nail?"
+  }
+ },
+ "sources": [
+  "The lunula (J Am Acad Dermatol 1996, PubMed 8647987): the lunula is the visible part of the distal nail matrix, half-moon shaped, appears by week 14 of gestation",
+  "Cleveland Clinic, 'Half moon nails' and 'Nail anatomy': the matrix under the nail base makes new nail cells that harden and push the nail out; lunula is the only visible part; GoodRx / Healthline: every nail has a lunula, visibility varies by finger and person"
+ ],
+ "lines": [
+  {
+   "text": "Look at the base of your thumbnail. That white half moon is part of a factory.",
+   "emo": 0.9,
+   "caps": "THAT *HALF MOON | IS A *FACTORY"
+  },
+  {
+   "text": "It is called the lunula, Latin for little moon.",
+   "emo": 0.75,
+   "caps": "THE *LUNULA"
+  },
+  {
+   "text": "Under the skin at the nail base sits the nail matrix.",
+   "emo": 0.75,
+   "caps": "THE NAIL *MATRIX"
+  },
+  {
+   "text": "That is where new nail cells are made.",
+   "emo": 0.75,
+   "caps": "NEW *CELLS"
+  },
+  {
+   "text": "The lunula is the only part of it you can see.",
+   "emo": 0.85,
+   "caps": "THE ONLY *VISIBLE | PART"
+  },
+  {
+   "text": "New cells form there, harden, and get pushed forward.",
+   "emo": 0.75,
+   "caps": "PUSHED *FORWARD"
+  },
+  {
+   "text": "So your whole nail grows out from that little moon.",
+   "emo": 0.85,
+   "caps": "GROWS FROM THE *MOON"
+  },
+  {
+   "text": "Every nail has one, even when you cannot see it.",
+   "emo": 0.75,
+   "caps": "EVERY *NAIL"
+  },
+  {
+   "text": "Thumbs show it most, and it is not the same for everyone.",
+   "emo": 0.75,
+   "caps": "*THUMBS | SHOW IT MOST"
+  },
+  {
+   "text": "So that white half moon is your nail factory, showing.",
+   "emo": 0.9,
+   "caps": "THE *FACTORY | SHOWING"
+  }
+ ],
+ "look": {
+  "style": "nail-sticker",
+  "draws": "a big cartoon thumbnail seen from above with its white half moon glowing, a side cutaway of a fingertip with the nail matrix under the nail base and cells moving forward, a row of hands nails"
+ }
+}
