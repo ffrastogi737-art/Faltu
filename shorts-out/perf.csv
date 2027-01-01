@@ -171,21 +171,21 @@ solo,100-anchoring,WjxpuA5VSJU,punch-captions,x-bias,2026-12-25 11:00,62,0,2026-
 solo,101-salty-thirst-v2,9qk2Ha77SBc,iso-cutaway,body-science,2026-12-25 18:00,681,6,2026-12-31,Why Salty Food Makes You So Thirsty,Everyone says chips make you thirsty because they're dry. Wrong.,exploit,533,681
 solo,102-sunburn-delay-v2,FeWORl5EGnw,bio-glow,body-science,2026-12-25 19:00,569,6,2026-12-31,Why Sunburn Only Hurts Hours Later,If your sunburn only hurts tonight the damage was done hours ago.,exploit,432,569
 solo,103-moon-illusion,CTAXhXWU_0A,top-5-countdown,x-illusion,2026-12-26 11:00,116,0,2026-12-31,The Moon Is Not Bigger Near The Horizon,A fingernail at arm's length covers the whole Moon every single time.,explore,,116
-solo,104-hold-breath,wabaaroVmaw,deep-dive,x-inside,2026-12-26 18:00,965,11,2026-12-31,What Happens Inside Your Body When You Hold Your Breath,Everyone says you gasp because you run out of oxygen. You don't.,exploit,,965
-solo,105-pillow-heartbeat,RmukedxX68I,paper-craft,body-science,2026-12-28 18:00,343,5,2026-12-31,Why You Hear Your Heartbeat On The Pillow,Your pillow is turning your own blood into sound.,exploit,,343
-solo,106-spicy-alarm,jX1lpdD12SY,clay-diorama,x-inside,2026-12-27 12:00,996,7,2026-12-31,What Happens Inside Your Body When You Eat Something Spicy,Spicy is not a taste. It's a false fire alarm.,explore,,996
-solo,108-contagious-laugh,2XZujzW8SoQ,sticker-pop,body-science,2026-12-27 18:00,844,8,2026-12-31,Why You Laugh Just Because Someone Else Does,You laugh at jokes you never heard because someone else did.,exploit,,844
-solo,109-lip-chap,a0XSr-LPlHw,doc-cinema,body-science,2026-12-28 12:00,915,4,2026-12-31,Why Your Lips Crack In Winter,Why do your lips crack in winter even when you drink plenty of water?,exploit,,915
-solo,110-sneeze-brain,L_fFKZrfRmo,rubber-hose-reel,x-inside,2026-12-29 12:00,1002,9,2026-12-31,What Happens Inside Your Body When You Sneeze,Everyone says a sneeze starts in your nose. It doesn't.,explore,1002,
-solo,111-red-eye,gtNK2RFswWY,zine-collage,body-science,2026-12-29 18:00,1010,7,2026-12-31,Why Do Your Eyes Glow Red In Photos,Your eyes don't glow red in photos. That's your own blood.,exploit,1010,
-solo,112-ear-pop,w7qtflafcfc,swiss-grid,body-science,2026-12-30 18:00,308,2,2026-12-31,Why Your Ears Pop When A Tiny Door Opens,Your ears don't pop from the air. They pop because a tiny door opens.,exploit,308,
-solo,113-voice-crack,FJbOt9bjSF0,math-canvas,body-science,2026-12-30 12:00,453,6,2026-12-31,Why Does Your Voice Crack,"Between eleven and fourteen, your voice cracks because two muscles lose step.",explore,453,
-solo,114-short-year,udynSsvFDq8,vhs-camcorder,body-science,2026-12-31 14:30,1024,11,2026-12-31,Why This Year Felt So Short,Why did this year feel so short? Your brain barely saved most of it.,catchup,,
-solo,115-firework-chest,WbuTNct0LWw,shadow-puppets,body-science,2026-12-31 18:00,252,3,2026-12-31,Why You Feel Fireworks In Your Chest,"If fireworks thump in your chest, that's not your heartbeat.",exploit,,
-solo,116-fresh-start,hBdmou_TwKc,versus-split,psychology,2026-12-31 19:00,96,2,2026-12-31,Why January 1 Feels Like A Fresh Start,January first is just another Friday. So why does it feel like a new you?,exploit,,
-solo,117-gum-years,NvHb2xgrGzk,deep-layers,s-myth,2027-01-01 12:00,,,,Swallowed Gum Does Not Stay Seven Years,Swallowed gum does not stay in you for seven years.,explore,,
-solo,118-lip-seam,bJKPyR6iKOQ,physics-toybox,s-hidden,2027-01-01 15:00,,,,The Dent Above Your Lip Is Where Your Face Joined,The dent above your lip is where your face joined.,catchup,,
-solo,119-eye-heart,KtfCx54CzMk,pastel-lens,s-doit,2027-01-01 18:00,,,,Pressing Your Eye Can Slow Your Heart,Pressing on your eyeball can slow your heart.,catchup,,
+solo,104-hold-breath,wabaaroVmaw,deep-dive,x-inside,2026-12-26 18:00,965,11,2027-01-01,What Happens Inside Your Body When You Hold Your Breath,Everyone says you gasp because you run out of oxygen. You don't.,exploit,,965
+solo,105-pillow-heartbeat,RmukedxX68I,paper-craft,body-science,2026-12-28 18:00,344,5,2027-01-01,Why You Hear Your Heartbeat On The Pillow,Your pillow is turning your own blood into sound.,exploit,,343
+solo,106-spicy-alarm,jX1lpdD12SY,clay-diorama,x-inside,2026-12-27 12:00,996,7,2027-01-01,What Happens Inside Your Body When You Eat Something Spicy,Spicy is not a taste. It's a false fire alarm.,explore,,996
+solo,108-contagious-laugh,2XZujzW8SoQ,sticker-pop,body-science,2026-12-27 18:00,844,8,2027-01-01,Why You Laugh Just Because Someone Else Does,You laugh at jokes you never heard because someone else did.,exploit,,844
+solo,109-lip-chap,a0XSr-LPlHw,doc-cinema,body-science,2026-12-28 12:00,915,4,2027-01-01,Why Your Lips Crack In Winter,Why do your lips crack in winter even when you drink plenty of water?,exploit,,915
+solo,110-sneeze-brain,L_fFKZrfRmo,rubber-hose-reel,x-inside,2026-12-29 12:00,1005,9,2027-01-01,What Happens Inside Your Body When You Sneeze,Everyone says a sneeze starts in your nose. It doesn't.,explore,1002,1005
+solo,111-red-eye,gtNK2RFswWY,zine-collage,body-science,2026-12-29 18:00,1013,7,2027-01-01,Why Do Your Eyes Glow Red In Photos,Your eyes don't glow red in photos. That's your own blood.,exploit,1010,1013
+solo,112-ear-pop,w7qtflafcfc,swiss-grid,body-science,2026-12-30 18:00,345,2,2027-01-01,Why Your Ears Pop When A Tiny Door Opens,Your ears don't pop from the air. They pop because a tiny door opens.,exploit,308,
+solo,113-voice-crack,FJbOt9bjSF0,math-canvas,body-science,2026-12-30 12:00,610,5,2027-01-01,Why Does Your Voice Crack,"Between eleven and fourteen, your voice cracks because two muscles lose step.",explore,453,
+solo,114-short-year,udynSsvFDq8,vhs-camcorder,body-science,2026-12-31 14:30,1038,11,2027-01-01,Why This Year Felt So Short,Why did this year feel so short? Your brain barely saved most of it.,catchup,1038,
+solo,115-firework-chest,WbuTNct0LWw,shadow-puppets,body-science,2026-12-31 18:00,809,7,2027-01-01,Why You Feel Fireworks In Your Chest,"If fireworks thump in your chest, that's not your heartbeat.",exploit,809,
+solo,116-fresh-start,hBdmou_TwKc,versus-split,psychology,2026-12-31 19:00,876,9,2027-01-01,Why January 1 Feels Like A Fresh Start,January first is just another Friday. So why does it feel like a new you?,exploit,876,
+solo,117-gum-years,NvHb2xgrGzk,deep-layers,s-myth,2027-01-01 12:00,795,2,2027-01-01,Swallowed Gum Does Not Stay Seven Years,Swallowed gum does not stay in you for seven years.,explore,,
+solo,118-lip-seam,bJKPyR6iKOQ,physics-toybox,s-hidden,2027-01-01 15:00,1062,3,2027-01-01,The Dent Above Your Lip Is Where Your Face Joined,The dent above your lip is where your face joined.,catchup,,
+solo,119-eye-heart,KtfCx54CzMk,pastel-lens,s-doit,2027-01-01 18:00,519,4,2027-01-01,Pressing Your Eye Can Slow Your Heart,Pressing on your eyeball can slow your heart.,catchup,,
 solo,120-blue-eyes,kWViExm9aRw,iris-prism,s-myth,2027-01-02 10:00,,,,Blue Eyes Have No Blue In Them,Blue eyes have no blue in them.,exploit,,
 solo,121-nail-moon,L_AH1u_6Tro,nail-sticker,s-hidden,2027-01-02 09:00,,,,The White Half Moon On Your Nail Is A Factory,Look at the base of your thumbnail. That white half moon is part of a factory.,exploit,,
 solo,122-light-sneeze,TBD,sun-profile,s-doit,,,,,Bright Light Can Make You Sneeze,Stepping into bright sunlight can make you sneeze.,explore,,
