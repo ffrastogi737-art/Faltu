@@ -1,0 +1,80 @@
+{
+ "title": "Pressing Your Eye Can Slow Your Heart",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "kind": "s-doit",
+ "hook": {
+  "type": "you",
+  "other": {
+   "type": "number",
+   "text": "Pressing on an eyeball can slow the heart by a fifth."
+  }
+ },
+ "sources": [
+  "EyeWiki (American Academy of Ophthalmology), Oculocardiac Reflex: pressure on the eye sends a signal along the trigeminal nerve, the vagus nerve answers and slows the heart; defined as a drop of more than 20 percent",
+  "Review of Optometry, 'Heart to Heart' and Cleveland Clinic: the reflex is well known in eye surgery; rubbing itchy eyes hard is discouraged"
+ ],
+ "lines": [
+  {
+   "text": "Pressing on your eyeball can slow your heart.",
+   "emo": 0.9,
+   "caps": "PRESS YOUR *EYE | SLOW YOUR *HEART"
+  },
+  {
+   "text": "A nerve runs from your eye to your brainstem.",
+   "emo": 0.75,
+   "caps": "EYE TO *BRAINSTEM"
+  },
+  {
+   "text": "It is part of the trigeminal nerve, the big nerve of your face.",
+   "emo": 0.75,
+   "caps": "THE *TRIGEMINAL | NERVE"
+  },
+  {
+   "text": "When you press, it sends a signal in.",
+   "emo": 0.75,
+   "caps": "PRESS, *SIGNAL"
+  },
+  {
+   "text": "Your brainstem answers through the vagus nerve.",
+   "emo": 0.75,
+   "caps": "THE *VAGUS | NERVE"
+  },
+  {
+   "text": "And that nerve tells the heart to beat slower.",
+   "emo": 0.9,
+   "caps": "*BEAT | SLOWER"
+  },
+  {
+   "text": "Doctors count a drop of more than a fifth.",
+   "emo": 0.75,
+   "caps": "A DROP OF *20 PERCENT"
+  },
+  {
+   "text": "Doctors call it the oculocardiac reflex.",
+   "emo": 0.75,
+   "caps": "THE *OCULOCARDIAC | REFLEX"
+  },
+  {
+   "text": "It works on its own, so you cannot choose to skip it.",
+   "emo": 0.75,
+   "caps": "NO *OFF | SWITCH"
+  },
+  {
+   "text": "Eye surgeons watch for it during operations.",
+   "emo": 0.75,
+   "caps": "SURGEONS *WATCH | FOR IT"
+  },
+  {
+   "text": "So when you press your eyes, your heart can slow.",
+   "emo": 0.9,
+   "caps": "YOUR HEART *SLOWS"
+  }
+ ],
+ "look": {
+  "style": "pastel-lens",
+  "draws": "a giant flat eye in macro on peach with a fingertip pressing the lid, a nerve line running from the eye back to a brainstem and down to a heart, a heartbeat monitor line that slows down"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "duration": 22.949,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Pressing on your eyeball can slow your heart.",
+   "start": 0.25,
+   "end": 1.73
+  },
+  {
+   "i": 1,
+   "text": "A nerve runs from your eye to your brainstem.",
+   "start": 1.93,
+   "end": 3.995
+  },
+  {
+   "i": 2,
+   "text": "It is part of the trigeminal nerve, the big nerve of your face.",
+   "start": 4.195,
+   "end": 6.61
+  },
+  {
+   "i": 3,
+   "text": "When you press, it sends a signal in.",
+   "start": 6.81,
+   "end": 8.274
+  },
+  {
+   "i": 4,
+   "text": "Your brainstem answers through the vagus nerve.",
+   "start": 8.474,
+   "end": 10.157
+  },
+  {
+   "i": 5,
+   "text": "And that nerve tells the heart to beat slower.",
+   "start": 10.357,
+   "end": 11.843
+  },
+  {
+   "i": 6,
+   "text": "Doctors count a drop of more than a fifth.",
+   "start": 12.043,
+   "end": 13.486
+  },
+  {
+   "i": 7,
+   "text": "Doctors call it the oculocardiac reflex.",
+   "start": 13.686,
+   "end": 15.733
+  },
+  {
+   "i": 8,
+   "text": "It works on its own, so you cannot choose to skip it.",
+   "start": 15.933,
+   "end": 17.861
+  },
+  {
+   "i": 9,
+   "text": "Eye surgeons watch for it during operations.",
+   "start": 18.061,
+   "end": 19.802
+  },
+  {
+   "i": 10,
+   "text": "So when you press your eyes, your heart can slow.",
+   "start": 20.002,
+   "end": 22.049
+  }
+ ]
+}

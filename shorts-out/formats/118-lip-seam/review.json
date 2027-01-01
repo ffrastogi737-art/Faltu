@@ -1,0 +1,14 @@
+{
+ "verdict": "PASS",
+ "reason": "",
+ "sha256": "e9e5e0edd8373e76b3040ce0bada76f81f4073c84008591ee7368fd4043c6dbb",
+ "at": "2027-01-01 03:21Z",
+ "fails": 0,
+ "answer": {
+  "suits": true,
+  "suits_why": "Every drawing is a cartoon face with the dent above the lip marked by a magnifier or pointer, plus scenes of the halves joining, fusing, pressing shut and ridges forming. Someone with the sound off would connect these to the lip dent and face join.",
+  "hook_sharp": true,
+  "hook_why": "The first line states an odd, specific fact: the dent above your lip is where your face joined. The first 3 seconds show a face with a pointer on the dent and the label THE DENT, so the viewer sees something to stop for."
+ },
+ "note": "Small flaws only: the EVERYONE WEARS IT scenes with several faces and the SUBSCRIBE button end the reel off-topic, and the THE DENT callouts are small on a phone screen."
+}

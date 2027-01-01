@@ -1,0 +1,14 @@
+{
+ "verdict": "PASS",
+ "reason": "",
+ "sha256": "426baeb37a57dfa776677ae028ace7a79cb473814be04ea761dbc3a33758ffdb",
+ "at": "2027-01-01 03:22Z",
+ "fails": 0,
+ "answer": {
+  "suits": true,
+  "suits_why": "Every scene is about the eye-heart link: an eye with a finger pressing it, a heart that slows to 58 BPM from 86 and 75, eye-to-brainstem and vagus nerve paths to the heart, a trigeminal nerve, the oculocardiac reflex, and heartbeat monitors.",
+  "hook_sharp": true,
+  "hook_why": "Pressing on your eyeball slowing your heart is an odd, surprising claim, and the first 3 seconds show a finger pressing an eye above a heart, so the odd part is visible at once."
+ },
+ "note": "The first frame has a sliver of the finger cut off at the left edge, and the on-screen text in the nerve labels is very small. Neither is a clear mistake."
+}

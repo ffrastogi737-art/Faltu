@@ -1,21 +1,76 @@
 {
- "title": "The Groove Above Your Lip Is A Seam",
- "lead": 0.25, "outro": 0.9, "gap": 0.2, "music": "hype",
+ "title": "The Dent Above Your Lip Is Where Your Face Joined",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
  "kind": "s-hidden",
- "hook": {"type": "you", "other": {"type": "question", "text": "What is the groove above your lip, and why does everyone have one?"}},
+ "hook": {
+  "type": "you",
+  "other": {
+   "type": "question",
+   "text": "What is the dent above your lip, and why does everyone have one?"
+  }
+ },
  "sources": [
-  "StatPearls (NCBI), embryology of the face: the maxillary processes grow toward the midline and merge with the medial nasal processes, forming the philtrum",
-  "UNSW Embryology, 'Human Embryology and Morphology': the facial processes unite by the end of the second month of development; failed fusion gives a cleft lip"
+  "Columbia University embryology notes (Face development): the philtrum is the lower extension of the merged medial nasal processes, and the maxillary processes merge with them to form the upper lip",
+  "Developmental Dynamics 2006 abstract and Czech medical lecture (Face development, 9th week): cleft lip results when the maxillary prominences fail to merge with the intermaxillary segment",
+  "Columbia University embryology notes: the nose, cheeks and upper lip arise from the frontonasal, maxillary and medial nasal prominences"
  ],
  "lines": [
-  {"text": "Touch the groove above your lip. That is a seam.", "emo": 0.9},
-  {"text": "Before you were born, your face was not one piece.", "emo": 0.75},
-  {"text": "It grew as separate lumps around a mouth.", "emo": 0.75},
-  {"text": "Two side lumps grew toward the middle.", "emo": 0.75},
-  {"text": "And they joined the centre lump under your nose.", "emo": 0.75},
-  {"text": "The groove is where they met.", "emo": 0.9},
-  {"text": "When that join does not finish, it is called a cleft lip.", "emo": 0.75},
-  {"text": "So everyone you know has a seam above their lip.", "emo": 0.9}
+  {
+   "text": "The dent above your lip is where your face joined.",
+   "emo": 0.9,
+   "caps": "THE *DENT | ABOVE YOUR *LIP | IS A *JOIN"
+  },
+  {
+   "text": "Before you were born, your face was not one piece.",
+   "emo": 0.75,
+   "caps": "NOT ONE *PIECE"
+  },
+  {
+   "text": "It grew as separate lumps around a mouth.",
+   "emo": 0.75,
+   "caps": "SEPARATE *LUMPS"
+  },
+  {
+   "text": "Your nose, cheeks and upper lip all began that way.",
+   "emo": 0.75,
+   "caps": "NOSE, CHEEKS, *LIP"
+  },
+  {
+   "text": "Two side lumps grew toward the middle.",
+   "emo": 0.75,
+   "caps": "TWO SIDE *LUMPS | GREW *INWARD"
+  },
+  {
+   "text": "And they fused with the centre lump under your nose.",
+   "emo": 0.75,
+   "caps": "THEY *FUSED | WITH THE *CENTRE"
+  },
+  {
+   "text": "Where lump met lump, the skin grew together, like dough pressed shut.",
+   "emo": 0.75,
+   "caps": "PRESSED *SHUT"
+  },
+  {
+   "text": "That dent and the ridges beside it mark the join.",
+   "emo": 0.9,
+   "caps": "DENT + *RIDGES | MARK THE *JOIN"
+  },
+  {
+   "text": "When a join does not finish, it is called a cleft lip.",
+   "emo": 0.75,
+   "caps": "UNFINISHED *JOIN | *CLEFT LIP"
+  },
+  {
+   "text": "So everyone you know wears the mark of that join.",
+   "emo": 0.9,
+   "caps": "EVERYONE *WEARS IT"
+  }
  ],
- "look": {"style": "TBD", "draws": "a flat cartoon face in close-up with the philtrum groove marked, then three soft skin lumps sliding together around a mouth and zipping into a seam"}
+ "look": {
+  "style": "physics-toybox",
+  "draws": "a big soft plush cartoon face in close-up on mint green with the dent above the lip marked, then three soft toy lumps (two side, one centre) sliding together around a mouth and pressing into a join"
+ }
 }
