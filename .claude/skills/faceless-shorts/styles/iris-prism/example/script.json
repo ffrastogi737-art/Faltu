@@ -1,0 +1,75 @@
+{
+ "title": "Blue Eyes Have No Blue In Them",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "kind": "s-myth",
+ "hook": {
+  "type": "belief",
+  "other": {
+   "type": "question",
+   "text": "What colour is the pigment in blue eyes? There is none."
+  }
+ },
+ "sources": [
+  "American Academy of Ophthalmology, 'Your Blue Eyes Aren't Really Blue': brown and hazel come from melanin, blue eyes have no blue pigment; the clear front layer of the iris scatters light and blue comes back out",
+  "Healio Optometry (2024), blue irises get their colour from the microscopic structure of the iris interacting with light (structural colour); Tyndall scattering, like Rayleigh scattering in the sky"
+ ],
+ "lines": [
+  {
+   "text": "Blue eyes have no blue in them.",
+   "emo": 0.9,
+   "caps": "NO *BLUE | IN THEM"
+  },
+  {
+   "text": "Brown eyes are brown because of a pigment called melanin.",
+   "emo": 0.75,
+   "caps": "BROWN = *MELANIN"
+  },
+  {
+   "text": "Blue eyes have no blue pigment at all.",
+   "emo": 0.85,
+   "caps": "BLUE *PIGMENT? | NONE"
+  },
+  {
+   "text": "The front of the iris is almost clear.",
+   "emo": 0.75,
+   "caps": "A *CLEAR | FRONT LAYER"
+  },
+  {
+   "text": "Light goes in and scatters around in it.",
+   "emo": 0.75,
+   "caps": "LIGHT *SCATTERS"
+  },
+  {
+   "text": "Blue scatters the most, so blue is what comes back out.",
+   "emo": 0.85,
+   "caps": "BLUE *BOUNCES | BACK"
+  },
+  {
+   "text": "It is the same trick that makes the sky look blue.",
+   "emo": 0.85,
+   "caps": "LIKE THE *SKY"
+  },
+  {
+   "text": "Behind that clear layer, even blue eyes have a dark back.",
+   "emo": 0.75,
+   "caps": "A *DARK | BACK LAYER"
+  },
+  {
+   "text": "So blue eyes are not painted blue, they are light bouncing.",
+   "emo": 0.9,
+   "caps": "*LIGHT, | NOT PAINT"
+  },
+  {
+   "text": "Blue eyes have no blue in them.",
+   "emo": 0.9,
+   "caps": "NO *BLUE | IN THEM"
+  }
+ ],
+ "look": {
+  "style": "iris-prism",
+  "draws": "a giant close-up eye with a blue iris on dark navy, then a glowing side cutaway of the iris: a clear front layer over a dark back layer, white light rays entering and blue rays scattering back out, a small sky with sun for the comparison"
+ }
+}

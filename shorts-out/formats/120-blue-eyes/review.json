@@ -1,0 +1,14 @@
+{
+ "verdict": "PASS",
+ "reason": "",
+ "sha256": "ca6f47d95f5cbf11ea8379a3a6ab3036810aaadc5e9ec14e6242300b54408009",
+ "at": "2027-01-01 08:54Z",
+ "fails": 0,
+ "answer": {
+  "suits": true,
+  "suits_why": "Every scene is an eye or a light-and-tissue diagram tied to blue eyes: blue irises, brown melanin eyes, light scattering off a clear front layer, and a sky-style bounce.",
+  "hook_sharp": true,
+  "hook_why": "Blue eyes have no blue in them is a counterintuitive claim. The opening shows a bright blue eye with NO BLUE and a BLUE PIGMENT: 0 tag."
+ },
+ "note": "The BLUE PIGMENT: 0 tag reads like a data claim; later scenes explain it."
+}

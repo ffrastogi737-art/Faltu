@@ -1,0 +1,3 @@
+# iris-prism: midnight-navy science look, giant macro eye and a glowing cutaway with light rays, 9:16 (1 Jan 2027, reel 120)
+Built on the inside-out engine core. Navy radial bg with twinkling dots, macro eye (almond sclera, fibre iris, `mel` 0..1 browns it), glass cutaway panel (clear layer over dark back layer), glowing rays and scatter dots, pill tags. Captions at the bottom (CAP.y 1500), objects in the upper two thirds, drawings fill the width.
+Example = example/ (120-blue-eyes). For another topic redraw shots.js with the same kit; keep the look different from the last 5 reels (layout, caption place).
