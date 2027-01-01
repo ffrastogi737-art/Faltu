@@ -1600,4 +1600,4 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Hook:** you "Look at the base of your thumbnail. That white half moon is part of a factory." · other: question "What is the white half moon at the base of your nail?"
 **Sources:** J Am Acad Dermatol 1996 'The lunula' (PubMed 8647987); Cleveland Clinic half moon nails / nail anatomy; GoodRx
 **Description/tags:** see formats/121-nail-moon/upload.json
-**Status:** BUILT, review pending
+**Status:** QUEUED: uploaded private via Composio (https://youtu.be/L_AH1u_6Tro), publishAt 2 Jan 09:00 IST (03:30Z) set via Windsor; review PASS, preflight OK
