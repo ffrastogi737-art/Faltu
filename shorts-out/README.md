@@ -1593,4 +1593,4 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Hook:** belief "Blue eyes have no blue in them." · other: question "What colour is the pigment in blue eyes? There is none."
 **Sources:** American Academy of Ophthalmology 'Your Blue Eyes Aren't Really Blue'; Healio Optometry 2024 (structural colour)
 **Description/tags:** see formats/120-blue-eyes/upload.json
-**Status:** BUILT, review pending
+**Status:** QUEUED: uploaded private via Composio (https://youtu.be/kWViExm9aRw), publishAt 2 Jan 10:00 IST (04:30Z) set via Windsor; review PASS, preflight OK
