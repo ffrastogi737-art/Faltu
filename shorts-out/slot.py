@@ -37,14 +37,14 @@ def _int(s):
 # YouTube's own Shorts fault: support.google.com/youtube/thread/482113939 (posted about 20 Dec 2026, marked fixed 21 Dec) names 'sudden drops in Shorts views and impressions', no start time.
 # The window is ours: from the first reel that fell to the last one before the fix. These reels say nothing about a style, hook or hour, so they count in no median.
 FAULT = ('2026-12-19 20:00', '2026-12-22 00:00')                 # IST
-# Owner 31 Dec 2026: build only the reels for LOW_FROM..LOW_TO, then pause the factory to save the weekly limit. No end by the clock: it is decided with the owner on 3 Jan.
+# Build only the reels for LOW_FROM..LOW_TO, then the factory is paused to save the weekly limit (owner 31 Dec 2026; 2 Jan: 4 more, one a day, 3 to 6 Jan). No end by the clock: the owner decides.
 # To start again: set LOW_END to that moment (UTC).
-LOW_FROM, LOW_TO, LOW_N = dt.date(2027, 1, 1), dt.date(2027, 1, 2), 3      # IST days
+LOW_FROM, LOW_TO, LOW_N = dt.date(2027, 1, 3), dt.date(2027, 1, 6), 1      # IST days
 LOW_START, LOW_END = dt.datetime(2026, 12, 31, 10, 25), dt.datetime.max      # UTC
 OLD_LOW = (dt.date(2026, 12, 26), dt.date(2026, 12, 30), 2)      # the first low week (owner 25 Dec), kept so its days do not read as short
 def daily(ch, day):
     if ch != 'solo': return DAILY[ch]
-    if OLD_LOW[0] <= day <= OLD_LOW[1]: return OLD_LOW[2]
+    if OLD_LOW[0] <= day <= OLD_LOW[1] or day == dt.date(2027, 1, 2): return OLD_LOW[2]      # 2 Jan: two reels, 122 was held, no catch-up
     if LOW_FROM <= day <= LOW_TO: return LOW_N
     return 0 if LOW_TO < day < LOW_END.date() else DAILY[ch]
 def low(now): return LOW_START <= now < LOW_END
@@ -158,7 +158,7 @@ def decide(now_utc, raw, ch, gate=True):
     open_all = [c for c in free_slots(now_utc, taken, [h for h in HOURS if h not in AUTO_AVOID]) if sum((r['public_ist'] or '')[:10] == day_of(c).isoformat() for r in raw) < daily(ch, day_of(c))]      # a finished reel waiting for its upload holds its day too
     day0 = min((day_of(c) for c in open_all), default=None)
     first_day = lambda cs: [c for c in cs if day_of(c) == day0] if day0 else cs
-    if explore_due(raw):
+    if explore_due(raw) and not (day0 and daily(ch, day0) == 1):              # one reel a day (owner 2 Jan 2027): it gets the best hour, no test
         b = min(BINS, key=lambda x: (n_bin[x], ORDER.index(x)))              # least-tested bin
         cands = first_day(free_slots(now_utc, taken, [h for h in BINS[b] if h not in AUTO_AVOID]))
         if cands:
@@ -196,9 +196,9 @@ def _test():
         f = pathlib.Path(tmp) / 'm'; assert token_mode(f) == 'FULL'
         for text, want in (('SAVE\n', 'SAVE'), ('FULL\n', 'FULL'), ('', 'FULL')): f.write_text(text); assert token_mode(f) == want
         f.write_text('SAVE until 2026-12-30 16:30\n'); assert token_mode(f, dt.datetime(2026, 12, 30, 10, 59)) == 'SAVE' and token_mode(f, dt.datetime(2026, 12, 30, 11, 0)) == 'FULL'
-    assert [daily('solo', dt.date(2026, 12, d)) for d in (25, 26, 30, 31)] == [3, 2, 2, 3] and [daily('solo', dt.date(2027, 1, d)) for d in (1, 2, 3)] == [3, 3, 0] and daily('fin', dt.date(2026, 12, 27)) == DAILY['fin']
+    assert [daily('solo', dt.date(2026, 12, d)) for d in (25, 26, 30, 31)] == [3, 2, 2, 3] and [daily('solo', dt.date(2027, 1, d)) for d in (1, 2, 3, 6, 7)] == [3, 2, 1, 1, 0] and daily('fin', dt.date(2026, 12, 27)) == DAILY['fin']
     lo = lambda *days: [{'video_id': 'TBD' if d is None else 'v', 'public_ist': f'2027-01-{d:02d} 18:00' if d else ''} for d in days]
-    assert low_left(lo(3)) == 6 and low_left(lo(1, 1, None)) == 3 and low_left(lo(1, 1, 1, 2, 2, None)) == 0 and low_left(lo(*[2] * 8)) == 0
+    assert low_left(lo(1, 2)) == 4 and low_left(lo(3, None)) == 2 and low_left(lo(3, 4, 5, None)) == 0 and low_left(lo(*[3] * 8)) == 0
     assert not low(dt.datetime(2026, 12, 31, 10, 0)) and low(dt.datetime(2027, 1, 5, 3, 0)) and not low(LOW_END)
     now = dt.datetime(2026, 11, 20, 8, 53)                                  # 14:23 IST
     row = lambda file, pub, views, v72='', mode='legacy', vid='x1', chk='2026-11-25': {'channel': 'solo', 'file': file, 'video_id': vid,

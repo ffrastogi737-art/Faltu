@@ -2,14 +2,18 @@
 LittleNest (@LittleNest / @littlenest.studioo Instagram): make, build, upload, queue and publish NOTHING, check nothing, read no reach, reply to nothing. Overrides every LittleNest line in any file and in any scheduled prompt (the 08:30 and 21:00 ticks still name it: skip that part).
 No reset, no end of a pause and no "all back on" starts it again, only the owner's own word that names LittleNest. Delete nothing: the account, its posts and all files stay.
 
-# OWNER ORDER 31 Dec 2026: SIX MORE REELS, THEN PAUSE, to save the weekly limit ("jaisa tujhe sahi lage woh kaam karwa le"; "abhi ki limit se hi banwa de")
-Overrides every daily number, stock rule and LittleNest line below, in shorts-out/ and in any scheduled prompt. The numbers live in `slot.py` (LOW_*), no end by the clock.
-Solo hype: 3 public on 1 Jan and 3 on 2 Jan on the new topics (next block), length and look rules unchanged, FULL quality, every check. Build only these 6, may start on 31 Dec: `manager.py make morning|afternoon` gives the number left. Never build one twice.
+# OWNER ORDER 2 Jan 2027: FOUR MORE REELS TODAY, THEN PAUSE, to save the weekly limit (his calls, 31 Dec and 2 Jan: one reel a day until Wednesday, built in one go, then the factory stops)
+Overrides every daily number, stock rule and LittleNest line below, in shorts-out/ and in any scheduled prompt. The numbers live in `slot.py` (LOW_*), no end by the clock; nothing new before the weekly reset (Wed 6 Jan, 16:30 IST) and only on his word.
+Solo hype: one public a day on 3, 4, 5 and 6 Jan, SAVE mode, every check. Build only these 4, all on 2 Jan, in this order; `manager.py make morning|afternoon` gives the number for the run (one first, to measure its cost, then three). Skip a topic that has its perf.csv row; these topics go before the family of `manager.py next`. Never build one twice, build no replacement for a held one.
+1. kind `s-hidden`, "Some People Are Missing This Wrist Muscle" (palmaris longus: touch thumb and little finger, bend the wrist, look for the cord). Look: the wrist itself, big, in the first frame.
+2. kind `s-doit`, "Holding In A Fart Sends Some Of It To Your Breath". Look: the belly and gut as the picture, funny, never rude.
+3. kind `s-myth`, "Your Tongue Has No Taste Map" (the wrong map came from a misread 1901 German paper). Look: a big tongue, the map wiped off it.
+4. kind `s-hidden`, "The Extra Hole In Your Sneakers Has A Job" (the heel lock lacing). Look: the sneaker itself, its top hole marked.
+Topic checked 2 Jan against ALL old titles, not only 30 days; every fact still needs 2 sources, and a title is changed when the facts say so. Publish times only from `slot.py solo` (10:00 IST, no `--catchup`; 2 Jan stays at two reels). A reel that YouTube's quota holds back is WAITING UPLOAD for the 14:00 run.
 First command of EVERY run: `python3 shorts-out/manager.py mode`. When it prints FACTORY PAUSED: 08:30 and 14:00 factory = upload what says WAITING UPLOAD (nothing waiting: no work), end; no comments, research or repairs. 09:30 guard and 21:00 analytics = end. 15:30 guard and 21:25 manager (MANAGER.md steps 1-3, 8) = only check that the due reels went public.
 Saving the limit (his yes, 31 Dec): (1) from 3 Jan only the 21:25 manager timer runs; the crons are in shorts-out/TICKS.md, FEWER TIMERS. (2) When the factory starts again: ONE factory run a day, 14:00; the 08:30 timer stays off (`manager.py make morning` = 0). (3) The long dispatcher chat is kept short: the rules live in these files, never only in that chat.
 Every reel from now on needs a separate viewer's PASS on its finished frames before the upload: topic and hook only (his order, 31 Dec; FACTORY.md REVIEW GATE).
-No reel on 3 Jan or later is no fault, no catch-up. On 3 Jan the owner's Jarvis chat looks at the views and decides what follows; no run starts building again by itself.
-The three New Year specials of 31 Dec (114, 115, 116) are done and uploaded.
+No reel on 7 Jan or later is no fault, no catch-up; no run starts building again by itself.
 
 # OWNER ORDER 30 Dec 2026: NEW TOPIC STRATEGY, solo hype ("channel wahin atka hua hai ... strategy ko change kar, research karke"; goal: 100 subscribers by 31 Jan 2027)
 From the first reel after the three New Year specials: topics and first line by shorts-out/LOOP.md rules 3, 3b, 3c, and `manager.py next` names the family. This overrides every older topic rule ("Why ...?" body questions, explorer slot) in any file. Number of reels, length and looks stay as they are.
