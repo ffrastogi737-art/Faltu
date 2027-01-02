@@ -1615,3 +1615,10 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Sources:** PMC3503284 (multiethnic US study, 300 adults: 16% one side, 9% both); PubMed 28917934 meta-analysis
 **Description/tags:** see formats/123-wrist-muscle/upload.json
 **Status:** QUEUED: uploaded private via Composio (https://youtu.be/aOfw4BOcN-o), publishAt 3 Jan 10:00 IST (04:30Z) set via Windsor; review PASS, preflight OK
+
+## 124-fart-breath (2 Jan 2027, topic family s-doit, 2 of 4 last reels)
+**Title:** Holding In A Fart Sends Some Of It To Your Breath · **Style:** gut-cartoon (new look: butter-yellow bubbles, big cartoon body with coiled pink gut and lungs, caption low) · s-doit · 25 s incl. subscribe animation
+**Hook:** you "Hold in a fart? Some escapes through your lungs." · other: question "Where does a fart go when you hold it in?"
+**Sources:** Hackensack Meridian Health 2023; Live Science; LiveStrong
+**Description/tags:** see formats/124-fart-breath/upload.json
+**Status:** QUEUED: uploaded private via Composio (https://youtu.be/MCxwk4SJX8s), publishAt 4 Jan 10:00 IST (04:30Z) set via Windsor; review PASS, preflight OK
