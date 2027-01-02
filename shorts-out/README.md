@@ -1608,3 +1608,10 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Sources:** PBS NewsHour 'Does the sun make you sneeze'; Cleveland Clinic J Med 1987 (ACHOO); PubMed 16525923 (crossed-wiring theory, said as an idea)
 **Description/tags:** see formats/122-light-sneeze/upload.json
 **Status:** HELD (1 Jan 2027): review PASS, but preflight FAILED 'topic already made in the last 30 days' (same_topic: one shared word 'sneeze' with 'What Happens Inside Your Body When You Sneeze'). Not uploaded, no publish time. Jarvis chat, 1 Jan 21:55: stays HELD, do not upload. The same subject is already public as 16-sun-sneeze (20 Nov, 'Why You Sneeze In Bright Sunlight', 973 views), and 110 was a sneeze reel three days ago. No replacement: the six-reel limit is used up.
+
+## 123-wrist-muscle (2 Jan 2027, topic family s-hidden, 1 of 4 last reels)
+**Title:** One In Four People Are Missing This Wrist Muscle · **Style:** wrist-scan (new look: deep teal scan grid, forearm and palm, glowing tendon cord, caption low) · s-hidden · 25 s incl. subscribe animation
+**Hook:** number "One in four adults is missing this wrist muscle." · other: question "Can you see a cord in your wrist when you touch thumb to little finger?"
+**Sources:** PMC3503284 (multiethnic US study, 300 adults: 16% one side, 9% both); PubMed 28917934 meta-analysis
+**Description/tags:** see formats/123-wrist-muscle/upload.json
+**Status:** QUEUED: uploaded private via Composio (https://youtu.be/aOfw4BOcN-o), publishAt 3 Jan 10:00 IST (04:30Z) set via Windsor; review PASS, preflight OK
