@@ -1629,3 +1629,10 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Sources:** Smithsonian Magazine; Wolfe Sensation & Perception (OUP); Wikipedia Tongue map
 **Description/tags:** see formats/125-tongue-map/upload.json
 **Status:** QUEUED: uploaded private via Composio (https://youtu.be/ua7_Za_SIBU), publishAt 5 Jan 10:00 IST (04:30Z) set via Windsor; review PASS, preflight OK
+
+## 126-heel-lock (2 Jan 2027, topic family s-hidden, 4 of 4 last reels)
+**Title:** The Extra Hole In Your Sneakers Has A Job · **Style:** lace-poster (new look: flat coral striped poster, giant white side-view sneaker, ringed top eyelet, lace paths drawn as explained, caption low) · s-hidden · 24 s incl. subscribe animation
+**Hook:** belief "The extra hole in your sneaker has a job." · other: question "Why does your sneaker have one extra hole at the top?"
+**Sources:** Gear Patrol; Road Runner Sports blog; Coach heel-lock lacing
+**Description/tags:** see formats/126-heel-lock/upload.json
+**Status:** QUEUED: uploaded private via Composio (https://youtu.be/ouPRbkFgm-4), publishAt 6 Jan 10:00 IST (04:30Z) set via Windsor; review PASS, preflight OK
