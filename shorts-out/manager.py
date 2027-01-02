@@ -23,7 +23,7 @@ D = pathlib.Path(__file__).parent
 SAME_LOOK, MAYBE, LAST = 0.50, 0.42, 5
 STOCK_DAYS = 3
 RUN_MAX = {'morning': 0, 'afternoon': 3}                 # solo reels a factory run may make. Owner 31 Dec 2026: one factory run a day, the 14:00 one (after the 13:30 upload reset), to save the weekly limit
-LOW_MAX = {'morning': 1, 'afternoon': 3}                 # the same for the last reels before the pause; 2 Jan: one first, to measure its cost
+LOW_MAX = {'morning': 0, 'afternoon': 4}                 # the same for the last reels before the pause: all in the 14:00 run (owner 2 Jan)
 HOOK_TYPES = {'question': 'a question that already holds the odd part: "What happens if you ...?"', 'belief': 'a broken belief: "Everyone says __. They are wrong."', 'you': 'direct "you" / fear of loss: "If your __ does this ..."', 'number': 'a number or a hard fact first'}
 HOOK_N, HOOK_SE, HOOK_MIN_VIEWS = 12, 3, 300            # reels a side, standard errors, views before a reel counts. Simulated: checked daily over 160 reels, 7 % false winners; a real 8-point gap found after ~50 reels
 MIN_S, MAX_S = 20, 33                                    # LOOP.md: solo 22-32 s, one second or two of slack
@@ -407,7 +407,7 @@ def _test():
     ahead = lambda n, tbd=0: [R(f'n{i}', f'N{i}', '2026-12-25 10:00') for i in range(n)] + [R('w', 'TBD', '')] * tbd + [R('p', 'P', '2026-12-20 10:00')]
     assert [to_make('morning', ahead(n), now) for n in (0, 8)] == [0, 0] and [to_make('afternoon', ahead(n), now) for n in (4, 7)] == [3, 2] and to_make('afternoon', ahead(6, 2), now) == 1
     wk, lw = dt.datetime(2027, 1, 2, 3, 0), lambda k: [R(f'l{i}', f'L{i}', f'2027-01-0{3 + i} 10:00') for i in range(k)]
-    assert [to_make('morning', lw(k), wk) for k in (0, 3, 4)] == [1, 1, 0] and to_make('afternoon', lw(1), wk) == 3 and to_make('afternoon', [], slot.LOW_END) == 3 and to_make('morning', [], slot.LOW_END) == 0
+    assert [to_make('morning', lw(k), wk) for k in (0, 3, 4)] == [0, 0, 0] and [to_make('afternoon', lw(k), wk) for k in (0, 1, 4)] == [4, 3, 0] and to_make('afternoon', [], slot.LOW_END) == 3 and to_make('morning', [], slot.LOW_END) == 0
     assert 'PAUSED until' in pause_line(lw(4), wk) and 'left to build' in pause_line(lw(3), wk) and not pause_line(lw(4), slot.LOW_END)
     assert missed_days({'solo': []}, dt.datetime(2027, 1, 9, 10, 0), 1) == [], 'a paused day is not short'
     import tempfile as tf
