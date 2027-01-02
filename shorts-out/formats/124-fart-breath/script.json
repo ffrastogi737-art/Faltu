@@ -1,0 +1,35 @@
+{
+ "title": "Holding In A Fart Sends Some Of It To Your Breath",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "kind": "s-doit",
+ "hook": {
+  "type": "you",
+  "other": {
+   "type": "question",
+   "text": "Where does a fart go when you hold it in?"
+  }
+ },
+ "sources": [
+  "Hackensack Meridian Health, 'What Happens if You Hold in Farts?' (2023): a gastroenterologist says gas that is not passed is absorbed by the bloodstream and ultimately breathed out by the lungs; holding it is not harmful but not recommended",
+  "Live Science 'What happens when you hold in a fart?' and LiveStrong 'How Bad Is It Really to Hold in a Fart?': intestinal gas can pass back through the gut wall into the circulation and be exhaled; a physician says the gas that leaves through the mouth does not have a farty smell; holding in mostly causes discomfort and bloating"
+ ],
+ "lines": [
+  {"text": "Hold in a fart? Some escapes through your lungs.", "emo": 0.9, "caps": "HOLD IT IN? *LUNGS"},
+  {"text": "Your gut makes gas when bacteria break down food.", "emo": 0.8, "caps": "BACTERIA MAKE *GAS"},
+  {"text": "Most of it leaves one way, out the back.", "emo": 0.8, "caps": "OUT THE *BACK"},
+  {"text": "But hold it in, and it stays in your intestines.", "emo": 0.8, "caps": "HELD IN *STAYS"},
+  {"text": "The gut wall lets some of the gas slip into your blood.", "emo": 0.85, "caps": "SLIPS INTO *BLOOD"},
+  {"text": "Your blood carries it to your lungs.", "emo": 0.8, "caps": "BLOOD TO *LUNGS"},
+  {"text": "Then you breathe it out, a little at a time.", "emo": 0.85, "caps": "*BREATHED OUT"},
+  {"text": "Good news: your breath will not smell like it.", "emo": 0.8, "caps": "NO *SMELL"},
+  {"text": "The rest just waits for a way out.", "emo": 0.8, "caps": "THE REST *WAITS"},
+  {"text": "So a held in fart? Partly, it is your breath now.", "emo": 0.9, "caps": "*PARTLY | YOUR BREATH"}
+ ],
+ "look": {
+  "style": "gut-cartoon",
+  "draws": "a big cartoon belly and torso with a pink coiled intestine inside, yellow gas bubbles forming, a bubble held in, bubbles crossing the gut wall into red blood vessels up to cartoon lungs, and breath puffs"
+ }
+}

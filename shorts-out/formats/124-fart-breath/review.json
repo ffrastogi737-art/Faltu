@@ -1,0 +1,14 @@
+{
+ "verdict": "PASS",
+ "reason": "",
+ "sha256": "c0ed660309ac832009d1db290dcd6c6744e8abbfa99c18f84e9df3fe9b471c6e",
+ "at": "2027-01-02 08:55Z",
+ "fails": 0,
+ "answer": {
+  "suits": true,
+  "suits_why": "Every drawing is a body torso with lungs, an intestine and a gas bubble, plus HELD IN, BACTERIA MAKE GAS, BLOOD TO LUNGS and BREATHED OUT labels.",
+  "hook_sharp": true,
+  "hook_why": "The line is odd and unexpected; in the first 3 seconds the gas bubble sits in the gut, a HELD IN tag pops up and the lungs light up blue."
+ },
+ "note": "BACTERIA tag in the first 3 seconds is tiny; left edge of first frame slightly darker."
+}
