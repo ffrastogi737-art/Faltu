@@ -1,0 +1,35 @@
+{
+ "title": "The Extra Hole In Your Sneakers Has A Job",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "kind": "s-hidden",
+ "hook": {
+  "type": "belief",
+  "other": {
+   "type": "question",
+   "text": "Why does your sneaker have one extra hole at the top?"
+  }
+ },
+ "sources": [
+  "Gear Patrol, 'You Know That Extra Lace Hole on Your Running Shoes? You're Probably Using It Wrong': the extra top eyelet is for the heel lock (runner's loop) that keeps the heel from slipping; slipping can cause blisters",
+  "Road Runner Sports blog 'Heel-Lock Lacing' and Coach 'Heel-Lock Lacing: How To Tie A Runner's Knot': lace normally, thread each lace up through the top eyelet on the same side to make a loop, cross the laces through the opposite loops, pull down and tie; keep it snug; a shoe that is too long or the wrong shape is not fixed by lacing"
+ ],
+ "lines": [
+  {"text": "The extra hole in your sneaker has a job.", "emo": 0.9, "caps": "THE EXTRA *HOLE | HAS A *JOB"},
+  {"text": "Most people skip it and lace up as usual.", "emo": 0.8, "caps": "MOST *SKIP IT"},
+  {"text": "It is for a heel lock, also called a runner's loop.", "emo": 0.8, "caps": "THE *HEEL LOCK"},
+  {"text": "Thread each lace up through the top hole on its own side.", "emo": 0.8, "caps": "LACE UP THE *TOP HOLE"},
+  {"text": "That makes a small loop on each side.", "emo": 0.8, "caps": "A SMALL *LOOP"},
+  {"text": "Cross the laces and pass each end through the opposite loop.", "emo": 0.8, "caps": "*CROSS | THROUGH THE LOOP"},
+  {"text": "Pull down, then tie as usual.", "emo": 0.8, "caps": "PULL *DOWN"},
+  {"text": "The laces now pull your heel back into the shoe.", "emo": 0.85, "caps": "HEEL PULLED *BACK"},
+  {"text": "That stops your heel from sliding, which can cause blisters.", "emo": 0.85, "caps": "NO *SLIDING"},
+  {"text": "So that last hole is a lock, not decoration.", "emo": 0.9, "caps": "A *LOCK | NOT DECORATION"}
+ ],
+ "look": {
+  "style": "lace-poster",
+  "draws": "a huge cartoon sneaker seen from the side with its laces and eyelets, the top eyelet circled and glowing, lace being threaded into a loop, crossed through the loops, pulled down, and a heel that no longer slides out"
+ }
+}

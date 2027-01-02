@@ -1,0 +1,14 @@
+{
+ "verdict": "PASS",
+ "reason": "",
+ "sha256": "f23bf9c6eb892cdee6f124a888580fe6d9cd3d8afb998c760b2198be3f3faa81",
+ "at": "2027-01-02 09:09Z",
+ "fails": 0,
+ "answer": {
+  "suits": true,
+  "suits_why": "Every frame shows the same white high-top sneaker in profile with laces, with the circled top eyelet and lacing arrows (cross through, pull down, heel lock with a padlock).",
+  "hook_sharp": true,
+  "hook_why": "An extra hole looks like a mistake, so the claim is unexpected; the first 3 seconds show the top hole circled in red with THE EXTRA HOLE."
+ },
+ "note": "Blister and heel-pull marks and the padlock icon are small at phone size."
+}

@@ -1,0 +1,65 @@
+{
+ "duration": 21.811,
+ "lines": [
+  {
+   "i": 0,
+   "text": "The extra hole in your sneaker has a job.",
+   "start": 0.25,
+   "end": 1.657
+  },
+  {
+   "i": 1,
+   "text": "Most people skip it and lace up as usual.",
+   "start": 1.857,
+   "end": 3.465
+  },
+  {
+   "i": 2,
+   "text": "It is for a heel lock, also called a runner's loop.",
+   "start": 3.665,
+   "end": 5.563
+  },
+  {
+   "i": 3,
+   "text": "Thread each lace up through the top hole on its own side.",
+   "start": 5.763,
+   "end": 8.037
+  },
+  {
+   "i": 4,
+   "text": "That makes a small loop on each side.",
+   "start": 8.237,
+   "end": 9.953
+  },
+  {
+   "i": 5,
+   "text": "Cross the laces and pass each end through the opposite loop.",
+   "start": 10.153,
+   "end": 12.602
+  },
+  {
+   "i": 6,
+   "text": "Pull down, then tie as usual.",
+   "start": 12.802,
+   "end": 14.417
+  },
+  {
+   "i": 7,
+   "text": "The laces now pull your heel back into the shoe.",
+   "start": 14.617,
+   "end": 16.309
+  },
+  {
+   "i": 8,
+   "text": "That stops your heel from sliding, which can cause blisters.",
+   "start": 16.509,
+   "end": 18.638
+  },
+  {
+   "i": 9,
+   "text": "So that last hole is a lock, not decoration.",
+   "start": 18.838,
+   "end": 20.911
+  }
+ ]
+}
