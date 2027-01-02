@@ -1622,3 +1622,10 @@ Rich Habits Daily, isotype "real number" ($4 coffee), HELD (owner 23 Dec: channe
 **Sources:** Hackensack Meridian Health 2023; Live Science; LiveStrong
 **Description/tags:** see formats/124-fart-breath/upload.json
 **Status:** QUEUED: uploaded private via Composio (https://youtu.be/MCxwk4SJX8s), publishAt 4 Jan 10:00 IST (04:30Z) set via Windsor; review PASS, preflight OK
+
+## 125-tongue-map (2 Jan 2027, topic family s-myth, 3 of 4 last reels)
+**Title:** Your Tongue Has No Taste Map · **Style:** taste-paper (new look: cream textbook paper, huge tilted cartoon tongue with a colour-coded map that is wiped off, caption low) · s-myth · 25.5 s incl. subscribe animation
+**Hook:** belief "The taste map of your tongue is wrong." · other: question "Which part of your tongue tastes sweet? All of it."
+**Sources:** Smithsonian Magazine; Wolfe Sensation & Perception (OUP); Wikipedia Tongue map
+**Description/tags:** see formats/125-tongue-map/upload.json
+**Status:** QUEUED: uploaded private via Composio (https://youtu.be/ua7_Za_SIBU), publishAt 5 Jan 10:00 IST (04:30Z) set via Windsor; review PASS, preflight OK
