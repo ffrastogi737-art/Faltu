@@ -1,0 +1,35 @@
+{
+ "title": "Your Tongue Has No Taste Map",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "kind": "s-myth",
+ "hook": {
+  "type": "belief",
+  "other": {
+   "type": "question",
+   "text": "Which part of your tongue tastes sweet? All of it."
+  }
+ },
+ "sources": [
+  "Smithsonian Magazine, 'The Neat, Tidy Map of Tastes on Your Tongue You Learned in School Is All Wrong': the map came from a 1901 German study by Hanig with small threshold differences, redrawn in Edwin Boring's 1942 book so the differences looked like separate zones; all tastes are detected across the whole tongue",
+  "Wolfe, Sensation & Perception 4e (OUP) essay on the tongue map, and Wikipedia 'Tongue map': Hanig's differences were small, his data tested four tastes not umami, Collins 1974 showed all tastes can be detected over the whole tongue; each receptor type is found in all taste areas"
+ ],
+ "lines": [
+  {"text": "The taste map of your tongue is wrong.", "emo": 0.9, "caps": "THE MAP IS *WRONG"},
+  {"text": "You were taught sweet at the tip, bitter at the back.", "emo": 0.8, "caps": "SWEET *TIP | BITTER *BACK"},
+  {"text": "That map came from a German paper in nineteen oh one.", "emo": 0.8, "caps": "A *GERMAN PAPER | *1901"},
+  {"text": "It measured tiny differences between spots on the tongue.", "emo": 0.8, "caps": "*TINY | DIFFERENCES"},
+  {"text": "Then a nineteen forty two book redrew them as zones.", "emo": 0.85, "caps": "REDRAWN *1942"},
+  {"text": "Small differences became sharp borders on the drawing.", "emo": 0.8, "caps": "SHARP *BORDERS"},
+  {"text": "Today's research finds every taste on every part of the tongue.", "emo": 0.85, "caps": "EVERY TASTE *EVERYWHERE"},
+  {"text": "Sweet, salty, sour, bitter and umami all work all over.", "emo": 0.8, "caps": "*ALL FIVE | ALL OVER"},
+  {"text": "Try it: sugar on the back of your tongue still tastes sweet.", "emo": 0.85, "caps": "SUGAR AT THE *BACK"},
+  {"text": "So the map in your school book is the myth.", "emo": 0.9, "caps": "THE MAP IS *THE MYTH"}
+ ],
+ "look": {
+  "style": "taste-paper",
+  "draws": "a huge cartoon tongue with a colour-coded taste map drawn on it that gets wiped off, an old paper sheet marked 1901, a 1942 book, bars of tiny differences, taste dots in five colours all over the tongue, a spoon of sugar at the back of the tongue"
+ }
+}

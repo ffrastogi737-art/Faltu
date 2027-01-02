@@ -1,0 +1,14 @@
+{
+ "verdict": "PASS",
+ "reason": "",
+ "sha256": "8b49ca0076452bac9af57183d5abbc2558043cd8cbf1b4414ef37fee7b9338e0",
+ "at": "2027-01-02 09:04Z",
+ "fails": 0,
+ "answer": {
+  "suits": true,
+  "suits_why": "Every scene is a tongue drawing with taste zones, the 1901 German paper, and the 1942 textbook redraw; reads as a tongue taste-map topic.",
+  "hook_sharp": true,
+  "hook_why": "A contrarian claim about something most viewers were taught as fact, and the first frames show a tongue with a red WRONG stamp."
+ },
+ "note": "In later scenes the SUBSCRIBE button sits over the bottom captions, partly hiding them; the 1942 textbook scenes are minor filler."
+}

@@ -1,0 +1,65 @@
+{
+ "duration": 23.996,
+ "lines": [
+  {
+   "i": 0,
+   "text": "The taste map of your tongue is wrong.",
+   "start": 0.25,
+   "end": 1.708
+  },
+  {
+   "i": 1,
+   "text": "You were taught sweet at the tip, bitter at the back.",
+   "start": 1.908,
+   "end": 3.541
+  },
+  {
+   "i": 2,
+   "text": "That map came from a German paper in nineteen oh one.",
+   "start": 3.741,
+   "end": 6.092
+  },
+  {
+   "i": 3,
+   "text": "It measured tiny differences between spots on the tongue.",
+   "start": 6.292,
+   "end": 8.259
+  },
+  {
+   "i": 4,
+   "text": "Then a nineteen forty two book redrew them as zones.",
+   "start": 8.459,
+   "end": 11.074
+  },
+  {
+   "i": 5,
+   "text": "Small differences became sharp borders on the drawing.",
+   "start": 11.274,
+   "end": 13.156
+  },
+  {
+   "i": 6,
+   "text": "Today's research finds every taste on every part of the tongue.",
+   "start": 13.356,
+   "end": 16.173
+  },
+  {
+   "i": 7,
+   "text": "Sweet, salty, sour, bitter and umami all work all over.",
+   "start": 16.373,
+   "end": 19.353
+  },
+  {
+   "i": 8,
+   "text": "Try it: sugar on the back of your tongue still tastes sweet.",
+   "start": 19.553,
+   "end": 21.534
+  },
+  {
+   "i": 9,
+   "text": "So the map in your school book is the myth.",
+   "start": 21.734,
+   "end": 23.096
+  }
+ ]
+}
