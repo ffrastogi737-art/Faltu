@@ -1,0 +1,14 @@
+{
+ "verdict": "PASS",
+ "reason": "",
+ "sha256": "e4a9b870a30e6e705bf228fb932934a3adcbe7d23fac7c1a5b66a31665f80afa",
+ "at": "2027-01-02 08:46Z",
+ "fails": 0,
+ "answer": {
+  "suits": true,
+  "suits_why": "The drawings are all a hand and wrist with a circle or cord marked on the wrist, plus a thumb-to-little-finger check, a palmaris longus diagram and a 300-adult dot grid. That is plainly a body and anatomy topic.",
+  "hook_sharp": true,
+  "hook_why": "The first line makes a surprising claim; the first 3 seconds show a wrist with a red-ringed circle and a row of people with one red figure."
+ },
+ "note": "Caption labels overlap slightly; title says People while the spoken line says adults."
+}

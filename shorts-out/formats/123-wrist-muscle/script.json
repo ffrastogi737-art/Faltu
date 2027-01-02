@@ -1,0 +1,35 @@
+{
+ "title": "One In Four People Are Missing This Wrist Muscle",
+ "lead": 0.25,
+ "outro": 0.9,
+ "gap": 0.2,
+ "music": "bed",
+ "kind": "s-hidden",
+ "hook": {
+  "type": "number",
+  "other": {
+   "type": "question",
+   "text": "Can you see a cord in your wrist when you touch thumb to little finger?"
+  }
+ },
+ "sources": [
+  "Variation in the absence of the palmaris longus in a multiethnic population of the United States (PMC3503284): of 300 Caucasian adults tested, 49 (16%) lacked it on one side and 26 (9%) on both, so 75 of 300 = 25%; Schaeffer's test: thumb to little finger, flex the wrist",
+  "Congenital absence of the palmaris longus: meta-analysis of cadaveric and functional studies (PubMed 28917934): absence ranges about 1.5% to 64% by population; functional tests can overstate absence; most studies find no measurable grip loss (PMC2449224 review, palmaris longus tendon widely used as a graft donor)"
+ ],
+ "lines": [
+  {"text": "One in four adults is missing this wrist muscle.", "emo": 0.9, "caps": "*ONE IN FOUR | IS MISSING IT"},
+  {"text": "Check yours. Touch your thumb to your little finger.", "emo": 0.8, "caps": "THUMB TO *LITTLE FINGER"},
+  {"text": "Now bend your wrist toward you.", "emo": 0.75, "caps": "*BEND | THE WRIST"},
+  {"text": "Look for a thin cord in the middle of the wrist.", "emo": 0.8, "caps": "A THIN *CORD"},
+  {"text": "That cord is the tendon of the palmaris longus.", "emo": 0.8, "caps": "*PALMARIS | LONGUS"},
+  {"text": "No cord? You may be missing it, and that is normal.", "emo": 0.75, "caps": "NO CORD? *NORMAL"},
+  {"text": "In a study of three hundred adults, a quarter lacked it on at least one arm.", "emo": 0.8, "caps": "300 ADULTS: *A QUARTER"},
+  {"text": "Most studies find no loss of grip without it.", "emo": 0.75, "caps": "NO LOSS OF *GRIP"},
+  {"text": "Surgeons even borrow that tendon to repair other parts of the hand.", "emo": 0.85, "caps": "SURGEONS *BORROW IT"},
+  {"text": "So, does your wrist have the cord?", "emo": 0.9, "caps": "DOES YOURS *HAVE IT?"}
+ ],
+ "look": {
+  "style": "wrist-scan",
+  "draws": "a big forearm and open palm seen from the palm side with the wrist in the middle, a glowing cord (tendon) running up the wrist centre, thumb touching little finger, a bent wrist, a side cutaway of the tendon, a missing-cord empty wrist"
+ }
+}

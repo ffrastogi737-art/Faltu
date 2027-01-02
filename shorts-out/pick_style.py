@@ -20,9 +20,9 @@ import slot
 D = pathlib.Path(__file__).parent
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 BANNED = {'chalk-talk'}   # owner 26 Nov 2026: the blackboard theme is deleted and never used again (history rows stay)
-LOCAL = {'physics-toybox', 'pastel-lens', 'iris-prism', 'nail-sticker', 'sun-profile', 'vhs-camcorder', 'shadow-puppets', 'versus-split', 'rubber-hose-reel', 'swiss-grid', 'math-canvas', 'zine-collage', 'clay-diorama', 'doc-cinema', 'sticker-pop', 'bio-glow', 'paper-craft', 'iso-cutaway', 'storybook', 'punch-captions', 'lux-story', 'lux-finance', 'terminal', 'stack-split', 'comic-pop', 'deep-dive', 'inside-out', 'neon-versus', 'night-file', 'paper-atlas', 'stick-story', 'tall-tale',
+LOCAL = {'physics-toybox', 'pastel-lens', 'iris-prism', 'nail-sticker', 'wrist-scan', 'sun-profile', 'vhs-camcorder', 'shadow-puppets', 'versus-split', 'rubber-hose-reel', 'swiss-grid', 'math-canvas', 'zine-collage', 'clay-diorama', 'doc-cinema', 'sticker-pop', 'bio-glow', 'paper-craft', 'iso-cutaway', 'storybook', 'punch-captions', 'lux-story', 'lux-finance', 'terminal', 'stack-split', 'comic-pop', 'deep-dive', 'inside-out', 'neon-versus', 'night-file', 'paper-atlas', 'stick-story', 'tall-tale',
          'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype', 'blueprint', 'glitch-pack', 'evidence-board', 'timeline-rail'}
-PORTED = {'physics-toybox', 'pastel-lens', 'iris-prism', 'nail-sticker', 'sun-profile', 'vhs-camcorder', 'shadow-puppets', 'versus-split', 'rubber-hose-reel', 'swiss-grid', 'math-canvas', 'zine-collage', 'clay-diorama', 'doc-cinema', 'sticker-pop', 'bio-glow', 'paper-craft', 'iso-cutaway', 'lux-story', 'lux-finance', 'terminal', 'stack-split', 'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype', 'blueprint', 'glitch-pack', 'evidence-board', 'timeline-rail', 'storybook', 'punch-captions'}  # library ids rebuilt as local styles (20 Nov 2026); more via port_style.sh
+PORTED = {'physics-toybox', 'pastel-lens', 'iris-prism', 'nail-sticker', 'wrist-scan', 'sun-profile', 'vhs-camcorder', 'shadow-puppets', 'versus-split', 'rubber-hose-reel', 'swiss-grid', 'math-canvas', 'zine-collage', 'clay-diorama', 'doc-cinema', 'sticker-pop', 'bio-glow', 'paper-craft', 'iso-cutaway', 'lux-story', 'lux-finance', 'terminal', 'stack-split', 'myth-or-fact', 'comic-panels', 'top-5-countdown', 'quiz-countdown', 'pixel-quest', 'marker-board', 'isotype', 'blueprint', 'glitch-pack', 'evidence-board', 'timeline-rail', 'storybook', 'punch-captions'}  # library ids rebuilt as local styles (20 Nov 2026); more via port_style.sh
 # owner 3 Dec 2026: Rich Habits Daily (`fin`) must look PREMIUM and professional, never a cartoon / kid look ("comic pop is for kids who watch GTA videos").
 # FOUNDER / MONEY STORIES (owner 3 Dec 2026): paper-atlas (the weak 'Spanx' look) is banned for fin; founder stories use `lux-story` = cinematic 3D explainer
 # (street / office world, mannequin characters, moving cars, camera moves) on the lux-finance engine.
@@ -71,6 +71,7 @@ physics-toybox: science whatif funny body
 pastel-lens: body science question
 iris-prism: body science question
 nail-sticker: body science question
+wrist-scan: body science question
 sun-profile: body science question
 deep-layers: science whatif 3d
 synth-grid: gaming dark tech 3d
